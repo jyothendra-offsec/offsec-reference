@@ -1,0 +1,17 @@
+{% from "partials/icons.html" import icon %}
+<dialog class="search-dialog" id="osr-search" aria-label="Search the reference">
+<div class="search-panel">
+<div class="search-field">
+{{ icon("search", 18) }}
+<label class="visually-hidden" for="osr-search-input">Search titles, headings and commands</label>
+<input class="search-input" id="osr-search-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-search-results" aria-describedby="osr-search-keys" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search commands, tools, techniques" enterkeyhint="go">
+<button type="button" class="search-close" data-search-close>Esc<span class="visually-hidden"> — close search</span></button>
+</div>
+<div class="search-body">
+<p class="search-status" data-search-status></p>
+<div class="search-results" id="osr-search-results" role="listbox" aria-label="Search results"></div>
+</div>
+<p class="visually-hidden" data-search-live aria-live="polite" aria-atomic="true"></p>
+<p class="search-keys" id="osr-search-keys"><kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</p>
+</div>
+</dialog>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="search-page">
+<h1>Search</h1>
+<form class="search-page-form" action="{{ href('search.html') }}" method="get" role="search" data-search-page hidden>
+<label for="osr-page-q">Search titles, headings and commands</label>
+<input class="search-input" id="osr-page-q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try kerberoast, chisel or sudo -l" enterkeyhint="search">
+</form>
+<p class="search-status" data-search-status role="status"></p>
+<div class="search-page-results" data-search-page-results></div>
+<noscript><p>Search runs in your browser and needs JavaScript. Browse the <a href="{{ href('index.html') }}">categories on the home page</a> instead.</p></noscript>
+</div>
+{% endblock %}

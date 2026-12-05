@@ -1,0 +1,21 @@
+{% from "partials/icons.html" import icon %}
+<div class="sidebar" id="osr-sidebar">
+<div class="sidebar-head">
+<span class="sidebar-label">Contents</span>
+<button type="button" class="icon-button sidebar-close" data-nav-close aria-label="Close menu" hidden>{{ icon("close", 18) }}</button>
+</div>
+<nav class="nav" aria-label="Documentation">
+{% for cat in site.categories %}
+{% set is_current = page is not none and page.category is not none and page.category.id == cat.id %}
+<div class="nav-group"{% if is_current %} data-current{% endif %}>
+<p class="nav-group-title" id="osr-nav-{{ cat.id }}">{{ cat.title }}</p>
+<ul class="nav-list" id="osr-nav-list-{{ cat.id }}" aria-labelledby="osr-nav-{{ cat.id }}">
+{% for p in cat.pages %}
+<li><a class="nav-link" href="{{ href(p) }}"{% if page is not none and p.id == page.id %} aria-current="page"{% endif %}>{{ p.nav_title }}</a></li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</nav>
+</div>
+<div class="nav-backdrop" data-nav-close hidden></div>

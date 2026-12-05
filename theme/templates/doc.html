@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% block main %}
+<article class="doc">
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<ol>
+{% for crumb in crumbs %}
+<li>{% if not loop.first %}<span class="crumb-sep" aria-hidden="true">/</span>{% endif %}{% if crumb.url %}<a href="{{ href(crumb.url) }}">{{ crumb.title }}</a>{% else %}<span aria-current="page">{{ crumb.title }}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+</nav>
+
+<header class="doc-header">
+<h1>{{ page.title }}</h1>
+<p class="doc-lead">{{ page.description }}</p>
+{% if page.status or page.review_count or page.updated %}
+<ul class="doc-meta">
+{% if page.status == "unverified" %}
+<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#verification-status">Unverified</a></li>
+{% endif %}
+{% if page.review_count %}
+<li><a class="badge badge-review" href="#osr-review-1">{{ icon("flag", 14) }}{{ page.review_count }} {{ "note needs" if page.review_count == 1 else "notes need" }} review</a></li>
+{% endif %}
+{% if page.updated %}
+<li class="doc-updated">{{ icon("clock", 14) }}Updated <time datetime="{{ page.updated }}">{{ page.updated | human_date }}</time></li>
+{% endif %}
+</ul>
+{% endif %}
+</header>
+
+{% if page.toc | length >= 2 %}
+<aside class="doc-toc">
+<nav class="toc" id="osr-toc" aria-labelledby="osr-toc-title">
+<h2 class="toc-title" id="osr-toc-title">On this page</h2>
+<ol class="toc-list">
+{% for h in page.toc %}
+<li class="toc-item toc-level-{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>
+{% endfor %}
+</ol>
+</nav>
+</aside>
+{% endif %}
+
+<div class="doc-body prose">
+{{ page.html | safe }}
+</div>
+
+<footer class="doc-footer">
+{% if page.is_category_index and page.category.topics %}
+<section class="doc-section section-pages" aria-labelledby="osr-section-pages">
+<h2 id="osr-section-pages">Pages in this section</h2>
+<ul class="page-list">
+{% for p in page.category.topics %}
+<li><a class="page-list-link" href="{{ href(p) }}"><span class="page-list-title">{{ p.title }}</span><span class="page-list-desc">{{ p.description }}</span></a></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
+{% if page.related %}
+<section class="doc-section" aria-labelledby="osr-related">
+<h2 id="osr-related">Related pages</h2>
+<ul class="link-list">
+{% for p in page.related %}
+<li><a href="{{ href(p) }}">{{ p.title }}</a>{% if p.category and p.category is not sameas page.category %} <span class="link-list-meta">{{ p.category.title }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
+{% if page.sources %}
+<section class="doc-section" aria-labelledby="osr-sources">
+<h2 id="osr-sources">Tool sources</h2>
+<ul class="link-list">
+{% for s in page.sources %}
+<li><a href="{{ s.url }}">{{ s.title }}</a> <span class="link-list-meta">{{ s.url | display_url }}</span></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
+{% if page.prev or page.next %}
+<nav class="pager" aria-label="Previous and next page">
+{% if page.prev %}
+<a class="pager-link pager-prev" href="{{ href(page.prev) }}" rel="prev"><span class="pager-dir">{{ icon("arrow-left", 14) }}Previous</span><span class="pager-title">{{ page.prev.title }}</span>{% if page.prev.category %}<span class="pager-cat">{{ page.prev.category.title }}</span>{% endif %}</a>
+{% endif %}
+{% if page.next %}
+<a class="pager-link pager-next" href="{{ href(page.next) }}" rel="next"><span class="pager-dir">Next{{ icon("arrow-right", 14) }}</span><span class="pager-title">{{ page.next.title }}</span>{% if page.next.category %}<span class="pager-cat">{{ page.next.category.title }}</span>{% endif %}</a>
+{% endif %}
+</nav>
+{% endif %}
+</footer>
+</article>
+{% endblock %}

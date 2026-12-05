@@ -1,0 +1,327 @@
+"""Markdown → HTML for one page.
+
+CommonMark (markdown-it-py) with tables, raw HTML disabled, and these additions:
+
+* Headings get GitHub-compatible ids, so `page.md#heading` links work on GitHub
+  and on the site, and the heading text links to itself.
+* GitHub alerts (`> [!NOTE]`, `> [!WARNING]`, ...) become callouts. A warning
+  that opens with `**Needs review:**` becomes a "Needs review" callout and is
+  counted for the page status.
+* Fenced code is highlighted at build time with Pygments and wrapped with a
+  language label and a copy button (hidden until JavaScript enables it). Every
+  fence must name a known language.
+* Links to other pages are written as `other-page.md#anchor`; they are checked
+  and rewritten to the generated `.html` files with relative URLs.
+* Section text (prose and code) is collected for the search index.
+"""
+import html
+import posixpath
+import re
+
+from markdown_it import MarkdownIt
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import BashLexer, BatchLexer, CLexer, PowerShellLexer, TextLexer
+
+from .errors import BuildError
+
+# Fence info string -> (label shown on the block, Pygments lexer class).
+LANGUAGES = {
+    "bash": ("bash", BashLexer),
+    "powershell": ("PowerShell", PowerShellLexer),
+    "cmd": ("cmd", BatchLexer),
+    "c": ("C", CLexer),
+    "text": ("text", TextLexer),
+}
+CALLOUTS = {
+    "note": "Note",
+    "tip": "Tip",
+    "important": "Important",
+    "warning": "Warning",
+    "caution": "Caution",
+    "review": "Needs review",
+}
+# Ids made by the templates and scripts all start with this prefix; headings may not.
+RESERVED_ID_PREFIX = "osr-"
+
+_ALERT = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*")
+_FORMATTER = HtmlFormatter(nowrap=True)
+_ICON_PATHS = {
+    "note": '<circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v4"/><path d="M8 4.75v.01"/>',
+    "tip": '<path d="M5.75 11.5h4.5M6.5 13.75h3"/><path d="M8 2.25a3.75 3.75 0 0 0-2.25 6.75c.5.38.75.85.75 1.35v.15h3v-.15c0-.5.25-.97.75-1.35A3.75 3.75 0 0 0 8 2.25Z"/>',
+    "important": '<path d="M2.75 3.25h10.5v7.5H8.5l-3 2.5v-2.5H2.75z"/><path d="M8 5.25v2.5"/><path d="M8 9.25v.01"/>',
+    "warning": '<path d="M8 2.25 14.25 13.25H1.75z"/><path d="M8 6.5v3"/><path d="M8 11.25v.01"/>',
+    "caution": '<path d="M5.5 1.75h5l3.75 3.75v5l-3.75 3.75h-5L1.75 10.5v-5z"/><path d="M8 5v3.5"/><path d="M8 10.75v.01"/>',
+}
+_ICON_PATHS["review"] = _ICON_PATHS["warning"]
+
+
+def icon(name):
+    return ('<svg class="callout-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" '
+            'focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" '
+            f'stroke-linecap="round" stroke-linejoin="round">{_ICON_PATHS[name]}</svg>')
+
+
+def slugify(text):
+    """GitHub's heading-anchor algorithm: lowercase, drop punctuation, spaces to hyphens."""
+    slug = re.sub(r"[^\w\- ]", "", text.strip().lower())
+    return slug.replace(" ", "-")
+
+
+def unique_id(base, used):
+    base = base or "section"
+    candidate, n = base, 0
+    while candidate in used:
+        n += 1
+        candidate = f"{base}-{n}"
+    used.add(candidate)
+    return candidate
+
+
+def rel_url(from_url, to_url):
+    """Relative URL from one generated file to another (both site-root relative)."""
+    return posixpath.relpath(to_url, posixpath.dirname(from_url) or ".")
+
+
+def inline_text(token):
+    parts = []
+    for child in token.children or []:
+        if child.type in ("text", "code_inline"):
+            parts.append(child.content)
+        elif child.type in ("softbreak", "hardbreak"):
+            parts.append(" ")
+    return re.sub(r"\s+", " ", "".join(parts)).strip()
+
+
+# --------------------------------------------------------------------------
+# Core rules (token stream rewrites)
+# --------------------------------------------------------------------------
+def _matching_close(tokens, start):
+    depth = 0
+    for j in range(start, len(tokens)):
+        if tokens[j].type == "blockquote_open":
+            depth += 1
+        elif tokens[j].type == "blockquote_close":
+            depth -= 1
+            if depth == 0:
+                return tokens[j]
+    raise AssertionError("unbalanced blockquote")
+
+
+def _callouts(state):
+    tokens, env = state.tokens, state.env
+    for i, tok in enumerate(tokens):
+        if tok.type != "blockquote_open" or i + 3 >= len(tokens):
+            continue
+        para, inline = tokens[i + 1], tokens[i + 2]
+        if para.type != "paragraph_open" or inline.type != "inline":
+            continue
+        children = inline.children
+        if not children or children[0].type != "text" or not _ALERT.match(children[0].content):
+            continue
+        kind = _ALERT.match(children[0].content).group(1).lower()
+        rest = _ALERT.sub("", children[0].content, count=1)
+        if rest:
+            children[0].content = rest
+        else:
+            del children[0]
+            if children and children[0].type in ("softbreak", "hardbreak"):
+                del children[0]
+            # markdown-it leaves an empty text token before inline markup such as **...**.
+            while children and children[0].type == "text" and not children[0].content:
+                del children[0]
+        if (kind == "warning" and len(children) >= 3 and children[0].type == "strong_open"
+                and children[1].type == "text" and children[1].content.strip() == "Needs review:"
+                and children[2].type == "strong_close"):
+            del children[0:3]
+            if children and children[0].type == "text":
+                children[0].content = children[0].content.lstrip()
+            kind = "review"
+            env["review_count"] += 1
+        if not children:  # the marker stood alone in its paragraph
+            para.hidden = tokens[i + 3].hidden = True
+        tok.meta["callout"] = kind
+        _matching_close(tokens, i).meta["callout"] = kind
+
+
+def _headings(state):
+    tokens, env = state.tokens, state.env
+    previous = 1
+    for i, tok in enumerate(tokens):
+        if tok.type != "heading_open":
+            continue
+        level = int(tok.tag[1])
+        line = tok.map[0] + 1 if tok.map else "?"
+        if level == 1:
+            raise BuildError(f"{env['src']}:{line}: no level-1 headings in the body; "
+                             "the front-matter title is the page heading")
+        if level > previous + 1:
+            raise BuildError(f"{env['src']}:{line}: heading level jumps from h{previous} to h{level}")
+        previous = level
+        inline = tokens[i + 1]
+        text = inline_text(inline)
+        slug = slugify(text)
+        if slug.startswith(RESERVED_ID_PREFIX):
+            raise BuildError(f"{env['src']}:{line}: heading id {slug!r} starts with "
+                             f"{RESERVED_ID_PREFIX!r}, which is reserved for the site templates")
+        hid = unique_id(slug, env["ids"])
+        tok.attrSet("id", hid)
+        anchor = None if any(c.type == "link_open" for c in inline.children or []) else hid
+        tok.meta["anchor"] = tokens[i + 2].meta["anchor"] = anchor
+        env["headings"].append({"level": level, "id": hid, "text": text})
+
+
+def _resolve_href(href, env, line):
+    page = env["page"]
+    if href.startswith("#"):
+        env["anchor_checks"].append((page.id, href[1:], line))
+        return href
+    if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
+        if not href.startswith(("https://", "http://", "mailto:")):
+            raise BuildError(f"{env['src']}:{line}: unsupported link scheme in {href!r}")
+        return href
+    path, _, fragment = href.partition("#")
+    if not path.endswith(".md"):
+        raise BuildError(f"{env['src']}:{line}: link to {href!r}; link to another page as 'page.md'")
+    target_id = posixpath.normpath(posixpath.join(posixpath.dirname(page.id), path[:-3]))
+    target = env["pages"].get(target_id)
+    if target is None:
+        raise BuildError(f"{env['src']}:{line}: broken link {href!r} (no content/{target_id}.md)")
+    if fragment:
+        env["anchor_checks"].append((target.id, fragment, line))
+    url = rel_url(page.url, target.url)
+    return url + ("#" + fragment if fragment else "")
+
+
+def _links(state):
+    env = state.env
+    for tok in state.tokens:
+        if tok.type != "inline":
+            continue
+        line = tok.map[0] + 1 if tok.map else "?"
+        for child in tok.children or []:
+            if child.type == "link_open":
+                child.attrSet("href", _resolve_href(child.attrGet("href"), env, line))
+            elif child.type == "image":
+                raise BuildError(f"{env['src']}:{line}: images are not supported yet")
+
+
+# --------------------------------------------------------------------------
+# Render rules
+# --------------------------------------------------------------------------
+def _blockquote_open(self, tokens, idx, options, env):
+    kind = tokens[idx].meta.get("callout")
+    if not kind:
+        return "<blockquote>\n"
+    extra = ""
+    if kind == "review":  # numbered so the page header can link to the first one
+        env["review_seq"] = env.get("review_seq", 0) + 1
+        extra = f' id="osr-review-{env["review_seq"]}"'
+    return (f'<div class="callout callout-{kind}" role="note"{extra}>\n'
+            f'<p class="callout-title">{icon(kind)}<span>{CALLOUTS[kind]}</span></p>\n')
+
+
+def _blockquote_close(self, tokens, idx, options, env):
+    return "</div>\n" if tokens[idx].meta.get("callout") else "</blockquote>\n"
+
+
+def _heading_open(self, tokens, idx, options, env):
+    out = self.renderToken(tokens, idx, options, env)
+    anchor = tokens[idx].meta.get("anchor")
+    return out + (f'<a class="heading-link" href="#{html.escape(anchor)}">' if anchor else "")
+
+
+def _heading_close(self, tokens, idx, options, env):
+    prefix = "</a>" if tokens[idx].meta.get("anchor") else ""
+    return prefix + self.renderToken(tokens, idx, options, env)
+
+
+def _fence(self, tokens, idx, options, env):
+    tok = tokens[idx]
+    lang = tok.info.strip().split(" ")[0]
+    line = tok.map[0] + 1 if tok.map else "?"
+    if lang not in LANGUAGES:
+        raise BuildError(f"{env['src']}:{line}: code fence needs a language id, one of "
+                         f"{', '.join(sorted(LANGUAGES))} (got {lang or 'none'!r})")
+    label, lexer = LANGUAGES[lang]
+    code = highlight(tok.content, lexer(stripnl=False, ensurenl=False), _FORMATTER).rstrip("\n")
+    return (f'<div class="code-block">'
+            f'<div class="code-head"><span class="code-lang">{label}</span>'
+            f'<button type="button" class="code-copy" hidden aria-label="Copy {label} code">Copy</button>'
+            f'</div><pre class="code" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
+            f'</div>\n')
+
+
+def _code_block(self, tokens, idx, options, env):
+    line = tokens[idx].map[0] + 1 if tokens[idx].map else "?"
+    raise BuildError(f"{env['src']}:{line}: indented code block; use a fenced block with a language id")
+
+
+def _table_open(self, tokens, idx, options, env):
+    label = "Table"
+    for j in range(idx - 1, -1, -1):
+        if tokens[j].type == "heading_open":
+            label = inline_text(tokens[j + 1])
+            break
+    return (f'<div class="table-wrap" role="region" tabindex="0" aria-label="{html.escape(label)}">\n'
+            + self.renderToken(tokens, idx, options, env))
+
+
+def _table_close(self, tokens, idx, options, env):
+    return self.renderToken(tokens, idx, options, env) + "</div>\n"
+
+
+def _make_parser():
+    md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    md.core.ruler.push("osr_callouts", _callouts)
+    md.core.ruler.push("osr_headings", _headings)
+    md.core.ruler.push("osr_links", _links)
+    for name, fn in (("blockquote_open", _blockquote_open), ("blockquote_close", _blockquote_close),
+                     ("heading_open", _heading_open), ("heading_close", _heading_close),
+                     ("fence", _fence), ("code_block", _code_block),
+                     ("table_open", _table_open), ("table_close", _table_close)):
+        md.add_render_rule(name, fn)
+    return md
+
+
+_MD = _make_parser()
+
+
+def _sections(tokens, page):
+    """Split a page into search sections: the page top, then one per h2/h3."""
+    sections = [{"id": "", "title": "", "parts": [page.description]}]
+    skip_inline = False
+    for tok in tokens:
+        if tok.type == "heading_open":
+            skip_inline = True
+            if tok.tag in ("h2", "h3"):
+                sections.append({"id": tok.attrGet("id"), "title": None, "parts": []})
+            continue
+        if tok.type == "inline":
+            text = inline_text(tok)
+            if skip_inline:
+                skip_inline = False
+                if sections[-1]["title"] is None:
+                    sections[-1]["title"] = text
+                else:  # h4+ heading text stays searchable inside its section
+                    sections[-1]["parts"].append(text)
+            elif text:
+                sections[-1]["parts"].append(text)
+        elif tok.type == "fence":
+            sections[-1]["parts"].append(tok.content)
+    for s in sections:
+        s["text"] = re.sub(r"\s+", " ", " ".join(s.pop("parts"))).strip()
+    return sections
+
+
+def render(page, pages):
+    """Render page.body into page.html and fill headings, sections and ids."""
+    env = {"page": page, "pages": pages, "src": page.rel_src, "ids": set(),
+           "headings": [], "review_count": 0, "anchor_checks": []}
+    tokens = _MD.parse(page.body, env)
+    page.html = _MD.renderer.render(tokens, _MD.options, env)
+    page.headings = env["headings"]
+    page.ids = {h["id"] for h in env["headings"]}
+    page.review_count = env["review_count"]
+    page.sections = _sections(tokens, page)
+    return env["anchor_checks"]

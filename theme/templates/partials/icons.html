@@ -1,0 +1,15 @@
+{# Inline SVG icons. Decorative: always aria-hidden; the control carries the name. #}
+{% macro icon(name, size=16) -%}
+<svg class="icon icon-{{ name }}" viewBox="0 0 16 16" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+{%- if name == "menu" %}<path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
+{%- elif name == "close" %}<path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/>
+{%- elif name == "search" %}<circle cx="7" cy="7" r="4.25"/><path d="M10.25 10.25 13.5 13.5"/>
+{%- elif name == "chevron" %}<path d="M6 3.75 10.25 8 6 12.25"/>
+{%- elif name == "arrow-left" %}<path d="M13 8H3.5M7.25 4 3.25 8l4 4"/>
+{%- elif name == "arrow-right" %}<path d="M3 8h9.5M8.75 4l4 4-4 4"/>
+{%- elif name == "external" %}<path d="M9.5 2.75h3.75V6.5M13 3 7.5 8.5"/><path d="M11.5 9.5v3.25a.5.5 0 0 1-.5.5H3.25a.5.5 0 0 1-.5-.5V5a.5.5 0 0 1 .5-.5H6.5"/>
+{%- elif name == "clock" %}<circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/>
+{%- elif name == "flag" %}<path d="M3.5 14V2.75M3.5 3h8l-1.75 3 1.75 3h-8"/>
+{%- elif name == "book" %}<path d="M2.75 3.25h3.5A1.75 1.75 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2.75zM13.25 3.25h-3.5A1.75 1.75 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5h3.75z"/>
+{%- endif %}</svg>
+{%- endmacro %}

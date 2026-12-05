@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="notfound">
+<p class="notfound-code">404</p>
+<h1>Page not found</h1>
+<p>The page you asked for does not exist. It may have moved when the reference was split into shorter pages.</p>
+<ul class="link-list">
+<li><a href="{{ href('index.html') }}">Home and category list</a></li>
+<li><a href="{{ href(site.pages['getting-started']) }}">Getting started</a></li>
+<li><a href="{{ href('search.html') }}">Search the reference</a></li>
+</ul>
+</div>
+{% endblock %}

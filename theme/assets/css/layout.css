@@ -30,7 +30,9 @@
   white-space: nowrap;
 }
 .brand:hover { color: var(--color-heading); }
-.brand-mark { color: var(--color-accent); }
+.brand { min-width: 0; }
+.brand-mark { flex: none; color: var(--color-accent); }
+.brand-name { overflow: hidden; text-overflow: ellipsis; }
 
 .header-actions {
   display: flex;
@@ -59,6 +61,7 @@
 
 .search-trigger {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: var(--space-2);
   height: 2.25rem;
@@ -77,8 +80,8 @@
   .search-trigger { min-width: 15rem; }
   .search-trigger-key { margin-left: auto; }
 }
-/* Keyboard hints mean nothing on touch-only screens. */
-@media (hover: none) and (pointer: coarse) {
+/* Keyboard hints mean nothing on touch-only screens, and do not fit the narrowest ones. */
+@media (hover: none) and (pointer: coarse), (max-width: 479.98px) {
   .search-trigger-key { display: none; }
 }
 

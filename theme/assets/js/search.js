@@ -494,6 +494,13 @@
     dialog.querySelector("[data-search-close]").addEventListener("click", function () {
       dialog.close();
     });
+    /* In a search field Chrome spends the first Esc on clearing the text; close at once instead. */
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !event.isComposing) {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
     /* A click on the backdrop lands on the <dialog> element itself. */
     dialog.addEventListener("click", function (event) {
       if (event.target === dialog) dialog.close();

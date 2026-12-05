@@ -12,6 +12,7 @@
   --color-code-bg: #101317;
   --color-border: #252b33;
   --color-border-strong: #363e49;
+  --color-input-border: #646d7a; /* text-field outline: 3:1 against bg and surface */
 
   /* Text */
   --color-text: #e4e8ed;

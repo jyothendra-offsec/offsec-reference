@@ -326,3 +326,43 @@ the points where the result differs from it or adds to it.
   listed with a reason in `tests/content_preservation_exceptions.json`
   (41 prose and 17 code entries). The test fails on any other missing line or
   sentence, on a dropped duplicate, and on a stale exception.
+
+---
+
+## 8. Result
+
+Added when the redesign was finished. The plan above is left as written; this
+section records what was built and where it differs.
+
+- **Pages.** 57 documentation pages as planned: the 55 category and topic
+  pages, *Getting started* and *Contributing*, plus the home page.
+  *Contributing* is in its own *About* group at the end of the sidebar instead
+  of the *Getting Started* group of §5.1, so that "Next" on *Getting started*
+  leads into the first category rather than into maintainer notes.
+- **Legacy files.** The six files listed as "Removed after migration" in §6
+  were removed in the content commit (`ea32d76`). Their text is in `content/`,
+  enforced by the preservation test, and the originals remain in Git history.
+- **Preservation exceptions.** 41 prose and 17 code entries, unchanged since
+  §7, plus one `new_pages` entry for *Contributing*. Pages written new for the
+  site are left out of the comparison, so their example lines can neither
+  stand in for legacy text nor make an exception look stale.
+- **Platform (§5.2).** Built as described. *Recently updated* on the home page
+  needs commit dates from at least two different days; all content currently
+  comes from commits made on the same day, so the section is hidden rather
+  than showing an arbitrary order.
+- **Quality gates (§5.4).** `make test` runs 45 Python tests. Landmarks and
+  control labels are checked by the axe-core scan in the browser tests rather
+  than by `unittest`. The browser tests add 320 px, the WCAG 1.4.10 reflow
+  width, to the six planned widths.
+- **Design system.** Documented in [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md).
+
+Not done, or not possible here:
+
+- Browser tests run in Chromium only; Firefox and Safari were not tested.
+- No screen-reader testing; automated checks cover only part of WCAG.
+- Dark theme only (print has its own light stylesheet).
+- Search matches substrings and word starts. It has no stemming and no typo
+  tolerance.
+- Every technical page is still *Unverified*, with 11 *Needs review* notes.
+  Re-testing commands needs a lab and is outside this redesign.
+- No hosting is configured and nothing has been pushed.

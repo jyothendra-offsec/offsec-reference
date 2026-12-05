@@ -377,7 +377,8 @@ test("axe-core finds no WCAG 2.2 A/AA violations", async () => {
   }
   for (const width of [390, 1440]) {
     for (const url of ["index.html", DOC, "active-directory/index.html", "getting-started.html",
-      "search.html?q=chisel", "404.html", "windows-privilege-escalation/token-privileges.html"]) {
+      "search.html?q=chisel", "404.html", "windows-privilege-escalation/token-privileges.html",
+      "contributing.html"]) {
       const page = await open(url, { width });
       await page.waitForTimeout(150);
       await scan(page, `${url} @${width}`);

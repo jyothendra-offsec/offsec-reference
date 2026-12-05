@@ -97,6 +97,11 @@
         "post-exploitation/persistence",
         "post-exploitation/evidence-and-cleanup"
       ]
+    },
+    {
+      "id": "about",
+      "title": "About",
+      "pages": ["contributing"]
     }
   ],
   "featured": [

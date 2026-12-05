@@ -123,10 +123,13 @@ class Build(unittest.TestCase):
         self.assertEqual(seen, {name for _, name in JS_ONLY})
 
     def test_review_notes_are_counted(self):
+        # A note shown as an example inside a code fence is not a note.
+        fence = re.compile(r"^(`{3,}|~{3,})[^\n]*\n.*?^\1[`~]*[ \t]*$", re.S | re.M)
         expected = 0
         for path in glob.glob(os.path.join(ROOT, "content", "**", "*.md"), recursive=True):
             with open(path, encoding="utf-8") as f:
-                expected += len(re.findall(r"^> \*\*Needs review:\*\*", f.read(), re.M))
+                text = fence.sub("", f.read())
+            expected += len(re.findall(r"^> \*\*Needs review:\*\*", text, re.M))
         self.assertGreater(expected, 0)
         self.assertEqual(sum(p.review_count for p in self.site.ordered()), expected)
 

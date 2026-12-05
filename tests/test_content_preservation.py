@@ -15,6 +15,11 @@ fence fix, the replaced layout tree) are listed with a reason in
 content_preservation_exceptions.json. The test also fails when an exception is
 stale: its old text still exists, or its stated replacement does not.
 
+Pages written new for the site (listed under "new_pages", each with a reason)
+are left out of the comparison, so their text can neither stand in for lost
+legacy text nor make an exception look stale. A listed page may not carry an
+"origin" key, which marks migrated text.
+
 Run with: python -m unittest tests.test_content_preservation
 """
 import collections
@@ -119,10 +124,12 @@ class ContentPreservation(unittest.TestCase):
             cls.old_code.extend(code)
             cls.old_prose.extend((path, b) for b in prose)
 
+        new_pages = {e["path"] for e in cls.exc.get("new_pages", [])}
         new_code, new_prose = [], []
         for dirpath, _, files in os.walk(CONTENT):
             for name in sorted(files):
-                if not name.endswith(".md"):
+                rel = os.path.relpath(os.path.join(dirpath, name), CONTENT).replace(os.sep, "/")
+                if not name.endswith(".md") or rel in new_pages:
                     continue
                 with open(os.path.join(dirpath, name), encoding="utf-8") as f:
                     meta, body = split_front_matter(f.read())
@@ -179,6 +186,18 @@ class ContentPreservation(unittest.TestCase):
                 if e.get("new"):
                     self.assertIn(e["new"].strip(), self.new_code,
                                   "stated replacement not found in content/ code")
+
+    # -- pages written new for the site ------------------------------------
+    def test_new_pages_are_really_new(self):
+        for e in self.exc.get("new_pages", []):
+            with self.subTest(path=e["path"]):
+                self.assertTrue(e.get("reason"), "every exception needs a reason")
+                path = os.path.join(CONTENT, e["path"])
+                self.assertTrue(os.path.isfile(path), "listed page does not exist")
+                with open(path, encoding="utf-8") as f:
+                    head = f.read().split("\n---\n", 1)[0]
+                self.assertNotRegex(head, r"(?m)^origin:",
+                                    "a page with an origin holds migrated text and must be compared")
 
 
 if __name__ == "__main__":

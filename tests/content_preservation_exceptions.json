@@ -294,5 +294,11 @@
       "new": null,
       "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
     }
+  ],
+  "new_pages": [
+    {
+      "path": "contributing.md",
+      "reason": "Written for the site: how to add and check pages. It has no legacy source, and its examples hold front matter and fence lines ('---', a fenced bash block) that must not count as preserved legacy code."
+    }
   ]
 }

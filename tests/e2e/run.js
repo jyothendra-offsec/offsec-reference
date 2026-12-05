@@ -290,8 +290,13 @@ test("table of contents: folds on narrow screens, tracks the section in view", a
   const toggle = narrow.locator(".toc-toggle");
   assert.equal(await toggle.getAttribute("aria-expanded"), "false");
   assert.equal(await isVisible(narrow, ".toc-list"), false);
+  const folded = await toggle.boundingBox();
+  assert.ok(folded.height >= 24, `toggle is ${folded.height}px tall; WCAG 2.5.8 asks for 24px`);
   await toggle.click();
   assert.ok(await isVisible(narrow, ".toc-list"));
+  const opened = await toggle.boundingBox();
+  const firstLink = await narrow.locator(".toc-list a").first().boundingBox();
+  assert.ok(opened.y + opened.height <= firstLink.y, "the open toggle must not overlap the first link");
 
   const wide = await open(DOC, { width: 1440, height: 900 });
   assert.equal(await wide.locator(".toc-toggle").count(), 0);

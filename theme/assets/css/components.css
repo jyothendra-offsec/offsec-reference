@@ -85,13 +85,16 @@ a.badge-review:hover { border-color: var(--color-warning); color: var(--color-wa
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+/* Folded table of contents: the button covers the panel's whole top row, so
+   the tap target is the full width and 2.5rem tall (WCAG 2.5.8 asks for 24px). */
 .toc-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
-  margin: calc(var(--space-1) * -1) 0;
-  padding: var(--space-1) 0;
+  width: calc(100% + 2 * var(--space-4));
+  min-height: 2.5rem;
+  margin: calc(var(--space-3) * -1) calc(var(--space-4) * -1);
+  padding: 0 var(--space-4);
   border: 0;
   background: none;
   color: inherit;
@@ -100,6 +103,7 @@ a.badge-review:hover { border-color: var(--color-warning); color: var(--color-wa
   text-transform: inherit;
 }
 .toc-toggle .icon { transition: transform var(--duration-fast) var(--ease); }
+.toc-toggle[aria-expanded="true"] { margin-bottom: 0; }  /* keep it clear of the first link */
 .toc-toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
 .toc-list {
   margin: var(--space-2) 0 0;

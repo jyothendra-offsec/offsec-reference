@@ -296,3 +296,33 @@ placeholder text, and the front-matter schema is settled before templates use it
 | `requirements.txt`, `.gitignore`, `Makefile` | New | Reproducible build and test commands |
 
 No file outside this repository is touched. Nothing is pushed.
+
+---
+
+## 7. Migration notes
+
+Added with the content migration. The plan above is left as audited; these are
+the points where the result differs from it or adds to it.
+
+- **Page names.** The section-to-page mapping in §5.1 is unchanged. Names use
+  sentence case and a few were tightened, for example "Kernel & Polkit Exploits"
+  became *Kernel exploits* and "Shells & Moving On" became *Stabilize and move*.
+- **Page count.** 56 Markdown pages so far: the 55 category and topic pages of
+  §5.1 plus *Getting started*. *Contributing* is written together with the build
+  documentation, which brings the total to the planned 57. `content/index.md`
+  holds the homepage text and is not counted as a documentation page.
+- **One more flagged command.** `net user svc 'P@ssw0rd!' /add && …`
+  (post-exploitation §8): `cmd.exe` treats single quotes as ordinary characters,
+  so the password would include them, and Windows PowerShell 5.1 rejects `&&`.
+  It carries a *Needs review* note like the items in §4.3; the command itself is
+  unchanged. That makes 11 *Needs review* notes.
+- **Coverage gap made explicit.** The "Redis / Mongo / Memcached" heading lists
+  no Memcached command; the page now says so in a note.
+- **Warnings kept visible.** Heading qualifiers that were warnings ("last resort —
+  can crash the box", "destructive — test carefully", "post-DA, lab/engagement
+  scope", "scope-approved; always document for cleanup") became callouts where
+  the heading became a page title.
+- **Proof of preservation.** Every deliberate difference from the baseline is
+  listed with a reason in `tests/content_preservation_exceptions.json`
+  (41 prose and 17 code entries). The test fails on any other missing line or
+  sentence, on a dropped duplicate, and on a stale exception.

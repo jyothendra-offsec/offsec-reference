@@ -1,0 +1,298 @@
+{
+  "baseline": "42dec82",
+  "about": "Deliberate differences between the legacy Markdown at the baseline commit and content/. Used by tests/test_content_preservation.py; every entry needs a reason, and stale entries fail the test.",
+  "prose": [
+    {
+      "old": "Layout",
+      "new": "How the reference is organised",
+      "reason": "The legacy Layout tree described six files that no longer exist. Replaced by a category table in Getting started that keeps each file's description."
+    },
+    {
+      "old": "Every file starts with enumeration — run those first and let the output tell you which exploit path applies.",
+      "new": "The privilege escalation categories start with enumeration — run those first and let the output tell you which exploit path applies.",
+      "reason": "Files became categories of short pages; the sentence now names the categories that start with enumeration."
+    },
+    {
+      "old": "Information Gathering / Reconnaissance",
+      "new": "Information gathering",
+      "reason": "Legacy file title, now the category title. 'Reconnaissance' opens the category description."
+    },
+    {
+      "old": "Passive OSINT (no packets to the target)",
+      "new": "Passive OSINT",
+      "reason": "Section heading became the page title; the qualifier is in the description ('sends no packets to the target')."
+    },
+    {
+      "old": "DNS (53) — see section 2.",
+      "new": "See DNS enumeration.",
+      "reason": "Section numbers no longer exist. The heading is now 'DNS (53)' with a link to the DNS enumeration page."
+    },
+    {
+      "old": "Open web port → information-gathering §6, then test the app.",
+      "new": "Open web port → Web application enumeration, then test the app.",
+      "reason": "Cross-reference to a section number rewritten as a link to the page."
+    },
+    {
+      "old": "445/139/389/88 open → it's AD: ../privilege-escalation/active-directory-privesc.md §1–2.",
+      "new": "445/139/389/88 open → it's AD: Active Directory enumeration.",
+      "reason": "Cross-reference to a legacy file and section rewritten as a link to the page that now holds §1–2."
+    },
+    {
+      "old": "Got a shell → ../post-exploitation/post-exploitation.md + local privesc files.",
+      "new": "Got a shell → Post-exploitation + local privesc (Linux, Windows).",
+      "reason": "Cross-reference to legacy files rewritten as links to the category pages."
+    },
+    {
+      "old": "Internal subnet behind the host → ../tunneling/tunneling-pivoting.md.",
+      "new": "Internal subnet behind the host → Tunneling and pivoting.",
+      "reason": "Cross-reference to a legacy file rewritten as a link to the category page."
+    },
+    {
+      "old": "Linux Privilege Escalation",
+      "new": "Linux privilege escalation",
+      "reason": "Legacy file title, now the category title (sentence case)."
+    },
+    {
+      "old": "Sudo rights (the #1 fast win)",
+      "new": "Sudo rights",
+      "reason": "Section heading became the page title; the qualifier opens the description ('The #1 fast win')."
+    },
+    {
+      "old": "Kernel exploits (last resort — can crash the box)",
+      "new": "Last resort — can crash the box.",
+      "reason": "Section heading became the page title 'Kernel exploits'; the warning became a CAUTION callout at the top of the page."
+    },
+    {
+      "old": "Containers / Docker / LXD group",
+      "new": "Containers, Docker and LXD",
+      "reason": "Section heading became the page title; group membership is covered in the description and first block."
+    },
+    {
+      "old": "Credential / secret hunting",
+      "new": "Credential and secret hunting",
+      "reason": "Section heading became the page title."
+    },
+    {
+      "old": "Spawn / stabilize a shell",
+      "new": "Spawn and stabilize a shell",
+      "reason": "Section heading became the page title."
+    },
+    {
+      "old": "More escalation vectors",
+      "new": null,
+      "reason": "Umbrella heading of an appended section. Each subsection moved to the topic page it belongs to: Sudo rights, SUID/SGID and capabilities, Cron/services/PATH, Kernel exploits, Containers, Credential hunting."
+    },
+    {
+      "old": "Container escapes (more)",
+      "new": "Container escapes",
+      "reason": "'(more)' pointed back at legacy §11; on the merged page the subsection follows those checks directly."
+    },
+    {
+      "old": "Windows Privilege Escalation",
+      "new": "Windows privilege escalation",
+      "reason": "Legacy file title, now the category title (sentence case)."
+    },
+    {
+      "old": "Token privileges (fast SYSTEM if present)",
+      "new": "Token privileges",
+      "reason": "Section heading became the page title; the qualifier is in the description ('fast SYSTEM if present')."
+    },
+    {
+      "old": "UAC bypass (medium → high integrity, admin user)",
+      "new": "UAC bypass",
+      "reason": "Section heading became the page title; the qualifier is restated in the description ('Move from medium to high integrity when the user is already an administrator')."
+    },
+    {
+      "old": "DLL hijacking / PATH",
+      "new": "DLL hijacking",
+      "reason": "Section heading became the page title; the PATH checks remain in the page's first block."
+    },
+    {
+      "old": "Kernel / OS exploits (match to patch level)",
+      "new": "Kernel and OS exploits",
+      "reason": "Section heading became the page title; the qualifier is in the description ('Match the patch level')."
+    },
+    {
+      "old": "Stabilize / move",
+      "new": "Stabilize and move",
+      "reason": "Section heading became the page title."
+    },
+    {
+      "old": "Privilege table & more vectors",
+      "new": null,
+      "reason": "Umbrella heading of an appended section. Each subsection moved to its topic page: Token privileges, DLL hijacking, Credential hunting, Service misconfigurations."
+    },
+    {
+      "old": "DLL hijacking (worked flow)",
+      "new": "Worked flow",
+      "reason": "On the DLL hijacking page the 'DLL hijacking' prefix is redundant."
+    },
+    {
+      "old": "Active Directory Privilege Escalation",
+      "new": "Active Directory",
+      "reason": "Legacy file title, now the category title; the description begins 'Active Directory privilege escalation'."
+    },
+    {
+      "old": "AD CS abuse (Certipy) — often the cleanest DA path",
+      "new": "AD CS abuse",
+      "reason": "Section heading became the page title; Certipy and 'often the cleanest DA path' are in the description."
+    },
+    {
+      "old": "Persistence / golden & silver tickets (post-DA, lab/engagement scope)",
+      "new": "Domain persistence",
+      "reason": "Section heading became the page title; golden and silver tickets are in the description and the scope qualifier became a WARNING callout."
+    },
+    {
+      "old": "ZeroLogon / known DC CVEs (destructive — test carefully)",
+      "new": "Destructive — test carefully.",
+      "reason": "Section heading became the page title 'Known DC vulnerabilities'; ZeroLogon is in the description and the warning became a CAUTION callout."
+    },
+    {
+      "old": "Trusts / cross-domain & forest",
+      "new": "Trusts",
+      "reason": "Section heading became the page title; '(cross-domain & forest)' ends the description."
+    },
+    {
+      "old": "Tunneling & Pivoting",
+      "new": "Tunneling and pivoting",
+      "reason": "Legacy file title, now the category title."
+    },
+    {
+      "old": "chisel (HTTP tunnel; great when only web ports egress)",
+      "new": "chisel",
+      "reason": "Section heading became the page title; the qualifier opens the description."
+    },
+    {
+      "old": "ligolo-ng (tun-based; routes a whole subnet, no proxychains)",
+      "new": "ligolo-ng",
+      "reason": "Section heading became the page title; the qualifier is restated in the description."
+    },
+    {
+      "old": "Metasploit pivoting (if you're in MSF)",
+      "new": "Metasploit pivoting",
+      "reason": "Section heading became the page title; 'if you're in MSF' ends the description."
+    },
+    {
+      "old": "More pivots",
+      "new": null,
+      "reason": "Umbrella heading of an appended section. Each subsection moved to its topic page: ligolo-ng, socat/proxychains/gost, Windows pivoting, Restricted egress."
+    },
+    {
+      "old": "Double pivot with ligolo-ng",
+      "new": "Double pivot",
+      "reason": "On the ligolo-ng page the 'with ligolo-ng' suffix is redundant."
+    },
+    {
+      "old": "Post-Exploitation",
+      "new": "Post-exploitation",
+      "reason": "Legacy file title, now the category title (sentence case)."
+    },
+    {
+      "old": "Lateral movement (with creds or hash)",
+      "new": "Lateral movement",
+      "reason": "Section heading became the page title; the qualifier is in the description ('with creds or a hash')."
+    },
+    {
+      "old": "Persistence (scope-approved; always document for cleanup)",
+      "new": "Scope-approved only; always document for cleanup and log every change.",
+      "reason": "Section heading became the page title 'Persistence'; the qualifier became a WARNING callout at the top of the page."
+    },
+    {
+      "old": "AD-level persistence (golden/silver tickets, DCSync rights, AdminSDHolder, Shadow Credentials, DSRM) lives in ../privilege-escalation/active-directory-privesc.md.",
+      "new": "AD-level persistence (golden/silver tickets, DCSync rights, AdminSDHolder, Shadow Credentials, DSRM) lives in Domain persistence and ACL abuse.",
+      "reason": "Legacy file path replaced with links to the two pages that now hold these techniques."
+    },
+    {
+      "old": "Credential looting — expanded",
+      "new": null,
+      "reason": "Umbrella heading of an appended section; its subsections moved onto the Credential looting page."
+    }
+  ],
+  "code": [
+    {
+      "old": "# Match versions found in section 5 to CVEs; verify before firing.",
+      "new": "# Match versions found in per-service enumeration to CVEs; verify before firing.",
+      "reason": "Code comment referred to a section number that no longer exists; it now names the page."
+    },
+    {
+      "old": "# full web enum -> section 6",
+      "new": "# full web enum -> see Web application enumeration",
+      "reason": "Code comment referred to a section number; it now names the page, and a link follows the block."
+    },
+    {
+      "old": "# others: busybox nc / mkfifo / socat / python / perl — see post-exploitation.md",
+      "new": "# others: busybox nc / mkfifo / socat / python / perl — see Post-exploitation › Shells",
+      "reason": "Code comment referred to a legacy file; it now names the page, and a link follows the block."
+    },
+    {
+      "old": "---",
+      "new": null,
+      "reason": "A stray fence at legacy post-exploitation.md line 214 opened a code block that swallowed the section break, the §11 heading, the 'Linux' subheading and the next fence marker. With the stray fence removed these lines are structure again (the heading is a real heading on the Persistence page), not code."
+    },
+    {
+      "old": "## 11. Persistence catalog (scope-approved; log every change)",
+      "new": null,
+      "reason": "A stray fence at legacy post-exploitation.md line 214 opened a code block that swallowed the section break, the §11 heading, the 'Linux' subheading and the next fence marker. With the stray fence removed these lines are structure again (the heading is a real heading on the Persistence page), not code."
+    },
+    {
+      "old": "### Linux",
+      "new": null,
+      "reason": "A stray fence at legacy post-exploitation.md line 214 opened a code block that swallowed the section break, the §11 heading, the 'Linux' subheading and the next fence marker. With the stray fence removed these lines are structure again (the heading is a real heading on the Persistence page), not code."
+    },
+    {
+      "old": "```bash",
+      "new": null,
+      "reason": "A stray fence at legacy post-exploitation.md line 214 opened a code block that swallowed the section break, the §11 heading, the 'Linux' subheading and the next fence marker. With the stray fence removed these lines are structure again (the heading is a real heading on the Persistence page), not code."
+    },
+    {
+      "old": "information-gathering/",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "information-gathering.md      # OSINT, DNS, scanning, per-service + web enum",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "privilege-escalation/",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "linux-privesc.md              # Linux local privesc",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "windows-privesc.md            # Windows local privesc",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "active-directory-privesc.md   # AD: Kerberoast, AS-REP, DCSync, delegation, ACLs, ADCS",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "tunneling/",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "tunneling-pivoting.md         # SSH, chisel, ligolo-ng, socat, proxychains, port fwd",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "post-exploitation/",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    },
+    {
+      "old": "post-exploitation.md          # Looting, creds, lateral movement, persistence basics",
+      "new": null,
+      "reason": "Line of the legacy README directory tree, which listed the six files that were split up. Replaced by the category table in Getting started, which keeps each file's description."
+    }
+  ]
+}

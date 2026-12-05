@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Generated site (run `make build`)
+/site/
+
+# Browser-test artefacts
+/tests/e2e/screenshots/

@@ -1,0 +1,6 @@
+# Build and test dependencies, pinned (direct and transitive). Tested with Python 3.13.
+Jinja2==3.1.6
+markdown-it-py==4.3.0
+MarkupSafe==3.0.4
+mdurl==0.1.2
+Pygments==2.21.0

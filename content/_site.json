@@ -1,0 +1,121 @@
+{
+  "title": "offsec-reference",
+  "repo_url": "https://github.com/jyothendra-offsec/offsec-reference",
+  "nav": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "pages": ["getting-started"]
+    },
+    {
+      "id": "information-gathering",
+      "title": "Information gathering",
+      "pages": [
+        "information-gathering/index",
+        "information-gathering/passive-osint",
+        "information-gathering/dns-enumeration",
+        "information-gathering/network-scanning",
+        "information-gathering/service-enumeration",
+        "information-gathering/web-enumeration",
+        "information-gathering/vulnerability-analysis",
+        "information-gathering/external-surface"
+      ]
+    },
+    {
+      "id": "linux-privilege-escalation",
+      "title": "Linux privilege escalation",
+      "pages": [
+        "linux-privilege-escalation/index",
+        "linux-privilege-escalation/enumeration",
+        "linux-privilege-escalation/sudo",
+        "linux-privilege-escalation/suid-and-capabilities",
+        "linux-privilege-escalation/cron-services-path",
+        "linux-privilege-escalation/weak-permissions",
+        "linux-privilege-escalation/kernel-exploits",
+        "linux-privilege-escalation/containers",
+        "linux-privilege-escalation/credential-hunting",
+        "linux-privilege-escalation/shell-stabilization"
+      ]
+    },
+    {
+      "id": "windows-privilege-escalation",
+      "title": "Windows privilege escalation",
+      "pages": [
+        "windows-privilege-escalation/index",
+        "windows-privilege-escalation/enumeration",
+        "windows-privilege-escalation/token-privileges",
+        "windows-privilege-escalation/services",
+        "windows-privilege-escalation/registry-and-tasks",
+        "windows-privilege-escalation/credential-hunting",
+        "windows-privilege-escalation/uac-bypass",
+        "windows-privilege-escalation/dll-hijacking",
+        "windows-privilege-escalation/kernel-exploits",
+        "windows-privilege-escalation/shells"
+      ]
+    },
+    {
+      "id": "active-directory",
+      "title": "Active Directory",
+      "pages": [
+        "active-directory/index",
+        "active-directory/enumeration",
+        "active-directory/roasting",
+        "active-directory/credential-access",
+        "active-directory/pass-the-hash",
+        "active-directory/acl-abuse",
+        "active-directory/delegation-and-coercion",
+        "active-directory/adcs",
+        "active-directory/domain-persistence",
+        "active-directory/dc-vulnerabilities",
+        "active-directory/trusts"
+      ]
+    },
+    {
+      "id": "tunneling-and-pivoting",
+      "title": "Tunneling and pivoting",
+      "pages": [
+        "tunneling-and-pivoting/index",
+        "tunneling-and-pivoting/ssh",
+        "tunneling-and-pivoting/chisel",
+        "tunneling-and-pivoting/ligolo-ng",
+        "tunneling-and-pivoting/relays",
+        "tunneling-and-pivoting/windows",
+        "tunneling-and-pivoting/metasploit",
+        "tunneling-and-pivoting/restricted-egress"
+      ]
+    },
+    {
+      "id": "post-exploitation",
+      "title": "Post-exploitation",
+      "pages": [
+        "post-exploitation/index",
+        "post-exploitation/shells",
+        "post-exploitation/file-transfer",
+        "post-exploitation/situational-awareness",
+        "post-exploitation/credential-looting",
+        "post-exploitation/lateral-movement",
+        "post-exploitation/persistence",
+        "post-exploitation/evidence-and-cleanup"
+      ]
+    }
+  ],
+  "featured": [
+    "linux-privilege-escalation/sudo",
+    "windows-privilege-escalation/token-privileges",
+    "active-directory/roasting",
+    "active-directory/adcs",
+    "tunneling-and-pivoting/ligolo-ng",
+    "post-exploitation/file-transfer"
+  ],
+  "sources": {
+    "peass-ng": {"title": "PEASS-ng (LinPEAS / WinPEAS)", "url": "https://github.com/peass-ng/PEASS-ng"},
+    "gtfobins": {"title": "GTFOBins", "url": "https://gtfobins.github.io"},
+    "lolbas": {"title": "LOLBAS", "url": "https://lolbas-project.github.io"},
+    "payloadsallthethings": {"title": "PayloadsAllTheThings", "url": "https://github.com/swisskyrepo/PayloadsAllTheThings"},
+    "impacket": {"title": "Impacket", "url": "https://github.com/fortra/impacket"},
+    "bloodhound": {"title": "BloodHound / SharpHound", "url": "https://github.com/SpecterOps/BloodHound"},
+    "chisel": {"title": "chisel", "url": "https://github.com/jpillora/chisel"},
+    "ligolo-ng": {"title": "ligolo-ng", "url": "https://github.com/nicocha30/ligolo-ng"},
+    "revshells": {"title": "revshells.com", "url": "https://www.revshells.com"}
+  }
+}

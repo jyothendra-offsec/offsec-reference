@@ -61,6 +61,18 @@ web server may return for any missing URL, uses absolute links:
 .venv/bin/python tools/build.py --base-path /offsec-reference/
 ```
 
+## Publishing
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs the Python
+tests, builds the site and publishes it to GitHub Pages on every push to
+`main`; it can also be started from the repository's **Actions** tab. It reads
+the base path from the Pages settings, so the site works at
+`https://jyothendra-offsec.github.io/offsec-reference/` and on a custom domain.
+
+One-time setup: in **Settings → Pages → Build and deployment**, set **Source**
+to **GitHub Actions**. On GitHub Free, Pages is only available for public
+repositories; a Pages site is public even when its repository is private.
+
 ## Tests
 
 ```bash

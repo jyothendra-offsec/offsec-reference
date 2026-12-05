@@ -105,3 +105,14 @@ button { cursor: pointer; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Windows High Contrast and other forced-colour modes drop backgrounds and
+   shadows, so states that rely on them get an outline or underline instead. */
+@media (forced-colors: active) {
+  mark { forced-color-adjust: none; background: Mark; color: MarkText; }
+  .nav-link[aria-current="page"],
+  .toc-item a.is-active { text-decoration: underline; text-decoration-thickness: 2px; }
+  .search-result[aria-selected="true"],
+  .search-more[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .skip-link:focus-visible { border: 2px solid CanvasText; }
+}

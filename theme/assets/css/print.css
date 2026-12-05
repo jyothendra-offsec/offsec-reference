@@ -21,9 +21,19 @@
   .prose strong,
   .doc-lead,
   .home-lead { color: #000; }
+  /* Light-on-dark text colours would vanish on paper. */
+  .prose,
+  .home-intro,
+  .home-split p { color: #111; }
   .doc-meta,
   .breadcrumbs ol,
-  .breadcrumbs a { color: #444; }
+  .breadcrumbs a,
+  .breadcrumbs [aria-current="page"],
+  .link-list-meta,
+  .page-list-desc,
+  .category-desc,
+  .row-meta,
+  .row-desc { color: #444; }
   a { color: #000; }
   .heading-link::after { display: none; }
   .prose a[href^="http"]::after {
@@ -46,7 +56,7 @@
   .code-block { border-color: #bbb; background: #f6f6f6; }
   .code-head { border-color: #bbb; background: #eee; }
   .code-lang { color: #444; }
-  pre.code { overflow: visible; color: #000; white-space: pre-wrap; word-break: break-all; }
+  pre.code { overflow: visible; color: #000; white-space: pre-wrap; overflow-wrap: anywhere; }
   pre.code code { width: auto; }
   .code span { color: #000 !important; font-style: normal !important; }
   .code .c, .code .c1, .code .cm, .code .ch, .code .cs { color: #555 !important; font-style: italic !important; }

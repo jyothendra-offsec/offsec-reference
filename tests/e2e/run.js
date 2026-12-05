@@ -19,7 +19,8 @@ const { chromium } = require("playwright");
 
 const SITE = path.resolve(__dirname, "..", "..", "site");
 const SHOTS = path.join(__dirname, "screenshots");
-const WIDTHS = [360, 390, 768, 1024, 1440, 1920];
+/* 320px is the WCAG 1.4.10 reflow width; the rest are common device widths. */
+const WIDTHS = [320, 360, 390, 768, 1024, 1440, 1920];
 const DOC = "linux-privilege-escalation/sudo.html";
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -113,7 +114,7 @@ test("no page scrolls sideways at any tested width", async () => {
   const overflowing = [];
   for (const width of WIDTHS) {
     const page = await open("index.html", { width, height: 900 });
-    for (const url of width === 360 ? all : ["index.html", DOC, "getting-started.html", "search.html?q=sudo"]) {
+    for (const url of width <= 360 ? all : ["index.html", DOC, "getting-started.html", "search.html?q=sudo"]) {
       await page.goto(base + url);
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (extra > 0) overflowing.push(`${url} at ${width}px: ${extra}px too wide`);

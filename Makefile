@@ -2,7 +2,7 @@
 PYTHON ?= .venv/bin/python
 PORT ?= 8000
 
-.PHONY: install build serve test clean
+.PHONY: install build serve test e2e check clean
 
 install:
 	python3 -m venv .venv
@@ -17,5 +17,11 @@ serve: build
 test:
 	$(PYTHON) -m unittest discover -s tests -t . -v
 
+# Browser tests. Needs Node 18+: `npm ci && npx playwright install chromium` once.
+e2e: build
+	node tests/e2e/run.js
+
+check: test e2e
+
 clean:
-	rm -rf site
+	rm -rf site tests/e2e/screenshots

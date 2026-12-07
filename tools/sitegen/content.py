@@ -8,10 +8,10 @@ import os
 import re
 from dataclasses import dataclass, field
 
-from . import frontmatter
+from . import frontmatter, policy, tools_ref
 from .errors import BuildError
 
-PAGE_KEYS = {"title", "description", "status", "origin", "related", "sources", "layout"}
+PAGE_KEYS = {"title", "description", "status", "origin", "related", "references", "layout", "class", "type"}
 # Page ids become URLs and Git paths: lowercase words joined by hyphens, in folders.
 PAGE_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$")
 STATUSES = {"unverified"}
@@ -24,6 +24,7 @@ class Category:
     page_ids: list
     pages: list = field(default_factory=list)
     index: "Page" = None
+    generated: str = None  # "tools": pages made from content/_tools.json
 
     @property
     def topics(self):
@@ -50,7 +51,11 @@ class Page:
     prev: "Page" = None
     next: "Page" = None
     related: list = field(default_factory=list)
-    sources: list = field(default_factory=list)
+    references: list = field(default_factory=list)
+    provenance: list = field(default_factory=list)
+    tool_links: set = field(default_factory=set)
+    code_classes: set = field(default_factory=set)
+    generated: bool = False
 
     @property
     def title(self):
@@ -63,6 +68,26 @@ class Page:
     @property
     def status(self):
         return self.meta.get("status")
+
+    @property
+    def cls(self):
+        return self.meta.get("class")
+
+    @property
+    def cls_number(self):
+        return policy.number(self.cls) if self.cls else None
+
+    @property
+    def cls_label(self):
+        return policy.label(self.cls) if self.cls else None
+
+    @property
+    def type(self):
+        if self.id == "index":
+            return "home"
+        if "type" in self.meta:
+            return self.meta["type"]
+        return "overview" if self.id.endswith("/index") else "topic"
 
     @property
     def is_home(self):
@@ -92,8 +117,11 @@ class Site:
     repo_url: str
     categories: list
     featured: list
-    sources: dict
+    references: dict
     pages: dict  # id -> Page, in navigation order (home last)
+    resources: list = field(default_factory=list)
+    tools: object = None
+    redirects: dict = field(default_factory=dict)
 
     @property
     def home(self):
@@ -109,14 +137,20 @@ def _require(cond, message):
         raise BuildError(message)
 
 
-def _load_manifest(path):
+def _read_json(path, required=True):
     try:
         with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+            return json.load(f)
     except FileNotFoundError:
-        raise BuildError(f"{path}: missing site manifest") from None
+        if required:
+            raise BuildError(f"{path}: missing") from None
+        return None
     except json.JSONDecodeError as exc:
         raise BuildError(f"{path}: invalid JSON ({exc})") from None
+
+
+def _load_manifest(path):
+    data = _read_json(path)
     _require(isinstance(data.get("title"), str) and data["title"], f"{path}: 'title' is required")
     _require(isinstance(data.get("nav"), list) and data["nav"], f"{path}: 'nav' must be a non-empty list")
     categories, seen = [], set()
@@ -124,18 +158,31 @@ def _load_manifest(path):
         cid, title, pages = entry.get("id"), entry.get("title"), entry.get("pages")
         _require(isinstance(cid, str) and isinstance(title, str), f"{path}: nav entries need 'id' and 'title'")
         _require(cid not in seen, f"{path}: duplicate nav id {cid!r}")
+        seen.add(cid)
+        if entry.get("generated") is not None:
+            _require(entry["generated"] == "tools" and pages is None,
+                     f"{path}: nav entry {cid!r}: 'generated' must be \"tools\" and the entry has no 'pages'")
+            categories.append(Category(cid, title, [], generated="tools"))
+            continue
         _require(isinstance(pages, list) and pages and all(isinstance(p, str) for p in pages),
                  f"{path}: nav entry {cid!r} needs a non-empty 'pages' list")
-        seen.add(cid)
         categories.append(Category(cid, title, pages))
-    sources = data.get("sources", {})
-    for key, src in sources.items():
-        _require(isinstance(src, dict) and src.get("title") and str(src.get("url", "")).startswith("https://"),
-                 f"{path}: source {key!r} needs a title and an https url")
-    return data, categories, sources
+    return data, categories
 
 
-def _validate_meta(page, sources):
+def _load_references(path):
+    refs = _read_json(path)
+    _require(isinstance(refs, dict), f"{path}: expected an object of reference entries")
+    for key, ref in refs.items():
+        _require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key), f"{path}: bad reference key {key!r}")
+        _require(isinstance(ref, dict) and ref.get("title") and str(ref.get("url", "")).startswith("https://"),
+                 f"{path}: reference {key!r} needs a title and an https url")
+        unknown = set(ref) - {"title", "url", "publisher"}
+        _require(not unknown, f"{path}: reference {key!r} has unknown key(s) {sorted(unknown)}")
+    return refs
+
+
+def _validate_meta(page, references):
     where = page.rel_src
     unknown = set(page.meta) - PAGE_KEYS
     _require(not unknown, f"{where}: unknown front matter key(s): {', '.join(sorted(unknown))}")
@@ -147,20 +194,43 @@ def _validate_meta(page, sources):
     if "layout" in page.meta:
         _require(page.id == "index" and page.meta["layout"] == "home",
                  f"{where}: 'layout: home' is only valid in content/index.md")
-    for key in ("related", "sources"):
+    if page.id == "index":
+        _require("class" not in page.meta and "type" not in page.meta,
+                 f"{where}: the home page takes no 'class' or 'type'")
+    else:
+        if "type" in page.meta:
+            _require(page.meta["type"] in policy.PAGE_TYPES,
+                     f"{where}: type must be one of {sorted(policy.PAGE_TYPES)}")
+        if page.type == "guide":
+            # Guides document the project itself; they hold no technical entries.
+            _require("class" not in page.meta, f"{where}: guide pages take no 'class'")
+        else:
+            _require(page.meta.get("class") in policy.CLASSES,
+                     f"{where}: 'class' is required, one of {', '.join(policy.CLASSES)}")
+    for key in ("related", "references"):
         value = page.meta.get(key, [])
         _require(isinstance(value, list), f"{where}: '{key}' must be a list")
-    for key in page.meta.get("sources", []):
-        _require(key in sources, f"{where}: unknown source {key!r} (define it in _site.json)")
+    for key in page.meta.get("references", []):
+        _require(key in references, f"{where}: unknown reference {key!r} (define it in content/_references.json)")
+    if page.type == "topic":
+        _require(page.meta.get("references"), f"{where}: topic pages need at least one entry in 'references'")
+        _require(page.meta.get("related"), f"{where}: topic pages need at least one entry in 'related'")
 
 
 def load(content_dir):
     manifest_path = os.path.join(content_dir, "_site.json")
-    data, categories, sources = _load_manifest(manifest_path)
+    data, categories = _load_manifest(manifest_path)
+    references = _load_references(os.path.join(content_dir, "_references.json"))
+    tools = tools_ref.load(os.path.join(content_dir, "_tools.json"), references)
+    redirects = _read_json(os.path.join(content_dir, "_redirects.json"), required=False) or {}
 
     pages = {}
     for dirpath, dirnames, filenames in os.walk(content_dir):
         dirnames.sort()
+        for name in dirnames + filenames:
+            # A link could pull files from outside content/ into the public site.
+            _require(not os.path.islink(os.path.join(dirpath, name)),
+                     f"{os.path.relpath(os.path.join(dirpath, name), content_dir)}: symbolic links are not allowed in content/")
         for name in sorted(filenames):
             if not name.endswith(".md"):
                 continue
@@ -172,8 +242,15 @@ def load(content_dir):
             with open(src, encoding="utf-8") as f:
                 meta, body = frontmatter.split(f.read(), "content/" + rel)
             page = Page(pid, src, "content/" + rel, meta, body)
-            _validate_meta(page, sources)
+            _validate_meta(page, references)
             pages[pid] = page
+
+    for cat in categories:
+        if cat.generated == "tools":
+            for page in tools_ref.pages(tools, cat.id, Page):
+                _require(page.id not in pages, f"content/{page.id}.md clashes with a generated tool page")
+                pages[page.id] = page
+                cat.page_ids.append(page.id)
 
     _require("index" in pages, "content/index.md (the home page) is missing")
 
@@ -196,6 +273,13 @@ def load(content_dir):
     for pid in data.get("featured", []):
         _require(pid in placed, f"_site.json: featured page {pid!r} is not in nav")
 
+    for old, new in redirects.items():
+        _require(PAGE_ID.match(old) and old not in pages, f"_redirects.json: {old!r} must be a free page id")
+        _require(new.partition("#")[0] in placed, f"_redirects.json: {old!r} points to unknown page {new!r}")
+
+    for pid in data.get("resources", []):
+        _require(pid in references, f"_site.json: resource {pid!r} is not in _references.json")
+
     for page in pages.values():
         for rid in page.meta.get("related", []):
             _require(rid in pages and rid != "index", f"{page.rel_src}: related page {rid!r} does not exist")
@@ -208,6 +292,9 @@ def load(content_dir):
         repo_url=data.get("repo_url", ""),
         categories=categories,
         featured=[ordered[pid] for pid in data.get("featured", [])],
-        sources=sources,
+        references=references,
         pages=ordered,
+        resources=[references[k] for k in data.get("resources", [])],
+        tools=tools,
+        redirects=redirects,
     )

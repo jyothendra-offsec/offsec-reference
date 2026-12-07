@@ -1,0 +1,5559 @@
+{
+ "categories": [
+  {
+   "id": "discovery-and-scanning",
+   "title": "Discovery and scanning",
+   "description": "Host discovery, port scanning, service and vulnerability scanning."
+  },
+  {
+   "id": "dns-and-osint",
+   "title": "DNS and open-source intelligence",
+   "description": "Name resolution, zone data, registration records and internet-wide search services."
+  },
+  {
+   "id": "service-clients",
+   "title": "Service enumeration clients",
+   "description": "Clients for SMB, RPC, SNMP, LDAP, NFS, mail and remote desktop services."
+  },
+  {
+   "id": "web-testing",
+   "title": "Web application testing",
+   "description": "Fingerprinting, content discovery, CMS scanners and HTTP clients."
+  },
+  {
+   "id": "passwords-and-hashes",
+   "title": "Passwords and hashes",
+   "description": "Hash identification and cracking, online guessing tools and wordlists."
+  },
+  {
+   "id": "windows-assessment",
+   "title": "Windows assessment",
+   "description": "Local configuration review and privilege-escalation checks on Windows."
+  },
+  {
+   "id": "linux-assessment",
+   "title": "Linux assessment",
+   "description": "Local configuration review and privilege-escalation checks on Linux."
+  },
+  {
+   "id": "active-directory",
+   "title": "Active Directory",
+   "description": "Directory enumeration, attack-path analysis and Kerberos and NTLM tooling."
+  },
+  {
+   "id": "credential-access",
+   "title": "Credential access",
+   "description": "Tools that read credentials from memory, disk or the network."
+  },
+  {
+   "id": "tunneling-and-proxies",
+   "title": "Tunneling and proxies",
+   "description": "Port forwarding, SOCKS proxies and tunnels used to reach segmented networks."
+  },
+  {
+   "id": "databases",
+   "title": "Database clients and tooling",
+   "description": "Database clients and SQL Server assessment tools."
+  },
+  {
+   "id": "frameworks-and-payloads",
+   "title": "Frameworks and payload tooling",
+   "description": "Exploitation frameworks, payload generators and obfuscators. Described without usage."
+  },
+  {
+   "id": "remote-execution-and-transfer",
+   "title": "Remote execution and file transfer",
+   "description": "Remote shells, remote command execution and file transfer utilities."
+  },
+  {
+   "id": "utilities",
+   "title": "Utilities and reporting",
+   "description": "Packet capture, binary inspection, cross-compilation, note-taking and screenshots."
+  }
+ ],
+ "tools": [
+  {
+   "id": "nmap",
+   "name": "Nmap",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Network mapper: discovers hosts, open ports, service versions and operating systems, and runs NSE scripts.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://nmap.org/book/man.html",
+   "repo": "https://github.com/nmap/nmap",
+   "install": "https://nmap.org/download",
+   "checked": "nmap --help (Nmap 7.94SVN) and the Nmap reference guide",
+   "options": [
+    [
+     "-sT / -sS",
+     "TCP connect scan / SYN scan (SYN needs raw-socket privileges)"
+    ],
+    [
+     "-sU",
+     "UDP scan"
+    ],
+    [
+     "-p <ports>, -p-",
+     "Ports to scan; -p- means 1-65535"
+    ],
+    [
+     "--top-ports <n>",
+     "Scan the n most common ports"
+    ],
+    [
+     "-sV",
+     "Probe open ports for service and version"
+    ],
+    [
+     "-sC",
+     "Run the default script category (same as --script=default)"
+    ],
+    [
+     "--script <name|category>",
+     "Run NSE scripts by name or category"
+    ],
+    [
+     "-O",
+     "Operating-system detection"
+    ],
+    [
+     "-Pn",
+     "Skip host discovery; treat every host as up"
+    ],
+    [
+     "-n",
+     "Never resolve DNS"
+    ],
+    [
+     "-T<0-5>",
+     "Timing template; lower is slower and quieter"
+    ],
+    [
+     "--open",
+     "Show only open (or possibly open) ports"
+    ],
+    [
+     "--reason",
+     "Show why a port is in its state"
+    ],
+    [
+     "-oA <basename>",
+     "Write normal, XML and grepable output at once"
+    ],
+    [
+     "-iL <file>",
+     "Read targets from a file"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "nmap -sT -p- --open -oA scans/<host>-tcp <target>",
+     "lang": "bash",
+     "note": "Full TCP sweep of one in-scope host, saved in all three formats."
+    },
+    {
+     "code": "nmap -sV -sC -p <port-list> -oA scans/<host>-svc <target>",
+     "lang": "bash",
+     "note": "Version detection and default scripts on the ports found open."
+    },
+    {
+     "code": "sudo nmap -sU --top-ports 50 -oA scans/<host>-udp <target>",
+     "lang": "bash",
+     "note": "UDP is slow; start with the most common ports."
+    }
+   ],
+   "limitations": "Version and OS detection are inferences, not facts; filtered ports and rate limits produce false negatives. NSE scripts in the intrusive, brute, dos and exploit categories change target state and are out of scope for read-only assessment.",
+   "defensive": "Produces many short-lived connections from one source; SYN scans leave half-open connections. Network IDS signatures, firewall logs and NetFlow show sequential port sweeps.",
+   "aliases": [
+    "nmap"
+   ]
+  },
+  {
+   "id": "rustscan",
+   "name": "RustScan",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Fast TCP port discovery that hands the open ports to Nmap for service detection.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/bee-san/RustScan/wiki",
+   "repo": "https://github.com/bee-san/RustScan",
+   "checked": "Option definitions in src/input.rs and the project wiki",
+   "options": [
+    [
+     "-a, --addresses",
+     "Targets: IPs, CIDR ranges, host names or a file"
+    ],
+    [
+     "-p, --ports",
+     "Comma-separated ports"
+    ],
+    [
+     "-r, --range",
+     "Port range, for example 1-1000"
+    ],
+    [
+     "-b, --batch-size",
+     "Ports scanned at once (default 4500)"
+    ],
+    [
+     "-t, --timeout",
+     "Milliseconds to wait for a port (default 1500)"
+    ],
+    [
+     "-u, --ulimit",
+     "Raise the open-file limit (Unix)"
+    ],
+    [
+     "--top",
+     "Scan the most common ports"
+    ],
+    [
+     "-- <nmap args>",
+     "Arguments after -- are passed to Nmap"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "rustscan -a <target> -b 500 -- -sV -oA scans/<host>",
+     "lang": "bash",
+     "note": "Smaller batch size for lab hosts; open ports go to Nmap -sV."
+    }
+   ],
+   "limitations": "Its speed comes from very high connection rates, which can overwhelm fragile hosts and trip rate limits; tune --batch-size and --ulimit. Results still need Nmap for service detail.",
+   "defensive": "Bursts of thousands of connection attempts per second are easy to spot in firewall and IDS logs.",
+   "aliases": [
+    "rustscan"
+   ]
+  },
+  {
+   "id": "masscan",
+   "name": "Masscan",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Asynchronous internet-scale port scanner for large address ranges.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/robertdavidgraham/masscan",
+   "checked": "masscan --help and --echo (Ubuntu 24.04 package); masscan README",
+   "options": [
+    [
+     "-p <ports>",
+     "Ports to scan"
+    ],
+    [
+     "--rate <pps>",
+     "Packets per second"
+    ],
+    [
+     "-oX <file>",
+     "XML output"
+    ],
+    [
+     "-oG <file>",
+     "Grepable output"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sudo masscan -p 22,80,443,445 --rate 100 <cidr> -oX scans/masscan.xml",
+     "lang": "bash",
+     "note": "Keep the rate low inside lab networks."
+    }
+   ],
+   "limitations": "Very high packet rates can disrupt networks; it reports open ports only, without service detail.",
+   "defensive": "High-rate SYN traffic from a single source is visible to IDS and upstream providers.",
+   "aliases": [
+    "masscan"
+   ]
+  },
+  {
+   "id": "fping",
+   "name": "fping",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Sends ICMP echo requests to many hosts in parallel and reports which answer.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://fping.org/",
+   "repo": "https://github.com/schweikert/fping",
+   "checked": "fping -h (fping 5.1)",
+   "options": [
+    [
+     "-a, --alive",
+     "Show only targets that answered"
+    ],
+    [
+     "-g, --generate",
+     "Generate targets from a range or CIDR"
+    ],
+    [
+     "-q, --quiet",
+     "No per-probe output"
+    ],
+    [
+     "-r, --retry=N",
+     "Retries (default 3)"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "fping -a -q -g <cidr>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Hosts that drop ICMP look down; combine with TCP discovery probes.",
+   "defensive": "ICMP sweeps across a range are a classic IDS signature.",
+   "aliases": [
+    "fping"
+   ]
+  },
+  {
+   "id": "arp-scan",
+   "name": "arp-scan",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Discovers hosts on the local Ethernet segment with ARP requests, which hosts cannot ignore.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/royhills/arp-scan",
+   "checked": "arp-scan --help (arp-scan 1.10.0)",
+   "options": [
+    [
+     "-l, --localnet",
+     "Scan the network of the chosen interface"
+    ],
+    [
+     "-I, --interface=<if>",
+     "Interface to use"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sudo arp-scan --interface=<interface> --localnet",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Works only on the directly attached layer-2 segment; needs raw-socket privileges.",
+   "defensive": "ARP bursts are visible to switches with dynamic ARP inspection and to network detection sensors.",
+   "aliases": [
+    "arp-scan"
+   ]
+  },
+  {
+   "id": "nessus",
+   "name": "Nessus",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Commercial vulnerability scanner with authenticated and unauthenticated scan policies.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.tenable.com/nessus/",
+   "checked": "Tenable Nessus documentation",
+   "limitations": "Plugin results need manual validation; unauthenticated scans miss most local issues. Some plugin families are disruptive and are disabled by safe-check settings.",
+   "defensive": "Scans generate large volumes of requests and failed logins (for credentialed checks with wrong credentials); coordinate with the SOC.",
+   "aliases": [
+    "nessus"
+   ]
+  },
+  {
+   "id": "autorecon",
+   "name": "AutoRecon",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Multi-threaded reconnaissance wrapper that runs Nmap and follow-up service enumeration tools and stores the results per host.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/Tib3rius/AutoRecon",
+   "checked": "Project README",
+   "limitations": "Runs many tools automatically, some of which perform brute force or noisy checks unless configured; review its plugins before use.",
+   "defensive": "The combined traffic of many tools against one host stands out clearly.",
+   "aliases": [
+    "autorecon"
+   ]
+  },
+  {
+   "id": "netcat",
+   "name": "Netcat",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Reads and writes raw TCP or UDP connections; used for banner grabbing and simple port checks.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://man.openbsd.org/nc.1",
+   "checked": "nc -h (OpenBSD netcat, Ubuntu 24.04)",
+   "options": [
+    [
+     "-v",
+     "Verbose"
+    ],
+    [
+     "-z",
+     "Scan without sending data"
+    ],
+    [
+     "-w <secs>",
+     "Connection timeout"
+    ],
+    [
+     "-n",
+     "No DNS resolution"
+    ],
+    [
+     "-u",
+     "UDP"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "nc -nv -w 3 <target> <port>",
+     "lang": "bash",
+     "note": "Connect and read the service banner, if any."
+    },
+    {
+     "code": "nc -zv -w 2 <target> 20-25",
+     "lang": "bash",
+     "note": "Check whether a small range of TCP ports accepts connections."
+    }
+   ],
+   "limitations": "Several incompatible variants exist (OpenBSD, traditional, Ncat); options differ between them. Traditional builds with -e can bind shells, which is outside this reference.",
+   "defensive": "Unencrypted, so content is visible to network monitoring. Unexpected nc processes on servers are worth investigating.",
+   "aliases": [
+    "netcat",
+    "nc",
+    "nc.exe"
+   ]
+  },
+  {
+   "id": "ncat",
+   "name": "Ncat",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Nmap project's netcat with TLS, proxy and access-control support.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://nmap.org/ncat/guide/index.html",
+   "checked": "ncat --help (Ncat 7.94SVN)",
+   "options": [
+    [
+     "--ssl",
+     "Connect or listen with TLS"
+    ],
+    [
+     "-v",
+     "Verbose"
+    ],
+    [
+     "-w <time>",
+     "Connect timeout"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "ncat --ssl -v <target> 443",
+     "lang": "bash",
+     "note": "Open a TLS connection and see the handshake details."
+    }
+   ],
+   "limitations": "Options differ from other netcat variants.",
+   "defensive": "Same as netcat; TLS mode hides content from network inspection.",
+   "aliases": [
+    "ncat"
+   ]
+  },
+  {
+   "id": "nbtscan",
+   "name": "nbtscan",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Queries NetBIOS name services to list Windows host names, workgroups and logged-in names.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/resurrecting-open-source-projects/nbtscan",
+   "checked": "nbtscan usage text (Ubuntu 24.04 package)",
+   "options": [
+    [
+     "-r",
+     "Use local port 137 (needed by some hosts)"
+    ],
+    [
+     "-v",
+     "Verbose: print all names received"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "nbtscan <cidr>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Only finds hosts with NetBIOS over TCP/IP enabled.",
+   "defensive": "UDP 137 queries across a subnet; NetBIOS over TCP/IP can be disabled where not needed.",
+   "aliases": [
+    "nbtscan"
+   ]
+  },
+  {
+   "id": "dig",
+   "name": "dig",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "DNS lookup utility from BIND for querying any record type and testing zone transfers.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://bind9.readthedocs.io/en/latest/manpages.html",
+   "checked": "dig -h (BIND 9.18)",
+   "options": [
+    [
+     "@<server>",
+     "Query this server"
+    ],
+    [
+     "<type>",
+     "Record type: A, AAAA, MX, NS, TXT, SRV, ANY, AXFR"
+    ],
+    [
+     "+short",
+     "Terse answers"
+    ],
+    [
+     "-x <ip>",
+     "Reverse lookup"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "dig +short NS <domain>",
+     "lang": "bash"
+    },
+    {
+     "code": "dig @<nameserver> <domain> AXFR",
+     "lang": "bash",
+     "note": "A refusal is the expected, healthy result."
+    }
+   ],
+   "limitations": "Shows what one resolver returns; split-horizon DNS gives different answers inside and outside.",
+   "defensive": "A successful AXFR to an untrusted client is a misconfiguration; DNS servers can log and alert on transfer requests.",
+   "aliases": [
+    "dig"
+   ]
+  },
+  {
+   "id": "nslookup",
+   "name": "nslookup",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Interactive and one-shot DNS queries, available on Windows and most Unix systems.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+   "checked": "Microsoft nslookup reference",
+   "examples": [
+    {
+     "code": "nslookup -type=SRV _ldap._tcp.dc._msdcs.<domain>",
+     "lang": "cmd",
+     "note": "Find domain controllers through their SRV records."
+    }
+   ],
+   "limitations": "Less precise than dig for troubleshooting; uses its own resolver logic.",
+   "defensive": "Same visibility as any DNS query.",
+   "aliases": [
+    "nslookup"
+   ]
+  },
+  {
+   "id": "resolve-dnsname",
+   "name": "Resolve-DnsName",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "PowerShell cmdlet for DNS queries with structured output.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname",
+   "checked": "Microsoft Learn cmdlet reference",
+   "options": [
+    [
+     "-Name",
+     "Name to resolve"
+    ],
+    [
+     "-Type",
+     "Record type"
+    ],
+    [
+     "-Server",
+     "DNS server to query"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "Resolve-DnsName -Name <domain> -Type MX",
+     "lang": "powershell"
+    }
+   ],
+   "limitations": "Windows only.",
+   "defensive": "Same visibility as any DNS query.",
+   "aliases": [
+    "Resolve-DnsName"
+   ]
+  },
+  {
+   "id": "whois",
+   "name": "whois",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Queries registration databases for domain and IP address ownership.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://www.rfc-editor.org/rfc/rfc3912",
+   "checked": "whois --help (Debian whois 5.5)",
+   "examples": [
+    {
+     "code": "whois <domain>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Registration privacy and GDPR redaction hide most personal data.",
+   "defensive": "Passive: the target does not see the query.",
+   "aliases": [
+    "whois"
+   ]
+  },
+  {
+   "id": "dnsrecon",
+   "name": "DNSRecon",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "DNS enumeration: standard records, zone transfer tests, SRV records, reverse sweeps and subdomain brute force.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/darkoperator/dnsrecon",
+   "repo": "https://github.com/darkoperator/dnsrecon",
+   "checked": "dnsrecon --help (Ubuntu 24.04 package)",
+   "options": [
+    [
+     "-d <domain>",
+     "Target domain"
+    ],
+    [
+     "-t <type>",
+     "Enumeration type: std, axfr, srv, brt, rvl and more"
+    ],
+    [
+     "-n <server>",
+     "Name server to use"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "dnsrecon -d <domain> -t std",
+     "lang": "bash"
+    },
+    {
+     "code": "dnsrecon -d <domain> -t axfr",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Brute-force mode is active and noisy against the target's name servers.",
+   "defensive": "Large numbers of NXDOMAIN answers for one zone indicate subdomain brute forcing.",
+   "aliases": [
+    "dnsrecon"
+   ]
+  },
+  {
+   "id": "dnsenum",
+   "name": "dnsenum",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Perl script that gathers name servers, MX records, zone transfers and brute-forced subdomains.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/SparrowOchon/dnsenum2",
+   "checked": "dnsenum --help (Ubuntu 24.04 package)",
+   "options": [
+    [
+     "--dnsserver <server>",
+     "Use this DNS server for A, NS and MX queries"
+    ],
+    [
+     "--enum",
+     "Shortcut for threads, Google scraping and whois"
+    ],
+    [
+     "-f <file>",
+     "Subdomain wordlist"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "dnsenum --dnsserver <nameserver> <domain>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Brute forcing and Google scraping options are slow and noisy.",
+   "defensive": "Same as DNSRecon.",
+   "aliases": [
+    "dnsenum"
+   ]
+  },
+  {
+   "id": "amass",
+   "name": "Amass",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "OWASP project for attack-surface mapping through passive sources and active DNS enumeration.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/owasp-amass/amass",
+   "checked": "Project README",
+   "limitations": "Passive results depend on configured data-source API keys; command syntax changed between major versions.",
+   "defensive": "Passive mode is invisible to the target; active mode resolves many names.",
+   "aliases": [
+    "amass"
+   ]
+  },
+  {
+   "id": "shodan",
+   "name": "Shodan",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Search engine of internet-wide scan data: banners, certificates and exposed services.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://help.shodan.io/",
+   "checked": "Shodan help center",
+   "limitations": "Data can be days or weeks old; most filters need an account.",
+   "defensive": "Passive for the target. Defenders use it to see their own external exposure.",
+   "aliases": [
+    "shodan"
+   ]
+  },
+  {
+   "id": "wappalyzer",
+   "name": "Wappalyzer",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Browser extension and service that identifies web technologies from page content and headers.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://www.wappalyzer.com/",
+   "checked": "Vendor website",
+   "limitations": "Fingerprints can be spoofed or missing.",
+   "defensive": "Only normal page loads; not distinguishable from browsing.",
+   "aliases": [
+    "wappalyzer"
+   ]
+  },
+  {
+   "id": "smbclient",
+   "name": "smbclient",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Samba's FTP-like client for SMB shares: list shares, browse and transfer files.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.samba.org/samba/docs/current/man-html/smbclient.1.html",
+   "checked": "smbclient --help (Samba 4.19)",
+   "options": [
+    [
+     "-L <host>",
+     "List shares on a host"
+    ],
+    [
+     "-N",
+     "No password (anonymous)"
+    ],
+    [
+     "-U <user>",
+     "User name"
+    ],
+    [
+     "-W <domain>",
+     "Workgroup or domain"
+    ],
+    [
+     "//<host>/<share>",
+     "Connect to a share"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "smbclient -L //<target>/ -N",
+     "lang": "bash",
+     "note": "Does the server list shares to an anonymous user?"
+    },
+    {
+     "code": "smbclient //<target>/<share> -U '<domain>/<user>'",
+     "lang": "bash",
+     "note": "Browse a share with authorized credentials; prompts for the password."
+    }
+   ],
+   "limitations": "Anonymous listing works only where the server allows null sessions.",
+   "defensive": "Share access creates Windows events 5140/5145 when auditing is enabled.",
+   "aliases": [
+    "smbclient"
+   ]
+  },
+  {
+   "id": "smbmap",
+   "name": "SMBMap",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Lists SMB shares and the effective read/write permission of the supplied account on each.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/ShawnDEvans/smbmap",
+   "checked": "smbmap --help (Ubuntu 24.04 package)",
+   "options": [
+    [
+     "-H <host>",
+     "Target host"
+    ],
+    [
+     "-u <user> -p <password>",
+     "Credentials"
+    ],
+    [
+     "-d <domain>",
+     "Domain"
+    ],
+    [
+     "-r <path>",
+     "List a share path"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "smbmap -H <target>",
+     "lang": "bash",
+     "note": "Anonymous permission check."
+    },
+    {
+     "code": "smbmap -H <target> -u <user> -d <domain>",
+     "lang": "bash",
+     "note": "Prompts for the password when -p is omitted, depending on version."
+    }
+   ],
+   "limitations": "Command execution and file upload options go beyond read-only assessment.",
+   "defensive": "Same share-access events as smbclient.",
+   "aliases": [
+    "smbmap"
+   ]
+  },
+  {
+   "id": "enum4linux",
+   "name": "enum4linux",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Perl wrapper around Samba tools that enumerates users, groups, shares and policies over SMB/RPC.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/CiscoCXSecurity/enum4linux",
+   "checked": "Project README",
+   "limitations": "Unmaintained; enum4linux-ng replaces it.",
+   "defensive": "Many RPC calls from one source over a short time.",
+   "aliases": [
+    "enum4linux"
+   ]
+  },
+  {
+   "id": "enum4linux-ng",
+   "name": "enum4linux-ng",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Python rewrite of enum4linux with structured (JSON/YAML) output.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/cddmp/enum4linux-ng",
+   "checked": "Project README (usage text)",
+   "options": [
+    [
+     "-A",
+     "All simple enumeration (users, groups, shares, policy, OS, NetBIOS)"
+    ],
+    [
+     "-u <user> -p <password>",
+     "Credentials"
+    ],
+    [
+     "-oY / -oJ <file>",
+     "YAML / JSON output"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "enum4linux-ng -A <target> -oY scans/<host>-enum4linux",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Relies on the Samba client tools being installed.",
+   "defensive": "Same as enum4linux.",
+   "aliases": [
+    "enum4linux-ng"
+   ]
+  },
+  {
+   "id": "rpcclient",
+   "name": "rpcclient",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Samba MS-RPC client for SAMR, LSA and other interfaces: users, groups, domain info.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.samba.org/samba/docs/current/man-html/rpcclient.1.html",
+   "checked": "rpcclient --help (Samba 4.19) and the rpcclient man page",
+   "options": [
+    [
+     "-U <user>",
+     "User name; -U '' -N for a null session"
+    ],
+    [
+     "-N",
+     "No password"
+    ],
+    [
+     "-c <commands>",
+     "Run commands and exit"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "rpcclient -U '' -N <target> -c 'srvinfo'",
+     "lang": "bash",
+     "note": "Does the server accept a null session?"
+    },
+    {
+     "code": "rpcclient -U '<domain>/<user>' <target> -c 'enumdomusers'",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Null sessions are disabled on modern Windows; most calls need credentials.",
+   "defensive": "SAMR enumeration from non-admin hosts can be restricted (Network access: Restrict clients allowed to make remote calls to SAM).",
+   "aliases": [
+    "rpcclient"
+   ]
+  },
+  {
+   "id": "snmpwalk",
+   "name": "snmpwalk",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Net-SNMP tool that walks an SNMP MIB subtree with GETNEXT requests.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.net-snmp.org/docs/man/snmpwalk.html",
+   "checked": "snmpwalk -h (Net-SNMP 5.9)",
+   "options": [
+    [
+     "-v 1|2c|3",
+     "Protocol version"
+    ],
+    [
+     "-c <community>",
+     "Community string (v1/v2c)"
+    ],
+    [
+     "<oid>",
+     "Subtree to walk"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "snmpwalk -v 2c -c public <target> 1.3.6.1.2.1.1",
+     "lang": "bash",
+     "note": "System group only: description, contact, name, location."
+    }
+   ],
+   "limitations": "SNMPv1/v2c community strings travel in clear text.",
+   "defensive": "SNMP agents can log authentication failures and restrict managers by source address.",
+   "aliases": [
+    "snmpwalk"
+   ]
+  },
+  {
+   "id": "onesixtyone",
+   "name": "onesixtyone",
+   "category": "service-clients",
+   "class": "sensitive",
+   "purpose": "Fast SNMP scanner that tries lists of community strings against many hosts.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/trailofbits/onesixtyone",
+   "checked": "onesixtyone usage text (Ubuntu 24.04 package)",
+   "limitations": "Guessing community strings is credential guessing; it is listed here without usage.",
+   "defensive": "Bursts of SNMP requests with varying community strings; agents log authentication failures (SNMP authenticationFailure traps).",
+   "aliases": [
+    "onesixtyone"
+   ]
+  },
+  {
+   "id": "ldapsearch",
+   "name": "ldapsearch",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "OpenLDAP client for LDAP search operations with arbitrary filters and attribute lists.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.openldap.org/software/man.cgi?query=ldapsearch",
+   "checked": "ldapsearch --help (OpenLDAP 2.6)",
+   "options": [
+    [
+     "-x",
+     "Simple authentication"
+    ],
+    [
+     "-H <uri>",
+     "Server URI, ldap:// or ldaps://"
+    ],
+    [
+     "-b <base>",
+     "Search base DN"
+    ],
+    [
+     "-s base|one|sub",
+     "Search scope"
+    ],
+    [
+     "-D <bind DN> -W",
+     "Bind as a user and prompt for the password"
+    ],
+    [
+     "<filter> [attrs]",
+     "LDAP filter and attributes to return"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "ldapsearch -x -H ldap://<dc> -s base -b '' namingContexts",
+     "lang": "bash",
+     "note": "Root DSE query: reveals naming contexts; allowed anonymously by design."
+    },
+    {
+     "code": "ldapsearch -x -H ldaps://<dc> -D '<user>@<domain>' -W -b 'DC=<domain>,DC=<tld>' '(objectClass=user)' sAMAccountName",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Simple binds send the password in clear text unless the connection uses LDAPS or StartTLS.",
+   "defensive": "Anonymous binds should be refused by Active Directory; LDAP query volume can be audited (event 1644 with field engineering logging).",
+   "aliases": [
+    "ldapsearch"
+   ]
+  },
+  {
+   "id": "showmount",
+   "name": "showmount",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Shows the export list of an NFS server.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man8/showmount.8.html",
+   "checked": "showmount --help (nfs-utils 2.6)",
+   "options": [
+    [
+     "-e",
+     "Show the export list"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "showmount -e <target>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "NFSv4-only servers may not answer the MOUNT protocol.",
+   "defensive": "Exports to * or to wide networks are the finding.",
+   "aliases": [
+    "showmount"
+   ]
+  },
+  {
+   "id": "rpcinfo",
+   "name": "rpcinfo",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Lists ONC RPC programs registered with portmapper/rpcbind (port 111).",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man8/rpcinfo.8.html",
+   "checked": "rpcinfo usage text (rpcbind 1.2.6)",
+   "options": [
+    [
+     "-p <host>",
+     "Probe the portmapper and list registered programs"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "rpcinfo -p <target>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Only shows registered services.",
+   "defensive": "Exposed rpcbind on untrusted networks is a finding in itself.",
+   "aliases": [
+    "rpcinfo"
+   ]
+  },
+  {
+   "id": "swaks",
+   "name": "Swaks",
+   "category": "service-clients",
+   "class": "administration",
+   "purpose": "Swiss Army Knife for SMTP: scriptable test transactions for mail server troubleshooting.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/jetmore/swaks",
+   "checked": "Swaks documentation (doc/base.pod)",
+   "options": [
+    [
+     "--to <address>",
+     "Recipient (the only required option)"
+    ],
+    [
+     "--server <host>",
+     "Mail server to connect to"
+    ],
+    [
+     "--quit-after <stop-point>",
+     "End the session at CONNECT, EHLO, TLS, AUTH, MAIL or RCPT"
+    ],
+    [
+     "--hide-all",
+     "Do not print the transaction"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "swaks --to <test-mailbox> --server <mail-server> --quit-after RCPT",
+     "lang": "bash",
+     "note": "Checks whether the server accepts the recipient, without sending a message."
+    }
+   ],
+   "limitations": "Sending messages to people without authorization is phishing; keep tests to mailboxes you own.",
+   "defensive": "Mail logs record every transaction; SPF, DKIM and DMARC evaluate spoofed senders.",
+   "aliases": [
+    "swaks"
+   ]
+  },
+  {
+   "id": "sendemail",
+   "name": "sendEmail",
+   "category": "service-clients",
+   "class": "administration",
+   "purpose": "Lightweight command-line SMTP client (Perl).",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://packages.debian.org/sid/sendemail",
+   "checked": "Debian package description",
+   "limitations": "Unmaintained upstream.",
+   "defensive": "Same as Swaks.",
+   "aliases": [
+    "sendemail",
+    "sendEmail"
+   ]
+  },
+  {
+   "id": "smtp-user-enum",
+   "name": "smtp-user-enum",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Enumerates mailbox names through SMTP VRFY, EXPN or RCPT TO responses.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/pentestmonkey/smtp-user-enum",
+   "checked": "Project README",
+   "limitations": "Most servers disable VRFY/EXPN and answer RCPT TO uniformly.",
+   "defensive": "Many VRFY/RCPT commands from one client in mail-server logs.",
+   "aliases": [
+    "smtp-user-enum"
+   ]
+  },
+  {
+   "id": "xfreerdp",
+   "name": "xfreerdp",
+   "category": "service-clients",
+   "class": "administration",
+   "purpose": "FreeRDP client for Remote Desktop Protocol sessions.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/FreeRDP/FreeRDP/wiki/CommandLineInterface",
+   "repo": "https://github.com/FreeRDP/FreeRDP",
+   "checked": "FreeRDP command-line interface wiki",
+   "options": [
+    [
+     "/v:<host>",
+     "Server"
+    ],
+    [
+     "/u:<user> /d:<domain>",
+     "User and domain"
+    ],
+    [
+     "/cert:ignore",
+     "Do not validate the certificate (lab only)"
+    ],
+    [
+     "+clipboard",
+     "Clipboard redirection"
+    ],
+    [
+     "/drive:<name>,<path>",
+     "Share a local folder into the session"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "xfreerdp /v:<host> /u:<user> /d:<domain> +clipboard",
+     "lang": "bash",
+     "note": "Prompts for the password."
+    }
+   ],
+   "limitations": "Option syntax (/v:, /u:, +clipboard) differs from other RDP clients; FreeRDP 3 renamed the binary to xfreerdp3 in some distributions.",
+   "defensive": "Logon type 10 (RemoteInteractive) events 4624; RDP connections are logged under TerminalServices-RemoteConnectionManager.",
+   "aliases": [
+    "xfreerdp",
+    "freerdp"
+   ]
+  },
+  {
+   "id": "rdesktop",
+   "name": "rdesktop",
+   "category": "service-clients",
+   "class": "administration",
+   "purpose": "Older open-source RDP client.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/rdesktop/rdesktop",
+   "checked": "Project README",
+   "limitations": "Unmaintained; lacks modern NLA features. Prefer FreeRDP.",
+   "defensive": "Same as other RDP clients.",
+   "aliases": [
+    "rdesktop"
+   ]
+  },
+  {
+   "id": "tigervnc-viewer",
+   "name": "TigerVNC viewer",
+   "category": "service-clients",
+   "class": "administration",
+   "purpose": "VNC client (vncviewer) for Remote Framebuffer sessions.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://tigervnc.org/",
+   "repo": "https://github.com/TigerVNC/tigervnc",
+   "checked": "TigerVNC documentation",
+   "limitations": "Classic VNC authentication is weak (8-character DES challenge); tunnel it over SSH.",
+   "defensive": "VNC servers log connections; exposed VNC is a finding.",
+   "aliases": [
+    "vncviewer",
+    "tigervnc"
+   ]
+  },
+  {
+   "id": "ftp-tftp-and-telnet-clients",
+   "name": "FTP, TFTP and Telnet clients",
+   "category": "service-clients",
+   "class": "administration",
+   "purpose": "Standard clients for legacy clear-text services (ftp, tftp, telnet).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://www.rfc-editor.org/rfc/rfc959",
+   "checked": "RFC 959 (FTP), RFC 1350 (TFTP), RFC 854 (Telnet)",
+   "limitations": "All three send credentials and data unencrypted.",
+   "defensive": "Clear-text protocols expose credentials to anyone on the path; replace them with SFTP/SSH.",
+   "aliases": [
+    "ftp",
+    "tftp",
+    "telnet"
+   ]
+  },
+  {
+   "id": "ffuf",
+   "name": "ffuf",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Fast web fuzzer for content discovery, virtual hosts and parameter values (FUZZ keyword).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/ffuf/ffuf",
+   "checked": "ffuf -h (ffuf 2.1)",
+   "options": [
+    [
+     "-u <url>",
+     "Target URL containing FUZZ"
+    ],
+    [
+     "-w <wordlist>",
+     "Wordlist (optionally :KEYWORD)"
+    ],
+    [
+     "-e <exts>",
+     "Extensions appended to FUZZ"
+    ],
+    [
+     "-mc / -fc",
+     "Match / filter status codes"
+    ],
+    [
+     "-fs",
+     "Filter by response size"
+    ],
+    [
+     "-ac",
+     "Auto-calibrate filters"
+    ],
+    [
+     "-t <n>",
+     "Threads (default 40)"
+    ],
+    [
+     "-H <header>",
+     "Add a header, for example Host: FUZZ.<domain> for virtual hosts"
+    ],
+    [
+     "-o <file>",
+     "Write output"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "ffuf -u https://<host>/FUZZ -w <wordlist> -t 10 -ac -o scans/<host>-ffuf.json",
+     "lang": "bash"
+    },
+    {
+     "code": "ffuf -u https://<host>/ -H 'Host: FUZZ.<domain>' -w <subdomain-wordlist> -ac",
+     "lang": "bash",
+     "note": "Virtual-host discovery against one in-scope server."
+    }
+   ],
+   "limitations": "Discovery quality depends on the wordlist; high thread counts can affect small servers.",
+   "defensive": "Thousands of 404s from one client in web logs; WAFs rate-limit or block it.",
+   "aliases": [
+    "ffuf"
+   ]
+  },
+  {
+   "id": "gobuster",
+   "name": "Gobuster",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Brute-forces directories and files (dir), DNS names (dns) and virtual hosts (vhost).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/OJ/gobuster",
+   "checked": "gobuster dir --help (Gobuster 3.6)",
+   "options": [
+    [
+     "dir -u <url> -w <wordlist>",
+     "Directory mode"
+    ],
+    [
+     "-x <exts>",
+     "File extensions"
+    ],
+    [
+     "-s / -b",
+     "Positive / negative status codes"
+    ],
+    [
+     "-k",
+     "Skip TLS verification"
+    ],
+    [
+     "-t <n>",
+     "Threads (default 10)"
+    ],
+    [
+     "-o <file>",
+     "Output file"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "gobuster dir -u https://<host>/ -w <wordlist> -x php,txt -t 10 -o scans/<host>-gobuster.txt",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "No recursion in dir mode; run again on found directories.",
+   "defensive": "Same as ffuf.",
+   "aliases": [
+    "gobuster"
+   ]
+  },
+  {
+   "id": "feroxbuster",
+   "name": "feroxbuster",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Recursive content discovery tool written in Rust.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://epi052.github.io/feroxbuster-docs/",
+   "repo": "https://github.com/epi052/feroxbuster",
+   "checked": "Project README and documentation",
+   "options": [
+    [
+     "-u <url>",
+     "Target URL"
+    ],
+    [
+     "-w <wordlist>",
+     "Wordlist"
+    ],
+    [
+     "-x <exts>",
+     "Extensions"
+    ],
+    [
+     "--no-recursion",
+     "Disable recursion"
+    ],
+    [
+     "--insecure",
+     "Skip TLS verification"
+    ],
+    [
+     "--proxy <url>",
+     "Send traffic through a proxy"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "feroxbuster -u https://<host> -w <wordlist> --no-recursion",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Recursion multiplies request counts quickly; set depth limits.",
+   "defensive": "Same as ffuf.",
+   "aliases": [
+    "feroxbuster"
+   ]
+  },
+  {
+   "id": "dirb",
+   "name": "DIRB",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Classic dictionary-based web content scanner.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://dirb.sourceforge.net/",
+   "checked": "dirb usage text (DIRB 2.22)",
+   "options": [
+    [
+     "<url> [wordlist]",
+     "Target and wordlist"
+    ],
+    [
+     "-X <exts>",
+     "Append extensions"
+    ],
+    [
+     "-o <file>",
+     "Save output"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "dirb https://<host>/ <wordlist> -o scans/<host>-dirb.txt",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Single-threaded and slow compared with newer tools.",
+   "defensive": "Same as ffuf.",
+   "aliases": [
+    "dirb",
+    "html2dic"
+   ]
+  },
+  {
+   "id": "dirbuster",
+   "name": "DirBuster",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "OWASP Java GUI for web content discovery; its wordlists are still shipped by Kali.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://owasp.org/www-project-dirbuster/",
+   "checked": "OWASP project page (inactive project)",
+   "limitations": "Inactive project.",
+   "defensive": "Same as ffuf.",
+   "aliases": [
+    "dirbuster"
+   ]
+  },
+  {
+   "id": "dirsearch",
+   "name": "dirsearch",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Python web path scanner with extension handling and recursion.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/maurosoria/dirsearch",
+   "checked": "Project README",
+   "options": [
+    [
+     "-u <url>",
+     "Target URL"
+    ],
+    [
+     "-e <exts>",
+     "Extensions"
+    ],
+    [
+     "-w <wordlist>",
+     "Wordlist"
+    ],
+    [
+     "-r",
+     "Recursive"
+    ],
+    [
+     "--max-recursion-depth <n>",
+     "Recursion limit"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "python3 dirsearch.py -u https://<host> -e php,html,js",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "As for other content scanners.",
+   "defensive": "Same as ffuf.",
+   "aliases": [
+    "dirsearch"
+   ]
+  },
+  {
+   "id": "wfuzz",
+   "name": "Wfuzz",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Python web fuzzer with payload and filter syntax.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://wfuzz.readthedocs.io/",
+   "repo": "https://github.com/xmendez/wfuzz",
+   "checked": "Wfuzz documentation",
+   "limitations": "Needs pycurl; largely superseded by ffuf.",
+   "defensive": "Same as ffuf.",
+   "aliases": [
+    "wfuzz"
+   ]
+  },
+  {
+   "id": "wpscan",
+   "name": "WPScan",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "WordPress scanner: core, plugin and theme versions, users and known vulnerabilities.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/wpscanteam/wpscan",
+   "checked": "Project README",
+   "options": [
+    [
+     "--url <url>",
+     "Target site"
+    ],
+    [
+     "-e, --enumerate <opts>",
+     "Enumerate: vp (vulnerable plugins), ap, u (users), bf (backup folders)"
+    ],
+    [
+     "--plugins-detection <mode>",
+     "passive (default), aggressive or mixed"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "wpscan --url https://<host>/ --enumerate vp",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Vulnerability data needs an API token; password attack options are outside read-only assessment.",
+   "defensive": "Distinctive user agent by default and many requests under /wp-content/.",
+   "aliases": [
+    "wpscan"
+   ]
+  },
+  {
+   "id": "droopescan",
+   "name": "droopescan",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Plugin-based scanner for Drupal, SilverStripe, WordPress and other CMSs.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/SamJoan/droopescan",
+   "checked": "droopescan scan --help (droopescan 1.45.1) and README",
+   "examples": [
+    {
+     "code": "droopescan scan drupal -u https://<host>/",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Version identification by static files can be wrong.",
+   "defensive": "Many requests for CMS static files.",
+   "aliases": [
+    "droopescan"
+   ]
+  },
+  {
+   "id": "nikto",
+   "name": "Nikto",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Web server scanner for dangerous files, outdated software and misconfigurations.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/sullo/nikto",
+   "checked": "nikto -Help (Nikto 2.1.5 package) and README",
+   "options": [
+    [
+     "-h <host|url>",
+     "Target"
+    ],
+    [
+     "-o <file>",
+     "Output file"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "nikto -h https://<host>/ -o scans/<host>-nikto.txt",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "High false-positive rate; very noisy.",
+   "defensive": "Easily recognised by IDS signatures and its default user agent.",
+   "aliases": [
+    "nikto"
+   ]
+  },
+  {
+   "id": "whatweb",
+   "name": "WhatWeb",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Identifies web technologies, versions and frameworks from responses.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/urbanadventurer/WhatWeb",
+   "checked": "Project README",
+   "options": [
+    [
+     "-a <level>",
+     "Aggression level 1 (stealthy) to 4"
+    ],
+    [
+     "-v",
+     "Verbose output"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "whatweb -v https://<host>/",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Aggression levels above 1 send extra requests.",
+   "defensive": "Default level makes one request per target.",
+   "aliases": [
+    "whatweb"
+   ]
+  },
+  {
+   "id": "curl",
+   "name": "curl",
+   "category": "web-testing",
+   "class": "administration",
+   "purpose": "Command-line HTTP(S) and multi-protocol client.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://curl.se/docs/manpage.html",
+   "checked": "curl man page",
+   "options": [
+    [
+     "-I",
+     "HEAD request (headers only)"
+    ],
+    [
+     "-s",
+     "Silent"
+    ],
+    [
+     "-k",
+     "Do not verify TLS (lab only)"
+    ],
+    [
+     "-o <file>",
+     "Save body"
+    ],
+    [
+     "-H <header>",
+     "Add a header"
+    ],
+    [
+     "-x <proxy>",
+     "Use a proxy"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "curl -sI https://<host>/",
+     "lang": "bash",
+     "note": "Response headers: server banner, cookies and security headers."
+    },
+    {
+     "code": "curl -s -o /dev/null -w '%{http_code}\\n' https://<host>/.git/HEAD",
+     "lang": "bash",
+     "note": "200 means the Git metadata folder is exposed."
+    }
+   ],
+   "limitations": "Windows ships curl.exe; in Windows PowerShell 5.1, curl is an alias for Invoke-WebRequest.",
+   "defensive": "Distinct default user agent (curl/<version>).",
+   "aliases": [
+    "curl"
+   ]
+  },
+  {
+   "id": "git-dumper",
+   "name": "git-dumper",
+   "category": "web-testing",
+   "class": "sensitive",
+   "purpose": "Downloads an exposed .git directory from a web server and rebuilds the repository.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/arthaud/git-dumper",
+   "checked": "Project README",
+   "limitations": "Retrieving a third party's source code goes beyond confirming the exposure; listed without usage.",
+   "defensive": "Requests for /.git/ paths in web logs; block the path at the web server.",
+   "aliases": [
+    "git-dumper",
+    "gitdumper"
+   ]
+  },
+  {
+   "id": "cewl",
+   "name": "CeWL",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Spiders a website and builds a wordlist from the words it contains.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/digininja/CeWL",
+   "checked": "Project README",
+   "limitations": "Wordlists built from a site are used for password guessing; keep them inside the engagement.",
+   "defensive": "Spidering traffic in web logs.",
+   "aliases": [
+    "cewl"
+   ]
+  },
+  {
+   "id": "username-anarchy",
+   "name": "username-anarchy",
+   "category": "web-testing",
+   "class": "lab-concept",
+   "purpose": "Generates user-name permutations (first.last, flast, ...) from a list of real names.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/urbanadventurer/username-anarchy",
+   "checked": "Project README",
+   "limitations": "Output is only as good as the name list.",
+   "defensive": "Offline; nothing to detect until the names are used.",
+   "aliases": [
+    "username-anarchy"
+   ]
+  },
+  {
+   "id": "cadaver",
+   "name": "cadaver",
+   "category": "web-testing",
+   "class": "administration",
+   "purpose": "Command-line WebDAV client.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://notroj.github.io/cadaver/",
+   "checked": "Project page",
+   "limitations": "WebDAV write access is the finding; uploads change server state.",
+   "defensive": "WebDAV PUT/MOVE requests in web logs.",
+   "aliases": [
+    "cadaver"
+   ]
+  },
+  {
+   "id": "html2markdown",
+   "name": "html2markdown",
+   "category": "web-testing",
+   "class": "administration",
+   "purpose": "Converts HTML into Markdown for reading pages in a terminal.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/JohannesKaufmann/html-to-markdown",
+   "checked": "Project README",
+   "limitations": "Several unrelated tools share this name; the notes do not say which one.",
+   "defensive": "None.",
+   "aliases": [
+    "html2markdown"
+   ]
+  },
+  {
+   "id": "burp-suite",
+   "name": "Burp Suite",
+   "category": "web-testing",
+   "class": "assessment",
+   "purpose": "Intercepting web proxy for manual testing of web applications.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://portswigger.net/burp/documentation",
+   "checked": "PortSwigger documentation",
+   "limitations": "Active scanning (Professional edition) changes application state.",
+   "defensive": "Traffic passes through the tester's proxy; nothing distinctive at the server.",
+   "aliases": [
+    "burp",
+    "burpsuite"
+   ]
+  },
+  {
+   "id": "hashcat",
+   "name": "hashcat",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "GPU password recovery tool supporting several hundred hash modes.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://hashcat.net/wiki/",
+   "repo": "https://github.com/hashcat/hashcat",
+   "checked": "hashcat --help (hashcat 6.2.6)",
+   "options": [
+    [
+     "-m <mode>",
+     "Hash mode (see example_hashes)"
+    ],
+    [
+     "-a <mode>",
+     "Attack mode: 0 dictionary, 1 combination, 3 mask, 6/7 hybrid"
+    ],
+    [
+     "--identify",
+     "Guess the hash mode of the input"
+    ],
+    [
+     "-b",
+     "Benchmark"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "hashcat -b -m 1000",
+     "lang": "bash",
+     "class": "administration",
+     "note": "Benchmark the NTLM mode on this hardware; used to estimate audit duration."
+    }
+   ],
+   "limitations": "Cracking hashes you are not authorized to hold is illegal; authorized password audits run offline on isolated hardware. Attack commands are not reproduced here.",
+   "defensive": "Offline: invisible to the network. Prevent it by protecting hashes (LSASS, NTDS.dit, shadow files) and by long passphrases.",
+   "aliases": [
+    "hashcat"
+   ]
+  },
+  {
+   "id": "john-the-ripper",
+   "name": "John the Ripper",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "Password cracker with many formats; its *2john helpers extract hashes from files (zip, Office, PDF, KeePass, SSH keys).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://www.openwall.com/john/",
+   "repo": "https://github.com/openwall/john",
+   "checked": "john usage text (John 1.9.0, Ubuntu 24.04) and Openwall documentation",
+   "options": [
+    [
+     "--format=<name>",
+     "Force the hash format"
+    ],
+    [
+     "--show",
+     "Show cracked passwords from the pot file"
+    ],
+    [
+     "--test[=<seconds>]",
+     "Run benchmarks"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "john --test=5",
+     "lang": "bash",
+     "class": "administration",
+     "note": "Benchmark the build on this hardware; no hashes involved."
+    }
+   ],
+   "limitations": "As for hashcat.",
+   "defensive": "As for hashcat.",
+   "aliases": [
+    "john",
+    "ssh2john",
+    "keepass2john",
+    "zip2john",
+    "office2john",
+    "pdf2john"
+   ]
+  },
+  {
+   "id": "thc-hydra",
+   "name": "THC Hydra",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "Online login guesser for dozens of network protocols and web forms.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/vanhauser-thc/thc-hydra",
+   "checked": "hydra -h (Hydra 9.5)",
+   "limitations": "Online guessing locks accounts and can disrupt services; listed without usage.",
+   "defensive": "Bursts of failed logins: Windows 4625/4771, SSH auth.log failures, web 401s. Lockout and MFA stop it.",
+   "aliases": [
+    "hydra"
+   ]
+  },
+  {
+   "id": "kerbrute",
+   "name": "Kerbrute",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Uses Kerberos pre-authentication to enumerate valid domain user names and to spray passwords.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/ropnop/kerbrute",
+   "checked": "Project README",
+   "limitations": "Spraying causes lockouts; listed without usage.",
+   "defensive": "Event 4768 with result codes for unknown users (0x6) and 4771 pre-authentication failures (0x18) from one source.",
+   "aliases": [
+    "kerbrute"
+   ]
+  },
+  {
+   "id": "hashid",
+   "name": "hashID",
+   "category": "passwords-and-hashes",
+   "class": "assessment",
+   "purpose": "Identifies probable hash types from their format.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/psypanda/hashID",
+   "checked": "Project README",
+   "limitations": "Format alone is ambiguous (for example MD5 and NTLM are both 32 hex characters).",
+   "defensive": "Offline.",
+   "aliases": [
+    "hashid"
+   ]
+  },
+  {
+   "id": "crackstation",
+   "name": "CrackStation",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "Online lookup service for unsalted hashes.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://crackstation.net/",
+   "checked": "Service website",
+   "limitations": "Submitting client hashes to a third-party website discloses them; never use it for engagement data.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "crackstation"
+   ]
+  },
+  {
+   "id": "seclists",
+   "name": "SecLists",
+   "category": "passwords-and-hashes",
+   "class": "assessment",
+   "purpose": "Collection of wordlists: discovery paths, user names, default credentials, fuzzing payloads and passwords.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/danielmiessler/SecLists",
+   "checked": "Project README",
+   "limitations": "Some lists contain leaked passwords (rockyou); handle them as sensitive data.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "seclists"
+   ]
+  },
+  {
+   "id": "winpeas",
+   "name": "winPEAS",
+   "category": "windows-assessment",
+   "class": "assessment",
+   "purpose": "Searches Windows hosts for privilege-escalation paths and credential exposure.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/peass-ng/PEASS-ng/tree/master/winPEAS/winPEASexe",
+   "checked": "winPEAS README",
+   "options": [
+    [
+     "systeminfo userinfo ...",
+     "Run only the named check groups"
+    ],
+    [
+     "quiet",
+     "Do not print the banner"
+    ],
+    [
+     "log",
+     "Write output to out.txt"
+    ],
+    [
+     "-h",
+     "Help"
+    ]
+   ],
+   "examples": [
+    {
+     "code": ".\\winPEASx64.exe quiet systeminfo userinfo servicesinfo",
+     "lang": "cmd",
+     "note": "Limit the run to the checks you need."
+    }
+   ],
+   "limitations": "Very noisy and widely detected by antivirus; findings need manual confirmation.",
+   "defensive": "Defender and most EDRs flag the binary; it reads many registry keys and files in seconds.",
+   "aliases": [
+    "winpeas"
+   ]
+  },
+  {
+   "id": "privesccheck",
+   "name": "PrivescCheck",
+   "category": "windows-assessment",
+   "class": "assessment",
+   "purpose": "PowerShell script that enumerates common Windows misconfigurations and can produce reports.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/itm4n/PrivescCheck",
+   "checked": "Project README",
+   "options": [
+    [
+     "-Extended",
+     "More checks"
+    ],
+    [
+     "-Audit",
+     "Configuration audit checks"
+    ],
+    [
+     "-Report <FORMAT>",
+     "TXT, HTML, CSV, XML or ALL"
+    ]
+   ],
+   "examples": [
+    {
+     "code": ". .\\PrivescCheck.ps1; Invoke-PrivescCheck -Extended -Report TXT,HTML",
+     "lang": "powershell"
+    }
+   ],
+   "limitations": "Must run in a PowerShell session that allows script loading.",
+   "defensive": "Script Block Logging (event 4104) records it.",
+   "aliases": [
+    "privesccheck"
+   ]
+  },
+  {
+   "id": "seatbelt",
+   "name": "Seatbelt",
+   "category": "windows-assessment",
+   "class": "assessment",
+   "purpose": "C# host survey tool covering security configuration, credentials exposure and user activity.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/GhostPack/Seatbelt",
+   "checked": "Project README",
+   "options": [
+    [
+     "-group=system|user|all",
+     "Run a group of commands"
+    ],
+    [
+     "<CommandName>",
+     "Run one command"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "Seatbelt.exe -group=system",
+     "lang": "cmd"
+    }
+   ],
+   "limitations": "Distributed as source; detected by antivirus when compiled unmodified.",
+   "defensive": "Many WMI and registry reads in a short time.",
+   "aliases": [
+    "seatbelt"
+   ]
+  },
+  {
+   "id": "sharpup",
+   "name": "SharpUp",
+   "category": "windows-assessment",
+   "class": "assessment",
+   "purpose": "C# port of PowerUp's privilege-escalation checks.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/GhostPack/SharpUp",
+   "checked": "Project README",
+   "options": [
+    [
+     "audit",
+     "Run checks even when not in the Administrators group"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "SharpUp.exe audit",
+     "lang": "cmd"
+    }
+   ],
+   "limitations": "Source only; same detection as Seatbelt.",
+   "defensive": "As Seatbelt.",
+   "aliases": [
+    "sharpup"
+   ]
+  },
+  {
+   "id": "powerup",
+   "name": "PowerUp",
+   "category": "windows-assessment",
+   "class": "sensitive",
+   "purpose": "PowerSploit module with privilege-escalation checks and matching abuse functions.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/PowerShellMafia/PowerSploit",
+   "checked": "PowerSploit repository (archived)",
+   "limitations": "Archived and flagged by AMSI. Its abuse functions are out of scope; use PrivescCheck or SharpUp for checks.",
+   "defensive": "AMSI and Script Block Logging catch the module by name and content.",
+   "aliases": [
+    "powerup"
+   ]
+  },
+  {
+   "id": "accesschk",
+   "name": "AccessChk",
+   "category": "windows-assessment",
+   "class": "assessment",
+   "purpose": "Sysinternals tool that shows effective permissions on files, registry keys, services and objects.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk",
+   "checked": "Sysinternals documentation",
+   "options": [
+    [
+     "-c",
+     "Service names"
+    ],
+    [
+     "-k",
+     "Registry keys"
+    ],
+    [
+     "-u",
+     "Suppress errors"
+    ],
+    [
+     "-w",
+     "Only objects with write access"
+    ],
+    [
+     "-v",
+     "Verbose"
+    ],
+    [
+     "-q",
+     "No banner"
+    ],
+    [
+     "-s",
+     "Recurse"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "accesschk.exe -accepteula -uwcqv \"Authenticated Users\" *",
+     "lang": "cmd",
+     "note": "Services that authenticated users can modify."
+    },
+    {
+     "code": "accesschk.exe -accepteula -uwqs Users \"C:\\Program Files\"",
+     "lang": "cmd",
+     "note": "Writable folders under Program Files."
+    }
+   ],
+   "limitations": "First run shows a EULA dialog unless -accepteula is passed.",
+   "defensive": "Signed Microsoft binary; read-only.",
+   "aliases": [
+    "accesschk"
+   ]
+  },
+  {
+   "id": "wes-ng",
+   "name": "WES-NG",
+   "category": "windows-assessment",
+   "class": "assessment",
+   "purpose": "Windows Exploit Suggester Next Generation: compares systeminfo output with Microsoft's vulnerability feed.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/bitsadmin/wesng",
+   "checked": "Project README",
+   "options": [
+    [
+     "--update",
+     "Download the latest definitions"
+    ],
+    [
+     "<systeminfo.txt>",
+     "Analyse saved systeminfo output"
+    ],
+    [
+     "-m, --missing <file>",
+     "Use a list of missing KBs"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "wes.py --update",
+     "lang": "bash"
+    },
+    {
+     "code": "wes.py systeminfo.txt",
+     "lang": "bash",
+     "note": "systeminfo.txt is saved on the target with: systeminfo > systeminfo.txt"
+    }
+   ],
+   "limitations": "Microsoft's feed is incomplete; expect false positives (see the project wiki).",
+   "defensive": "Offline analysis of systeminfo output.",
+   "aliases": [
+    "wes-ng",
+    "wesng",
+    "wes.py"
+   ]
+  },
+  {
+   "id": "watson",
+   "name": "Watson",
+   "category": "windows-assessment",
+   "class": "research",
+   "purpose": ".NET tool that listed missing KBs for privilege-escalation CVEs on Windows 10 / Server 2016-2019.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/rasta-mouse/Watson",
+   "checked": "Project README",
+   "limitations": "Archived; superseded by WES-NG and vulnerability scanners.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "watson"
+   ]
+  },
+  {
+   "id": "sherlock",
+   "name": "Sherlock",
+   "category": "windows-assessment",
+   "class": "research",
+   "purpose": "Deprecated PowerShell script that checked for missing privilege-escalation patches.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/rasta-mouse/Sherlock",
+   "checked": "Project README",
+   "limitations": "Deprecated by its author in favour of Watson.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "sherlock"
+   ]
+  },
+  {
+   "id": "powersharppack",
+   "name": "PowerSharpPack",
+   "category": "windows-assessment",
+   "class": "sensitive",
+   "purpose": "Collection of offensive C# tools wrapped in PowerShell for in-memory loading.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/S3cur3Th1sSh1t/PowerSharpPack",
+   "checked": "Project README",
+   "limitations": "Exists to run tools in memory past defenses; listed without usage.",
+   "defensive": "AMSI scans the embedded assemblies; Script Block Logging records the loader.",
+   "aliases": [
+    "powersharppack"
+   ]
+  },
+  {
+   "id": "process-monitor",
+   "name": "Process Monitor",
+   "category": "windows-assessment",
+   "class": "defensive",
+   "purpose": "Sysinternals real-time file, registry and process activity monitor; shows DLL search-order misses.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon",
+   "checked": "Sysinternals documentation",
+   "limitations": "Needs administrator rights and produces large traces; filter early.",
+   "defensive": "Used by defenders and developers to find hijackable search paths.",
+   "aliases": [
+    "procmon"
+   ]
+  },
+  {
+   "id": "potato-tools",
+   "name": "Potato tools",
+   "category": "windows-assessment",
+   "class": "sensitive",
+   "purpose": "Family of exploits (Hot, Rotten, Juicy, Rogue, Sweet, God, Efs, DCOM, Sigma potatoes) that turn SeImpersonatePrivilege into SYSTEM by coercing a privileged authentication.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/ohpe/juicy-potato",
+   "checked": "Project READMEs of each variant",
+   "limitations": "Exploit tooling; described on the privileges page without usage.",
+   "defensive": "Service accounts spawning cmd.exe or powershell.exe as SYSTEM; local RPC/DCOM coercion; EDR behaviour rules.",
+   "aliases": [
+    "juicypotato",
+    "roguepotato",
+    "godpotato",
+    "sweetpotato",
+    "efspotato",
+    "sharpefspotato",
+    "sigmapotato",
+    "dcompotato",
+    "hotpotato",
+    "rottenpotato"
+   ]
+  },
+  {
+   "id": "printspoofer",
+   "name": "PrintSpoofer",
+   "category": "windows-assessment",
+   "class": "sensitive",
+   "purpose": "Abuses SeImpersonatePrivilege through the Print Spooler named pipe to obtain SYSTEM.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/itm4n/PrintSpoofer",
+   "checked": "Project README",
+   "limitations": "Exploit tooling; listed without usage.",
+   "defensive": "As for the Potato tools; disabling the spooler where unused removes the path.",
+   "aliases": [
+    "printspoofer",
+    "sharpprintspoofer"
+   ]
+  },
+  {
+   "id": "fullpowers",
+   "name": "FullPowers",
+   "category": "windows-assessment",
+   "class": "sensitive",
+   "purpose": "Restores the default privilege set of LOCAL SERVICE and NETWORK SERVICE accounts.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/itm4n/FullPowers",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "Scheduled task creation by a service account.",
+   "aliases": [
+    "fullpowers"
+   ]
+  },
+  {
+   "id": "icacls",
+   "name": "icacls",
+   "category": "windows-assessment",
+   "class": "administration",
+   "purpose": "Displays and changes discretionary ACLs on files and folders.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls",
+   "checked": "Microsoft Learn reference",
+   "examples": [
+    {
+     "code": "icacls \"C:\\Program Files\\<vendor>\\<app>.exe\"",
+     "lang": "cmd",
+     "class": "assessment",
+     "note": "Who can modify a service binary? Look for (F), (M) or (W) for Users or Everyone."
+    }
+   ],
+   "limitations": "Changing ACLs is an administrative action; reading them is assessment.",
+   "defensive": "Permission changes raise event 4670 when object auditing is on.",
+   "aliases": [
+    "icacls"
+   ]
+  },
+  {
+   "id": "linpeas",
+   "name": "linPEAS",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Shell script that searches Linux hosts for privilege-escalation paths and exposed secrets.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+   "checked": "linPEAS README",
+   "options": [
+    [
+     "-a",
+     "All checks (slower)"
+    ],
+    [
+     "-s",
+     "Stealth and faster: skip time-consuming checks"
+    ],
+    [
+     "-o <checks>",
+     "Only the listed check groups"
+    ],
+    [
+     "-q",
+     "No banner"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "./linpeas.sh -s | tee /tmp/linpeas.txt",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Noisy; some options (-P, network scans) attempt passwords or scan the network and are out of scope.",
+   "defensive": "Reads thousands of files quickly; EDR and auditd rules on sensitive paths see it.",
+   "aliases": [
+    "linpeas"
+   ]
+  },
+  {
+   "id": "linenum",
+   "name": "LinEnum",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Scripted local Linux enumeration.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/rebootuser/LinEnum",
+   "checked": "Project README",
+   "options": [
+    [
+     "-t",
+     "Thorough (lengthy) tests"
+    ],
+    [
+     "-r <name>",
+     "Report name"
+    ],
+    [
+     "-e <dir>",
+     "Export location"
+    ],
+    [
+     "-k <keyword>",
+     "Search config files for a keyword"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "./LinEnum.sh -t -r linenum-report -e /tmp/",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Unmaintained since 2020.",
+   "defensive": "As linPEAS.",
+   "aliases": [
+    "linenum"
+   ]
+  },
+  {
+   "id": "unix-privesc-check",
+   "name": "unix-privesc-check",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Shell script that checks for common Unix privilege-escalation misconfigurations.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/pentestmonkey/unix-privesc-check",
+   "checked": "Project repository",
+   "limitations": "Unmaintained.",
+   "defensive": "As linPEAS.",
+   "aliases": [
+    "unix-privesc-check"
+   ]
+  },
+  {
+   "id": "linux-exploit-suggester",
+   "name": "Linux Exploit Suggester",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Lists kernel and package CVEs that may apply to a Linux host from its version strings.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/The-Z-Labs/linux-exploit-suggester",
+   "checked": "Project README",
+   "options": [
+    [
+     "--uname <string>",
+     "Analyse a uname string instead of the local system"
+    ],
+    [
+     "--checksec",
+     "List kernel hardening features"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "./linux-exploit-suggester.sh",
+     "lang": "bash"
+    },
+    {
+     "code": "./linux-exploit-suggester.sh --checksec",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Version matching only: back-ported patches cause false positives.",
+   "defensive": "Offline analysis.",
+   "aliases": [
+    "linux-exploit-suggester",
+    "les.sh"
+   ]
+  },
+  {
+   "id": "pspy",
+   "name": "pspy",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Watches process creation without root privileges, revealing cron jobs and scripts run by other users.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/DominicBreuker/pspy",
+   "checked": "Project README",
+   "options": [
+    [
+     "-p",
+     "Print commands (default on)"
+    ],
+    [
+     "-f",
+     "Print file-system events"
+    ],
+    [
+     "-i <ms>",
+     "Process scan interval in milliseconds"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "./pspy64 -pf -i 1000",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Can miss very short-lived processes.",
+   "defensive": "Uses inotify and /proc scanning; benign but unusual on servers.",
+   "aliases": [
+    "pspy"
+   ]
+  },
+  {
+   "id": "checksec",
+   "name": "checksec",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Reports binary and kernel hardening features (RELRO, canaries, NX, PIE, FORTIFY).",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/slimm609/checksec",
+   "checked": "Project README",
+   "examples": [
+    {
+     "code": "checksec file /usr/bin/<binary>",
+     "lang": "bash"
+    },
+    {
+     "code": "checksec kernel",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Reports compile-time features only.",
+   "defensive": "Defenders use it to verify build hardening.",
+   "aliases": [
+    "checksec"
+   ]
+  },
+  {
+   "id": "suid3num",
+   "name": "SUID3NUM",
+   "category": "linux-assessment",
+   "class": "sensitive",
+   "purpose": "Finds SUID binaries and matches them to GTFOBins; also has an exploitation mode.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/Anon-Exploiter/SUID3NUM",
+   "checked": "Project README",
+   "limitations": "The exploitation mode is out of scope; use find for the read-only listing (see the SUID page).",
+   "defensive": "As other enumeration scripts.",
+   "aliases": [
+    "suid3num",
+    "sui3emum"
+   ]
+  },
+  {
+   "id": "sudo_killer",
+   "name": "SUDO_KILLER",
+   "category": "linux-assessment",
+   "class": "sensitive",
+   "purpose": "Checks sudo rules, versions and environment settings for known abuse paths.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/TH3xACE/SUDO_KILLER",
+   "checked": "Project README",
+   "limitations": "Includes exploitation helpers; listed without usage.",
+   "defensive": "sudo logs every sudo invocation to the auth log.",
+   "aliases": [
+    "sudo-killer",
+    "sudo_killer"
+   ]
+  },
+  {
+   "id": "bloodhound",
+   "name": "BloodHound",
+   "category": "active-directory",
+   "class": "assessment",
+   "purpose": "Graph analysis of Active Directory and Entra ID relationships to find attack paths to privileged objects.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://bloodhound.specterops.io/",
+   "repo": "https://github.com/SpecterOps/BloodHound",
+   "checked": "BloodHound documentation",
+   "limitations": "Collected data is a map of the domain's weaknesses; protect it like credentials.",
+   "defensive": "Defenders run it to find and remove paths. Collection shows as bursts of LDAP and SMB session queries.",
+   "aliases": [
+    "bloodhound"
+   ]
+  },
+  {
+   "id": "sharphound",
+   "name": "SharpHound",
+   "category": "active-directory",
+   "class": "assessment",
+   "purpose": "Official C# data collector for BloodHound.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://bloodhound.specterops.io/collect-data/ce-collection/sharphound",
+   "repo": "https://github.com/SpecterOps/SharpHound",
+   "checked": "BloodHound documentation",
+   "options": [
+    [
+     "-c, --collectionmethods",
+     "What to collect (Default, All, DCOnly, Session, ...)"
+    ],
+    [
+     "-d, --domain",
+     "Domain to collect"
+    ],
+    [
+     "--outputdirectory",
+     "Where to write the zip"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "SharpHound.exe -c DCOnly --outputdirectory <dir>",
+     "lang": "cmd",
+     "note": "DCOnly collects from LDAP only, without touching member computers."
+    }
+   ],
+   "limitations": "Session and local-group collection touch every computer.",
+   "defensive": "LDAP query bursts and SMB/RPC connections to many hosts; Microsoft Defender for Identity alerts on reconnaissance.",
+   "aliases": [
+    "sharphound"
+   ]
+  },
+  {
+   "id": "bloodhound-python",
+   "name": "bloodhound-python",
+   "category": "active-directory",
+   "class": "assessment",
+   "purpose": "Python BloodHound collector (BloodHound.py) for use from non-domain hosts.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/dirkjanm/BloodHound.py",
+   "checked": "bloodhound-python -h (version 1.9.0)",
+   "options": [
+    [
+     "-d <domain>",
+     "Domain"
+    ],
+    [
+     "-u <user>",
+     "User"
+    ],
+    [
+     "-c <methods>",
+     "Collection methods, for example DCOnly"
+    ],
+    [
+     "-ns <ip>",
+     "DNS server"
+    ],
+    [
+     "--zip",
+     "Zip the JSON output"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "bloodhound-python -d <domain> -u <user> -c DCOnly -ns <dc-ip> --zip",
+     "lang": "bash",
+     "note": "Prompts for the password when -p is omitted."
+    }
+   ],
+   "limitations": "Supports fewer collection methods than SharpHound.",
+   "defensive": "As SharpHound.",
+   "aliases": [
+    "bloodhound-python",
+    "bloodhound.py"
+   ]
+  },
+  {
+   "id": "powerview",
+   "name": "PowerView",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "PowerShell AD enumeration module from PowerSploit; also contains modification functions.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon",
+   "checked": "PowerSploit Recon README (archived)",
+   "options": [
+    [
+     "Get-DomainUser",
+     "Users and their attributes"
+    ],
+    [
+     "Get-DomainGroupMember",
+     "Members of a group"
+    ],
+    [
+     "Get-DomainComputer",
+     "Computer objects"
+    ],
+    [
+     "Get-DomainObjectAcl",
+     "ACLs on an object"
+    ],
+    [
+     "Get-DomainGPO",
+     "Group Policy objects"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "Get-DomainUser -SPN | Select-Object samaccountname,serviceprincipalname",
+     "lang": "powershell",
+     "class": "assessment",
+     "note": "Accounts with service principal names (roastable)."
+    }
+   ],
+   "limitations": "Archived and flagged by AMSI. Only Get-* enumeration functions are shown here.",
+   "defensive": "Script Block Logging (4104), AMSI detections, LDAP query bursts.",
+   "aliases": [
+    "powerview"
+   ]
+  },
+  {
+   "id": "adpeas",
+   "name": "adPEAS",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "PowerShell Active Directory enumeration script that reports misconfigurations.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/61106960/adPEAS",
+   "checked": "Project README",
+   "options": [
+    [
+     "-Domain <name>",
+     "Target domain"
+    ],
+    [
+     "-UseWindowsAuth",
+     "Use the current user's credentials"
+    ],
+    [
+     "-OPSEC",
+     "Skip checks that create noise"
+    ],
+    [
+     "-NoSecrets",
+     "Do not request roastable hashes or decrypt secrets"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "Import-Module .\\adPEAS.ps1; Invoke-adPEAS -Domain <domain> -UseWindowsAuth -OPSEC -NoSecrets",
+     "lang": "powershell",
+     "class": "assessment"
+    }
+   ],
+   "limitations": "Can request roastable tickets; run with the documented OPSEC switches only in authorized labs.",
+   "defensive": "As PowerView.",
+   "aliases": [
+    "adpeas"
+   ]
+  },
+  {
+   "id": "ldapdomaindump",
+   "name": "ldapdomaindump",
+   "category": "active-directory",
+   "class": "assessment",
+   "purpose": "Dumps domain users, groups, computers and policy over LDAP into HTML, JSON and grep-able files.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/dirkjanm/ldapdomaindump",
+   "checked": "ldapdomaindump -h (version 0.10.0)",
+   "options": [
+    [
+     "-u <DOMAIN\\user>",
+     "User"
+    ],
+    [
+     "-p <password>",
+     "Password (omit to be prompted where supported)"
+    ],
+    [
+     "-o <dir>",
+     "Output directory"
+    ]
+   ],
+   "limitations": "Output contains every user's attributes; handle as sensitive.",
+   "defensive": "One large LDAP read; visible in DC LDAP diagnostics.",
+   "aliases": [
+    "ldapdomaindump"
+   ]
+  },
+  {
+   "id": "netexec",
+   "name": "NetExec",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Network service multi-tool (successor of CrackMapExec) for SMB, LDAP, WinRM, MSSQL, SSH, RDP and more: enumeration, spraying, execution and credential dumping modules.",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "docs": "https://www.netexec.wiki/",
+   "repo": "https://github.com/Pennyw0rth/NetExec",
+   "checked": "NetExec wiki and README",
+   "options": [
+    [
+     "smb <targets>",
+     "Fingerprint SMB hosts: name, domain, OS build, SMB signing"
+    ],
+    [
+     "--gen-relay-list <file>",
+     "Write hosts without SMB signing required"
+    ],
+    [
+     "--shares",
+     "List shares and access for the supplied account"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "nxc smb <cidr>",
+     "lang": "bash",
+     "class": "assessment",
+     "note": "Unauthenticated fingerprint of each SMB host, including whether signing is required."
+    }
+   ],
+   "limitations": "Most modules spray, execute or dump; only host fingerprinting is shown here.",
+   "defensive": "Spraying produces 4625/4771 bursts; execution creates services and scheduled tasks; Defender for Identity and EDRs have detections.",
+   "aliases": [
+    "netexec",
+    "nxc"
+   ]
+  },
+  {
+   "id": "crackmapexec",
+   "name": "CrackMapExec",
+   "category": "active-directory",
+   "class": "research",
+   "purpose": "Predecessor of NetExec; archived and no longer maintained.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/byt3bl33d3r/CrackMapExec",
+   "checked": "Project README (archived)",
+   "limitations": "Use NetExec; command syntax is largely the same.",
+   "defensive": "As NetExec.",
+   "aliases": [
+    "crackmapexec",
+    "cme"
+   ]
+  },
+  {
+   "id": "impacket",
+   "name": "Impacket",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Python library and example scripts for SMB, MSRPC, LDAP, Kerberos and TDS: enumeration, ticket requests, remote execution, relaying and secrets extraction.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/fortra/impacket",
+   "checked": "Script help output (Impacket 0.13.1)",
+   "options": [
+    [
+     "GetADUsers.py -all",
+     "List domain users with last logon"
+    ],
+    [
+     "findDelegation.py",
+     "List delegation settings in the domain"
+    ],
+    [
+     "lookupsid.py",
+     "Enumerate SIDs by brute-forcing RIDs"
+    ],
+    [
+     "rpcdump.py",
+     "List RPC endpoints on a host"
+    ],
+    [
+     "GetUserSPNs.py (without -request)",
+     "List accounts with service principal names"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "findDelegation.py '<domain>/<user>'",
+     "lang": "bash",
+     "class": "assessment",
+     "note": "Prompts for the password; lists unconstrained, constrained and resource-based delegation."
+    },
+    {
+     "code": "GetUserSPNs.py '<domain>/<user>' -dc-ip <dc-ip>",
+     "lang": "bash",
+     "class": "assessment",
+     "note": "Lists SPN accounts. Without -request it does not request tickets."
+    }
+   ],
+   "limitations": "Most example scripts attack or execute; only read-only enumeration scripts are shown here. Kali installs them as impacket-<name>.",
+   "defensive": "Remote execution scripts create services (7045/4697) or WMI processes; secretsdump reads registry hives remotely; Kerberos scripts create 4768/4769 patterns.",
+   "aliases": [
+    "impacket",
+    "GetADUsers.py",
+    "GetUserSPNs.py",
+    "GetNPUsers.py",
+    "lookupsid.py",
+    "findDelegation.py",
+    "Get-GPPPassword.py",
+    "impacket-GetUserSPNs",
+    "impacket-GetNPUsers",
+    "impacket-lookupsid",
+    "impacket-GetADUsers",
+    "ticketer.py",
+    "impacket-ticketer",
+    "getTGT.py",
+    "impacket-getTGT",
+    "getST.py",
+    "impacket-getST",
+    "rbcd.py",
+    "impacket-rbcd"
+   ]
+  },
+  {
+   "id": "rubeus",
+   "name": "Rubeus",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "C# toolset for Kerberos: ticket requests, roasting, ticket extraction, pass-the-ticket and forging.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/GhostPack/Rubeus",
+   "checked": "Project README",
+   "limitations": "Attack tooling; described on the Kerberos pages without usage.",
+   "defensive": "4768/4769 patterns (RC4 tickets, unusual service names), ticket injection in logon sessions; EDRs flag it.",
+   "aliases": [
+    "rubeus",
+    "rubeus.exe"
+   ]
+  },
+  {
+   "id": "certipy",
+   "name": "Certipy",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Python tool to enumerate and abuse Active Directory Certificate Services.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/ly4k/Certipy",
+   "checked": "certipy find -h (Certipy 5.1.0)",
+   "options": [
+    [
+     "find",
+     "Enumerate CAs and templates"
+    ],
+    [
+     "-vulnerable",
+     "Show only templates with known weaknesses"
+    ],
+    [
+     "-stdout",
+     "Print to the terminal"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "certipy find -u '<user>@<domain>' -dc-ip <dc-ip> -vulnerable -stdout",
+     "lang": "bash",
+     "class": "assessment",
+     "note": "Prompts for the password."
+    }
+   ],
+   "limitations": "Only the read-only find command is shown.",
+   "defensive": "Certificate requests (4886/4887 on the CA), PKINIT authentication (4768 with certificate fields).",
+   "aliases": [
+    "certipy"
+   ]
+  },
+  {
+   "id": "powermad",
+   "name": "Powermad",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "PowerShell tools for MachineAccountQuota and DNS record abuse.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/Kevin-Robertson/Powermad",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "New computer objects created by standard users (4741); set ms-DS-MachineAccountQuota to 0.",
+   "aliases": [
+    "powermad"
+   ]
+  },
+  {
+   "id": "sharpgpoabuse",
+   "name": "SharpGPOAbuse",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Modifies Group Policy objects the user can edit to run tasks or add rights.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/FSecureLABS/SharpGPOAbuse",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "GPO changes raise 5136 on the GPO object and file writes in SYSVOL.",
+   "aliases": [
+    "sharpgpoabuse"
+   ]
+  },
+  {
+   "id": "gpp-decrypt",
+   "name": "gpp-decrypt",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Decrypts cpassword values from Group Policy Preferences XML (MS14-025).",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://gitlab.com/kalilinux/packages/gpp-decrypt",
+   "checked": "Kali package repository",
+   "limitations": "The AES key was published by Microsoft; decryption is trivial. Listed without usage.",
+   "defensive": "Search SYSVOL for cpassword and remove the files; see MS14-025.",
+   "aliases": [
+    "gpp-decrypt",
+    "Get-GPPPassword"
+   ]
+  },
+  {
+   "id": "spoolsample",
+   "name": "SpoolSample",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Coerces a Windows host to authenticate to another host through the Print Spooler RPC interface (MS-RPRN).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/leechristensen/SpoolSample",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "Disable the Print Spooler on domain controllers and servers that do not print.",
+   "aliases": [
+    "spoolsample",
+    "printerbug"
+   ]
+  },
+  {
+   "id": "petitpotam",
+   "name": "PetitPotam",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Coerces authentication through the MS-EFSRPC interface.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/topotam/PetitPotam",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "Apply KB5005413 for AD CS; enable EPA and SMB/LDAP signing; filter EFSRPC.",
+   "aliases": [
+    "petitpotam"
+   ]
+  },
+  {
+   "id": "responder",
+   "name": "Responder",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Poisons LLMNR, NBT-NS and mDNS and runs rogue servers to capture Net-NTLM hashes.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/lgandx/Responder",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "Disable LLMNR and NetBIOS over TCP/IP; detect with honey names or network monitoring for spoofed name responses.",
+   "aliases": [
+    "responder"
+   ]
+  },
+  {
+   "id": "ntlmrelayx",
+   "name": "ntlmrelayx",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Impacket script that relays captured NTLM authentication to SMB, LDAP, HTTP or MSSQL.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/fortra/impacket",
+   "checked": "ntlmrelayx.py -h (Impacket 0.13.1)",
+   "limitations": "Listed without usage.",
+   "defensive": "Require SMB signing and LDAP signing/channel binding; enable EPA.",
+   "aliases": [
+    "ntlmrelayx"
+   ]
+  },
+  {
+   "id": "mimikatz",
+   "name": "Mimikatz",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Extracts credentials and Kerberos tickets from Windows memory and secrets stores; also forges tickets.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/gentilkiwi/mimikatz",
+   "checked": "Project wiki",
+   "limitations": "Described on the LSASS page without usage.",
+   "defensive": "LSASS access (Sysmon 10, Defender alerts), SeDebugPrivilege use; LSA protection and Credential Guard block most modules.",
+   "aliases": [
+    "mimikatz",
+    "mimikatz.exe",
+    "invoke-mimikatz",
+    "safetykatz"
+   ]
+  },
+  {
+   "id": "secretsdump",
+   "name": "secretsdump",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Impacket script that extracts SAM, LSA secrets, cached credentials and NTDS hashes, locally from hives or remotely, including DCSync.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/fortra/impacket",
+   "checked": "Script help (Impacket 0.13.1)",
+   "limitations": "Listed without usage.",
+   "defensive": "Remote registry service start, 4662 replication events on DCs for DCSync, shadow copy creation.",
+   "aliases": [
+    "secretsdump",
+    "secretsdump.py",
+    "impacket-secretsdump"
+   ]
+  },
+  {
+   "id": "lsassy",
+   "name": "lsassy",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Remotely dumps LSASS memory and parses credentials.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/login-securite/lsassy",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "LSASS access and dump files; LSA protection blocks it.",
+   "aliases": [
+    "lsassy"
+   ]
+  },
+  {
+   "id": "openssh",
+   "name": "OpenSSH",
+   "category": "tunneling-and-proxies",
+   "class": "administration",
+   "purpose": "Secure shell client and server; local, remote and dynamic port forwarding are built in.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://man.openbsd.org/ssh",
+   "checked": "ssh(1) manual page",
+   "options": [
+    [
+     "-L [bind:]port:host:hostport",
+     "Local forward"
+    ],
+    [
+     "-R [bind:]port:host:hostport",
+     "Remote forward"
+    ],
+    [
+     "-D [bind:]port",
+     "Dynamic SOCKS proxy"
+    ],
+    [
+     "-N",
+     "No remote command"
+    ],
+    [
+     "-J <jump>",
+     "Connect through a jump host"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "ssh -N -L 127.0.0.1:8443:<internal-host>:443 <user>@<jump-host>",
+     "lang": "bash",
+     "note": "Reach an internal web service through an authorized jump host."
+    }
+   ],
+   "limitations": "Forwarding can be disabled per server (AllowTcpForwarding, PermitOpen).",
+   "defensive": "Long-lived SSH sessions with forwarding; sshd logs channel opens at VERBOSE log level.",
+   "aliases": [
+    "ssh",
+    "scp",
+    "openssh"
+   ]
+  },
+  {
+   "id": "ligolo-ng",
+   "name": "Ligolo-ng",
+   "category": "tunneling-and-proxies",
+   "class": "lab-concept",
+   "purpose": "Tunneling tool that routes traffic through an agent using a TUN interface on the operator side.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.ligolo.ng/",
+   "repo": "https://github.com/nicocha30/ligolo-ng",
+   "checked": "Flag definitions in cmd/proxy and cmd/agent, console commands in cmd/proxy/app",
+   "options": [
+    [
+     "proxy -selfcert",
+     "Generate a self-signed certificate for the listener"
+    ],
+    [
+     "proxy -laddr <addr:port>",
+     "Listening address (default 0.0.0.0:11601)"
+    ],
+    [
+     "agent -connect <host:port>",
+     "Connect to the proxy"
+    ],
+    [
+     "agent -accept-fingerprint <sha256>",
+     "Pin the proxy certificate instead of ignoring validation"
+    ],
+    [
+     "session / tunnel_start / listener_add",
+     "Console: pick an agent, start relaying, add a listener on the agent"
+    ]
+   ],
+   "limitations": "Interface and route setup commands changed between releases; follow the documentation for the version in use.",
+   "defensive": "A long-lived TLS connection from an internal host to an outside listener (default port 11601); new interfaces and routes on the operator side.",
+   "aliases": [
+    "ligolo-ng",
+    "ligolo"
+   ]
+  },
+  {
+   "id": "chisel",
+   "name": "chisel",
+   "category": "tunneling-and-proxies",
+   "class": "lab-concept",
+   "purpose": "TCP/UDP tunnel over HTTP, secured with SSH, in a single Go binary.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/jpillora/chisel",
+   "checked": "Project README",
+   "options": [
+    [
+     "server --port <p> --reverse",
+     "Run the server and allow reverse remotes"
+    ],
+    [
+     "client <server> <remote>",
+     "Connect and create forwards"
+    ],
+    [
+     "R:socks",
+     "Remote spec for a reverse SOCKS5 proxy on the server"
+    ]
+   ],
+   "limitations": "Reverse mode needs the server started with --reverse.",
+   "defensive": "Long-lived WebSocket over HTTP connections; the binary is flagged by many EDRs.",
+   "aliases": [
+    "chisel"
+   ]
+  },
+  {
+   "id": "socat",
+   "name": "socat",
+   "category": "tunneling-and-proxies",
+   "class": "lab-concept",
+   "purpose": "Bidirectional relay between two arbitrary data channels (TCP, UDP, files, TLS).",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.dest-unreach.org/socat/doc/socat.html",
+   "checked": "socat -h (socat 1.8)",
+   "options": [
+    [
+     "TCP-LISTEN:<port>,fork",
+     "Listen and fork per connection"
+    ],
+    [
+     "TCP:<host>:<port>",
+     "Connect to a TCP endpoint"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "socat TCP-LISTEN:8080,fork,reuseaddr TCP:<internal-host>:80",
+     "lang": "bash",
+     "note": "Forward local port 8080 to an internal web server."
+    }
+   ],
+   "limitations": "Some builds lack OpenSSL support.",
+   "defensive": "An unexpected listener process on a server.",
+   "aliases": [
+    "socat"
+   ]
+  },
+  {
+   "id": "plink",
+   "name": "Plink",
+   "category": "tunneling-and-proxies",
+   "class": "lab-concept",
+   "purpose": "PuTTY's command-line SSH client for Windows, including port forwarding.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter7.html",
+   "checked": "PuTTY documentation, chapter 7",
+   "limitations": "Prompts to cache unknown host keys.",
+   "defensive": "plink.exe on servers is unusual; SSH from servers to the internet.",
+   "aliases": [
+    "plink"
+   ]
+  },
+  {
+   "id": "netsh-portproxy",
+   "name": "netsh portproxy",
+   "category": "tunneling-and-proxies",
+   "class": "administration",
+   "purpose": "Built-in Windows port forwarding (netsh interface portproxy).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy",
+   "checked": "Microsoft Learn reference",
+   "examples": [
+    {
+     "code": "netsh interface portproxy show all",
+     "lang": "cmd",
+     "class": "assessment",
+     "note": "List existing forwarding rules (incident response check)."
+    }
+   ],
+   "limitations": "Requires administrator rights and the IP Helper service.",
+   "defensive": "Rules are stored under HKLM\\SYSTEM\\CurrentControlSet\\Services\\PortProxy; audit that key.",
+   "aliases": [
+    "netsh"
+   ]
+  },
+  {
+   "id": "sshuttle",
+   "name": "sshuttle",
+   "category": "tunneling-and-proxies",
+   "class": "lab-concept",
+   "purpose": "Transparent proxy that routes subnets over SSH without admin rights on the server.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://sshuttle.readthedocs.io/",
+   "checked": "sshuttle --help (sshuttle 1.1)",
+   "options": [
+    [
+     "-r <user@host>",
+     "SSH server"
+    ],
+    [
+     "<subnets>",
+     "Subnets to route"
+    ],
+    [
+     "--dns",
+     "Also forward DNS"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sshuttle -r <user>@<jump-host> <internal-cidr>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Needs Python on the remote side; TCP (and DNS) only.",
+   "defensive": "As SSH forwarding.",
+   "aliases": [
+    "sshuttle"
+   ]
+  },
+  {
+   "id": "proxychains-ng",
+   "name": "proxychains-ng",
+   "category": "tunneling-and-proxies",
+   "class": "lab-concept",
+   "purpose": "Forces TCP connections of dynamically linked programs through SOCKS or HTTP proxies.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/rofl0r/proxychains-ng",
+   "checked": "proxychains4 usage text and README",
+   "options": [
+    [
+     "-q",
+     "Quiet"
+    ],
+    [
+     "-f <config>",
+     "Configuration file"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "proxychains4 -q nmap -sT -Pn -p 445 <internal-host>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Does not work with statically linked binaries or raw-socket scans (use nmap -sT).",
+   "defensive": "Traffic appears from the proxy host.",
+   "aliases": [
+    "proxychains",
+    "proxychains4"
+   ]
+  },
+  {
+   "id": "dnscat2",
+   "name": "dnscat2",
+   "category": "tunneling-and-proxies",
+   "class": "sensitive",
+   "purpose": "Command-and-control channel tunneled over DNS queries.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/iagox86/dnscat2",
+   "checked": "Project README",
+   "limitations": "C2 tooling; described without usage.",
+   "defensive": "High volumes of long, random-looking subdomain queries to one domain; TXT/CNAME/MX record types.",
+   "aliases": [
+    "dnscat2"
+   ]
+  },
+  {
+   "id": "mysql-client",
+   "name": "MySQL client",
+   "category": "databases",
+   "class": "administration",
+   "purpose": "Command-line client for MySQL and MariaDB.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://dev.mysql.com/doc/refman/8.4/en/mysql.html",
+   "checked": "mysql --help (MariaDB 10.11 client)",
+   "options": [
+    [
+     "-h <host>",
+     "Server"
+    ],
+    [
+     "-u <user>",
+     "User"
+    ],
+    [
+     "-p",
+     "Prompt for password"
+    ],
+    [
+     "-e <sql>",
+     "Run a statement and exit"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "mysql -h <host> -u <user> -p -e 'SELECT VERSION(); SHOW GRANTS;'",
+     "lang": "bash",
+     "class": "assessment"
+    }
+   ],
+   "limitations": "MariaDB and MySQL clients differ in TLS defaults.",
+   "defensive": "Server general and audit logs record sessions.",
+   "aliases": [
+    "mysql"
+   ]
+  },
+  {
+   "id": "psql",
+   "name": "psql",
+   "category": "databases",
+   "class": "administration",
+   "purpose": "PostgreSQL interactive terminal.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://www.postgresql.org/docs/current/app-psql.html",
+   "checked": "psql --help (PostgreSQL 16)",
+   "options": [
+    [
+     "-h <host>",
+     "Server"
+    ],
+    [
+     "-U <user>",
+     "User"
+    ],
+    [
+     "-d <db>",
+     "Database"
+    ],
+    [
+     "-c <sql>",
+     "Run a command"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "psql -h <host> -U <user> -d postgres -c '\\du'",
+     "lang": "bash",
+     "class": "assessment",
+     "note": "List roles and their attributes."
+    }
+   ],
+   "limitations": "pg_hba.conf decides who may connect.",
+   "defensive": "log_connections records sessions.",
+   "aliases": [
+    "psql"
+   ]
+  },
+  {
+   "id": "redis-cli",
+   "name": "redis-cli",
+   "category": "databases",
+   "class": "administration",
+   "purpose": "Redis command-line client.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://redis.io/docs/latest/develop/tools/cli/",
+   "checked": "redis-cli --help (Redis 7.0)",
+   "options": [
+    [
+     "-h <host>",
+     "Server"
+    ],
+    [
+     "-p <port>",
+     "Port"
+    ],
+    [
+     "--user / --pass",
+     "ACL credentials"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "redis-cli -h <host> INFO server",
+     "lang": "bash",
+     "class": "assessment",
+     "note": "An answer without authentication means the instance is open."
+    }
+   ],
+   "limitations": "Unauthenticated Redis lets any client run CONFIG and write files; never expose it.",
+   "defensive": "Redis logs are minimal; restrict with protected-mode, ACLs and binding.",
+   "aliases": [
+    "redis-cli"
+   ]
+  },
+  {
+   "id": "mssqlclient",
+   "name": "mssqlclient",
+   "category": "databases",
+   "class": "sensitive",
+   "purpose": "Impacket TDS client for Microsoft SQL Server with helper commands for xp_cmdshell and impersonation.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/fortra/impacket",
+   "checked": "mssqlclient.py -h (Impacket 0.13.1)",
+   "limitations": "Helper commands execute OS commands; listed without usage.",
+   "defensive": "SQL Server audit and error logs; xp_cmdshell configuration changes.",
+   "aliases": [
+    "mssqlclient",
+    "mssqlclient.py"
+   ]
+  },
+  {
+   "id": "sqsh",
+   "name": "sqsh",
+   "category": "databases",
+   "class": "administration",
+   "purpose": "Interactive SQL shell for Sybase and Microsoft SQL Server via FreeTDS.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://sourceforge.net/projects/sqsh/",
+   "checked": "Project page",
+   "limitations": "Unmaintained.",
+   "defensive": "SQL Server login auditing.",
+   "aliases": [
+    "sqsh"
+   ]
+  },
+  {
+   "id": "powerupsql",
+   "name": "PowerUpSQL",
+   "category": "databases",
+   "class": "sensitive",
+   "purpose": "PowerShell toolkit for discovering and attacking SQL Server.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/NetSPI/PowerUpSQL",
+   "checked": "Project README and wiki",
+   "options": [
+    [
+     "Get-SQLInstanceDomain",
+     "Find SQL Server instances from SPNs in AD"
+    ],
+    [
+     "Get-SQLConnectionTestThreaded",
+     "Test which instances accept the current login"
+    ],
+    [
+     "Get-SQLServerInfo",
+     "Version and configuration of an instance"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "Get-SQLInstanceDomain | Get-SQLConnectionTestThreaded -Threads 5",
+     "lang": "powershell",
+     "class": "assessment"
+    }
+   ],
+   "limitations": "Contains escalation and execution functions; only discovery is shown.",
+   "defensive": "LDAP SPN queries and SQL logins from one workstation to many servers.",
+   "aliases": [
+    "powerupsql"
+   ]
+  },
+  {
+   "id": "sqlrecon",
+   "name": "SQLRecon",
+   "category": "databases",
+   "class": "sensitive",
+   "purpose": "C# SQL Server toolkit for enumeration and post-exploitation, including linked servers and ADSI.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/skahwah/SQLRecon",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "As PowerUpSQL.",
+   "aliases": [
+    "sqlrecon"
+   ]
+  },
+  {
+   "id": "mssqlpwner",
+   "name": "MSSqlPwner",
+   "category": "databases",
+   "class": "sensitive",
+   "purpose": "Python tool that chains SQL Server links and impersonation for command execution and relay.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/ScorpionesLabs/MSSqlPwner",
+   "checked": "Project README",
+   "limitations": "Listed without usage.",
+   "defensive": "As PowerUpSQL.",
+   "aliases": [
+    "mssqlpwner"
+   ]
+  },
+  {
+   "id": "metasploit-framework",
+   "name": "Metasploit Framework",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Exploitation framework with exploits, payloads, post-exploitation modules and routing (msfconsole, Meterpreter).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.metasploit.com/",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "metasploit",
+    "msfconsole",
+    "meterpreter",
+    "autoroute",
+    "incognito",
+    "kiwi",
+    "msf6"
+   ]
+  },
+  {
+   "id": "msfvenom",
+   "name": "msfvenom",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Metasploit payload generator and encoder.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "msfvenom"
+   ]
+  },
+  {
+   "id": "shellter",
+   "name": "Shellter",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Dynamic shellcode injector that hides payloads inside legitimate PE files.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://www.shellterproject.com/",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "shellter"
+   ]
+  },
+  {
+   "id": "veil",
+   "name": "Veil",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Payload generation framework aimed at antivirus evasion (unmaintained).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/Veil-Framework/Veil",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "veil"
+   ]
+  },
+  {
+   "id": "dotnettojscript",
+   "name": "DotNetToJScript",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Builds JScript/VBScript that loads a .NET assembly from memory.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/tyranid/DotNetToJScript",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "dotnettojscript"
+   ]
+  },
+  {
+   "id": "supersharpshooter",
+   "name": "SuperSharpShooter",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Payload generator for script and HTA delivery formats based on SharpShooter.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/SYANiDE-/SuperSharpShooter",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "supersharpshooter"
+   ]
+  },
+  {
+   "id": "donut",
+   "name": "Donut",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Generates position-independent shellcode that loads .NET assemblies, PE files and scripts in memory.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/TheWover/donut",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "donut"
+   ]
+  },
+  {
+   "id": "invoke-obfuscation",
+   "name": "Invoke-Obfuscation",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "PowerShell command and script obfuscator; useful to defenders for testing detections.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/danielbohannon/Invoke-Obfuscation",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "invoke-obfuscation"
+   ]
+  },
+  {
+   "id": "powercat",
+   "name": "powercat",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "PowerShell implementation of netcat, including reverse and bind shells.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/besimorhino/powercat",
+   "checked": "Project documentation (purpose only)",
+   "limitations": "Payload and evasion tooling is described without usage in this reference.",
+   "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+   "aliases": [
+    "powercat"
+   ]
+  },
+  {
+   "id": "evil-winrm",
+   "name": "Evil-WinRM",
+   "category": "remote-execution-and-transfer",
+   "class": "sensitive",
+   "purpose": "WinRM shell for penetration testing with file transfer, in-memory loading and AMSI bypass features.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/Hackplayers/evil-winrm",
+   "checked": "Project README",
+   "limitations": "Listed without usage; use Enter-PSSession for administration.",
+   "defensive": "WinRM logons (4624 type 3, Microsoft-Windows-WinRM/Operational), wsmprovhost.exe children, AMSI bypass detections.",
+   "aliases": [
+    "evil-winrm"
+   ]
+  },
+  {
+   "id": "enter-pssession",
+   "name": "Enter-PSSession",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "PowerShell remoting: interactive session on a remote computer over WinRM.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enter-pssession",
+   "checked": "Microsoft Learn cmdlet reference",
+   "examples": [
+    {
+     "code": "Enter-PSSession -ComputerName <host> -Credential <domain>\\<user>",
+     "lang": "powershell"
+    }
+   ],
+   "limitations": "Needs WinRM enabled and membership of Remote Management Users or Administrators.",
+   "defensive": "4624 logon type 3, WinRM operational log, wsmprovhost.exe process.",
+   "aliases": [
+    "Enter-PSSession"
+   ]
+  },
+  {
+   "id": "psexec",
+   "name": "PsExec",
+   "category": "remote-execution-and-transfer",
+   "class": "sensitive",
+   "purpose": "Sysinternals tool that runs processes on remote systems by installing a temporary service.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/psexec",
+   "checked": "Sysinternals documentation",
+   "limitations": "Legitimate admin tool also used for lateral movement; listed without usage.",
+   "defensive": "Service PSEXESVC installed (7045/4697), ADMIN$ writes (5145), named pipes.",
+   "aliases": [
+    "psexec"
+   ]
+  },
+  {
+   "id": "impacket-remote-execution",
+   "name": "Impacket remote execution",
+   "category": "remote-execution-and-transfer",
+   "class": "sensitive",
+   "purpose": "psexec.py, smbexec.py, wmiexec.py, atexec.py and dcomexec.py: remote command execution over SMB, WMI, Task Scheduler and DCOM.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/fortra/impacket",
+   "checked": "Script help (Impacket 0.13.1)",
+   "limitations": "Listed without usage.",
+   "defensive": "Service creation (7045), WMI process creation (wmiprvse.exe children), scheduled task events (4698), cmd.exe output redirected to ADMIN$.",
+   "aliases": [
+    "psexec.py",
+    "wmiexec.py",
+    "smbexec.py",
+    "atexec.py",
+    "dcomexec.py",
+    "impacket-psexec",
+    "impacket-wmiexec",
+    "impacket-smbexec",
+    "impacket-atexec",
+    "impacket-dcomexec"
+   ]
+  },
+  {
+   "id": "winrs",
+   "name": "winrs",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "Windows Remote Shell: runs a command on a remote host over WinRM.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winrs",
+   "checked": "Microsoft Learn reference",
+   "limitations": "Needs WinRM and appropriate rights.",
+   "defensive": "winrshost.exe on the target; WinRM logs.",
+   "aliases": [
+    "winrs"
+   ]
+  },
+  {
+   "id": "wmic",
+   "name": "WMIC",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "Deprecated WMI command-line utility.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic",
+   "checked": "Microsoft Learn reference",
+   "limitations": "Deprecated and removed from new Windows builds; use Get-CimInstance.",
+   "defensive": "wmic.exe with /node: is a lateral-movement indicator.",
+   "aliases": [
+    "wmic"
+   ]
+  },
+  {
+   "id": "certutil",
+   "name": "certutil",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "Certificate services utility; its -urlcache and -decode options are commonly misused for file download and decoding.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil",
+   "checked": "Microsoft Learn reference",
+   "examples": [
+    {
+     "code": "certutil -hashfile <file> SHA256",
+     "lang": "cmd",
+     "note": "Verify a transferred file's integrity."
+    }
+   ],
+   "limitations": "Defender flags certutil downloads.",
+   "defensive": "certutil.exe with -urlcache or -decode on the command line (4688/Sysmon 1).",
+   "aliases": [
+    "certutil"
+   ]
+  },
+  {
+   "id": "bitsadmin",
+   "name": "bitsadmin",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "Manages Background Intelligent Transfer Service jobs (deprecated in favour of BitsTransfer cmdlets).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin",
+   "checked": "Microsoft Learn reference",
+   "limitations": "Deprecated.",
+   "defensive": "Microsoft-Windows-Bits-Client/Operational log records jobs and URLs.",
+   "aliases": [
+    "bitsadmin"
+   ]
+  },
+  {
+   "id": "python-http-server",
+   "name": "Python HTTP server",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "Python standard-library module that serves the current directory over HTTP.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.python.org/3/library/http.server.html",
+   "checked": "Python documentation",
+   "options": [
+    [
+     "--bind <address>",
+     "Address to listen on"
+    ],
+    [
+     "--directory <dir>",
+     "Folder to serve"
+    ],
+    [
+     "<port>",
+     "Port (default 8000)"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "python3 -m http.server 8000 --bind 127.0.0.1 --directory <folder>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Not for production: no authentication or TLS, serves every file below the folder.",
+   "defensive": "Python process listening on a port.",
+   "aliases": [
+    "http.server",
+    "SimpleHTTPServer"
+   ]
+  },
+  {
+   "id": "impacket-smbserver",
+   "name": "impacket-smbserver",
+   "category": "remote-execution-and-transfer",
+   "class": "lab-concept",
+   "purpose": "Impacket script that serves a folder as an SMB share.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/fortra/impacket",
+   "checked": "smbserver.py -h (Impacket 0.13.1)",
+   "limitations": "SMB1 by default unless -smb2support is given.",
+   "defensive": "Outbound SMB (445) from workstations to non-file-servers.",
+   "aliases": [
+    "smbserver.py",
+    "impacket-smbserver"
+   ]
+  },
+  {
+   "id": "tcpdump",
+   "name": "tcpdump",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Command-line packet capture and filter tool.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+   "checked": "tcpdump --help (tcpdump 4.99)",
+   "options": [
+    [
+     "-i <if>",
+     "Interface"
+    ],
+    [
+     "-n",
+     "No name resolution"
+    ],
+    [
+     "-w <file>",
+     "Write pcap"
+    ],
+    [
+     "<filter>",
+     "BPF filter"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sudo tcpdump -i <interface> -n -w capture.pcap 'host <target> and port 445'",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Needs capture privileges.",
+   "defensive": "Defenders use it to verify traffic and test detections.",
+   "aliases": [
+    "tcpdump"
+   ]
+  },
+  {
+   "id": "wireshark-and-tshark",
+   "name": "Wireshark and tshark",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Packet analyser with GUI (Wireshark) and command-line (tshark) front ends.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://www.wireshark.org/docs/",
+   "checked": "tshark --help (TShark 4.2)",
+   "options": [
+    [
+     "-r <file>",
+     "Read a capture"
+    ],
+    [
+     "-Y <filter>",
+     "Display filter"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "tshark -r capture.pcap -Y 'smb2' -T fields -e ip.src -e smb2.cmd",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Large captures need filtering.",
+   "defensive": "Standard defensive analysis tool.",
+   "aliases": [
+    "wireshark",
+    "tshark"
+   ]
+  },
+  {
+   "id": "strings",
+   "name": "strings",
+   "category": "utilities",
+   "class": "assessment",
+   "purpose": "Prints printable character sequences from binary files (GNU binutils; Sysinternals has a Windows version).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man1/strings.1.html",
+   "checked": "strings(1) manual page",
+   "examples": [
+    {
+     "code": "strings -n 8 <binary> | less",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Finds only literal strings; packed or encrypted content stays hidden.",
+   "defensive": "Used in triage of suspicious binaries.",
+   "aliases": [
+    "strings"
+   ]
+  },
+  {
+   "id": "exiftool",
+   "name": "ExifTool",
+   "category": "utilities",
+   "class": "assessment",
+   "purpose": "Reads and writes metadata in images, documents and many other formats.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://exiftool.org/",
+   "checked": "ExifTool documentation",
+   "examples": [
+    {
+     "code": "exiftool <document>",
+     "lang": "bash",
+     "note": "Author, creator software and dates often reveal user names and versions."
+    }
+   ],
+   "limitations": "Writing metadata changes files; reading is safe.",
+   "defensive": "Organisations should strip metadata (author names, software versions) from published documents.",
+   "aliases": [
+    "exiftool"
+   ]
+  },
+  {
+   "id": "mingw-w64",
+   "name": "MinGW-w64",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "GCC toolchain for building Windows executables on Linux (x86_64-w64-mingw32-gcc).",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://www.mingw-w64.org/",
+   "checked": "Project website",
+   "limitations": "Compiled public exploit code must be reviewed before use.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "mingw-w64",
+    "x86_64-w64-mingw32-gcc",
+    "mingw"
+   ]
+  },
+  {
+   "id": "peepdf",
+   "name": "peepdf",
+   "category": "utilities",
+   "class": "defensive",
+   "purpose": "Python tool for analysing PDF files for malicious content.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/jesparza/peepdf",
+   "checked": "Project README",
+   "limitations": "Python 2 era tool; unmaintained.",
+   "defensive": "Used to triage suspicious PDF attachments.",
+   "aliases": [
+    "peepdf"
+   ]
+  },
+  {
+   "id": "cyberchef",
+   "name": "CyberChef",
+   "category": "utilities",
+   "class": "defensive",
+   "purpose": "Browser-based tool for encoding, decoding, compression and data analysis operations.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://gchq.github.io/CyberChef/",
+   "repo": "https://github.com/gchq/CyberChef",
+   "checked": "Project website",
+   "limitations": "Do not paste client data into a hosted copy you do not control; it can be run offline.",
+   "defensive": "Widely used for decoding obfuscated scripts in incident response.",
+   "aliases": [
+    "cyberchef"
+   ]
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Markdown note-taking application with local vaults.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://obsidian.md/",
+   "checked": "Project website",
+   "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "obsidian"
+   ]
+  },
+  {
+   "id": "cherrytree",
+   "name": "CherryTree",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Hierarchical note-taking application with rich text and code nodes.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://www.giuspen.net/cherrytree/",
+   "checked": "Project website",
+   "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "cherrytree"
+   ]
+  },
+  {
+   "id": "joplin",
+   "name": "Joplin",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Open-source note-taking application with end-to-end encrypted sync.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://joplinapp.org/",
+   "checked": "Project website",
+   "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "joplin"
+   ]
+  },
+  {
+   "id": "keepnote",
+   "name": "KeepNote",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Note-taking application once popular for penetration test notes (unmaintained).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/mdrasmus/keepnote",
+   "checked": "Project website",
+   "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "keepnote"
+   ]
+  },
+  {
+   "id": "flameshot",
+   "name": "Flameshot",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Screenshot tool with annotation, for report evidence.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://flameshot.org/",
+   "checked": "Project website",
+   "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "flameshot"
+   ]
+  },
+  {
+   "id": "searchsploit",
+   "name": "SearchSploit",
+   "category": "discovery-and-scanning",
+   "class": "assessment",
+   "purpose": "Command-line search of a local copy of the Exploit Database archive.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.exploit-db.com/searchsploit",
+   "repo": "https://gitlab.com/exploit-database/exploitdb",
+   "checked": "searchsploit usage text (exploitdb repository, main branch)",
+   "options": [
+    [
+     "-t, --title <term>",
+     "Search titles only"
+    ],
+    [
+     "-e, --exact <term>",
+     "Exact, ordered title match"
+    ],
+    [
+     "-w, --www <term>",
+     "Show Exploit-DB URLs instead of local paths"
+    ],
+    [
+     "-x, --examine <EDB-ID>",
+     "Open an entry in the pager to read it"
+    ],
+    [
+     "--nmap <file.xml>",
+     "Check service versions from Nmap XML output"
+    ],
+    [
+     "-u, --update",
+     "Update the local archive"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "searchsploit -w <product> <version>",
+     "lang": "bash"
+    },
+    {
+     "code": "searchsploit --nmap scans/<host>-svc.xml",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Matches titles and versions only; a hit is not proof the target is vulnerable, and archived exploit code must be reviewed before any use.",
+   "defensive": "Offline lookup; no network traffic to the target.",
+   "aliases": [
+    "searchsploit"
+   ]
+  },
+  {
+   "id": "crowbar",
+   "name": "Crowbar",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "Online guessing tool for RDP, VNC, OpenVPN and SSH key authentication.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/galkan/crowbar",
+   "checked": "Project README",
+   "limitations": "Online guessing locks accounts; listed without usage.",
+   "defensive": "RDP failures: 4625 with logon type 10 or 3 and NLA failures; VNC and SSH authentication failures in service logs.",
+   "aliases": [
+    "crowbar"
+   ]
+  },
+  {
+   "id": "pdfcrack",
+   "name": "PDFCrack",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "Recovers passwords of encrypted PDF files offline.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://pdfcrack.sourceforge.net/",
+   "checked": "pdfcrack --help (Ubuntu 24.04 package)",
+   "limitations": "Offline cracking of documents; covered as a concept.",
+   "defensive": "Offline; nothing to detect on the network.",
+   "aliases": [
+    "pdfcrack"
+   ]
+  },
+  {
+   "id": "gitleaks",
+   "name": "Gitleaks",
+   "category": "dns-and-osint",
+   "class": "defensive",
+   "purpose": "Scans Git history, directories and input streams for secrets such as keys and passwords.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/gitleaks/gitleaks",
+   "checked": "Project README (gitleaks v8 commands git, dir and stdin)",
+   "options": [
+    [
+     "git [path]",
+     "Scan a repository's commit history"
+    ],
+    [
+     "dir [path]",
+     "Scan files in a directory"
+    ],
+    [
+     "-v",
+     "Print each finding"
+    ],
+    [
+     "-r, --report-path <file>",
+     "Write a report"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "gitleaks git -v <repo-path>",
+     "lang": "bash",
+     "class": "defensive"
+    },
+    {
+     "code": "gitleaks dir -v <folder>",
+     "lang": "bash",
+     "class": "defensive"
+    }
+   ],
+   "limitations": "Pattern based: expect false positives and tune the configuration.",
+   "defensive": "Run it in CI and pre-commit hooks so secrets are caught before they are pushed.",
+   "aliases": [
+    "gitleaks"
+   ]
+  },
+  {
+   "id": "gitrob",
+   "name": "Gitrob",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Finds potentially sensitive files pushed to an organisation's public GitHub repositories. Archived project.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/michenriksen/gitrob",
+   "checked": "Project README",
+   "limitations": "Archived and unmaintained; prefer Gitleaks or GitHub secret scanning.",
+   "defensive": "Uses the GitHub API; nothing reaches the target's own systems.",
+   "aliases": [
+    "gitrob"
+   ]
+  },
+  {
+   "id": "netcraft-site-report",
+   "name": "Netcraft site report",
+   "category": "dns-and-osint",
+   "class": "assessment",
+   "purpose": "Web service that reports a site's hosting history, network owner and detected technologies.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://sitereport.netcraft.com/",
+   "checked": "Netcraft website",
+   "limitations": "Data may be out of date.",
+   "defensive": "Passive: queries Netcraft, not the target.",
+   "aliases": [
+    "netcraft"
+   ]
+  },
+  {
+   "id": "ngrep",
+   "name": "ngrep",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "grep for network traffic: prints packets whose payload matches a pattern.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://github.com/jpr5/ngrep",
+   "checked": "ngrep -h (ngrep 1.47)",
+   "options": [
+    [
+     "-d <device>",
+     "Capture interface"
+    ],
+    [
+     "-q",
+     "Quiet: no hash marks"
+    ],
+    [
+     "-i",
+     "Ignore case"
+    ],
+    [
+     "-W byline",
+     "Print payloads line by line"
+    ],
+    [
+     "<pattern> <bpf>",
+     "Match pattern, then a BPF filter"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sudo ngrep -d <interface> -q -W byline 'GET|POST' 'tcp port 80'",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Sees only plaintext payloads; needs capture privileges.",
+   "defensive": "Useful to confirm what a service or test actually sends.",
+   "aliases": [
+    "ngrep"
+   ]
+  },
+  {
+   "id": "puttygen",
+   "name": "PuTTYgen",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "PuTTY key generator; converts keys between PuTTY (.ppk) and OpenSSH formats.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter8.html",
+   "checked": "puttygen --help (PuTTY 0.81)",
+   "options": [
+    [
+     "-O private-openssh",
+     "Export an OpenSSH private key"
+    ],
+    [
+     "-o <file>",
+     "Output file"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "puttygen <key>.ppk -O private-openssh -o <key>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Converting a key does not remove its passphrase.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "puttygen",
+    "putty-tools"
+   ]
+  },
+  {
+   "id": "mit-kerberos-clients",
+   "name": "MIT Kerberos clients",
+   "category": "active-directory",
+   "class": "administration",
+   "purpose": "kinit, klist and kdestroy: obtain, list and remove Kerberos tickets on Linux and macOS.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/index.html",
+   "checked": "klist and kinit usage text (MIT Kerberos 1.20.1)",
+   "options": [
+    [
+     "klist -c <ccache>",
+     "List tickets in a credential cache"
+    ],
+    [
+     "klist -k -t <keytab>",
+     "List keys in a keytab with timestamps"
+    ],
+    [
+     "klist -e",
+     "Show encryption types"
+    ],
+    [
+     "kinit <principal>",
+     "Request a TGT"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "klist",
+     "lang": "bash"
+    },
+    {
+     "code": "klist -k -t /etc/krb5.keytab",
+     "lang": "bash"
+    },
+    {
+     "code": "kinit <user>@<REALM>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Needs a krb5.conf that knows the realm, and clock skew under five minutes.",
+   "defensive": "Ticket requests appear on the KDC as 4768/4769; credential caches (/tmp/krb5cc_*) and keytabs are sensitive files.",
+   "aliases": [
+    "kinit",
+    "klist",
+    "kdestroy",
+    "krb5-user"
+   ]
+  },
+  {
+   "id": "openssl",
+   "name": "OpenSSL",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Toolkit for TLS and cryptography: inspect certificates, test TLS connections, compute hashes.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.openssl.org/master/man1/openssl/",
+   "checked": "OpenSSL manual pages",
+   "options": [
+    [
+     "s_client -connect <host>:<port>",
+     "Open a TLS connection and print the certificate chain"
+    ],
+    [
+     "x509 -noout -text",
+     "Print a certificate"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "openssl s_client -connect <target>:443 -servername <host> </dev/null",
+     "lang": "bash",
+     "class": "assessment"
+    }
+   ],
+   "limitations": "Command syntax varies between major versions.",
+   "defensive": "Used by defenders to inspect certificates and TLS settings.",
+   "aliases": [
+    "openssl"
+   ]
+  },
+  {
+   "id": "linux-smart-enumeration-lse",
+   "name": "linux-smart-enumeration (lse)",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Shell script that lists Linux privilege-escalation findings at three verbosity levels.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/diego-treitos/linux-smart-enumeration",
+   "checked": "Project README",
+   "options": [
+    [
+     "-l 0|1|2",
+     "Verbosity: important findings, interesting information, everything"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "./lse.sh -l1",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Read-only checks, but run only on hosts in scope; output may contain secrets.",
+   "defensive": "Generates many file reads and process listings in a short time.",
+   "aliases": [
+    "lse",
+    "lse.sh"
+   ]
+  },
+  {
+   "id": "xsstrike",
+   "name": "XSStrike",
+   "category": "web-testing",
+   "class": "sensitive",
+   "purpose": "Cross-site scripting detection suite with a crawler and payload generator.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/s0md3v/XSStrike",
+   "checked": "Project README",
+   "limitations": "Generates attack payloads; listed without usage.",
+   "defensive": "Bursts of requests with script-like parameters; WAF and web logs show them.",
+   "aliases": [
+    "xsstrike"
+   ]
+  },
+  {
+   "id": "bashfuscator",
+   "name": "Bashfuscator",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Obfuscation framework for Bash commands and scripts.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/Bashfuscator/Bashfuscator",
+   "checked": "Project README",
+   "limitations": "Obfuscator; described as a concept only.",
+   "defensive": "Long encoded command lines, deep pipelines of decoders, and eval of generated strings in shell history and auditd execve records.",
+   "aliases": [
+    "bashfuscator"
+   ]
+  },
+  {
+   "id": "nanodump",
+   "name": "NanoDump",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Creates minidumps of the LSASS process, with options to avoid common detections.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/fortra/nanodump",
+   "checked": "Project README",
+   "limitations": "Credential theft tooling; listed without usage.",
+   "defensive": "Handle requests to lsass.exe (Sysmon event 10), LSASS protection (RunAsPPL) and Credential Guard block or reduce it.",
+   "aliases": [
+    "nanodump"
+   ]
+  },
+  {
+   "id": "targetedkerberoast",
+   "name": "targetedKerberoast",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Sets a temporary SPN on accounts the operator can write to, then requests and prints Kerberoast hashes.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/ShutdownRepo/targetedKerberoast",
+   "checked": "Project README",
+   "limitations": "Modifies directory objects; listed without usage.",
+   "defensive": "5136 servicePrincipalName changes followed by 4769 for the same account.",
+   "aliases": [
+    "targetedkerberoast"
+   ]
+  },
+  {
+   "id": "gmsapasswordreader",
+   "name": "GMSAPasswordReader",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "C# tool that reads a group managed service account's password blob and derives its hashes.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/rvazarkar/GMSAPasswordReader",
+   "checked": "Project README",
+   "limitations": "Requires an account allowed to retrieve the gMSA password; listed without usage.",
+   "defensive": "Reads of msDS-ManagedPassword (4662 with the attribute's GUID when SACLs are set).",
+   "aliases": [
+    "gmsapasswordreader"
+   ]
+  },
+  {
+   "id": "sharpview",
+   "name": "SharpView",
+   "category": "active-directory",
+   "class": "assessment",
+   "purpose": ".NET port of PowerView for domain enumeration.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/tevora-threat/SharpView",
+   "checked": "Project README",
+   "limitations": "Same function names as PowerView; flagged by many antivirus products.",
+   "defensive": "LDAP query volume from a single workstation; see BloodHound detection notes.",
+   "aliases": [
+    "sharpview"
+   ]
+  },
+  {
+   "id": "lfisuite",
+   "name": "LFISuite",
+   "category": "web-testing",
+   "class": "sensitive",
+   "purpose": "Automated local file inclusion scanner and exploitation tool written in Python 2.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/D35m0nd142/LFISuite",
+   "checked": "Project README",
+   "limitations": "Exploitation tool, unmaintained and Python 2 only; listed without usage.",
+   "defensive": "Bursts of traversal sequences, php:// wrappers and /proc/self paths in one parameter; web logs and WAF rules catch them.",
+   "aliases": [
+    "lfisuite"
+   ]
+  },
+  {
+   "id": "invoke-dosfuscation",
+   "name": "Invoke-DOSfuscation",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "PowerShell framework that obfuscates cmd.exe command lines (environment-variable substrings, carets, FOR loops).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/danielbohannon/Invoke-DOSfuscation",
+   "checked": "Project README",
+   "limitations": "Obfuscator; described as a concept only.",
+   "defensive": "Process creation events (4688 with command line, Sysmon 1) showing cmd.exe with heavy caret, %VAR:~x,y% substring or FOR /F usage; the project's research paper lists detection ideas.",
+   "aliases": [
+    "dosfuscation",
+    "invoke-dosfuscation"
+   ]
+  },
+  {
+   "id": "ysoserial",
+   "name": "ysoserial",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Generates Java deserialization payloads from gadget chains in common libraries.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/frohoff/ysoserial",
+   "checked": "Project README",
+   "limitations": "Java only (the .NET equivalent is a separate project, ysoserial.net); exploit tooling listed without usage.",
+   "defensive": "Serialized Java objects (bytes AC ED 00 05, or rO0 in Base64) in requests to endpoints that should not accept them; outbound connections from application servers.",
+   "aliases": [
+    "ysoserial"
+   ]
+  },
+  {
+   "id": "malicious-wordpress-plugin",
+   "name": "malicious-wordpress-plugin",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Script that packages a reverse-shell payload as an installable WordPress plugin.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/wetw0rk/malicious-wordpress-plugin",
+   "checked": "Project README",
+   "limitations": "Requires WordPress administrator access; listed without usage.",
+   "defensive": "New plugin installs and activations in the WordPress activity log; new PHP files under wp-content/plugins; outbound connections from the web server.",
+   "aliases": [
+    "wordpwn"
+   ]
+  },
+  {
+   "id": "pwn_wordpress",
+   "name": "Pwn_Wordpress",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Script that builds a malicious WordPress plugin for a reverse shell without Metasploit.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://github.com/Jsmoreira02/Pwn_Wordpress",
+   "checked": "Project README",
+   "limitations": "Requires WordPress administrator access; listed without usage.",
+   "defensive": "Same as other plugin-upload attacks: plugin installs from the dashboard, new PHP under wp-content, outbound shells from the web server.",
+   "aliases": [
+    "pwn-wordpress"
+   ]
+  },
+  {
+   "id": "revshells",
+   "name": "revshells",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Web page that generates reverse-shell and listener one-liners for many languages.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://www.revshells.com/",
+   "checked": "Website",
+   "limitations": "Payload generator; not reproduced here.",
+   "defensive": "Shell processes (sh, bash, cmd, powershell) spawned by web servers or databases, and outbound connections from servers to unusual ports.",
+   "aliases": [
+    "revshells.com",
+    "reverse shell generator"
+   ]
+  },
+  {
+   "id": "jscompress",
+   "name": "JSCompress",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Online JavaScript minifier.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://jscompress.com/",
+   "checked": "Website",
+   "limitations": "Pasting code into a third-party website discloses it; use a local minifier for anything sensitive.",
+   "defensive": "Not a security tool. The source uses it to shorten JavaScript before encoding it.",
+   "aliases": [
+    "jscompress"
+   ]
+  },
+  {
+   "id": "wp-cli",
+   "name": "WP-CLI",
+   "category": "web-testing",
+   "class": "defensive",
+   "purpose": "Command-line interface for administering WordPress sites, including checksum verification of core and plugin files.",
+   "platforms": [
+    "Linux",
+    "macOS",
+    "Windows"
+   ],
+   "docs": "https://developer.wordpress.org/cli/commands/",
+   "repo": "https://github.com/wp-cli/wp-cli",
+   "install": "https://make.wordpress.org/cli/handbook/guides/installing/",
+   "checked": "WP-CLI command reference (core verify-checksums, plugin verify-checksums, plugin list, user list)",
+   "options": [
+    [
+     "core verify-checksums",
+     "Compare core files with WordPress.org checksums"
+    ],
+    [
+     "plugin verify-checksums --all",
+     "Compare all plugin files with WordPress.org checksums"
+    ],
+    [
+     "plugin list",
+     "List installed plugins with status and version"
+    ],
+    [
+     "user list --role=administrator",
+     "List administrator accounts"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "wp core verify-checksums",
+     "lang": "bash",
+     "class": "defensive"
+    },
+    {
+     "code": "wp plugin verify-checksums --all",
+     "lang": "bash",
+     "class": "defensive"
+    },
+    {
+     "code": "wp user list --role=administrator",
+     "lang": "bash",
+     "class": "defensive"
+    }
+   ],
+   "limitations": "Must run on the server with access to the WordPress files; checksum verification only covers plugins published on WordPress.org.",
+   "defensive": "Finds modified core files, unexpected plugins and unexpected administrator accounts after a compromise.",
+   "aliases": [
+    "wp",
+    "wpcli"
+   ]
+  },
+  {
+   "id": "oletools",
+   "name": "oletools",
+   "category": "utilities",
+   "class": "defensive",
+   "purpose": "Python tools to analyse OLE and Office files: olevba extracts and analyses VBA macros, mraptor flags auto-executing macros that write or run code, oleid summarises risk indicators.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/decalage2/oletools/wiki",
+   "repo": "https://github.com/decalage2/oletools",
+   "install": "https://github.com/decalage2/oletools/wiki/Install",
+   "checked": "olevba and mraptor --help (oletools 0.60.2)",
+   "options": [
+    [
+     "olevba <file>",
+     "Extract VBA source and list suspicious keywords"
+    ],
+    [
+     "olevba -a <file>",
+     "Analysis results only, without the macro source"
+    ],
+    [
+     "olevba --decode <file>",
+     "Show decoded obfuscated strings"
+    ],
+    [
+     "mraptor -r <folder>",
+     "Classify every file under a folder, recursively"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "olevba -a <file>",
+     "lang": "bash",
+     "class": "defensive"
+    },
+    {
+     "code": "mraptor <file>",
+     "lang": "bash",
+     "class": "defensive"
+    }
+   ],
+   "limitations": "Static analysis only: heavily obfuscated macros, encrypted documents and non-VBA content (OLE objects, remote templates) need other checks.",
+   "defensive": "Use it on suspicious attachments in a sandbox VM; mraptor is suitable as a mail-gateway filter for macro-enabled documents.",
+   "aliases": [
+    "olevba",
+    "mraptor",
+    "oleid"
+   ]
+  },
+  {
+   "id": "wsgidav",
+   "name": "WsgiDAV",
+   "category": "remote-execution-and-transfer",
+   "class": "administration",
+   "purpose": "WebDAV server written in Python; the source uses it to host files that Windows clients open over WebDAV.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://wsgidav.readthedocs.io/",
+   "repo": "https://github.com/mar10/wsgidav",
+   "checked": "wsgidav --help (WsgiDAV 4.4.1)",
+   "options": [
+    [
+     "-H, --host <host>",
+     "Address to listen on (default localhost)"
+    ],
+    [
+     "-p, --port <port>",
+     "Port (default 8080)"
+    ],
+    [
+     "-r, --root <path>",
+     "Folder to publish as /"
+    ],
+    [
+     "--auth {anonymous,nt,pam-login}",
+     "Authentication mode"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "wsgidav --host 127.0.0.1 --port 8080 --root <folder> --auth anonymous",
+     "lang": "bash",
+     "class": "administration",
+     "note": "Local-only share for testing a WebDAV client."
+    }
+   ],
+   "limitations": "Publishes the folder read-write by default; anonymous access exposes it to anyone who can reach the port.",
+   "defensive": "Windows WebDAV access starts the WebClient service and shows rundll32.exe davclnt.dll processes; proxy and firewall logs show PROPFIND requests.",
+   "aliases": [
+    "wsgidav"
+   ]
+  },
+  {
+   "id": "fullbypass",
+   "name": "FullBypass",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Builds a PowerShell session that is outside AMSI and Constrained Language Mode and connects back as a reverse shell.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/Sh3lldon/FullBypass",
+   "checked": "Project README",
+   "limitations": "AMSI and CLM bypass tooling; listed without usage.",
+   "defensive": "InstallUtil.exe or other signed binaries launching PowerShell runspaces; AMSI and script-block logging gaps; App Control rules that block InstallUtil.",
+   "aliases": [
+    "fullbypass"
+   ]
+  },
+  {
+   "id": "bypass-clm",
+   "name": "bypass-clm",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "C# executable that starts a FullLanguage PowerShell session on hosts enforcing Constrained Language Mode by patching the lockdown policy check in memory.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/calebstewart/bypass-clm",
+   "checked": "Project README",
+   "limitations": "CLM bypass; listed without usage.",
+   "defensive": "Unsigned executables or InstallUtil hosting System.Management.Automation; enforce App Control so the executable cannot run.",
+   "aliases": [
+    "bypass-clm"
+   ]
+  },
+  {
+   "id": "amsi-bypass-powershell",
+   "name": "Amsi-Bypass-Powershell",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Collection of published AMSI bypass and avoidance techniques for PowerShell, gathered from blog posts.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell",
+   "checked": "Project README",
+   "limitations": "Bypass collection; listed without usage. Most entries are themselves detected by AMSI signatures.",
+   "defensive": "Script-block logging (event 4104) captures many bypass strings before they run; Defender alerts on AMSI tampering.",
+   "aliases": [
+    "amsi-bypass-powershell"
+   ]
+  },
+  {
+   "id": "amsifail",
+   "name": "amsi.fail",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Website that generates obfuscated PowerShell AMSI bypass snippets.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://amsi.fail/",
+   "checked": "Project README",
+   "limitations": "Bypass generator; not reproduced.",
+   "defensive": "Same as other AMSI bypasses: event 4104, AMSI tampering alerts, reflection access to AMSI internals.",
+   "aliases": [
+    "amsi.fail",
+    "amsifail"
+   ]
+  },
+  {
+   "id": "uac-bypass-cmstp",
+   "name": "uac-bypass-cmstp",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "C# proof of concept that abuses CMSTP.exe with a crafted INF file to run a command with elevated rights without a UAC prompt (credited to zc00l).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/expl0itabl3/uac-bypass-cmstp",
+   "checked": "Project README",
+   "limitations": "UAC bypass; listed without usage.",
+   "defensive": "cmstp.exe launched with an INF from a user-writable path; child processes of cmstp.exe or dllhost.exe with high integrity.",
+   "aliases": [
+    "uac-bypass-cmstp"
+   ]
+  },
+  {
+   "id": "eventviewer-uacbypass",
+   "name": "EventViewer-UACBypass",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Proof of concept that abuses unsafe .NET deserialization in Windows Event Viewer to run a command elevated without a UAC prompt (credited to Orange Tsai).",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/CsEnox/EventViewer-UACBypass",
+   "checked": "Project README",
+   "limitations": "UAC bypass; listed without usage.",
+   "defensive": "Files written to the Event Viewer RecentViews cache followed by mmc.exe spawning shells.",
+   "aliases": [
+    "eventviewer-uacbypass"
+   ]
+  },
+  {
+   "id": "payloadinresources",
+   "name": "PayloadInResources",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Proof of concept that stores XOR-encrypted shellcode in a PE resource, checks for sandboxes and injects it into a process.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/caueb/PayloadInResources",
+   "checked": "Project README",
+   "limitations": "Evasion proof of concept; listed without usage.",
+   "defensive": "Process injection telemetry (Sysmon 8 and 10), unsigned binaries with high-entropy resources.",
+   "aliases": [
+    "payloadinresources"
+   ]
+  },
+  {
+   "id": "dll-hijack-poc",
+   "name": "DLL-Hijack-POC",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Proof-of-concept DLLs for testing DLL hijacking: one runs a hard-coded ping, one adds a local administrator.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/gustanini/DLL-Hijack-POC",
+   "checked": "Project README",
+   "limitations": "Privilege-escalation proof of concept; listed without usage.",
+   "defensive": "New DLLs in service or application folders; event 4720 and 4732 when a user is created and added to Administrators.",
+   "aliases": [
+    "dll-hijack-poc"
+   ]
+  },
+  {
+   "id": "adduser",
+   "name": "adduser",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "C program that creates a hard-coded local administrator account; builds as an EXE or a DLL.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/newsoft/adduser",
+   "checked": "Project README",
+   "limitations": "Creates accounts with fixed credentials; listed without usage.",
+   "defensive": "Events 4720 (user created) and 4732 (added to Administrators) from unexpected processes.",
+   "aliases": [
+    "adduser"
+   ]
+  },
+  {
+   "id": "ps_encoder",
+   "name": "ps_encoder",
+   "category": "frameworks-and-payloads",
+   "class": "sensitive",
+   "purpose": "Python script that converts a PowerShell script into a Base64 -EncodedCommand string (Carlos Perez, darkoperator).",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/darkoperator/powershell_scripts/blob/master/ps_encoder.py",
+   "checked": "Project README",
+   "limitations": "Encoding is not encryption and evades nothing that decodes command lines; listed without usage.",
+   "defensive": "powershell.exe with -EncodedCommand or -enc in process command lines; event 4104 logs the decoded script.",
+   "aliases": [
+    "ps_encoder"
+   ]
+  },
+  {
+   "id": "sysmon",
+   "name": "Sysmon",
+   "category": "utilities",
+   "class": "defensive",
+   "purpose": "Sysinternals System Monitor: a Windows service and driver that logs process creation, network connections, image loads, remote threads, process access and tampering to the event log.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+   "checked": "Sysmon documentation (command-line options and event IDs)",
+   "options": [
+    [
+     "-i [<config>]",
+     "Install the service and driver, optionally with a configuration"
+    ],
+    [
+     "-c [<config>]",
+     "Update the configuration, or print the current one when no file is given"
+    ],
+    [
+     "-u",
+     "Uninstall"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sysmon64.exe -c",
+     "lang": "powershell",
+     "class": "defensive",
+     "note": "Print the configuration currently in force."
+    }
+   ],
+   "limitations": "Logs only what the configuration selects; an untuned configuration is either noisy or blind. Events go to Microsoft-Windows-Sysmon/Operational.",
+   "defensive": "Primary host telemetry for injection (events 8, 10, 25), process trees (1), network (3) and image loads (7).",
+   "aliases": [
+    "sysmon",
+    "sysmon64"
+   ]
+  }
+ ]
+}

@@ -8,10 +8,14 @@ CommonMark (markdown-it-py) with tables, raw HTML disabled, and these additions:
   that opens with `**Needs review:**` becomes a "Needs review" callout and is
   counted for the page status.
 * Fenced code is highlighted at build time with Pygments and wrapped with a
-  language label and a copy button (hidden until JavaScript enables it). Every
-  fence must name a known language.
+  language label, its content class and, for administration, defensive and
+  read-only assessment blocks only, a copy button (hidden until JavaScript
+  enables it). Every fence must name a known language; `class=<key>` after it
+  sets the block's class, which otherwise is the page's (see policy.py).
 * Links to other pages are written as `other-page.md#anchor`; they are checked
-  and rewritten to the generated `.html` files with relative URLs.
+  and rewritten to the generated `.html` files with relative URLs. Links to a
+  tool entry are written as `tool:<id>`.
+* Topic pages must use the level-2 sections of policy.TOPIC_SECTIONS in order.
 * Section text (prose and code) is collected for the search index.
 """
 import html
@@ -21,8 +25,13 @@ import re
 from markdown_it import MarkdownIt
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
-from pygments.lexers import BashLexer, BatchLexer, CLexer, PowerShellLexer, TextLexer
+import functools
 
+from pygments.lexers import (BashLexer, BatchLexer, CLexer, CSharpLexer, IniLexer, JavaLexer, JavascriptLexer, JsonLexer,
+                             KustoLexer, PhpLexer, PowerShellLexer, PythonLexer, SqlLexer, TextLexer, VbNetLexer,
+                             XmlLexer, YamlLexer)
+
+from . import policy
 from .errors import BuildError
 
 # Fence info string -> (label shown on the block, Pygments lexer class).
@@ -32,6 +41,19 @@ LANGUAGES = {
     "cmd": ("cmd", BatchLexer),
     "c": ("C", CLexer),
     "text": ("text", TextLexer),
+    "yaml": ("YAML", YamlLexer),
+    "sql": ("SQL", SqlLexer),
+    "json": ("JSON", JsonLexer),
+    "xml": ("XML", XmlLexer),
+    "ini": ("ini", IniLexer),
+    "kql": ("KQL", KustoLexer),
+    "python": ("Python", PythonLexer),
+    # PHP snippets may omit the opening <?php tag.
+    "php": ("PHP", functools.partial(PhpLexer, startinline=True)),
+    "javascript": ("JavaScript", JavascriptLexer),
+    "java": ("Java", JavaLexer),
+    "csharp": ("C#", CSharpLexer),
+    "vb": ("VB", VbNetLexer),
 }
 CALLOUTS = {
     "note": "Note",
@@ -176,6 +198,13 @@ def _resolve_href(href, env, line):
     if href.startswith("#"):
         env["anchor_checks"].append((page.id, href[1:], line))
         return href
+    if href.startswith("tool:"):
+        tid = href[5:]
+        if tid not in env["tools"].anchor:
+            raise BuildError(f"{env['src']}:{line}: unknown tool {tid!r} (add it to content/_tools.json)")
+        target_id, anchor = env["tools"].anchor[tid]
+        page.tool_links.add(tid)
+        return rel_url(page.url, env["pages"][target_id].url) + "#" + anchor
     if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
         if not href.startswith(("https://", "http://", "mailto:")):
             raise BuildError(f"{env['src']}:{line}: unsupported link scheme in {href!r}")
@@ -201,7 +230,11 @@ def _links(state):
         line = tok.map[0] + 1 if tok.map else "?"
         for child in tok.children or []:
             if child.type == "link_open":
-                child.attrSet("href", _resolve_href(child.attrGet("href"), env, line))
+                href = _resolve_href(child.attrGet("href"), env, line)
+                child.attrSet("href", href)
+                if href.startswith(("https://", "http://")):
+                    child.attrSet("class", "external")
+                    child.attrSet("rel", "noopener noreferrer")
             elif child.type == "image":
                 raise BuildError(f"{env['src']}:{line}: images are not supported yet")
 
@@ -236,19 +269,46 @@ def _heading_close(self, tokens, idx, options, env):
     return prefix + self.renderToken(tokens, idx, options, env)
 
 
-def _fence(self, tokens, idx, options, env):
-    tok = tokens[idx]
-    lang = tok.info.strip().split(" ")[0]
-    line = tok.map[0] + 1 if tok.map else "?"
+def fence_info(info, env, line):
+    """(language, class) of a fence, enforcing the content policy."""
+    words = info.split()
+    lang = words[0] if words else ""
     if lang not in LANGUAGES:
         raise BuildError(f"{env['src']}:{line}: code fence needs a language id, one of "
                          f"{', '.join(sorted(LANGUAGES))} (got {lang or 'none'!r})")
+    page_cls = env["page"].cls
+    cls = None
+    for word in words[1:]:
+        key, _, value = word.partition("=")
+        if key != "class" or value not in policy.CLASSES:
+            raise BuildError(f"{env['src']}:{line}: unsupported fence attribute {word!r}; "
+                             f"use class=<{'|'.join(policy.CLASSES)}>")
+        cls = value
+    if cls is None:
+        cls = page_cls
+    if cls is None or not policy.code_allowed(cls):
+        raise BuildError(f"{env['src']}:{line}: a {cls or 'home'!r} page or block may not hold commands; "
+                         "explain the mechanism instead, or mark a safe block (for example a detection "
+                         "query) with class=defensive or class=assessment")
+    if page_cls and policy.sensitivity(cls) > policy.sensitivity(page_cls):
+        raise BuildError(f"{env['src']}:{line}: block class {cls!r} is more sensitive than the page class "
+                         f"{page_cls!r}; raise the page class")
+    return lang, cls
+
+
+def _fence(self, tokens, idx, options, env):
+    tok = tokens[idx]
+    line = tok.map[0] + 1 if tok.map else "?"
+    lang, cls = fence_info(tok.info, env, line)
+    env["page"].code_classes.add(cls)
     label, lexer = LANGUAGES[lang]
     code = highlight(tok.content, lexer(stripnl=False, ensurenl=False), _FORMATTER).rstrip("\n")
-    return (f'<div class="code-block">'
+    copy = (f'<button type="button" class="code-copy" hidden aria-label="Copy {label} code">Copy</button>'
+            if policy.copy_allowed(cls) else "")
+    return (f'<div class="code-block code-{cls}">'
             f'<div class="code-head"><span class="code-lang">{label}</span>'
-            f'<button type="button" class="code-copy" hidden aria-label="Copy {label} code">Copy</button>'
-            f'</div><pre class="code" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
+            f'<span class="code-class" title="{html.escape(policy.label(cls))}">{policy.short(cls)}</span>'
+            f'{copy}</div><pre class="code" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
             f'</div>\n')
 
 
@@ -314,9 +374,18 @@ def _sections(tokens, page):
     return sections
 
 
-def render(page, pages):
+def _check_structure(page):
+    if page.type != "topic":
+        return
+    found = [h["text"] for h in page.headings if h["level"] == 2]
+    if found != policy.TOPIC_SECTIONS:
+        raise BuildError(f"{page.rel_src}: topic pages need exactly these level-2 sections, in order: "
+                         f"{', '.join(policy.TOPIC_SECTIONS)}; found: {', '.join(found) or 'none'}")
+
+
+def render(page, pages, tools):
     """Render page.body into page.html and fill headings, sections and ids."""
-    env = {"page": page, "pages": pages, "src": page.rel_src, "ids": set(),
+    env = {"page": page, "pages": pages, "tools": tools, "src": page.rel_src, "ids": set(),
            "headings": [], "review_count": 0, "anchor_checks": []}
     tokens = _MD.parse(page.body, env)
     page.html = _MD.renderer.render(tokens, _MD.options, env)
@@ -324,4 +393,5 @@ def render(page, pages):
     page.ids = {h["id"] for h in env["headings"]}
     page.review_count = env["review_count"]
     page.sections = _sections(tokens, page)
+    _check_structure(page)
     return env["anchor_checks"]

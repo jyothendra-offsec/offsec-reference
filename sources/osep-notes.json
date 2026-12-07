@@ -1,0 +1,5808 @@
+{
+ "id": "osep-notes",
+ "file": "OSEP_Notes.pdf",
+ "sha256": "d8d02991cb192903191445badef5285153fb63ad4452619c4b2a218f0e3aa349",
+ "bytes": 6396921,
+ "pages": 223,
+ "title": "OSEP Notes by Jyothendra",
+ "producer": "Skia/PDF m152",
+ "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.0.0 Safari/537.36",
+ "created": "D:20261123150453+00'00'",
+ "document_title": "OSEP Notes by Jyothendra",
+ "extraction": {
+  "method": "PDF structure tree (tagged PDF) read with pdfplumber; glyphs without a marked-content id recovered by position",
+  "blocks": {
+   "CODE": 444,
+   "FIGURE": 19,
+   "H": 221,
+   "L": 463,
+   "P": 245,
+   "TABLE": 5
+  },
+  "glyphs": 158383,
+  "glyphs_recovered_by_position": 0,
+  "image_objects": 19,
+  "unique_links": 33
+ },
+ "corrections": [],
+ "sections": [
+  {
+   "id": "osep-notes:1",
+   "number": "1",
+   "level": 1,
+   "title": "Authorized OSEP Lab Preparation",
+   "pages": [
+    1,
+    1
+   ],
+   "own_words": 28,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:2",
+   "number": "2",
+   "level": 1,
+   "title": "Quick Reference — Defensive Review",
+   "pages": [
+    1,
+    1
+   ],
+   "own_words": 124,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:3",
+   "number": "3",
+   "level": 1,
+   "title": "Manual Review — Original Sections Left Unchanged",
+   "pages": [
+    1,
+    1
+   ],
+   "own_words": 69,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:4",
+   "number": "4",
+   "level": 1,
+   "title": "Scanning",
+   "pages": [
+    8,
+    8
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:4.1",
+   "number": "4.1",
+   "level": 2,
+   "title": "External Scanning - Nmap",
+   "pages": [
+    8,
+    8
+   ],
+   "own_words": 97,
+   "code_blocks": 0,
+   "tables": 1,
+   "table_headers": [
+    [
+     "Purpose",
+     "Command",
+     "Notes"
+    ]
+   ],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {
+    "nmap": 6
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:4.2",
+   "number": "4.2",
+   "level": 2,
+   "title": "Internal Scanning - Portscan",
+   "pages": [
+    8,
+    8
+   ],
+   "own_words": 26,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/PowerShellMafia/PowerSploit/blob/master/Recon/Invoke-Portscan.ps1"
+   ],
+   "commands": {
+    "Invoke-Portscan": 1,
+    "enPorts": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5",
+   "number": "5",
+   "level": 1,
+   "title": "Initial & Further Access",
+   "pages": [
+    8,
+    113
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1",
+   "number": "5.1",
+   "level": 2,
+   "title": "Phishing",
+   "pages": [
+    8,
+    40
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.1",
+   "number": "5.1.1",
+   "level": 3,
+   "title": "Send Emails Commands",
+   "pages": [
+    8,
+    9
+   ],
+   "own_words": 51,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "der": 1,
+    "sendEmail": 1,
+    "swaks": 1
+   },
+   "tools": {
+    "sendemail": 2,
+    "swaks": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.2",
+   "number": "5.1.2",
+   "level": 3,
+   "title": "Microsoft Word",
+   "pages": [
+    9,
+    9
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.3",
+   "number": "5.1.3",
+   "level": 3,
+   "title": "Callback Pinging",
+   "pages": [
+    9,
+    9
+   ],
+   "own_words": 57,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "End": 3,
+    "Sub": 3,
+    "MyMacro": 2,
+    "Command": 1,
+    "Dim": 1,
+    "Shell": 1
+   },
+   "tools": {
+    "curl": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.4",
+   "number": "5.1.4",
+   "level": 3,
+   "title": "Determine Target Architecture",
+   "pages": [
+    9,
+    10
+   ],
+   "own_words": 113,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Dim": 9,
+    "Option": 2,
+    "Sub": 2,
+    "essList": 1,
+    "ncy": 1,
+    "processName": 1
+   },
+   "tools": {
+    "curl": 1,
+    "netcat": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.5",
+   "number": "5.1.5",
+   "level": 3,
+   "title": "Shellcode Runner - Meterpreter Encrypted",
+   "pages": [
+    11,
+    14
+   ],
+   "own_words": 293,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Dim": 8,
+    "Private": 5,
+    "End": 3,
+    "If": 3,
+    "Exit": 2,
+    "ShellcodeRunner": 2,
+    "Sub": 2,
+    "As": 1,
+    "Function": 1,
+    "Long": 1,
+    "LongPtr": 1,
+    "Sleep": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.6",
+   "number": "5.1.6",
+   "level": 3,
+   "title": "Shellcode Runner - C# VBA Encrypted",
+   "pages": [
+    14,
+    16
+   ],
+   "own_words": 197,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "using": 5,
+    "Private": 3,
+    "As": 1,
+    "Function": 1,
+    "If": 1,
+    "LongPtr": 1,
+    "class": 1,
+    "eadParameter": 1,
+    "ect": 1,
+    "ion": 1,
+    "msfconsole": 1,
+    "msfvenom": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.7",
+   "number": "5.1.7",
+   "level": 3,
+   "title": "PowerShell Stager - Encrypted & Obfuscated",
+   "pages": [
+    16,
+    18
+   ],
+   "own_words": 289,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "output": 5,
+    "Function": 4,
+    "public": 4,
+    "End": 3,
+    "uint": 3,
+    "thischar": 2,
+    "using": 2,
+    "Add-Type": 1,
+    "Almonds": 1,
+    "Do": 1,
+    "INSERT": 1,
+    "If": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.8",
+   "number": "5.1.8",
+   "level": 3,
+   "title": "PowerShell Stager - Unencrypted",
+   "pages": [
+    19,
+    21
+   ],
+   "own_words": 179,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Sub": 3,
+    "End": 2,
+    "using": 2,
+    "Dim": 1,
+    "If": 1,
+    "Kernel32": 1,
+    "MyMacro": 1,
+    "Shell": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "python3": 1,
+    "reverse_https": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.9",
+   "number": "5.1.9",
+   "level": 3,
+   "title": "Process Injection - Meterpreter Encrypted",
+   "pages": [
+    21,
+    25
+   ],
+   "own_words": 269,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Private": 8,
+    "As": 1,
+    "If": 1,
+    "Long": 1,
+    "cess": 1,
+    "ess": 1,
+    "ination": 1,
+    "lOldProtect": 1,
+    "lpAddress": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "ngPtr": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1,
+    "netcat": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.10",
+   "number": "5.1.10",
+   "level": 3,
+   "title": "Process Hollow - Meterpreter Encrypted",
+   "pages": [
+    25,
+    30
+   ],
+   "own_words": 329,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Private": 9,
+    "If": 2,
+    "ize": 2,
+    "OldProtect": 1,
+    "Process": 1,
+    "Val": 1,
+    "dress": 1,
+    "hProcess": 1,
+    "ileName": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "nFlags": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.11",
+   "number": "5.1.11",
+   "level": 3,
+   "title": "JScript",
+   "pages": [
+    30,
+    30
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.12",
+   "number": "5.1.12",
+   "level": 3,
+   "title": "Simple Meterpreter Dropper",
+   "pages": [
+    30,
+    31
+   ],
+   "own_words": 128,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "var": 3,
+    "Stream.Position": 1,
+    "Stream.Type": 1,
+    "if": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "reverse_https": 1
+   },
+   "tools": {
+    "metasploit-framework": 3,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.13",
+   "number": "5.1.13",
+   "level": 3,
+   "title": "Meterpreter Loader with DotNetToJScript",
+   "pages": [
+    31,
+    33
+   ],
+   "own_words": 182,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/tyranid/DotNetToJScript"
+   ],
+   "commands": {
+    "using": 8,
+    "static": 2,
+    "if": 1,
+    "int": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "public": 1,
+    "reverse_https": 1
+   },
+   "tools": {
+    "dotnettojscript": 3,
+    "metasploit-framework": 3,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.14",
+   "number": "5.1.14",
+   "level": 3,
+   "title": "Meterpreter with SuperSharpShooter",
+   "pages": [
+    33,
+    33
+   ],
+   "own_words": 102,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/ScriptIdiot/SuperSharpShooter"
+   ],
+   "commands": {
+    "ad": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "reverse_https": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1,
+    "supersharpshooter": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.15",
+   "number": "5.1.15",
+   "level": 3,
+   "title": "HTA",
+   "pages": [
+    33,
+    33
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.16",
+   "number": "5.1.16",
+   "level": 3,
+   "title": "for CLM Bypass with PS Script",
+   "pages": [
+    33,
+    36
+   ],
+   "own_words": 351,
+   "code_blocks": 7,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "using": 4,
+    "public": 2,
+    "var": 2,
+    "Also": 1,
+    "Management.Automation.dll": 1,
+    "Release": 1,
+    "Right-clicking": 1,
+    "String": 1,
+    "certutil.exe": 1,
+    "class": 1,
+    "client": 1,
+    "der": 1
+   },
+   "tools": {
+    "certutil": 2,
+    "metasploit-framework": 1,
+    "sendemail": 1,
+    "swaks": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.17",
+   "number": "5.1.17",
+   "level": 3,
+   "title": "for CLM Bypass with DotNetToJScript",
+   "pages": [
+    36,
+    38
+   ],
+   "own_words": 221,
+   "code_blocks": 7,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/tyranid/DotNetToJScript"
+   ],
+   "commands": {
+    "using": 8,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "public": 1,
+    "python3": 1,
+    "reverse_https": 1,
+    "sendEmail": 1
+   },
+   "tools": {
+    "dotnettojscript": 3,
+    "metasploit-framework": 4,
+    "msfvenom": 1,
+    "python-http-server": 1,
+    "sendemail": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.1.18",
+   "number": "5.1.18",
+   "level": 3,
+   "title": "JScript from SuperSharpShooter",
+   "pages": [
+    38,
+    40
+   ],
+   "own_words": 184,
+   "code_blocks": 6,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 1,
+   "links": [
+    "https://github.com/ScriptIdiot/SuperSharpShooter"
+   ],
+   "commands": {
+    "ad": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "python3": 1,
+    "reverse_https": 1,
+    "sendEmail": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1,
+    "python-http-server": 1,
+    "sendemail": 1,
+    "supersharpshooter": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2",
+   "number": "5.2",
+   "level": 2,
+   "title": "Payloads",
+   "pages": [
+    40,
+    69
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.1",
+   "number": "5.2.1",
+   "level": 3,
+   "title": "C#",
+   "pages": [
+    40,
+    40
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.2",
+   "number": "5.2.2",
+   "level": 3,
+   "title": "BIN Shellcode XOR Encrypted Reverse Shell",
+   "pages": [
+    40,
+    43
+   ],
+   "own_words": 155,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/caueb/PayloadInResources/tree/main"
+   ],
+   "commands": {
+    "using": 7,
+    "Encryption": 1,
+    "def": 1,
+    "import": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "namespace": 1,
+    "or": 1,
+    "python": 1,
+    "python3": 1,
+    "reverse_https": 1
+   },
+   "tools": {
+    "metasploit-framework": 3,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.3",
+   "number": "5.2.3",
+   "level": 3,
+   "title": "Process Injection to Another Program Reverse Shell",
+   "pages": [
+    43,
+    45
+   ],
+   "own_words": 146,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "using": 4,
+    "static": 3,
+    "class": 2,
+    "namespace": 2,
+    "Get-Process": 1,
+    "msfvenom": 1,
+    "or": 1,
+    "tasklist": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.4",
+   "number": "5.2.4",
+   "level": 3,
+   "title": "C/C++",
+   "pages": [
+    45,
+    45
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.5",
+   "number": "5.2.5",
+   "level": 3,
+   "title": "EXE",
+   "pages": [
+    46,
+    46
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.6",
+   "number": "5.2.6",
+   "level": 3,
+   "title": "Reverse Shell",
+   "pages": [
+    46,
+    46
+   ],
+   "own_words": 148,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "include": 4,
+    "DWORD": 1,
+    "PROCESS_INFORMATION": 1,
+    "SOCKET": 1,
+    "STARTUPINFO": 1,
+    "char": 1,
+    "pragma": 1,
+    "si.cb": 1,
+    "si.dwFlags": 1,
+    "si.hStdInput": 1,
+    "tdc++": 1,
+    "x86_64-w64-mingw32-g++": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.7",
+   "number": "5.2.7",
+   "level": 3,
+   "title": "Reverse Shell Alternative",
+   "pages": [
+    48,
+    48
+   ],
+   "own_words": 117,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "include": 4,
+    "DWORD": 1,
+    "PROCESS_INFORMATION": 1,
+    "SOCKET": 1,
+    "STARTUPINFO": 1,
+    "pragma": 1,
+    "si.cb": 1,
+    "si.dwFlags": 1,
+    "si.hStdInput": 1,
+    "tdc++": 1,
+    "x86_64-w64-mingw32-g++": 1
+   },
+   "tools": {},
+   "lab_data": {
+    "ipv4": 1
+   }
+  },
+  {
+   "id": "osep-notes:5.2.8",
+   "number": "5.2.8",
+   "level": 3,
+   "title": "Add New Admin",
+   "pages": [
+    51,
+    51
+   ],
+   "own_words": 85,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "include": 5,
+    "DWORD": 4,
+    "For": 2,
+    "define": 2,
+    "BOOL": 1,
+    "BYTE": 1,
+    "LOCALGROUP_MEMBERS_INFO_0": 1,
+    "NET_API_STATUS": 1,
+    "SID_NAME_USE": 1,
+    "USER_INFO_1": 1,
+    "i686-w64-mingw32-gcc": 1,
+    "x86_64-w64-mingw32-gcc": 1
+   },
+   "tools": {
+    "mingw-w64": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.9",
+   "number": "5.2.9",
+   "level": 3,
+   "title": "DLL",
+   "pages": [
+    54,
+    54
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.10",
+   "number": "5.2.10",
+   "level": 3,
+   "title": "New Admin with C",
+   "pages": [
+    54,
+    55
+   ],
+   "own_words": 132,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/gustanini/DLL-Hijack-POC/tree/main"
+   ],
+   "commands": {
+    "include": 5,
+    "DWORD": 4,
+    "define": 2,
+    "BOOL": 1,
+    "BYTE": 1,
+    "LOCALGROUP_MEMBERS_INFO_0": 1,
+    "NET_API_STATUS": 1,
+    "R_PRIV_ADMIN": 1,
+    "SID_NAME_USE": 1,
+    "TCHAR": 1,
+    "USER_INFO_1": 1,
+    "rc": 1
+   },
+   "tools": {
+    "mingw-w64": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.11",
+   "number": "5.2.11",
+   "level": 3,
+   "title": "New Admin with C++",
+   "pages": [
+    57,
+    58
+   ],
+   "own_words": 86,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/newsoft/adduser/blob/master/adduser.c"
+   ],
+   "commands": {
+    "break": 4,
+    "case": 4,
+    "For": 2,
+    "include": 2,
+    "BOOL": 1,
+    "DWORD": 1,
+    "HANDLE": 1,
+    "LPVOID": 1,
+    "i686-w64-mingw32-gcc": 1,
+    "int": 1,
+    "return": 1,
+    "switch": 1
+   },
+   "tools": {
+    "mingw-w64": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.12",
+   "number": "5.2.12",
+   "level": 3,
+   "title": "PowerShell",
+   "pages": [
+    58,
+    58
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.13",
+   "number": "5.2.13",
+   "level": 3,
+   "title": "Obfuscated Reverse Shell",
+   "pages": [
+    58,
+    59
+   ],
+   "own_words": 118,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "amit": 2,
+    "apple": 2,
+    "cherry": 2,
+    "date": 2,
+    "try": 2,
+    "Display": 1,
+    "banana": 1,
+    "elderberry": 1,
+    "elderberry.AutoFlush": 1,
+    "fig": 1,
+    "grape": 1,
+    "honeydew": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.14",
+   "number": "5.2.14",
+   "level": 3,
+   "title": "Meterpreter Reverse Shell",
+   "pages": [
+    60,
+    60
+   ],
+   "own_words": 87,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Param": 2,
+    "function": 2,
+    "type.": 2,
+    "If": 1,
+    "msfvenom": 1,
+    "return": 1,
+    "type": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.15",
+   "number": "5.2.15",
+   "level": 3,
+   "title": "Load Directly Into Memory (Reflective One-Liners)",
+   "pages": [
+    61,
+    62
+   ],
+   "own_words": 12,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "IEX": 1
+   },
+   "tools": {
+    "powerview": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.16",
+   "number": "5.2.16",
+   "level": 3,
+   "title": "WebShells",
+   "pages": [
+    62,
+    62
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.17",
+   "number": "5.2.17",
+   "level": 3,
+   "title": "ASPX",
+   "pages": [
+    62,
+    64
+   ],
+   "own_words": 370,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "private": 5,
+    "using": 5,
+    "IntPtr": 2,
+    "for": 2,
+    "shellcodeHere": 2,
+    "AutoEventWireup": 1,
+    "ExactSpelling": 1,
+    "PowerShell": 1,
+    "SQL": 1,
+    "StringBuilder": 1,
+    "Usually": 1,
+    "class": 1
+   },
+   "tools": {
+    "metasploit-framework": 3,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.18",
+   "number": "5.2.18",
+   "level": 3,
+   "title": "JSP",
+   "pages": [
+    64,
+    66
+   ],
+   "own_words": 166,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "InputStream": 1,
+    "OutputStream": 1,
+    "it": 1,
+    "mple.": 1,
+    "nnect": 1,
+    "page": 1,
+    "pecified": 1,
+    "public": 1,
+    "static": 1,
+    "this.is": 1,
+    "this.os": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.2.19",
+   "number": "5.2.19",
+   "level": 3,
+   "title": "PHP",
+   "pages": [
+    69,
+    69
+   ],
+   "own_words": 9,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3",
+   "number": "5.3",
+   "level": 2,
+   "title": "Upgrading Shells",
+   "pages": [
+    69,
+    113
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.1",
+   "number": "5.3.1",
+   "level": 3,
+   "title": "General Steps",
+   "pages": [
+    69,
+    76
+   ],
+   "own_words": 516,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "using": 5,
+    "import": 4,
+    "if": 2,
+    "msfconsole": 2,
+    "msfvenom": 2,
+    "public": 2,
+    "BOLD": 1,
+    "Basic": 1,
+    "By": 1,
+    "ENDC": 1,
+    "FAIL": 1,
+    "OKBLUE": 1
+   },
+   "tools": {
+    "metasploit-framework": 9,
+    "msfvenom": 3,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.2",
+   "number": "5.3.2",
+   "level": 3,
+   "title": "EXE",
+   "pages": [
+    76,
+    76
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.3",
+   "number": "5.3.3",
+   "level": 3,
+   "title": "Process Hollowing with Sleeper for AV Detection",
+   "pages": [
+    76,
+    77
+   ],
+   "own_words": 272,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "public": 27,
+    "using": 2,
+    "namespace": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.4",
+   "number": "5.3.4",
+   "level": 3,
+   "title": "NativeProcInjection",
+   "pages": [
+    81,
+    81
+   ],
+   "own_words": 92,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "using": 4
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.5",
+   "number": "5.3.5",
+   "level": 3,
+   "title": "NtMapInjection",
+   "pages": [
+    84,
+    85
+   ],
+   "own_words": 266,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "private": 7,
+    "using": 5,
+    "static": 4,
+    "class": 1,
+    "namespace": 1,
+    "ong": 1,
+    "public": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.6",
+   "number": "5.3.6",
+   "level": 3,
+   "title": "NtQueueApc",
+   "pages": [
+    90,
+    90
+   ],
+   "own_words": 168,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "private": 6,
+    "public": 3,
+    "using": 3,
+    "class": 1,
+    "namespace": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.7",
+   "number": "5.3.7",
+   "level": 3,
+   "title": "Process Hollow",
+   "pages": [
+    96,
+    97
+   ],
+   "own_words": 222,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "public": 24,
+    "using": 2,
+    "class": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.8",
+   "number": "5.3.8",
+   "level": 3,
+   "title": "TryHarder",
+   "pages": [
+    100,
+    101
+   ],
+   "own_words": 133,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/saulg00dmin"
+   ],
+   "commands": {
+    "public": 10,
+    "using": 6,
+    "assem": 1,
+    "class": 1,
+    "data": 1,
+    "msfvenom": 1,
+    "python3": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 2,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.9",
+   "number": "5.3.9",
+   "level": 3,
+   "title": "DLL",
+   "pages": [
+    104,
+    104
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.10",
+   "number": "5.3.10",
+   "level": 3,
+   "title": "Shellcode Hollower",
+   "pages": [
+    104,
+    104
+   ],
+   "own_words": 67,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "public": 7,
+    "using": 2,
+    "assem": 1,
+    "class": 1,
+    "data": 1,
+    "method": 1,
+    "namespace": 1,
+    "tches": 1,
+    "type": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:5.3.11",
+   "number": "5.3.11",
+   "level": 3,
+   "title": "Shellcode Inject",
+   "pages": [
+    109,
+    113
+   ],
+   "own_words": 112,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 1,
+   "links": [],
+   "commands": {
+    "public": 11,
+    "using": 5,
+    "private": 3,
+    "static": 2,
+    "data": 1,
+    "namespace": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6",
+   "number": "6",
+   "level": 1,
+   "title": "Tunneling",
+   "pages": [
+    113,
+    126
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.1",
+   "number": "6.1",
+   "level": 2,
+   "title": "Ligolo-ng",
+   "pages": [
+    113,
+    124
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.1.1",
+   "number": "6.1.1",
+   "level": 3,
+   "title": "Normal Instructions",
+   "pages": [
+    113,
+    113
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.1.2",
+   "number": "6.1.2",
+   "level": 3,
+   "title": "Simple Tunneling",
+   "pages": [
+    113,
+    115
+   ],
+   "own_words": 246,
+   "code_blocks": 6,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 1,
+   "links": [],
+   "commands": {
+    "ip": 4,
+    "Run": 2,
+    "The": 2,
+    "or": 2,
+    "Verify": 1,
+    "iwr": 1,
+    "le": 1,
+    "re-cert": 1,
+    "unications": 1,
+    "unning": 1
+   },
+   "tools": {
+    "ligolo-ng": 7
+   },
+   "lab_data": {
+    "ipv4": 1
+   }
+  },
+  {
+   "id": "osep-notes:6.1.3",
+   "number": "6.1.3",
+   "level": 3,
+   "title": "Reverse Shells From Internal Networks",
+   "pages": [
+    115,
+    116
+   ],
+   "own_words": 51,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 2,
+   "links": [],
+   "commands": {
+    "listener_add": 1,
+    "nc": 1,
+    "or": 1
+   },
+   "tools": {
+    "ligolo-ng": 3,
+    "msfvenom": 1,
+    "netcat": 2
+   },
+   "lab_data": {
+    "ipv4": 2
+   }
+  },
+  {
+   "id": "osep-notes:6.1.4",
+   "number": "6.1.4",
+   "level": 3,
+   "title": "Double Tunneling",
+   "pages": [
+    116,
+    119
+   ],
+   "own_words": 255,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 5,
+   "links": [],
+   "commands": {
+    "ip": 2,
+    "Our": 1,
+    "The": 1,
+    "Verify": 1,
+    "ession": 1,
+    "listener_add": 1,
+    "listener_list": 1,
+    "start": 1,
+    "warded": 1
+   },
+   "tools": {
+    "ligolo-ng": 9
+   },
+   "lab_data": {
+    "ipv4": 2
+   }
+  },
+  {
+   "id": "osep-notes:6.1.5",
+   "number": "6.1.5",
+   "level": 3,
+   "title": "Local Port Forwarding",
+   "pages": [
+    119,
+    120
+   ],
+   "own_words": 258,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 1,
+   "links": [],
+   "commands": {
+    "Add": 1,
+    "PORT": 1,
+    "Service": 1,
+    "ip": 1
+   },
+   "tools": {
+    "ligolo-ng": 8,
+    "mysql-client": 2,
+    "nmap": 1,
+    "openssh": 2
+   },
+   "lab_data": {
+    "ipv4": 4
+   }
+  },
+  {
+   "id": "osep-notes:6.1.6",
+   "number": "6.1.6",
+   "level": 3,
+   "title": "File Transfers From Internal Networks",
+   "pages": [
+    120,
+    121
+   ],
+   "own_words": 46,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 3,
+   "links": [],
+   "commands": {
+    "Invoke-WebRequest": 1,
+    "listener_add": 1,
+    "python3": 1
+   },
+   "tools": {
+    "ligolo-ng": 2,
+    "python-http-server": 1
+   },
+   "lab_data": {
+    "ipv4": 2
+   }
+  },
+  {
+   "id": "osep-notes:6.1.7",
+   "number": "6.1.7",
+   "level": 3,
+   "title": "AV Bypassing",
+   "pages": [
+    121,
+    121
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.1.8",
+   "number": "6.1.8",
+   "level": 3,
+   "title": "Agent AppLocker Bypass",
+   "pages": [
+    121,
+    122
+   ],
+   "own_words": 168,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/LorisDietrich/ApplockerBypassExternalBinary"
+   ],
+   "commands": {
+    "From": 2,
+    "Option": 2,
+    "cmd.exe": 2,
+    "agent.exe": 1,
+    "certutil": 1,
+    "golo.exe": 1,
+    "lo.exe": 1
+   },
+   "tools": {
+    "bitsadmin": 2,
+    "certutil": 3,
+    "curl": 3,
+    "ligolo-ng": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.1.9",
+   "number": "6.1.9",
+   "level": 3,
+   "title": "Agent CLM Bypass",
+   "pages": [
+    123,
+    123
+   ],
+   "own_words": 64,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/emmasolis1/OSEP"
+   ],
+   "commands": {
+    "ml": 1
+   },
+   "tools": {
+    "ligolo-ng": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.1.10",
+   "number": "6.1.10",
+   "level": 3,
+   "title": "Agent Shellcode Runner",
+   "pages": [
+    123,
+    124
+   ],
+   "own_words": 100,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/emmasolis1/OSEP"
+   ],
+   "commands": {
+    "Direct": 1,
+    "From": 1,
+    "agent.exe": 1,
+    "donut": 1
+   },
+   "tools": {
+    "donut": 1,
+    "ligolo-ng": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.2",
+   "number": "6.2",
+   "level": 2,
+   "title": "Metasploit",
+   "pages": [
+    124,
+    126
+   ],
+   "own_words": 1,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://docs.metasploit.com/docs/using-metasploit/intermediate/pivoting-in-metasploit.html"
+   ],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:6.2.1",
+   "number": "6.2.1",
+   "level": 3,
+   "title": "Autoroute",
+   "pages": [
+    124,
+    125
+   ],
+   "own_words": 125,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "set": 3,
+    "route": 2,
+    "Delete": 1,
+    "Verify": 1,
+    "We": 1,
+    "ifconfig": 1,
+    "ipconfig": 1,
+    "run": 1,
+    "use": 1
+   },
+   "tools": {
+    "metasploit-framework": 3
+   },
+   "lab_data": {
+    "ipv4": 6
+   }
+  },
+  {
+   "id": "osep-notes:6.2.2",
+   "number": "6.2.2",
+   "level": 3,
+   "title": "Socks",
+   "pages": [
+    125,
+    126
+   ],
+   "own_words": 104,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "set": 3,
+    "Add": 1,
+    "Id": 1,
+    "Jobs": 1,
+    "jobs": 1,
+    "nano": 1,
+    "run": 1,
+    "socks4": 1,
+    "use": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "netexec": 1,
+    "proxychains-ng": 3
+   },
+   "lab_data": {
+    "ipv4": 2
+   }
+  },
+  {
+   "id": "osep-notes:6.3",
+   "number": "6.3",
+   "level": 2,
+   "title": "SSHUTTLE",
+   "pages": [
+    126,
+    126
+   ],
+   "own_words": 122,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "sshuttle": 3,
+    "And": 1,
+    "Example": 1,
+    "With": 1,
+    "erse": 1,
+    "lly": 1
+   },
+   "tools": {
+    "curl": 1,
+    "openssh": 3,
+    "proxychains-ng": 3,
+    "sshuttle": 3
+   },
+   "lab_data": {
+    "ipv4": 4
+   }
+  },
+  {
+   "id": "osep-notes:7",
+   "number": "7",
+   "level": 1,
+   "title": "Privilege Escalation",
+   "pages": [
+    126,
+    146
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.1",
+   "number": "7.1",
+   "level": 2,
+   "title": "Enumeration",
+   "pages": [
+    126,
+    126
+   ],
+   "own_words": 20,
+   "code_blocks": 0,
+   "tables": 1,
+   "table_headers": [
+    [
+     "Category",
+     "Command",
+     "Description"
+    ]
+   ],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.2",
+   "number": "7.2",
+   "level": 2,
+   "title": "Finding Files in Directories",
+   "pages": [
+    128,
+    129
+   ],
+   "own_words": 223,
+   "code_blocks": 9,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Get-ChildItem": 8,
+    "Get-Acl": 2,
+    "ction": 2,
+    "Replace": 1,
+    "SilentlyContinue": 1,
+    "ntinue": 1,
+    "runas": 1,
+    "will": 1,
+    "yContinue": 1
+   },
+   "tools": {
+    "strings": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.3",
+   "number": "7.3",
+   "level": 2,
+   "title": "PowerShell Goldmine (logs)",
+   "pages": [
+    129,
+    130
+   ],
+   "own_words": 58,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Write-Output": 4,
+    "Get-Content": 1,
+    "Get-History": 1,
+    "foreach": 1,
+    "historyPath": 1,
+    "if": 1,
+    "userProfiles": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4",
+   "number": "7.4",
+   "level": 2,
+   "title": "Access Tokens - SeImpersonate",
+   "pages": [
+    130,
+    139
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.1",
+   "number": "7.4.1",
+   "level": 3,
+   "title": "Impersonation with PrintSpoofer",
+   "pages": [
+    130,
+    131
+   ],
+   "own_words": 103,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/emmasolis1/OSCP/tree/main/04.privilege_escalation/windows/potatoes",
+    "https://github.com/itm4n/PrintSpoofer"
+   ],
+   "commands": {
+    "getsystem": 2,
+    "If": 1,
+    "PrintSpoofer.exe": 1,
+    "whoami": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "printspoofer": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.2",
+   "number": "7.4.2",
+   "level": 3,
+   "title": "Impersonation with Incognito Meterpreter",
+   "pages": [
+    131,
+    131
+   ],
+   "own_words": 42,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "getuid": 1,
+    "impersonate_token": 1,
+    "list_tokens": 1,
+    "load": 1
+   },
+   "tools": {
+    "metasploit-framework": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.3",
+   "number": "7.4.3",
+   "level": 3,
+   "title": "Impersonation with PrintSpooler",
+   "pages": [
+    131,
+    131
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.4",
+   "number": "7.4.4",
+   "level": 3,
+   "title": "SpoolSample and SharpPrintSpoofer - Custom Command",
+   "pages": [
+    131,
+    132
+   ],
+   "own_words": 82,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Check": 2,
+    "ors": 1,
+    "whoami": 1
+   },
+   "tools": {
+    "spoolsample": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.5",
+   "number": "7.4.5",
+   "level": 3,
+   "title": "SpoolSample Modified - PS Rev Shell Loader",
+   "pages": [
+    132,
+    136
+   ],
+   "own_words": 151,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "msfvenom": 2,
+    "Decoding": 1,
+    "Shellcode": 1,
+    "SpoolSampleModified.exe": 1,
+    "arp": 1,
+    "filter": 1,
+    "for": 1,
+    "if": 1,
+    "key": 1,
+    "md.exe": 1,
+    "msfconsole": 1,
+    "python3": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 2,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.6",
+   "number": "7.4.6",
+   "level": 3,
+   "title": "SigmaPotato .NET Reflection Memory Loading",
+   "pages": [
+    136,
+    137
+   ],
+   "own_words": 33,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 1,
+   "links": [
+    "https://github.com/tylerdotrar/SigmaPotato"
+   ],
+   "commands": {
+    "DownloadData": 1,
+    "WebClient": 1,
+    "nc": 1,
+    "python3": 1
+   },
+   "tools": {
+    "netcat": 1,
+    "potato-tools": 2,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.4.7",
+   "number": "7.4.7",
+   "level": 3,
+   "title": "FullPowers",
+   "pages": [
+    137,
+    139
+   ],
+   "own_words": 186,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 4,
+   "links": [
+    "https://www.emmanuelsolis.com/resources/privilege_escalation/FullPowers.exe"
+   ],
+   "commands": {
+    "Basic": 1,
+    "CMD": 1,
+    "Specify": 1,
+    "Start": 1,
+    "Trying": 1,
+    "bring": 1,
+    "cerutil.exe": 1,
+    "python3": 1,
+    "whoami": 1
+   },
+   "tools": {
+    "fullpowers": 7,
+    "netcat": 1,
+    "potato-tools": 1,
+    "printspoofer": 1,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.5",
+   "number": "7.5",
+   "level": 2,
+   "title": "AlwaysInstallElevated",
+   "pages": [
+    139,
+    142
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.5.1",
+   "number": "7.5.1",
+   "level": 3,
+   "title": "Check if Vulnerable",
+   "pages": [
+    140,
+    140
+   ],
+   "own_words": 127,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "reg": 4,
+    "Check": 2,
+    "ated": 2,
+    "levated": 2,
+    "or": 2
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.5.2",
+   "number": "7.5.2",
+   "level": 3,
+   "title": "Exploit - NewLocalAdmin",
+   "pages": [
+    140,
+    141
+   ],
+   "own_words": 73,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/Extravenger/OSEPlayground/tree/main/06%20-%20Privilege%20Escalation/AlwaysInstallElevated"
+   ],
+   "commands": {
+    "Directly": 1,
+    "Function": 1,
+    "IEX": 1,
+    "Invoke-RunasCs": 1,
+    "Normal": 1,
+    "mp": 1,
+    "msiexec": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.5.3",
+   "number": "7.5.3",
+   "level": 3,
+   "title": "Exploit - Reverse Shell",
+   "pages": [
+    141,
+    141
+   ],
+   "own_words": 173,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "The": 2,
+    "If": 1,
+    "This": 1,
+    "msfconsole": 1,
+    "msfvenom": 1,
+    "msi": 1,
+    "msiexec": 1,
+    "reverse_tcp": 1,
+    "user": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.5.4",
+   "number": "7.5.4",
+   "level": 3,
+   "title": "Exploit - Meterpreter Built In Module",
+   "pages": [
+    141,
+    142
+   ],
+   "own_words": 211,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "set": 5,
+    "Option": 2,
+    "run": 2,
+    "Create": 1,
+    "cat": 1,
+    "msfvenom": 1,
+    "nt": 1,
+    "sessions": 1,
+    "use": 1
+   },
+   "tools": {
+    "metasploit-framework": 5,
+    "msfvenom": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.6",
+   "number": "7.6",
+   "level": 2,
+   "title": "Service Binary Hijacking",
+   "pages": [
+    143,
+    146
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.6.1",
+   "number": "7.6.1",
+   "level": 3,
+   "title": "Basic and Main Checks",
+   "pages": [
+    143,
+    144
+   ],
+   "own_words": 227,
+   "code_blocks": 10,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Get-CimInstance": 2,
+    "move": 2,
+    "sc.exe": 2,
+    "Cross-Compile": 1,
+    "First": 1,
+    "For": 1,
+    "Object": 1,
+    "Perform": 1,
+    "Remember": 1,
+    "Restart-Service": 1,
+    "ct": 1,
+    "icacls": 1
+   },
+   "tools": {
+    "icacls": 1,
+    "mingw-w64": 1,
+    "msfvenom": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:7.6.2",
+   "number": "7.6.2",
+   "level": 3,
+   "title": "Additional Optional Checks",
+   "pages": [
+    144,
+    146
+   ],
+   "own_words": 393,
+   "code_blocks": 9,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Get-CimInstance": 2,
+    "icacls": 2,
+    "Check": 1,
+    "Get-ModifiableServiceFile": 1,
+    "Get-WinEvent": 1,
+    "Get-WindowsUpdateLog": 1,
+    "Install-ServiceBinary": 1,
+    "List": 1,
+    "ModifiableFiles": 1,
+    "Some": 1,
+    "Use": 1,
+    "You": 1
+   },
+   "tools": {
+    "icacls": 2,
+    "powerup": 5,
+    "python-http-server": 1,
+    "strings": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8",
+   "number": "8",
+   "level": 1,
+   "title": "Defense Evasion",
+   "pages": [
+    146,
+    151
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.1",
+   "number": "8.1",
+   "level": 2,
+   "title": "Enumerate Defenses",
+   "pages": [
+    146,
+    147
+   ],
+   "own_words": 86,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Get-MpComputerStatus": 2,
+    "CMD": 1,
+    "Get-AppLockerPolicy": 1,
+    "Get-ItemProperty": 1,
+    "PPL": 1,
+    "PowerShell": 1,
+    "RestrictedLanguage": 1,
+    "lse": 1,
+    "reg": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.2",
+   "number": "8.2",
+   "level": 2,
+   "title": "Disable AppLocker & CLM",
+   "pages": [
+    147,
+    147
+   ],
+   "own_words": 50,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/Sh3lldon/FullBypass",
+    "https://github.com/calebstewart/bypass-clm"
+   ],
+   "commands": {
+    "Compile": 1,
+    "In": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.3",
+   "number": "8.3",
+   "level": 2,
+   "title": "Disable AMSI",
+   "pages": [
+    148,
+    148
+   ],
+   "own_words": 129,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell",
+    "https://github.com/danielbohannon/Invoke-Obfuscation",
+    "https://amsi.fail/"
+   ],
+   "commands": {
+    "ike": 2,
+    "Another": 1,
+    "Light-Obfuscation": 1
+   },
+   "tools": {
+    "invoke-obfuscation": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.4",
+   "number": "8.4",
+   "level": 2,
+   "title": "Disable Defender (if we have Admin Privs)",
+   "pages": [
+    148,
+    148
+   ],
+   "own_words": 5,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.5",
+   "number": "8.5",
+   "level": 2,
+   "title": "Disable PPL (Protected Processes Light) for Mimikatz",
+   "pages": [
+    149,
+    149
+   ],
+   "own_words": 8,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "mimikatz.exe": 1,
+    "ove": 1
+   },
+   "tools": {
+    "mimikatz": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.6",
+   "number": "8.6",
+   "level": 2,
+   "title": "UAC Bypass",
+   "pages": [
+    149,
+    151
+   ],
+   "own_words": 272,
+   "code_blocks": 9,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/expl0itabl3/uac-bypass-cmstp",
+    "https://github.com/CsEnox/EventViewer-UACBypass",
+    "https://github.com/I-Am-Jakoby/PowerShell-for-Hackers/blob/main/Functions/UAC-Bypass.md"
+   ],
+   "commands": {
+    "Download": 2,
+    "EncodedText": 2,
+    "Invoke-EventViewer": 2,
+    "Bypass": 1,
+    "Bypass-UAC": 1,
+    "DelegateExecute": 1,
+    "Execute": 1,
+    "Import-Module": 1,
+    "New-Item": 1,
+    "New-ItemProperty": 1,
+    "New-Object": 1,
+    "OEnd": 1
+   },
+   "tools": {
+    "curl": 2
+   },
+   "lab_data": {
+    "ipv4": 1
+   }
+  },
+  {
+   "id": "osep-notes:8.7",
+   "number": "8.7",
+   "level": 2,
+   "title": "Shutdown Firewall",
+   "pages": [
+    151,
+    151
+   ],
+   "own_words": 15,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "For": 2,
+    "netsh": 1
+   },
+   "tools": {
+    "netsh-portproxy": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:8.8",
+   "number": "8.8",
+   "level": 2,
+   "title": "Enable RDP Pass-The-Hash",
+   "pages": [
+    151,
+    151
+   ],
+   "own_words": 11,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "New-ItemProperty": 1,
+    "ableRestrictedAdmin": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9",
+   "number": "9",
+   "level": 1,
+   "title": "Credentials",
+   "pages": [
+    151,
+    163
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1",
+   "number": "9.1",
+   "level": 2,
+   "title": "Mimikatz",
+   "pages": [
+    151,
+    159
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.1",
+   "number": "9.1.1",
+   "level": 3,
+   "title": "Commands Without Credentials",
+   "pages": [
+    151,
+    151
+   ],
+   "own_words": 9,
+   "code_blocks": 0,
+   "tables": 1,
+   "table_headers": [
+    [
+     "Purpose",
+     "Command Example"
+    ]
+   ],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.2",
+   "number": "9.1.2",
+   "level": 3,
+   "title": "Commands That Required Credentials",
+   "pages": [
+    152,
+    152
+   ],
+   "own_words": 60,
+   "code_blocks": 0,
+   "tables": 1,
+   "table_headers": [
+    [
+     "Purpose",
+     "Command Example"
+    ]
+   ],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.3",
+   "number": "9.1.3",
+   "level": 3,
+   "title": "Command One-Liners",
+   "pages": [
+    153,
+    154
+   ],
+   "own_words": 190,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "mimikatz.exe": 5,
+    "powershell": 3,
+    "Example": 2,
+    "Evil-WinRM": 1,
+    "PsExec": 1,
+    "VMIExec": 1,
+    "Web": 1,
+    "ain.local": 1,
+    "command": 1,
+    "echo": 1,
+    "encodedCommand": 1,
+    "evil-winrm": 1
+   },
+   "tools": {
+    "evil-winrm": 3,
+    "impacket-remote-execution": 1,
+    "mimikatz": 15,
+    "psexec": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.4",
+   "number": "9.1.4",
+   "level": 3,
+   "title": "LSA Protection Bypass",
+   "pages": [
+    154,
+    155
+   ],
+   "own_words": 206,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "mimikatz": 3,
+    "PID": 1,
+    "Process": 1,
+    "We": 1,
+    "mimikatz.exe": 1,
+    "reg": 1
+   },
+   "tools": {
+    "mimikatz": 7
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.5",
+   "number": "9.1.5",
+   "level": 3,
+   "title": "MiniDump",
+   "pages": [
+    155,
+    156
+   ],
+   "own_words": 53,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/chvancooten/OSEP-Code-Snippets/tree/main/MiniDump"
+   ],
+   "commands": {
+    "mimikatz": 2,
+    "MiniDump.exe": 1,
+    "lsass.dmp": 1,
+    "mimikatz.exe": 1
+   },
+   "tools": {
+    "mimikatz": 4
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.6",
+   "number": "9.1.6",
+   "level": 3,
+   "title": "Kiwi Meterpreter Built In Module",
+   "pages": [
+    156,
+    157
+   ],
+   "own_words": 192,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "creds_msv": 2,
+    "Command": 1,
+    "Kiwi": 1,
+    "Loading": 1,
+    "Sync": 1,
+    "creds_all": 1,
+    "creds_kerberos": 1,
+    "creds_livessp": 1,
+    "creds_ssp": 1,
+    "creds_tspkg": 1,
+    "creds_wdigest": 1,
+    "dcsync": 1
+   },
+   "tools": {
+    "metasploit-framework": 4,
+    "mimikatz": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.1.7",
+   "number": "9.1.7",
+   "level": 3,
+   "title": "Invoke-Mimikatz",
+   "pages": [
+    158,
+    159
+   ],
+   "own_words": 120,
+   "code_blocks": 7,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/Extravenger/OSEPlayground/tree/main/10%20-%20Post%20Exploitation/Mimikatz"
+   ],
+   "commands": {
+    "Invoke-Mimikatz": 7,
+    "tch": 2,
+    "Dump": 1,
+    "Get": 1,
+    "Local": 1,
+    "Sometimes": 1,
+    "python3": 1
+   },
+   "tools": {
+    "mimikatz": 7,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.2",
+   "number": "9.2",
+   "level": 2,
+   "title": "Cracking Hashes",
+   "pages": [
+    159,
+    161
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.2.1",
+   "number": "9.2.1",
+   "level": 3,
+   "title": "NTLM",
+   "pages": [
+    159,
+    160
+   ],
+   "own_words": 64,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Privilege": 2,
+    "mimikatz": 2,
+    "Pass-the-Hash": 1,
+    "Rule": 1,
+    "hashcat": 1,
+    "impacket-smbclient": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "mimikatz": 4,
+    "smbclient": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.2.2",
+   "number": "9.2.2",
+   "level": 3,
+   "title": "Net-NTLMv2",
+   "pages": [
+    160,
+    161
+   ],
+   "own_words": 172,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "dir": 2,
+    "hashcat": 2,
+    "Access": 1,
+    "responder": 1
+   },
+   "tools": {
+    "hashcat": 4,
+    "responder": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.3",
+   "number": "9.3",
+   "level": 2,
+   "title": "Pass-The-Hash",
+   "pages": [
+    161,
+    161
+   ],
+   "own_words": 50,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Using": 3,
+    "mimikatz": 3,
+    "impacket-psexec": 2,
+    "Hash": 1,
+    "Privilege": 1,
+    "RID": 1,
+    "User": 1,
+    "impacket-wmiexec": 1
+   },
+   "tools": {
+    "impacket-remote-execution": 3,
+    "mimikatz": 3,
+    "psexec": 1,
+    "smbclient": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.4",
+   "number": "9.4",
+   "level": 2,
+   "title": "Relay Attacks",
+   "pages": [
+    162,
+    163
+   ],
+   "own_words": 257,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Impacket": 1,
+    "The": 1,
+    "dir": 1,
+    "impacket-ntlmrelayx": 1,
+    "nc": 1,
+    "re": 1
+   },
+   "tools": {
+    "impacket": 3,
+    "netcat": 2,
+    "ntlmrelayx": 2,
+    "responder": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.5",
+   "number": "9.5",
+   "level": 2,
+   "title": "Spray Credentials",
+   "pages": [
+    163,
+    163
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.5.1",
+   "number": "9.5.1",
+   "level": 3,
+   "title": "Hydra",
+   "pages": [
+    163,
+    163
+   ],
+   "own_words": 17,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Spraying": 1,
+    "hydra": 1
+   },
+   "tools": {
+    "thc-hydra": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:9.5.2",
+   "number": "9.5.2",
+   "level": 3,
+   "title": "NetExec",
+   "pages": [
+    163,
+    163
+   ],
+   "own_words": 113,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "netexec": 6,
+    "SSH": 3,
+    "FTP": 1,
+    "RDP": 1,
+    "SMB": 1,
+    "WinRM": 1,
+    "tinue-on-success": 1
+   },
+   "tools": {
+    "ftp-tftp-and-telnet-clients": 2,
+    "netexec": 6,
+    "openssh": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10",
+   "number": "10",
+   "level": 1,
+   "title": "Linux",
+   "pages": [
+    164,
+    184
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1",
+   "number": "10.1",
+   "level": 2,
+   "title": "Initial Access",
+   "pages": [
+    164,
+    169
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.1",
+   "number": "10.1.1",
+   "level": 3,
+   "title": "Meterpreter",
+   "pages": [
+    164,
+    165
+   ],
+   "own_words": 120,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "msfvenom": 4,
+    "If": 1,
+    "Useful": 1,
+    "chmod": 1,
+    "msfconsole": 1,
+    "raw": 1,
+    "verse_tcp": 1
+   },
+   "tools": {
+    "metasploit-framework": 5,
+    "msfvenom": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.2",
+   "number": "10.1.2",
+   "level": 3,
+   "title": "Reverse Shells",
+   "pages": [
+    165,
+    165
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.3",
+   "number": "10.1.3",
+   "level": 3,
+   "title": "Listener",
+   "pages": [
+    165,
+    165
+   ],
+   "own_words": 3,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "nc": 1
+   },
+   "tools": {
+    "netcat": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.4",
+   "number": "10.1.4",
+   "level": 3,
+   "title": "Bash",
+   "pages": [
+    165,
+    165
+   ],
+   "own_words": 81,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "rm": 2,
+    "Add": 1,
+    "Direct": 1,
+    "Downloading": 1,
+    "FIFO": 1,
+    "Using": 1,
+    "curl": 1,
+    "echo": 1,
+    "sh": 1
+   },
+   "tools": {
+    "curl": 1,
+    "netcat": 3
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.5",
+   "number": "10.1.5",
+   "level": 3,
+   "title": "Netcat",
+   "pages": [
+    165,
+    165
+   ],
+   "own_words": 8,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Using": 1,
+    "nc": 1
+   },
+   "tools": {
+    "netcat": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.6",
+   "number": "10.1.6",
+   "level": 3,
+   "title": "Python",
+   "pages": [
+    166,
+    166
+   ],
+   "own_words": 22,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Alternative": 1,
+    "echo": 1,
+    "python": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.7",
+   "number": "10.1.7",
+   "level": 3,
+   "title": "Payloads",
+   "pages": [
+    166,
+    166
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.8",
+   "number": "10.1.8",
+   "level": 3,
+   "title": "XOR Payload Encoder",
+   "pages": [
+    166,
+    166
+   ],
+   "own_words": 42,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "include": 3,
+    "int": 2,
+    "unsigned": 1
+   },
+   "tools": {
+    "msfvenom": 1
+   },
+   "lab_data": {
+    "ipv4": 1
+   }
+  },
+  {
+   "id": "osep-notes:10.1.9",
+   "number": "10.1.9",
+   "level": 3,
+   "title": "Simple Loader",
+   "pages": [
+    167,
+    167
+   ],
+   "own_words": 79,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "int": 4,
+    "include": 3,
+    "for": 1,
+    "unsigned": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.1.10",
+   "number": "10.1.10",
+   "level": 3,
+   "title": "Shared Library LD PRELOAD",
+   "pages": [
+    168,
+    168
+   ],
+   "own_words": 127,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "include": 5,
+    "if": 2,
+    "define": 1,
+    "int": 1,
+    "intptr_t": 1,
+    "old_geteuid": 1,
+    "return": 1,
+    "uid_t": 1,
+    "unsigned": 1
+   },
+   "tools": {
+    "msfvenom": 1
+   },
+   "lab_data": {
+    "ipv4": 1
+   }
+  },
+  {
+   "id": "osep-notes:10.1.11",
+   "number": "10.1.11",
+   "level": 3,
+   "title": "Shared Library LD LIBRARY Path",
+   "pages": [
+    169,
+    169
+   ],
+   "own_words": 67,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "include": 5,
+    "int": 3,
+    "H.o": 1,
+    "char": 1,
+    "rary_LD_LIBRARY_PATH.c": 1,
+    "static": 1,
+    "void": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2",
+   "number": "10.2",
+   "level": 2,
+   "title": "Privilege Escalation",
+   "pages": [
+    170,
+    174
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.1",
+   "number": "10.2.1",
+   "level": 3,
+   "title": "Enumeration",
+   "pages": [
+    170,
+    170
+   ],
+   "own_words": 250,
+   "code_blocks": 0,
+   "tables": 1,
+   "table_headers": [
+    [
+     "Enumeration Type",
+     "Command(s)",
+     "Description"
+    ]
+   ],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {
+    "strings": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.2",
+   "number": "10.2.2",
+   "level": 3,
+   "title": "Abusing SUIDs",
+   "pages": [
+    171,
+    171
+   ],
+   "own_words": 64,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://gtfobins.github.io/"
+   ],
+   "commands": {
+    "su": 4,
+    "As": 2,
+    "grep": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.3",
+   "number": "10.2.3",
+   "level": 3,
+   "title": "Important Files",
+   "pages": [
+    171,
+    171
+   ],
+   "own_words": 29,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {
+    "openssh": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.4",
+   "number": "10.2.4",
+   "level": 3,
+   "title": "Password Files",
+   "pages": [
+    171,
+    171
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.5",
+   "number": "10.2.5",
+   "level": 3,
+   "title": "/etc/passwd",
+   "pages": [
+    171,
+    172
+   ],
+   "own_words": 74,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "This": 1,
+    "Verify": 1,
+    "id": 1,
+    "openssl": 1,
+    "su": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.6",
+   "number": "10.2.6",
+   "level": 3,
+   "title": "/etc/shadow",
+   "pages": [
+    172,
+    172
+   ],
+   "own_words": 90,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "John": 2,
+    "john": 2,
+    "cat": 1,
+    "hashcat": 1
+   },
+   "tools": {
+    "hashcat": 2,
+    "john-the-ripper": 4
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.7",
+   "number": "10.2.7",
+   "level": 3,
+   "title": "Cracking Both Files",
+   "pages": [
+    173,
+    173
+   ],
+   "own_words": 20,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "cat": 2,
+    "unshadow": 2,
+    "john": 1,
+    "or": 1
+   },
+   "tools": {
+    "john-the-ripper": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.8",
+   "number": "10.2.8",
+   "level": 3,
+   "title": "Setuid Binaries and Capabilities",
+   "pages": [
+    173,
+    173
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.9",
+   "number": "10.2.9",
+   "level": 3,
+   "title": "Setuid Binaries",
+   "pages": [
+    173,
+    173
+   ],
+   "own_words": 93,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://gtfobins.github.io/"
+   ],
+   "commands": {
+    "find": 1,
+    "ls": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.10",
+   "number": "10.2.10",
+   "level": 3,
+   "title": "Exploiting Setuid Binaries",
+   "pages": [
+    173,
+    174
+   ],
+   "own_words": 61,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "find": 2,
+    "Replace": 1,
+    "cat": 1,
+    "ps": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.2.11",
+   "number": "10.2.11",
+   "level": 3,
+   "title": "Cronjobs",
+   "pages": [
+    174,
+    174
+   ],
+   "own_words": 123,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "cat": 6,
+    "ls": 4,
+    "crontab": 1,
+    "echo": 1,
+    "grep": 1,
+    "or": 1
+   },
+   "tools": {
+    "netcat": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3",
+   "number": "10.3",
+   "level": 2,
+   "title": "Lateral Movement",
+   "pages": [
+    175,
+    184
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.1",
+   "number": "10.3.1",
+   "level": 3,
+   "title": "Configuration Files",
+   "pages": [
+    175,
+    175
+   ],
+   "own_words": 43,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {
+    "openssh": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.2",
+   "number": "10.3.2",
+   "level": 3,
+   "title": "SSH",
+   "pages": [
+    175,
+    175
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.3",
+   "number": "10.3.3",
+   "level": 3,
+   "title": "SSH Keys",
+   "pages": [
+    175,
+    176
+   ],
+   "own_words": 63,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "ssh2john": 3,
+    "cat": 2,
+    "Copy": 1,
+    "Extract": 1,
+    "find": 1,
+    "ssh": 1
+   },
+   "tools": {
+    "john-the-ripper": 3,
+    "openssh": 4
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.4",
+   "number": "10.3.4",
+   "level": 3,
+   "title": "SSH Persistence",
+   "pages": [
+    176,
+    177
+   ],
+   "own_words": 174,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Enter": 3,
+    "The": 2,
+    "Your": 2,
+    "For": 1,
+    "Generating": 1,
+    "On": 1,
+    "echo": 1,
+    "ssh": 1,
+    "ssh-keygen": 1
+   },
+   "tools": {
+    "openssh": 7
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.5",
+   "number": "10.3.5",
+   "level": 3,
+   "title": "SSH Hijacking with ControlMaster",
+   "pages": [
+    177,
+    177
+   ],
+   "own_words": 153,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "ssh": 3,
+    "Check": 1,
+    "Example": 1,
+    "or": 1
+   },
+   "tools": {
+    "openssh": 12
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.6",
+   "number": "10.3.6",
+   "level": 3,
+   "title": "SSH Agent Forwarding",
+   "pages": [
+    177,
+    178
+   ],
+   "own_words": 156,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Example": 1,
+    "ssh": 1
+   },
+   "tools": {
+    "openssh": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.7",
+   "number": "10.3.7",
+   "level": 3,
+   "title": "Ansible",
+   "pages": [
+    178,
+    179
+   ],
+   "own_words": 105,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "ansible2john": 2,
+    "cat": 2,
+    "Convert": 1,
+    "Crack": 1,
+    "Find": 1,
+    "Go": 1,
+    "ansible_web_hash.txt": 1,
+    "hashcat": 1,
+    "john": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "john-the-ripper": 1,
+    "mysql-client": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.8",
+   "number": "10.3.8",
+   "level": 3,
+   "title": "Artifactory (JFrog)",
+   "pages": [
+    179,
+    180
+   ],
+   "own_words": 225,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Check": 1,
+    "ME": 1,
+    "OVm": 1,
+    "USER_ID": 1,
+    "al": 1,
+    "allowedIps": 1,
+    "cat": 1,
+    "cd": 1,
+    "chmod": 1,
+    "cp": 1,
+    "created": 1,
+    "customData": 1
+   },
+   "tools": {},
+   "lab_data": {
+    "ipv4": 3
+   }
+  },
+  {
+   "id": "osep-notes:10.3.9",
+   "number": "10.3.9",
+   "level": 3,
+   "title": "Kerberos",
+   "pages": [
+    180,
+    180
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.10",
+   "number": "10.3.10",
+   "level": 3,
+   "title": "Stealing Keytab Files",
+   "pages": [
+    180,
+    181
+   ],
+   "own_words": 176,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "kinit": 2,
+    "Check": 1,
+    "Default": 1,
+    "Password": 1,
+    "Ticket": 1,
+    "Valid": 1,
+    "klist": 1,
+    "ktutil": 1,
+    "renew": 1,
+    "smbclient": 1
+   },
+   "tools": {
+    "smbclient": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.11",
+   "number": "10.3.11",
+   "level": 3,
+   "title": "Stealing and Using Cached Files",
+   "pages": [
+    181,
+    183
+   ],
+   "own_words": 364,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "renew": 3,
+    "klist": 2,
+    "ls": 2,
+    "Cleaning": 1,
+    "Default": 1,
+    "OM": 1,
+    "Requesting": 1,
+    "Ticket": 1,
+    "Valid": 1,
+    "Verifying": 1,
+    "chown": 1,
+    "cp": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:10.3.12",
+   "number": "10.3.12",
+   "level": 3,
+   "title": "Using Impacket Suite with Kerberos",
+   "pages": [
+    183,
+    184
+   ],
+   "own_words": 191,
+   "code_blocks": 6,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "python3": 2,
+    "Gather": 1,
+    "Listing": 1,
+    "Proxy": 1,
+    "Welcome": 1,
+    "apt": 1,
+    "export": 1,
+    "krb5cc_minenow": 1,
+    "proxy_dns": 1,
+    "proxychains.conf": 1,
+    "scp": 1,
+    "ssh": 1
+   },
+   "tools": {
+    "impacket": 2,
+    "openssh": 3,
+    "proxychains-ng": 7
+   },
+   "lab_data": {
+    "ipv4": 5
+   }
+  },
+  {
+   "id": "osep-notes:11",
+   "number": "11",
+   "level": 1,
+   "title": "MSSQL",
+   "pages": [
+    185,
+    195
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.1",
+   "number": "11.1",
+   "level": 2,
+   "title": "Authentication",
+   "pages": [
+    185,
+    185
+   ],
+   "own_words": 110,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Discovery": 3,
+    "Get-SQLInstanceDomain": 3,
+    "Get-SQLServerLinkCrawl": 3,
+    "Check": 1,
+    "Execute": 1,
+    "Gather": 1,
+    "Get-SQLConnectionTestThreaded": 1,
+    "Get-SQLServerLink": 1,
+    "Get-SqlInstanceBroadcast": 1,
+    "Get-SqlInstanceScanUDP": 1,
+    "Get-SqlInstanceScanUDPThreaded": 1,
+    "If": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.2",
+   "number": "11.2",
+   "level": 2,
+   "title": "Enumeration",
+   "pages": [
+    185,
+    187
+   ],
+   "own_words": 75,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Discovery": 3,
+    "Get-SQLInstanceDomain": 3,
+    "Check": 1,
+    "Gather": 1,
+    "Get-SQLConnectionTestThreaded": 1,
+    "Get-SqlInstanceBroadcast": 1,
+    "Get-SqlInstanceScanUDP": 1,
+    "Get-SqlInstanceScanUDPThreaded": 1,
+    "Native": 1,
+    "enable_xp_cmdshell": 1,
+    "enum_db": 1,
+    "enum_users": 1
+   },
+   "tools": {
+    "powerup": 1,
+    "sqlrecon": 3
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.3",
+   "number": "11.3",
+   "level": 2,
+   "title": "Relay Attacks",
+   "pages": [
+    187,
+    188
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.3.1",
+   "number": "11.3.1",
+   "level": 3,
+   "title": "Capture Hashes",
+   "pages": [
+    187,
+    187
+   ],
+   "own_words": 63,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "After": 1,
+    "EXECUTE": 1,
+    "Try": 1,
+    "hashcat": 1,
+    "responder": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "responder": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.3.2",
+   "number": "11.3.2",
+   "level": 3,
+   "title": "Relay Auth to Other Server",
+   "pages": [
+    187,
+    188
+   ],
+   "own_words": 203,
+   "code_blocks": 3,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Below": 1,
+    "EXECUTE": 1,
+    "Get": 1,
+    "Run": 1,
+    "Send": 1,
+    "auth": 1,
+    "dir": 1,
+    "nc": 1,
+    "or": 1,
+    "python3": 1
+   },
+   "tools": {
+    "netcat": 1,
+    "proxychains-ng": 3,
+    "python-http-server": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.4",
+   "number": "11.4",
+   "level": 2,
+   "title": "Linked Server",
+   "pages": [
+    188,
+    189
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.4.1",
+   "number": "11.4.1",
+   "level": 3,
+   "title": "Add New Users for Linked Server",
+   "pages": [
+    188,
+    189
+   ],
+   "own_words": 172,
+   "code_blocks": 6,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "EXEC": 4,
+    "Option": 2,
+    "echo": 2,
+    "impacket-mssqlclient": 2,
+    "xp_cmdshell": 2,
+    "On": 1,
+    "enable_xp_cmdshell": 1,
+    "responder": 1,
+    "xp_dirtree": 1
+   },
+   "tools": {
+    "responder": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5",
+   "number": "11.5",
+   "level": 2,
+   "title": "Privilege Escalation",
+   "pages": [
+    189,
+    195
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.1",
+   "number": "11.5.1",
+   "level": 3,
+   "title": "Impersonation",
+   "pages": [
+    189,
+    189
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.2",
+   "number": "11.5.2",
+   "level": 3,
+   "title": "PowerUpSQL",
+   "pages": [
+    190,
+    190
+   ],
+   "own_words": 25,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Invoke-SQLAuditPrivImpersonateLogin": 2,
+    "Individual": 1,
+    "Invoke-SQLAudit": 1,
+    "Rerun": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.3",
+   "number": "11.5.3",
+   "level": 3,
+   "title": "SQLRecon",
+   "pages": [
+    190,
+    190
+   ],
+   "own_words": 41,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Enumerate": 1,
+    "Impersonate": 1,
+    "ll": 1
+   },
+   "tools": {
+    "sqlrecon": 4
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.4",
+   "number": "11.5.4",
+   "level": 3,
+   "title": "Code Execution",
+   "pages": [
+    190,
+    190
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.5",
+   "number": "11.5.5",
+   "level": 3,
+   "title": "PowerUpSQL",
+   "pages": [
+    190,
+    190
+   ],
+   "own_words": 31,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "CLR": 1,
+    "Invoke-SQLOSCmd": 1,
+    "Invoke-SQLOSCmdCLR": 1,
+    "Invoke-SQLOSCmdOle": 1,
+    "OLE": 1,
+    "xp_cmdshell": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.6",
+   "number": "11.5.6",
+   "level": 3,
+   "title": "MSSQLClient",
+   "pages": [
+    190,
+    190
+   ],
+   "own_words": 6,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "mssqlclient.py": 1
+   },
+   "tools": {
+    "mssqlclient": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.7",
+   "number": "11.5.7",
+   "level": 3,
+   "title": "SQLRecon",
+   "pages": [
+    191,
+    191
+   ],
+   "own_words": 39,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Enable": 2,
+    "sebasicparsing": 1
+   },
+   "tools": {
+    "sqlrecon": 4
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.8",
+   "number": "11.5.8",
+   "level": 3,
+   "title": "Code Execution through CLR",
+   "pages": [
+    191,
+    191
+   ],
+   "own_words": 116,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.9",
+   "number": "11.5.9",
+   "level": 3,
+   "title": "SQLRecon",
+   "pages": [
+    191,
+    191
+   ],
+   "own_words": 22,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://gist.github.com/skahwah/c92a8ce41f529f40c14715c91b8f90ce"
+   ],
+   "commands": {
+    "Enable": 1
+   },
+   "tools": {
+    "sqlrecon": 1
+   },
+   "lab_data": {
+    "hex32": 1
+   }
+  },
+  {
+   "id": "osep-notes:11.5.10",
+   "number": "11.5.10",
+   "level": 3,
+   "title": "MSSQL Service Account to SYSTEM",
+   "pages": [
+    192,
+    192
+   ],
+   "own_words": 92,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Using": 2,
+    "Interactive": 1
+   },
+   "tools": {
+    "sqlrecon": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:11.5.11",
+   "number": "11.5.11",
+   "level": 3,
+   "title": "MSSQLPwner (Easy mode)",
+   "pages": [
+    192,
+    195
+   ],
+   "own_words": 373,
+   "code_blocks": 8,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "get-sqlquery": 5,
+    "exec": 3,
+    "Get-SQLQuery": 2,
+    "Identify": 2,
+    "hell": 2,
+    "select": 2,
+    "EXEC": 1,
+    "Invoke-SQLOSCmd": 1,
+    "Not": 1,
+    "Sysadmin": 1,
+    "dvanced": 1,
+    "echo": 1
+   },
+   "tools": {
+    "metasploit-framework": 1,
+    "mssqlpwner": 2,
+    "powerupsql": 7
+   },
+   "lab_data": {
+    "ipv4": 2,
+    "hex32": 1
+   }
+  },
+  {
+   "id": "osep-notes:12",
+   "number": "12",
+   "level": 1,
+   "title": "AD Enumeration",
+   "pages": [
+    196,
+    205
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.1",
+   "number": "12.1",
+   "level": 2,
+   "title": "BloodHound & SharpHound",
+   "pages": [
+    196,
+    198
+   ],
+   "own_words": 480,
+   "code_blocks": 9,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://www.emmanuelsolis.com/resources/SharpHound.ps1",
+    "https://www.emmanuelsolis.com/resources/SharpHound.exe"
+   ],
+   "commands": {
+    "Invoke-BloodHound": 4,
+    "or": 2,
+    "Collect": 1,
+    "Download": 1,
+    "Example": 1,
+    "Find": 1,
+    "Get-ADDomainController": 1,
+    "Having": 1,
+    "IEX": 1,
+    "ION": 1,
+    "Import": 1,
+    "Import-Module": 1
+   },
+   "tools": {
+    "bloodhound": 6,
+    "evil-winrm": 1,
+    "openssh": 2,
+    "psql": 2,
+    "sharpgpoabuse": 1,
+    "sharphound": 14
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.2",
+   "number": "12.2",
+   "level": 2,
+   "title": "LDAP",
+   "pages": [
+    198,
+    200
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.2.1",
+   "number": "12.2.1",
+   "level": 3,
+   "title": "Nmap Scripting Scan",
+   "pages": [
+    198,
+    199
+   ],
+   "own_words": 9,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "nmap": 1
+   },
+   "tools": {
+    "nmap": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.2.2",
+   "number": "12.2.2",
+   "level": 3,
+   "title": "Ldapsearch",
+   "pages": [
+    199,
+    199
+   ],
+   "own_words": 134,
+   "code_blocks": 5,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "ldapsearch": 10,
+    "Basic": 2,
+    "Enumerate": 1,
+    "Get": 1,
+    "Retrieve": 1,
+    "Search": 1
+   },
+   "tools": {
+    "ldapsearch": 10
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.2.3",
+   "number": "12.2.3",
+   "level": 3,
+   "title": "Useful Search Terms",
+   "pages": [
+    200,
+    200
+   ],
+   "own_words": 70,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Search": 8,
+    "General": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3",
+   "number": "12.3",
+   "level": 2,
+   "title": "Domain Enumeration",
+   "pages": [
+    202,
+    205
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.1",
+   "number": "12.3.1",
+   "level": 3,
+   "title": "From Linux",
+   "pages": [
+    202,
+    202
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.2",
+   "number": "12.3.2",
+   "level": 3,
+   "title": "Bloodhound",
+   "pages": [
+    202,
+    202
+   ],
+   "own_words": 34,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "bloodhound-python": 1,
+    "bloodhound-python3": 1,
+    "red.com": 1
+   },
+   "tools": {
+    "bloodhound-python": 1,
+    "proxychains-ng": 2
+   },
+   "lab_data": {
+    "ipv4": 1,
+    "hex32": 1
+   }
+  },
+  {
+   "id": "osep-notes:12.3.3",
+   "number": "12.3.3",
+   "level": 3,
+   "title": "SMB Access",
+   "pages": [
+    202,
+    203
+   ],
+   "own_words": 10,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "netexec": 1,
+    "smbmap": 1
+   },
+   "tools": {
+    "netexec": 1,
+    "smbmap": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.4",
+   "number": "12.3.4",
+   "level": 3,
+   "title": "WinRM Access",
+   "pages": [
+    203,
+    203
+   ],
+   "own_words": 7,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "netexec": 1
+   },
+   "tools": {
+    "netexec": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.5",
+   "number": "12.3.5",
+   "level": 3,
+   "title": "Users Information",
+   "pages": [
+    203,
+    203
+   ],
+   "own_words": 32,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "With": 2,
+    "enumdomusers": 1,
+    "nistrator": 1,
+    "python3": 1,
+    "queryuser": 1,
+    "rpcclient": 1
+   },
+   "tools": {
+    "impacket": 2,
+    "proxychains-ng": 2,
+    "rpcclient": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.6",
+   "number": "12.3.6",
+   "level": 3,
+   "title": "Groups Information",
+   "pages": [
+    203,
+    203
+   ],
+   "own_words": 13,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "With": 1,
+    "enumdomgroups": 1,
+    "querygroup": 1,
+    "rpcclient": 1
+   },
+   "tools": {
+    "proxychains-ng": 1,
+    "rpcclient": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.7",
+   "number": "12.3.7",
+   "level": 3,
+   "title": "ASREPRoasting",
+   "pages": [
+    203,
+    203
+   ],
+   "own_words": 10,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "file": 1,
+    "python3": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "impacket": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.8",
+   "number": "12.3.8",
+   "level": 3,
+   "title": "Kerberoasting",
+   "pages": [
+    203,
+    204
+   ],
+   "own_words": 49,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "GetUserSPNs.py": 1,
+    "hashcat": 1,
+    "impacket-GetUserSPNs": 1,
+    "or": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "impacket": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.9",
+   "number": "12.3.9",
+   "level": 3,
+   "title": "Overpass the Hash/PTK",
+   "pages": [
+    204,
+    204
+   ],
+   "own_words": 3,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "python3": 1
+   },
+   "tools": {
+    "impacket": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.10",
+   "number": "12.3.10",
+   "level": 3,
+   "title": "Reset AD Password",
+   "pages": [
+    204,
+    204
+   ],
+   "own_words": 7,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Using": 1,
+    "setuserinfo2": 1
+   },
+   "tools": {
+    "rpcclient": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.11",
+   "number": "12.3.11",
+   "level": 3,
+   "title": "From Windows",
+   "pages": [
+    204,
+    204
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.12",
+   "number": "12.3.12",
+   "level": 3,
+   "title": "GPO",
+   "pages": [
+    204,
+    204
+   ],
+   "own_words": 19,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {
+    "psexec": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.13",
+   "number": "12.3.13",
+   "level": 3,
+   "title": "Kerberoasting",
+   "pages": [
+    204,
+    204
+   ],
+   "own_words": 4,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "rubeus.exe": 1
+   },
+   "tools": {
+    "rubeus": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.14",
+   "number": "12.3.14",
+   "level": 3,
+   "title": "ASREPRoasting",
+   "pages": [
+    204,
+    204
+   ],
+   "own_words": 5,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "rubeus.exe": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "rubeus": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.15",
+   "number": "12.3.15",
+   "level": 3,
+   "title": "Internal Web Service",
+   "pages": [
+    204,
+    205
+   ],
+   "own_words": 39,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.16",
+   "number": "12.3.16",
+   "level": 3,
+   "title": "Unconstrained Delegation",
+   "pages": [
+    205,
+    205
+   ],
+   "own_words": 16,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "rubeus.exe": 2,
+    "Spoolsample.exe": 1,
+    "mimikatz": 1
+   },
+   "tools": {
+    "mimikatz": 1,
+    "rubeus": 2,
+    "spoolsample": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.17",
+   "number": "12.3.17",
+   "level": 3,
+   "title": "Constrained Delegation",
+   "pages": [
+    205,
+    205
+   ],
+   "own_words": 15,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "rubeus.exe": 2,
+    "c.red.com": 1
+   },
+   "tools": {
+    "rubeus": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:12.3.18",
+   "number": "12.3.18",
+   "level": 3,
+   "title": "Resource Based Constrained Delegation",
+   "pages": [
+    205,
+    205
+   ],
+   "own_words": 28,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "ipmo": 2,
+    "New-MachineAccount": 1,
+    "Set-ADComputer": 1,
+    "red09.red.com": 1,
+    "rubeus.exe": 1
+   },
+   "tools": {
+    "powermad": 1,
+    "rubeus": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:13",
+   "number": "13",
+   "level": 1,
+   "title": "AD Attacking",
+   "pages": [
+    206,
+    211
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:13.1",
+   "number": "13.1",
+   "level": 2,
+   "title": "Unconstrained Delegation",
+   "pages": [
+    206,
+    207
+   ],
+   "own_words": 248,
+   "code_blocks": 8,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://github.com/GhostPack/Rubeus"
+   ],
+   "commands": {
+    "or": 3,
+    "Rubeus.exe": 2,
+    "dir": 2,
+    "Enter-PSSession": 1,
+    "Get-DomainComputer": 1,
+    "SpoolSample.exe": 1,
+    "Verify": 1,
+    "klist": 1,
+    "mimikatz": 1,
+    "whoami": 1
+   },
+   "tools": {
+    "enter-pssession": 1,
+    "mimikatz": 1,
+    "psexec": 1,
+    "rubeus": 4,
+    "spoolsample": 3
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:13.2",
+   "number": "13.2",
+   "level": 2,
+   "title": "DC Sync",
+   "pages": [
+    207,
+    208
+   ],
+   "own_words": 328,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Extract": 4,
+    "mimikatz": 4,
+    "Get-ADGroupMember": 2,
+    "impacket-secretsdump": 2,
+    "Alternative": 1,
+    "Crack": 1,
+    "From": 1,
+    "Get-ACL": 1,
+    "Import-Module": 1,
+    "Second": 1,
+    "Select-Object": 1,
+    "Where-Object": 1
+   },
+   "tools": {
+    "hashcat": 1,
+    "mimikatz": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:13.3",
+   "number": "13.3",
+   "level": 2,
+   "title": "Golden Tickets",
+   "pages": [
+    208,
+    209
+   ],
+   "own_words": 237,
+   "code_blocks": 6,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "mimikatz": 4,
+    "For": 2,
+    "or": 2,
+    "Confirm": 1,
+    "New-Object": 1,
+    "PsExec.exe": 1,
+    "dir": 1,
+    "klist": 1,
+    "whoami": 1
+   },
+   "tools": {
+    "bloodhound": 1,
+    "mimikatz": 5,
+    "psexec": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:13.4",
+   "number": "13.4",
+   "level": 2,
+   "title": "LAPS",
+   "pages": [
+    210,
+    211
+   ],
+   "own_words": 226,
+   "code_blocks": 6,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://viperone.gitbook.io/pentest-everything/everything/everything-active-directory/laps"
+   ],
+   "commands": {
+    "Get-DomainComputer": 3,
+    "Find": 2,
+    "Get-DomainGPO": 2,
+    "Import-Module": 2,
+    "PowerView": 2,
+    "get-netcomputer": 2,
+    "Get-ADComputer": 1,
+    "Get-ChildItem": 1,
+    "Get-DomainOU": 1,
+    "Identify": 1,
+    "Native": 1,
+    "PowerShell": 1
+   },
+   "tools": {
+    "powerview": 5
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14",
+   "number": "14",
+   "level": 1,
+   "title": "Utilities",
+   "pages": [
+    211,
+    222
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.1",
+   "number": "14.1",
+   "level": 2,
+   "title": "Flags",
+   "pages": [
+    211,
+    212
+   ],
+   "own_words": 61,
+   "code_blocks": 2,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Linux": 2,
+    "Windows": 2,
+    "Get-ChildItem": 1,
+    "cat": 1,
+    "ecurse": 1,
+    "find": 1,
+    "type": 1
+   },
+   "tools": {},
+   "lab_data": {
+    "flag_files": 2
+   }
+  },
+  {
+   "id": "osep-notes:14.2",
+   "number": "14.2",
+   "level": 2,
+   "title": "Encode PowerShell Payloads",
+   "pages": [
+    212,
+    212
+   ],
+   "own_words": 11,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "echo": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.3",
+   "number": "14.3",
+   "level": 2,
+   "title": "Downgrade to Local User",
+   "pages": [
+    212,
+    212
+   ],
+   "own_words": 40,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "FROM": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.4",
+   "number": "14.4",
+   "level": 2,
+   "title": "PowerView (AV Evasion)",
+   "pages": [
+    212,
+    212
+   ],
+   "own_words": 33,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://gist.github.com/nullbind/f5e26b6e6024e5c21256e8bfb7babf2d"
+   ],
+   "commands": {
+    "IEX": 1
+   },
+   "tools": {
+    "powerview": 1
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.5",
+   "number": "14.5",
+   "level": 2,
+   "title": "Encryptors",
+   "pages": [
+    212,
+    217
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.5.1",
+   "number": "14.5.1",
+   "level": 3,
+   "title": "XOR Shellcode GUI Encryptor",
+   "pages": [
+    212,
+    213
+   ],
+   "own_words": 44,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [
+    "https://www.emmanuelsolis.com/osep.html"
+   ],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.5.2",
+   "number": "14.5.2",
+   "level": 3,
+   "title": "Shellcode Encryptor for .BINs",
+   "pages": [
+    213,
+    213
+   ],
+   "own_words": 56,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "import": 4,
+    "BOLD": 1,
+    "Basic": 1,
+    "By": 1,
+    "ENDC": 1,
+    "FAIL": 1,
+    "OKBLUE": 1,
+    "OKGREEN": 1,
+    "class": 1,
+    "from": 1,
+    "if": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.5.3",
+   "number": "14.5.3",
+   "level": 3,
+   "title": "Shellcode Encryptor for Meterpreter",
+   "pages": [
+    217,
+    217
+   ],
+   "own_words": 103,
+   "code_blocks": 1,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "import": 4,
+    "BOLD": 1,
+    "Basic": 1,
+    "By": 1,
+    "ENDC": 1,
+    "FAIL": 1,
+    "OKBLUE": 1,
+    "OKGREEN": 1,
+    "Parse": 1,
+    "class": 1,
+    "def": 1,
+    "from": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.6",
+   "number": "14.6",
+   "level": 2,
+   "title": "RDP Connecting",
+   "pages": [
+    221,
+    222
+   ],
+   "own_words": 0,
+   "code_blocks": 0,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {},
+   "tools": {},
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.6.1",
+   "number": "14.6.1",
+   "level": 3,
+   "title": "Connecting Commands",
+   "pages": [
+    221,
+    221
+   ],
+   "own_words": 65,
+   "code_blocks": 4,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "rdesktop": 2,
+    "xfreerdp": 2,
+    "xfreerdp3": 2,
+    "Useful": 1,
+    "Using": 1,
+    "oard": 1,
+    "olution": 1
+   },
+   "tools": {
+    "proxychains-ng": 1,
+    "rdesktop": 2,
+    "xfreerdp": 2
+   },
+   "lab_data": {}
+  },
+  {
+   "id": "osep-notes:14.6.2",
+   "number": "14.6.2",
+   "level": 3,
+   "title": "Enable RDP If Disabled",
+   "pages": [
+    221,
+    222
+   ],
+   "own_words": 205,
+   "code_blocks": 7,
+   "tables": 0,
+   "table_headers": [],
+   "figures": 0,
+   "links": [],
+   "commands": {
+    "Get-WmiObject": 2,
+    "Option": 2,
+    "ervices": 2,
+    "Add-ADGroupMember": 1,
+    "Add-LocalGroupMember": 1,
+    "ComputerName": 1,
+    "Enable-NetFirewallRule": 1,
+    "Enabled": 1,
+    "Get": 1,
+    "Get-NetFirewallRule": 1,
+    "If": 1,
+    "New-ADUser": 1
+   },
+   "tools": {},
+   "lab_data": {}
+  }
+ ]
+}

@@ -121,8 +121,25 @@ The notes check:
 - weak or reused passwords: the user name as password, the user name with a
   digit, `root`, `admin`, `qwerty`, `password`.
 
+The earlier repository page (`privilege-escalation/linux-privesc.md` §12 and
+§14) adds:
+
+- client credential files in home directories: `~/.aws/credentials` (cloud
+  access keys), `~/.git-credentials` (Git's plaintext credential store),
+  `~/.netrc` (FTP and HTTP client logins) and `~/.pgpass` (PostgreSQL);
+- application configuration under web roots, for example WordPress's
+  `wp-config.php`, and `.env` files used by many frameworks;
+- backup and editor copies of configuration files (`*.bak`, `*.old`,
+  `*.save`, `*~`), which often keep a password after the original was fixed;
+- KeePass databases (`*.kdbx`) and VPN profiles (`*.ovpn`), which can embed
+  certificates and passwords;
+- blank or reused database passwords for local `root` and `postgres`
+  accounts (see [Default credentials](default-credentials.md)).
+
 LinEnum's keyword search (`-k <keyword>` with `-t` for thorough tests) does
-the configuration-file part automatically.
+the configuration-file part automatically. SSH keys and agents are covered in
+[SSH security](../linux-security/ssh-security.md), and automation secrets in
+[DevOps tooling](../linux-security/devops-tooling.md).
 
 ### Using found credentials
 
@@ -203,6 +220,17 @@ grep -rlE -e '-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----' /home /root 
 
 ```bash class=assessment
 ls -la /home/*/.bash_history /home/*/.mysql_history /root/.bash_history /var/mail /var/spool/mail 2>/dev/null
+```
+
+Client credential files, application `.env` files, backup copies,
+password-manager databases and VPN profiles (names only):
+
+```bash class=assessment
+ls -la /home/*/.aws/credentials /home/*/.git-credentials /home/*/.netrc /home/*/.pgpass 2>/dev/null
+```
+
+```bash class=assessment
+find / -xdev \( -name '.env' -o -name 'wp-config.php' -o -name '*.bak' -o -name '*.old' -o -name '*.save' -o -name '*.kdbx' -o -name '*.ovpn' \) -type f 2>/dev/null
 ```
 
 Scan a folder for secrets with rules tuned for keys and tokens (defensive use

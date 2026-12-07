@@ -154,6 +154,11 @@
   "url": "https://attack.mitre.org/techniques/T1053/005/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1053-006": {
+  "title": "T1053.006 Scheduled Task/Job: Systemd Timers",
+  "url": "https://attack.mitre.org/techniques/T1053/006/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1055": {
   "title": "T1055 Process Injection",
   "url": "https://attack.mitre.org/techniques/T1055/",
@@ -237,6 +242,11 @@
  "attack-t1071-004": {
   "title": "T1071.004 Application Layer Protocol: DNS",
   "url": "https://attack.mitre.org/techniques/T1071/004/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1072": {
+  "title": "T1072 Software Deployment Tools",
+  "url": "https://attack.mitre.org/techniques/T1072/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1078": {
@@ -334,6 +344,11 @@
   "url": "https://attack.mitre.org/techniques/T1136/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1136-001": {
+  "title": "T1136.001 Create Account: Local Account",
+  "url": "https://attack.mitre.org/techniques/T1136/001/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1140": {
   "title": "T1140 Deobfuscate/Decode Files or Information",
   "url": "https://attack.mitre.org/techniques/T1140/",
@@ -404,6 +419,11 @@
   "url": "https://attack.mitre.org/techniques/T1222/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1222-002": {
+  "title": "T1222.002 File and Directory Permissions Modification: Linux and Mac",
+  "url": "https://attack.mitre.org/techniques/T1222/002/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1482": {
   "title": "T1482 Domain Trust Discovery",
   "url": "https://attack.mitre.org/techniques/T1482/",
@@ -452,6 +472,11 @@
  "attack-t1547-001": {
   "title": "T1547.001 Registry Run Keys / Startup Folder",
   "url": "https://attack.mitre.org/techniques/T1547/001/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1548": {
+  "title": "T1548 Abuse Elevation Control Mechanism",
+  "url": "https://attack.mitre.org/techniques/T1548/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1548-001": {
@@ -557,6 +582,11 @@
  "attack-t1562-004": {
   "title": "T1562.004 Impair Defenses: Disable or Modify System Firewall",
   "url": "https://attack.mitre.org/techniques/T1562/004/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1563-001": {
+  "title": "T1563.001 Remote Service Session Hijacking: SSH Hijacking",
+  "url": "https://attack.mitre.org/techniques/T1563/001/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1566": {
@@ -784,9 +814,29 @@
   "url": "https://cwe.mitre.org/data/definitions/22.html",
   "publisher": "MITRE CWE"
  },
+ "cwe-250": {
+  "title": "CWE-250 Execution with Unnecessary Privileges",
+  "url": "https://cwe.mitre.org/data/definitions/250.html",
+  "publisher": "MITRE CWE"
+ },
+ "cwe-269": {
+  "title": "CWE-269 Improper Privilege Management",
+  "url": "https://cwe.mitre.org/data/definitions/269.html",
+  "publisher": "MITRE CWE"
+ },
+ "cwe-276": {
+  "title": "CWE-276 Incorrect Default Permissions",
+  "url": "https://cwe.mitre.org/data/definitions/276.html",
+  "publisher": "MITRE CWE"
+ },
  "cwe-352": {
   "title": "CWE-352 Cross-Site Request Forgery (CSRF)",
   "url": "https://cwe.mitre.org/data/definitions/352.html",
+  "publisher": "MITRE CWE"
+ },
+ "cwe-426": {
+  "title": "CWE-426 Untrusted Search Path",
+  "url": "https://cwe.mitre.org/data/definitions/426.html",
   "publisher": "MITRE CWE"
  },
  "cwe-427": {
@@ -807,6 +857,11 @@
  "cwe-502": {
   "title": "CWE-502 Deserialization of Untrusted Data",
   "url": "https://cwe.mitre.org/data/definitions/502.html",
+  "publisher": "MITRE CWE"
+ },
+ "cwe-522": {
+  "title": "CWE-522 Insufficiently Protected Credentials",
+  "url": "https://cwe.mitre.org/data/definitions/522.html",
   "publisher": "MITRE CWE"
  },
  "cwe-527": {
@@ -884,10 +939,20 @@
   "url": "https://github.com/ihebski/DefaultCreds-cheat-sheet",
   "publisher": "GitHub"
  },
+ "defensecode-wildcards": {
+  "title": "Back To The Future: Unix Wildcards Gone Wild (DefenseCode advisory)",
+  "url": "https://seclists.org/fulldisclosure/2014/Jun/136",
+  "publisher": "Full Disclosure mailing list"
+ },
  "dnscat2": {
   "title": "dnscat2",
   "url": "https://github.com/iagox86/dnscat2",
   "publisher": "GitHub"
+ },
+ "docker-postinstall": {
+  "title": "Linux post-installation steps for Docker Engine",
+  "url": "https://docs.docker.com/engine/install/linux-postinstall/",
+  "publisher": "Docker"
  },
  "docker-rootless": {
   "title": "Rootless mode",
@@ -929,6 +994,11 @@
   "url": "https://github.com/tennc/fuzzdb/blob/master/attack-payloads/xss/xss-rsnake.txt",
   "publisher": "GitHub"
  },
+ "ghsl-polkit-cve-2021-3560": {
+  "title": "Privilege escalation with polkit: How to get root on Linux with a seven-year-old bug",
+  "url": "https://github.blog/security/vulnerability-research/privilege-escalation-polkit-root-on-linux-with-bug/",
+  "publisher": "GitHub Security Lab"
+ },
  "git-dumper": {
   "title": "git-dumper",
   "url": "https://github.com/arthaud/git-dumper",
@@ -948,6 +1018,11 @@
   "title": "About secret scanning",
   "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning",
   "publisher": "GitHub Docs"
+ },
+ "gnu-tar-checkpoints": {
+  "title": "GNU tar manual: Checkpoints",
+  "url": "https://www.gnu.org/software/tar/manual/html_node/checkpoints.html",
+  "publisher": "GNU Project"
  },
  "gtfobins": {
   "title": "GTFOBins",
@@ -999,6 +1074,11 @@
   "url": "https://keepass.info/help/base/security.html",
   "publisher": "KeePass"
  },
+ "kernel-yama": {
+  "title": "Yama (ptrace_scope)",
+  "url": "https://docs.kernel.org/admin-guide/LSM/Yama.html",
+  "publisher": "Linux kernel documentation"
+ },
  "kubernetes-security": {
   "title": "Kubernetes security concepts",
   "url": "https://kubernetes.io/docs/concepts/security/",
@@ -1013,6 +1093,11 @@
   "title": "LOLBAS",
   "url": "https://lolbas-project.github.io/",
   "publisher": "LOLBAS project"
+ },
+ "lxd-security-harden": {
+  "title": "How to harden security (LXD)",
+  "url": "https://documentation.ubuntu.com/lxd/latest/howto/security_harden/",
+  "publisher": "Canonical"
  },
  "man-auditctl": {
   "title": "auditctl(8)",
@@ -1049,6 +1134,11 @@
   "url": "https://man7.org/linux/man-pages/man5/crypt.5.html",
   "publisher": "Linux man-pages"
  },
+ "man-debugfs": {
+  "title": "debugfs(8)",
+  "url": "https://man7.org/linux/man-pages/man8/debugfs.8.html",
+  "publisher": "Linux man-pages"
+ },
  "man-exports": {
   "title": "exports(5)",
   "url": "https://man7.org/linux/man-pages/man5/exports.5.html",
@@ -1079,6 +1169,16 @@
   "url": "https://man7.org/linux/man-pages/man8/mount.8.html",
   "publisher": "Linux man-pages"
  },
+ "man-passwd-5": {
+  "title": "passwd(5)",
+  "url": "https://man7.org/linux/man-pages/man5/passwd.5.html",
+  "publisher": "Linux man-pages"
+ },
+ "man-proc": {
+  "title": "proc(5)",
+  "url": "https://man7.org/linux/man-pages/man5/proc.5.html",
+  "publisher": "Linux man-pages"
+ },
  "man-sha256sum": {
   "title": "sha256sum(1)",
   "url": "https://man7.org/linux/man-pages/man1/sha256sum.1.html",
@@ -1099,10 +1199,25 @@
   "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
   "publisher": "Linux man-pages"
  },
+ "man-strace": {
+  "title": "strace(1)",
+  "url": "https://man7.org/linux/man-pages/man1/strace.1.html",
+  "publisher": "Linux man-pages"
+ },
  "man-sudoers": {
   "title": "sudoers manual",
   "url": "https://www.sudo.ws/docs/man/sudoers.man/",
   "publisher": "sudo project"
+ },
+ "man-tcpdump": {
+  "title": "tcpdump(1)",
+  "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+  "publisher": "The Tcpdump Group"
+ },
+ "man-user-namespaces": {
+  "title": "user_namespaces(7)",
+  "url": "https://man7.org/linux/man-pages/man7/user_namespaces.7.html",
+  "publisher": "Linux man-pages"
  },
  "mdn-csp-header": {
   "title": "Content-Security-Policy header",
@@ -1134,9 +1249,24 @@
   "url": "https://web.mit.edu/kerberos/krb5-latest/doc/basic/keytab_def.html",
   "publisher": "MIT Kerberos"
  },
+ "mit-krb5-kinit": {
+  "title": "kinit (MIT Kerberos)",
+  "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/kinit.html",
+  "publisher": "MIT Kerberos"
+ },
  "mit-krb5-klist": {
   "title": "klist (MIT Kerberos)",
   "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/klist.html",
+  "publisher": "MIT Kerberos"
+ },
+ "mit-krb5-ktutil": {
+  "title": "ktutil (MIT Kerberos)",
+  "url": "https://web.mit.edu/kerberos/krb5-latest/doc/admin/admin_commands/ktutil.html",
+  "publisher": "MIT Kerberos"
+ },
+ "mit-krb5-kvno": {
+  "title": "kvno (MIT Kerberos)",
+  "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/kvno.html",
   "publisher": "MIT Kerberos"
  },
  "ms-about-psreadline": {
@@ -1854,6 +1984,21 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2009-4623",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2010-3904": {
+  "title": "CVE-2010-3904 (RDS rds_page_copy_user)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-3904",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2010-4258": {
+  "title": "CVE-2010-4258 (kernel address limit not reset on oops)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2010-4258",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2012-0056": {
+  "title": "CVE-2012-0056 (/proc/pid/mem write, Mempodipper)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2012-0056",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2014-6271": {
   "title": "CVE-2014-6271 (Shellshock)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-6271",
@@ -1869,9 +2014,29 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-6518",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2016-5195": {
+  "title": "CVE-2016-5195 (copy-on-write race, Dirty COW)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-5195",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2016-5696": {
+  "title": "CVE-2016-5696 (TCP challenge ACK side channel)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-5696",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2017-8890": {
+  "title": "CVE-2017-8890 (inet_csk_clone_lock double free)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-8890",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2018-18619": {
   "title": "CVE-2018-18619 (Advanced Comment System 1.0 SQL injection)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-18619",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2018-8897": {
+  "title": "CVE-2018-8897 (POP SS / MOV SS debug exception)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-8897",
   "publisher": "NIST NVD"
  },
  "nvd-cve-2019-14287": {
@@ -1879,9 +2044,19 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-14287",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2019-7304": {
+  "title": "CVE-2019-7304 (snapd API socket, dirty_sock)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-7304",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2020-13151": {
   "title": "CVE-2020-13151 (Aerospike Community Edition UDF)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-13151",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2020-14386": {
+  "title": "CVE-2020-14386 (AF_PACKET tpacket_rcv memory corruption)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14386",
   "publisher": "NIST NVD"
  },
  "nvd-cve-2020-1472": {
@@ -1894,9 +2069,19 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3156",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2021-33034": {
+  "title": "CVE-2021-33034 (Bluetooth HCI use-after-free)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-33034",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2021-34527": {
   "title": "CVE-2021-34527 (PrintNightmare)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-34527",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2021-3560": {
+  "title": "CVE-2021-3560 (polkit D-Bus authentication bypass)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3560",
   "publisher": "NIST NVD"
  },
  "nvd-cve-2021-4034": {
@@ -1944,9 +2129,29 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-22809",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2023-2640": {
+  "title": "CVE-2023-2640 (Ubuntu OverlayFS xattr handling)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-2640",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2023-29360": {
   "title": "CVE-2023-29360 (Microsoft Streaming Service)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-29360",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2023-32629": {
+  "title": "CVE-2023-32629 (Ubuntu OverlayFS metacopy)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32629",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2023-4911": {
+  "title": "CVE-2023-4911 (glibc ld.so GLIBC_TUNABLES, Looney Tunables)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4911",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2024-1086": {
+  "title": "CVE-2024-1086 (nf_tables use-after-free)",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-1086",
   "publisher": "NIST NVD"
  },
  "offsec-pen-200": {
@@ -1964,6 +2169,11 @@
   "url": "https://github.com/decalage2/oletools",
   "publisher": "GitHub"
  },
+ "openbsd-tmux": {
+  "title": "tmux(1)",
+  "url": "https://man.openbsd.org/tmux",
+  "publisher": "OpenBSD manual pages"
+ },
  "openldap-ldapsearch": {
   "title": "ldapsearch(1)",
   "url": "https://www.openldap.org/software/man.cgi?query=ldapsearch",
@@ -1974,6 +2184,16 @@
   "url": "https://man.openbsd.org/ssh",
   "publisher": "OpenBSD manual pages"
  },
+ "openssh-ssh-add": {
+  "title": "ssh-add(1)",
+  "url": "https://man.openbsd.org/ssh-add",
+  "publisher": "OpenBSD manual pages"
+ },
+ "openssh-ssh-agent": {
+  "title": "ssh-agent(1)",
+  "url": "https://man.openbsd.org/ssh-agent",
+  "publisher": "OpenBSD manual pages"
+ },
  "openssh-ssh-config": {
   "title": "ssh_config(5)",
   "url": "https://man.openbsd.org/ssh_config",
@@ -1982,6 +2202,11 @@
  "openssh-ssh-keygen": {
   "title": "ssh-keygen(1)",
   "url": "https://man.openbsd.org/ssh-keygen",
+  "publisher": "OpenBSD manual pages"
+ },
+ "openssh-sshd": {
+  "title": "sshd(8), including the authorized_keys file format",
+  "url": "https://man.openbsd.org/sshd",
   "publisher": "OpenBSD manual pages"
  },
  "openssh-sshd-config": {
@@ -2244,6 +2469,21 @@
   "url": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter7.html",
   "publisher": "PuTTY"
  },
+ "qualys-baron-samedit": {
+  "title": "Baron Samedit: Heap-based buffer overflow in Sudo (CVE-2021-3156)",
+  "url": "https://www.qualys.com/2021/01/26/cve-2021-3156/baron-samedit-heap-based-overflow-sudo.txt",
+  "publisher": "Qualys"
+ },
+ "qualys-looney-tunables": {
+  "title": "Looney Tunables: Local Privilege Escalation in the glibc's ld.so (CVE-2023-4911)",
+  "url": "https://www.qualys.com/2023/10/03/cve-2023-4911/looney-tunables-local-privilege-escalation-glibc-ld-so.txt",
+  "publisher": "Qualys"
+ },
+ "qualys-pwnkit": {
+  "title": "PwnKit: Local Privilege Escalation Vulnerability in polkit's pkexec (CVE-2021-4034)",
+  "url": "https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt",
+  "publisher": "Qualys"
+ },
  "redis-security": {
   "title": "Redis security",
   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
@@ -2409,6 +2649,11 @@
   "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
   "publisher": "freedesktop.org"
  },
+ "systemd-service": {
+  "title": "systemd.service",
+  "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+  "publisher": "freedesktop.org"
+ },
  "systemd-timer": {
   "title": "systemd.timer",
   "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html",
@@ -2433,6 +2678,11 @@
   "title": "Wireshark user's guide",
   "url": "https://www.wireshark.org/docs/wsug_html_chunked/",
   "publisher": "Wireshark Foundation"
+ },
+ "wiz-gameoverlay": {
+  "title": "GameOver(lay): Easy-to-exploit local privilege escalation vulnerabilities in Ubuntu cloud workloads",
+  "url": "https://www.wiz.io/blog/ubuntu-overlayfs-vulnerability",
+  "publisher": "Wiz Research"
  },
  "wordpress-hardening": {
   "title": "Hardening WordPress",

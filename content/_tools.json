@@ -2709,8 +2709,24 @@
     "Linux"
    ],
    "docs": "https://github.com/pentestmonkey/unix-privesc-check",
-   "checked": "Project repository",
-   "limitations": "Unmaintained.",
+   "checked": "Project repository and usage text",
+   "options": [
+    [
+     "standard",
+     "Faster checks with fewer false positives"
+    ],
+    [
+     "detailed",
+     "Slower; also checks files referenced by other files, more false positives"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "./unix-privesc-check standard > upc-output.txt",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Unmaintained. Version 1.x requires a mode argument and prints its usage without one.",
    "defensive": "As linPEAS.",
    "aliases": [
     "unix-privesc-check"
@@ -2816,6 +2832,366 @@
    "defensive": "Defenders use it to verify build hardening.",
    "aliases": [
     "checksec"
+   ]
+  },
+  {
+   "id": "getcap",
+   "name": "getcap",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "libcap utility that lists the file capabilities set on executables; its companion setcap sets or removes them.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man8/getcap.8.html",
+   "checked": "getcap -h (libcap 2.66)",
+   "options": [
+    [
+     "-r",
+     "Recurse into directories"
+    ],
+    [
+     "-v",
+     "Also print files without capabilities"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "getcap -r / 2>/dev/null",
+     "lang": "bash"
+    },
+    {
+     "code": "sudo setcap -r <file>",
+     "lang": "bash",
+     "class": "administration",
+     "note": "Remove all file capabilities from a file (root)."
+    }
+   ],
+   "limitations": "Shows file capabilities only; capabilities of running processes are in /proc/<pid>/status (CapEff) or from getpcaps.",
+   "defensive": "Defenders inventory file capabilities the same way and compare against a baseline; setcap changes are visible to file-integrity monitoring.",
+   "aliases": [
+    "getcap",
+    "setcap"
+   ]
+  },
+  {
+   "id": "readelf",
+   "name": "readelf",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "GNU binutils tool that prints ELF headers and sections without running the program, including needed libraries, RPATH and RUNPATH.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://sourceware.org/binutils/docs/binutils/readelf.html",
+   "checked": "readelf --help (GNU binutils 2.42)",
+   "options": [
+    [
+     "-d",
+     "Dynamic section: NEEDED libraries, RPATH, RUNPATH"
+    ],
+    [
+     "-h",
+     "ELF file header"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "readelf -d <binary> | grep -E 'NEEDED|RPATH|RUNPATH'",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Static view only: libraries loaded later with dlopen() do not appear.",
+   "defensive": "Use it instead of ldd on untrusted binaries; ldd can execute the program it inspects.",
+   "aliases": [
+    "readelf",
+    "ldd"
+   ]
+  },
+  {
+   "id": "strace",
+   "name": "strace",
+   "category": "linux-assessment",
+   "class": "assessment",
+   "purpose": "Traces the system calls and signals of a process, showing which files, libraries and programs it tries to open or run.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man1/strace.1.html",
+   "checked": "strace -h (strace 6.8)",
+   "options": [
+    [
+     "-f",
+     "Follow child processes"
+    ],
+    [
+     "-e trace=<set>",
+     "Only these calls, e.g. file or %file"
+    ],
+    [
+     "-o <file>",
+     "Write the trace to a file"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "strace -f -e trace=%file <program> 2>&1 | grep ENOENT",
+     "lang": "bash",
+     "note": "Files and libraries the program looks for and does not find."
+    }
+   ],
+   "limitations": "Tracing a setuid program as an unprivileged user drops its privileges, so the trace shows the unprivileged behaviour. ltrace, which traces library calls, is a separate package.",
+   "defensive": "ptrace use by unprivileged users can be restricted with the Yama ptrace_scope sysctl.",
+   "aliases": [
+    "strace",
+    "ltrace"
+   ]
+  },
+  {
+   "id": "debugfs",
+   "name": "debugfs",
+   "category": "linux-assessment",
+   "class": "administration",
+   "purpose": "e2fsprogs file-system debugger for ext2/3/4 that reads (and with -w writes) a file system directly from its block device.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man8/debugfs.8.html",
+   "checked": "debugfs usage text (e2fsprogs 1.47)",
+   "options": [
+    [
+     "-R <request>",
+     "Run one request and exit"
+    ],
+    [
+     "-w",
+     "Open read-write"
+    ],
+    [
+     "-c",
+     "Catastrophic mode: read-only, skip bitmaps"
+    ]
+   ],
+   "limitations": "Reading the block device bypasses file permissions entirely, which is why read access to disk devices (the disk group) is equivalent to root. Writing to a mounted file system can corrupt it.",
+   "defensive": "Membership of the disk group, and processes opening /dev/sd* or /dev/nvme* devices, are worth alerting on."
+  },
+  {
+   "id": "mit-kerberos-clients",
+   "name": "MIT Kerberos clients",
+   "category": "linux-assessment",
+   "class": "administration",
+   "purpose": "The MIT krb5 user tools: kinit (get a TGT), klist (list tickets or keytab entries), kdestroy, kvno (get service tickets) and ktutil (edit keytabs).",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/index.html",
+   "checked": "klist, kvno and ktutil usage text (MIT krb5 1.20)",
+   "options": [
+    [
+     "klist -c <ccache>",
+     "List tickets in a given credential cache"
+    ],
+    [
+     "klist -e",
+     "Show encryption types"
+    ],
+    [
+     "klist -k -t <keytab>",
+     "List keytab principals with timestamps"
+    ],
+    [
+     "kinit <principal>",
+     "Request a TGT with a password prompt"
+    ],
+    [
+     "kinit -k -t <keytab> <principal>",
+     "Get a TGT from a keytab"
+    ],
+    [
+     "kinit -R",
+     "Renew a renewable TGT"
+    ],
+    [
+     "kvno <service>",
+     "Request a service ticket"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "klist",
+     "lang": "bash"
+    },
+    {
+     "code": "klist -e",
+     "lang": "bash"
+    },
+    {
+     "code": "klist -k -t -e /etc/krb5.keytab",
+     "lang": "bash",
+     "note": "Principals, key versions and encryption types; needs read access to the keytab."
+    },
+    {
+     "code": "kinit <user>@<REALM>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "A keytab holds long-term keys: anyone who can read it can authenticate as its principals without a password. klist -K prints key material; do not use it on production keytabs.",
+   "defensive": "Keytab and ccache file permissions (owner-only) are the control; KDC events 4768/4769 show where tickets are used from.",
+   "aliases": [
+    "kinit",
+    "klist",
+    "ktutil",
+    "kvno",
+    "kdestroy",
+    "krb5-user"
+   ]
+  },
+  {
+   "id": "docker-cli",
+   "name": "Docker CLI",
+   "category": "linux-assessment",
+   "class": "administration",
+   "purpose": "Command-line client for the Docker daemon.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://docs.docker.com/reference/cli/docker/",
+   "checked": "docker --version (29.x)",
+   "examples": [
+    {
+     "code": "docker info --format '{{.SecurityOptions}}'",
+     "lang": "bash",
+     "note": "Shows seccomp, AppArmor/SELinux, rootless and user-namespace settings."
+    }
+   ],
+   "limitations": "Access to the daemon socket (/var/run/docker.sock or the docker group) is equivalent to root on the host, because it can start a container that mounts the host's file system.",
+   "defensive": "Audit the docker group and socket permissions; consider rootless mode; log container starts with host mounts or --privileged.",
+   "aliases": [
+    "docker"
+   ]
+  },
+  {
+   "id": "lxc",
+   "name": "lxc",
+   "category": "linux-assessment",
+   "class": "administration",
+   "purpose": "Command-line client for the LXD container and VM manager.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://documentation.ubuntu.com/lxd/latest/howto/security_harden/",
+   "checked": "LXD security documentation",
+   "limitations": "LXD grants full administrative control to members of the lxd group through its local socket, including attaching host paths to instances; treat the group as root.",
+   "defensive": "Keep the lxd group to trusted administrators and review it regularly (LXD hardening guide).",
+   "aliases": [
+    "lxc",
+    "lxd"
+   ]
+  },
+  {
+   "id": "linux-audit-auditd",
+   "name": "Linux Audit (auditd)",
+   "category": "linux-assessment",
+   "class": "defensive",
+   "purpose": "Kernel audit framework and daemon: auditctl loads rules, ausearch and aureport query the log.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://man7.org/linux/man-pages/man8/auditctl.8.html",
+   "checked": "auditctl(8) and ausearch(8) manual pages",
+   "options": [
+    [
+     "auditctl -l",
+     "List loaded rules"
+    ],
+    [
+     "auditctl -w <path> -p wa -k <key>",
+     "Watch writes and attribute changes to a path"
+    ],
+    [
+     "ausearch -k <key> -i",
+     "Show events for a rule key, interpreted"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "sudo auditctl -l",
+     "lang": "bash",
+     "class": "defensive"
+    },
+    {
+     "code": "sudo ausearch -k <key> -i",
+     "lang": "bash",
+     "class": "defensive"
+    }
+   ],
+   "limitations": "Rules must exist before the event; high-volume rules (every execve) need tuning.",
+   "defensive": "Watch rules on /etc/passwd, /etc/shadow, /etc/sudoers, cron directories and SSH authorized_keys files catch the changes privilege escalation and persistence make.",
+   "aliases": [
+    "auditd",
+    "auditctl",
+    "ausearch",
+    "aureport"
+   ]
+  },
+  {
+   "id": "ansible-vault",
+   "name": "ansible-vault",
+   "category": "linux-assessment",
+   "class": "administration",
+   "purpose": "Ansible tool that encrypts and decrypts files and variables with a vault password (AES-256).",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://docs.ansible.com/ansible/latest/vault_guide/index.html",
+   "checked": "Ansible vault guide",
+   "options": [
+    [
+     "view <file>",
+     "Show the decrypted contents"
+    ],
+    [
+     "encrypt_string",
+     "Encrypt one variable value"
+    ],
+    [
+     "rekey <file>",
+     "Change the vault password"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "grep -rl '^\\$ANSIBLE_VAULT' /etc/ansible <playbook-dir>",
+     "lang": "bash",
+     "note": "Inventory vault-encrypted files."
+    }
+   ],
+   "limitations": "The protection is only as strong as the vault password: vault files can be cracked offline (hashcat mode 16900) once copied.",
+   "defensive": "Use long random vault passwords kept in a secrets manager; vault-encrypted files carry the $ANSIBLE_VAULT header, which makes them easy to inventory.",
+   "aliases": [
+    "ansible-vault",
+    "ansible2john"
+   ]
+  },
+  {
+   "id": "gtfobins",
+   "name": "GTFOBins",
+   "category": "linux-assessment",
+   "class": "sensitive",
+   "purpose": "Catalogue of Unix binaries and the functions they expose (shell, file read and write, sudo, SUID, capabilities) when misconfigured.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://gtfobins.github.io/",
+   "checked": "Project website",
+   "limitations": "A reference, not a scanner; entries describe abuse and are linked here without usage.",
+   "defensive": "Defenders use it to judge which sudo rules, SUID bits and capabilities are dangerous before granting them.",
+   "aliases": [
+    "gtfobins"
    ]
   },
   {
@@ -4916,59 +5292,6 @@
    "aliases": [
     "puttygen",
     "putty-tools"
-   ]
-  },
-  {
-   "id": "mit-kerberos-clients",
-   "name": "MIT Kerberos clients",
-   "category": "active-directory",
-   "class": "administration",
-   "purpose": "kinit, klist and kdestroy: obtain, list and remove Kerberos tickets on Linux and macOS.",
-   "platforms": [
-    "Linux",
-    "macOS"
-   ],
-   "docs": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/index.html",
-   "checked": "klist and kinit usage text (MIT Kerberos 1.20.1)",
-   "options": [
-    [
-     "klist -c <ccache>",
-     "List tickets in a credential cache"
-    ],
-    [
-     "klist -k -t <keytab>",
-     "List keys in a keytab with timestamps"
-    ],
-    [
-     "klist -e",
-     "Show encryption types"
-    ],
-    [
-     "kinit <principal>",
-     "Request a TGT"
-    ]
-   ],
-   "examples": [
-    {
-     "code": "klist",
-     "lang": "bash"
-    },
-    {
-     "code": "klist -k -t /etc/krb5.keytab",
-     "lang": "bash"
-    },
-    {
-     "code": "kinit <user>@<REALM>",
-     "lang": "bash"
-    }
-   ],
-   "limitations": "Needs a krb5.conf that knows the realm, and clock skew under five minutes.",
-   "defensive": "Ticket requests appear on the KDC as 4768/4769; credential caches (/tmp/krb5cc_*) and keytabs are sensitive files.",
-   "aliases": [
-    "kinit",
-    "klist",
-    "kdestroy",
-    "krb5-user"
    ]
   },
   {

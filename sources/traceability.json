@@ -590,9 +590,166 @@
    "treatment": "concept",
    "dest": "credentials/windows-credential-stores#where-windows-keeps-credentials"
   },
+  "oscp-notes:8": {
+   "treatment": "migrated",
+   "dest": "linux-security/index"
+  },
+  "oscp-notes:8.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#the-enumeration-table"
+  },
+  "oscp-notes:8.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#secrets-in-process-lists-and-local-traffic"
+  },
+  "oscp-notes:8.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#where-jobs-live",
+   "reason": "Enumeration commands kept; the reverse-shell line appended to the script is described, not reproduced"
+  },
+  "oscp-notes:8.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/users-and-passwords"
+  },
+  "oscp-notes:8.4.1": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcpasswd",
+   "reason": "Adding a UID 0 account is explained with defensive checks; the openssl and echo steps are not reproduced"
+  },
+  "oscp-notes:8.4.2": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcshadow",
+   "reason": "Hash formats and modes kept; cracking steps point to the password-cracking page"
+  },
+  "oscp-notes:8.5": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities"
+  },
+  "oscp-notes:8.5.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid"
+  },
+  "oscp-notes:8.5.2": {
+   "treatment": "concept",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Process ID checks kept; the find -exec shell escape is explained, not reproduced"
+  },
+  "oscp-notes:8.5.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#file-capabilities"
+  },
+  "oscp-notes:8.5.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#file-capabilities"
+  },
+  "oscp-notes:8.6": {
+   "treatment": "migrated",
+   "dest": "linux-security/sudo#reading-the-rules"
+  },
+  "oscp-notes:8.7": {
+   "treatment": "migrated",
+   "dest": "linux-security/kernel-vulnerabilities#the-notes-table-corrected",
+   "reason": "Exploit links replaced with NVD records and advisories"
+  },
+  "oscp-notes:8.8": {
+   "treatment": "concept",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection",
+   "reason": "Mechanism explained; injection file names not reproduced"
+  },
+  "oscp-notes:8.8.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection"
+  },
+  "oscp-notes:8.8.2": {
+   "treatment": "merged",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection",
+   "reason": "The two linked guides are replaced by the original DefenseCode advisory"
+  },
+  "oscp-notes:8.8.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection"
+  },
+  "oscp-notes:8.8.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection"
+  },
+  "oscp-notes:8.9": {
+   "treatment": "concept",
+   "dest": "linux-security/file-permissions#the-disk-group-and-debugfs",
+   "reason": "Raw-disk read with debugfs explained; the debugfs session is not reproduced"
+  },
+  "oscp-notes:8.11": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#software-installed-outside-the-package-manager"
+  },
   "oscp-notes:8.12": {
    "treatment": "migrated",
    "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "oscp-notes:8.13": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#internal-services-and-listening-addresses"
+  },
+  "oscp-notes:8.13.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#internal-services-and-listening-addresses"
+  },
+  "oscp-notes:8.13.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#internal-services-and-listening-addresses"
+  },
+  "oscp-notes:8.14": {
+   "treatment": "migrated",
+   "dest": "linux-security/file-permissions#searching-for-writable-locations"
+  },
+  "oscp-notes:8.15": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#unmounted-file-systems"
+  },
+  "oscp-notes:8.16": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities"
+  },
+  "oscp-notes:8.16.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid"
+  },
+  "oscp-notes:8.16.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#safe-technical-references"
+  },
+  "oscp-notes:8.16.3": {
+   "treatment": "concept",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Inspection commands kept; the PATH substitution steps are explained, not reproduced"
+  },
+  "oscp-notes:8.17": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools"
+  },
+  "oscp-notes:8.17.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#safe-technical-references"
+  },
+  "oscp-notes:8.17.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#safe-technical-references"
+  },
+  "oscp-notes:8.17.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:8.17.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:8.17.5": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:8.17.6": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
   },
   "oscp-notes:11.2": {
    "treatment": "migrated",
@@ -826,13 +983,130 @@
    "treatment": "concept",
    "dest": "credentials/password-attacks#password-spraying"
   },
+  "osep-notes:10": {
+   "treatment": "migrated",
+   "dest": "linux-security/index"
+  },
+  "osep-notes:10.1.10": {
+   "treatment": "concept",
+   "dest": "linux-security/shared-libraries#what-the-osep-code-does",
+   "reason": "Interposition explained; shellcode and loader code not reproduced"
+  },
+  "osep-notes:10.1.11": {
+   "treatment": "concept",
+   "dest": "linux-security/shared-libraries#what-the-osep-code-does",
+   "reason": "Constructor and symbol requirements explained; shellcode and loader code not reproduced"
+  },
+  "osep-notes:10.2": {
+   "treatment": "merged",
+   "dest": "linux-security/index"
+  },
+  "osep-notes:10.2.1": {
+   "treatment": "merged",
+   "dest": "linux-security/enumeration#the-enumeration-table",
+   "reason": "Same table as OSCP 8.1"
+  },
+  "osep-notes:10.2.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/sudo#reading-the-rules"
+  },
   "osep-notes:10.2.3": {
    "treatment": "migrated",
    "dest": "credentials/credential-hunting#linux-files-and-histories"
   },
+  "osep-notes:10.2.4": {
+   "treatment": "merged",
+   "dest": "linux-security/users-and-passwords"
+  },
+  "osep-notes:10.2.5": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcpasswd",
+   "reason": "Same content as OSCP 8.4.1"
+  },
+  "osep-notes:10.2.6": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcshadow",
+   "reason": "Same content as OSCP 8.4.2"
+  },
+  "osep-notes:10.2.7": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcshadow",
+   "reason": "unshadow described; cracking steps point to the password-cracking page"
+  },
+  "osep-notes:10.2.8": {
+   "treatment": "merged",
+   "dest": "linux-security/suid-and-capabilities"
+  },
+  "osep-notes:10.2.9": {
+   "treatment": "merged",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Same content as OSCP 8.5.1"
+  },
+  "osep-notes:10.2.10": {
+   "treatment": "concept",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Same content as OSCP 8.5.2"
+  },
+  "osep-notes:10.2.11": {
+   "treatment": "merged",
+   "dest": "linux-security/scheduled-tasks-and-scripts#where-jobs-live",
+   "reason": "Same content as OSCP 8.3"
+  },
+  "osep-notes:10.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/index"
+  },
   "osep-notes:10.3.1": {
    "treatment": "merged",
    "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "osep-notes:10.3.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/ssh-security"
+  },
+  "osep-notes:10.3.3": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#private-keys",
+   "reason": "Key search kept in corrected form; cracking points to the password-cracking page; lab output not reproduced"
+  },
+  "osep-notes:10.3.4": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#authorized_keys",
+   "reason": "Persistence through authorized_keys explained, not reproduced"
+  },
+  "osep-notes:10.3.5": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#controlmaster-socket-hijacking"
+  },
+  "osep-notes:10.3.6": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#agent-forwarding"
+  },
+  "osep-notes:10.3.7": {
+   "treatment": "concept",
+   "dest": "linux-security/devops-tooling#ansible",
+   "reason": "Vault cracking described; command errors corrected"
+  },
+  "osep-notes:10.3.8": {
+   "treatment": "concept",
+   "dest": "linux-security/devops-tooling#jfrog-artifactory",
+   "reason": "Hash locations described; lab user records and hashes not reproduced"
+  },
+  "osep-notes:10.3.9": {
+   "treatment": "migrated",
+   "dest": "linux-security/kerberos-on-linux"
+  },
+  "osep-notes:10.3.10": {
+   "treatment": "concept",
+   "dest": "linux-security/kerberos-on-linux#keytabs"
+  },
+  "osep-notes:10.3.11": {
+   "treatment": "concept",
+   "dest": "linux-security/kerberos-on-linux#credential-caches"
+  },
+  "osep-notes:10.3.12": {
+   "treatment": "concept",
+   "dest": "linux-security/kerberos-on-linux#using-a-copied-ccache-from-another-machine"
   },
   "osep-notes:14": {
    "treatment": "migrated",

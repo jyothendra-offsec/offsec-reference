@@ -1,0 +1,63 @@
+{
+ "id": "getcap",
+ "name": "getcap",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "libcap utility that lists the file capabilities set on executables; its companion setcap sets or removes them.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "libcap2-bin"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man8/getcap.8.html",
+ "aliases": [
+  "getcap",
+  "setcap"
+ ],
+ "limitations": "Shows file capabilities only; capabilities of running processes are in /proc/<pid>/status (CapEff) or from getpcaps.",
+ "defensive": "Defenders inventory file capabilities the same way and compare against a baseline; setcap changes are visible to file-integrity monitoring.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "getcap -h (libcap 2.66)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-r",
+   "matches": [
+    "-r"
+   ],
+   "description": "Recurse into directories"
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Also print files without capabilities"
+  }
+ ],
+ "commands": [
+  {
+   "id": "find-files-with-capabilities",
+   "title": "Find files with capabilities",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "getcap -r / 2>/dev/null",
+   "explain": {},
+   "purpose": "Lists every file with Linux capabilities set, hiding permission errors."
+  },
+  {
+   "id": "remove-all-file-capabilities-from-a-file-root",
+   "title": "Remove all file capabilities from a file (root)",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sudo setcap -r <file>",
+   "class": "administration",
+   "purpose": "Remove all file capabilities from a file (root).",
+   "explain": {}
+  }
+ ]
+}

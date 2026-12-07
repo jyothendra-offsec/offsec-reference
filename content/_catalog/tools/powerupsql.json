@@ -1,0 +1,53 @@
+{
+ "id": "powerupsql",
+ "name": "PowerUpSQL",
+ "category": "databases",
+ "class": "sensitive",
+ "purpose": "PowerShell toolkit for discovering and attacking SQL Server.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/NetSPI/PowerUpSQL",
+ "aliases": [
+  "powerupsql"
+ ],
+ "limitations": "Contains escalation and execution functions; only discovery is shown.",
+ "defensive": "LDAP SPN queries and SQL logins from one workstation to many servers.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README and wiki",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "Get-SQLInstanceDomain",
+   "matches": [],
+   "description": "Find SQL Server instances from SPNs in AD"
+  },
+  {
+   "syntax": "Get-SQLConnectionTestThreaded",
+   "matches": [],
+   "description": "Test which instances accept the current login"
+  },
+  {
+   "syntax": "Get-SQLServerInfo",
+   "matches": [],
+   "description": "Version and configuration of an instance"
+  }
+ ],
+ "commands": [
+  {
+   "id": "find-sql-server-instances-you-can-log-in-to",
+   "title": "Find SQL Server instances you can log in to",
+   "level": "beginner",
+   "lang": "powershell",
+   "code": "Get-SQLInstanceDomain | Get-SQLConnectionTestThreaded -Threads 5",
+   "class": "assessment",
+   "explain": {
+    "-Threads": "Number of instances tested at the same time."
+   },
+   "purpose": "Lists SQL Server instances registered in Active Directory (by SPN) and tests which accept the current Windows login."
+  }
+ ]
+}

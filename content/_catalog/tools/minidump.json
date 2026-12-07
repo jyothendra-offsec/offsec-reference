@@ -1,0 +1,23 @@
+{
+ "id": "minidump",
+ "name": "MiniDump",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "C# program from a public OSEP code-snippet collection that writes a minidump of the LSASS process for offline parsing.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/chvancooten/OSEP-Code-Snippets",
+ "aliases": [
+  "minidump",
+  "minidump.exe"
+ ],
+ "limitations": "Credential theft tooling; listed without usage.",
+ "defensive": "Handle requests to lsass.exe with read access (Sysmon event 10), MiniDumpWriteDump calls, new .dmp files; LSA protection (RunAsPPL) and Credential Guard block or reduce it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

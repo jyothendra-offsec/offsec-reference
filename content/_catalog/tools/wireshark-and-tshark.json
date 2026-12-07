@@ -1,0 +1,61 @@
+{
+ "id": "wireshark-and-tshark",
+ "name": "Wireshark and tshark",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Packet analyser with GUI (Wireshark) and command-line (tshark) front ends.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "tshark",
+  "wireshark"
+ ],
+ "docs": "https://www.wireshark.org/docs/",
+ "aliases": [
+  "wireshark",
+  "tshark"
+ ],
+ "limitations": "Large captures need filtering.",
+ "defensive": "Standard defensive analysis tool.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "tshark --help (TShark 4.2)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-r <file>",
+   "matches": [
+    "-r"
+   ],
+   "description": "Read a capture",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "-Y <filter>",
+   "matches": [
+    "-Y"
+   ],
+   "description": "Display filter",
+   "arg": "<filter>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "extract-smb2-fields-from-a-capture",
+   "title": "Extract SMB2 fields from a capture",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "tshark -r capture.pcap -Y 'smb2' -T fields -e ip.src -e smb2.cmd",
+   "explain": {
+    "-T": "Output format; fields prints only the fields named with -e.",
+    "-e": "Field to print; repeat for each field."
+   },
+   "purpose": "Reads a saved capture, keeps SMB2 packets and prints the source address and SMB2 command of each."
+  }
+ ]
+}

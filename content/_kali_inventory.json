@@ -2987,11 +2987,11 @@
     "kali-tools-vulnerability"
    ],
    "top10": false,
-   "kali_tools_page": "https://www.kali.org/tools/peass/",
-   "summary": "",
-   "description": "",
-   "homepage": "",
-   "metadata_source": null
+   "kali_tools_page": "https://www.kali.org/tools/peass-ng/",
+   "summary": "Privilege Escalation Awesome Scripts SUITE",
+   "description": "Privilege escalation tools for Windows and Linux/Unix* and MacOS.\n\nThese tools search for possible local privilege escalation paths that you could\nexploit and print them to you with nice colors so you can recognize the\nmisconfigurations easily.",
+   "homepage": "https://github.com/carlospolop/PEASS-ng",
+   "metadata_source": "https://gitlab.com/kalilinux/packages/peass-ng"
   },
   {
    "package": "php",

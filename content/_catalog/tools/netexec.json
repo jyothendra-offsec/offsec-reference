@@ -1,0 +1,64 @@
+{
+ "id": "netexec",
+ "name": "NetExec",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Network service multi-tool (successor of CrackMapExec) for SMB, LDAP, WinRM, MSSQL, SSH, RDP and more: enumeration, spraying, execution and credential dumping modules.",
+ "platforms": [
+  "Linux",
+  "macOS",
+  "Windows"
+ ],
+ "packages": [
+  "netexec"
+ ],
+ "docs": "https://www.netexec.wiki/",
+ "repo": "https://github.com/Pennyw0rth/NetExec",
+ "aliases": [
+  "netexec",
+  "nxc"
+ ],
+ "limitations": "Most modules spray, execute or dump; only host fingerprinting is shown here.",
+ "defensive": "Spraying produces 4625/4771 bursts; execution creates services and scheduled tasks; Defender for Identity and EDRs have detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "NetExec wiki and README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "smb <targets>",
+   "matches": [],
+   "description": "Fingerprint SMB hosts: name, domain, OS build, SMB signing",
+   "arg": "<targets>"
+  },
+  {
+   "syntax": "--gen-relay-list <file>",
+   "matches": [
+    "--gen-relay-list"
+   ],
+   "description": "Write hosts without SMB signing required",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "--shares",
+   "matches": [
+    "--shares"
+   ],
+   "description": "List shares and access for the supplied account"
+  }
+ ],
+ "commands": [
+  {
+   "id": "unauthenticated-fingerprint-of-each-smb-host",
+   "title": "Unauthenticated fingerprint of each SMB host",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nxc smb <cidr>",
+   "class": "assessment",
+   "purpose": "Unauthenticated fingerprint of each SMB host, including whether signing is required.",
+   "explain": {}
+  }
+ ]
+}

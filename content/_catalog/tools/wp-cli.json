@@ -1,0 +1,83 @@
+{
+ "id": "wp-cli",
+ "name": "WP-CLI",
+ "category": "web-testing",
+ "class": "defensive",
+ "purpose": "Command-line interface for administering WordPress sites, including checksum verification of core and plugin files.",
+ "platforms": [
+  "Linux",
+  "macOS",
+  "Windows"
+ ],
+ "docs": "https://developer.wordpress.org/cli/commands/",
+ "repo": "https://github.com/wp-cli/wp-cli",
+ "install": "https://make.wordpress.org/cli/handbook/guides/installing/",
+ "aliases": [
+  "wp",
+  "wpcli"
+ ],
+ "limitations": "Must run on the server with access to the WordPress files; checksum verification only covers plugins published on WordPress.org.",
+ "defensive": "Finds modified core files, unexpected plugins and unexpected administrator accounts after a compromise.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "WP-CLI command reference (core verify-checksums, plugin verify-checksums, plugin list, user list)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "core verify-checksums",
+   "matches": [],
+   "description": "Compare core files with WordPress.org checksums"
+  },
+  {
+   "syntax": "plugin verify-checksums --all",
+   "matches": [
+    "--all"
+   ],
+   "description": "Compare all plugin files with WordPress.org checksums"
+  },
+  {
+   "syntax": "plugin list",
+   "matches": [],
+   "description": "List installed plugins with status and version"
+  },
+  {
+   "syntax": "user list --role=administrator",
+   "matches": [
+    "--role"
+   ],
+   "description": "List administrator accounts"
+  }
+ ],
+ "commands": [
+  {
+   "id": "verify-wordpress-core-files",
+   "title": "Verify WordPress core files",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "wp core verify-checksums",
+   "class": "defensive",
+   "explain": {},
+   "purpose": "Compares core files with the official checksums for the installed version."
+  },
+  {
+   "id": "verify-every-plugins-files",
+   "title": "Verify every plugin's files",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "wp plugin verify-checksums --all",
+   "class": "defensive",
+   "explain": {}
+  },
+  {
+   "id": "list-administrator-accounts",
+   "title": "List administrator accounts",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "wp user list --role=administrator",
+   "class": "defensive",
+   "explain": {}
+  }
+ ]
+}

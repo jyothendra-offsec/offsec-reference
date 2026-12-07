@@ -1,0 +1,23 @@
+{
+ "id": "suid3num",
+ "name": "SUID3NUM",
+ "category": "linux-assessment",
+ "class": "sensitive",
+ "purpose": "Finds SUID binaries and matches them to GTFOBins; also has an exploitation mode.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/Anon-Exploiter/SUID3NUM",
+ "aliases": [
+  "suid3num",
+  "sui3emum"
+ ],
+ "limitations": "The exploitation mode is out of scope; use find for the read-only listing (see the SUID page).",
+ "defensive": "As other enumeration scripts.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

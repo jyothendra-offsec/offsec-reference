@@ -1,0 +1,22 @@
+{
+ "id": "fullbypass",
+ "name": "FullBypass",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Builds a PowerShell session that is outside AMSI and Constrained Language Mode and connects back as a reverse shell.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/Sh3lldon/FullBypass",
+ "aliases": [
+  "fullbypass"
+ ],
+ "limitations": "AMSI and CLM bypass tooling; listed without usage.",
+ "defensive": "InstallUtil.exe or other signed binaries launching PowerShell runspaces; AMSI and script-block logging gaps; App Control rules that block InstallUtil.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

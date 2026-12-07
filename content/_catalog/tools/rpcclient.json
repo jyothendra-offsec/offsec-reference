@@ -1,0 +1,71 @@
+{
+ "id": "rpcclient",
+ "name": "rpcclient",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Samba MS-RPC client for SAMR, LSA and other interfaces: users, groups, domain info.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "smbclient"
+ ],
+ "docs": "https://www.samba.org/samba/docs/current/man-html/rpcclient.1.html",
+ "aliases": [
+  "rpcclient"
+ ],
+ "limitations": "Null sessions are disabled on modern Windows; most calls need credentials.",
+ "defensive": "SAMR enumeration from non-admin hosts can be restricted (Network access: Restrict clients allowed to make remote calls to SAM).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "rpcclient --help (Samba 4.19) and the rpcclient man page",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-U <user>",
+   "matches": [
+    "-U"
+   ],
+   "description": "User name; -U '' -N for a null session",
+   "arg": "<user>"
+  },
+  {
+   "syntax": "-N",
+   "matches": [
+    "-N"
+   ],
+   "description": "No password"
+  },
+  {
+   "syntax": "-c <commands>",
+   "matches": [
+    "-c"
+   ],
+   "description": "Run commands and exit",
+   "arg": "<commands>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "does-the-server-accept-a-null-session",
+   "title": "Does the server accept a null session?",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "rpcclient -U '' -N <target> -c 'srvinfo'",
+   "purpose": "Does the server accept a null session?",
+   "explain": {}
+  },
+  {
+   "id": "list-domain-users-over-rpc",
+   "title": "List domain users over RPC",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "rpcclient -U '<domain>/<user>' <target> -c 'enumdomusers'",
+   "explain": {},
+   "purpose": "Authenticates (prompting for the password) and runs a single command."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "id": "unix-privesc-check",
+ "name": "unix-privesc-check",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Shell script that checks for common Unix privilege-escalation misconfigurations.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "unix-privesc-check"
+ ],
+ "docs": "https://github.com/pentestmonkey/unix-privesc-check",
+ "aliases": [
+  "unix-privesc-check"
+ ],
+ "limitations": "Unmaintained. Version 1.x requires a mode argument and prints its usage without one.",
+ "defensive": "As linPEAS.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project repository and usage text",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "standard",
+   "matches": [],
+   "description": "Faster checks with fewer false positives"
+  },
+  {
+   "syntax": "detailed",
+   "matches": [],
+   "description": "Slower; also checks files referenced by other files, more false positives"
+  }
+ ],
+ "commands": [
+  {
+   "id": "standard-checks-saved-to-a-file",
+   "title": "Standard checks saved to a file",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "./unix-privesc-check standard > upc-output.txt",
+   "explain": {}
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "amsi-bypass-powershell",
+ "name": "Amsi-Bypass-Powershell",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Collection of published AMSI bypass and avoidance techniques for PowerShell, gathered from blog posts.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell",
+ "aliases": [
+  "amsi-bypass-powershell"
+ ],
+ "limitations": "Bypass collection; listed without usage. Most entries are themselves detected by AMSI signatures.",
+ "defensive": "Script-block logging (event 4104) captures many bypass strings before they run; Defender alerts on AMSI tampering.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

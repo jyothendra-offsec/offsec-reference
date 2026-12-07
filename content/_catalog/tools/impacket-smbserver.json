@@ -1,0 +1,28 @@
+{
+ "id": "impacket-smbserver",
+ "name": "impacket-smbserver",
+ "category": "remote-execution-and-transfer",
+ "class": "lab-concept",
+ "purpose": "Impacket script that serves a folder as an SMB share.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "impacket-scripts"
+ ],
+ "docs": "https://github.com/fortra/impacket",
+ "aliases": [
+  "smbserver.py",
+  "impacket-smbserver"
+ ],
+ "limitations": "SMB1 by default unless -smb2support is given.",
+ "defensive": "Outbound SMB (445) from workstations to non-file-servers.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "smbserver.py -h (Impacket 0.13.1)",
+  "date": null,
+  "version": null
+ }
+}

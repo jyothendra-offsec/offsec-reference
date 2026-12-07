@@ -1,0 +1,91 @@
+{
+ "id": "netcat",
+ "name": "Netcat",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Reads and writes raw TCP or UDP connections; used for banner grabbing and simple port checks.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "netcat-traditional"
+ ],
+ "docs": "https://man.openbsd.org/nc.1",
+ "aliases": [
+  "netcat",
+  "nc",
+  "nc.exe"
+ ],
+ "limitations": "Several incompatible variants exist (OpenBSD, traditional, Ncat); options differ between them. Traditional builds with -e can bind shells, which is outside this reference.",
+ "defensive": "Unencrypted, so content is visible to network monitoring. Unexpected nc processes on servers are worth investigating.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "nc -h (OpenBSD netcat, Ubuntu 24.04)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Verbose"
+  },
+  {
+   "syntax": "-z",
+   "matches": [
+    "-z"
+   ],
+   "description": "Scan without sending data"
+  },
+  {
+   "syntax": "-w <secs>",
+   "matches": [
+    "-w"
+   ],
+   "description": "Connection timeout",
+   "arg": "<secs>"
+  },
+  {
+   "syntax": "-n",
+   "matches": [
+    "-n"
+   ],
+   "description": "No DNS resolution"
+  },
+  {
+   "syntax": "-u",
+   "matches": [
+    "-u"
+   ],
+   "description": "UDP"
+  }
+ ],
+ "commands": [
+  {
+   "id": "connect-and-read-the-service-banner-if-any",
+   "title": "Connect and read the service banner, if any",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nc -nv -w 3 <target> <port>",
+   "purpose": "Connect and read the service banner, if any.",
+   "explain": {
+    "-nv": "Combined options: -n use numeric addresses only (no DNS), -v verbose."
+   }
+  },
+  {
+   "id": "check-whether-a-small-range-of-tcp-ports-accepts-connections",
+   "title": "Check whether a small range of TCP ports accepts connections",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nc -zv -w 2 <target> 20-25",
+   "purpose": "Check whether a small range of TCP ports accepts connections.",
+   "explain": {
+    "-zv": "Combined options: -z scan only (connect without sending data), -v verbose (report each result)."
+   }
+  }
+ ]
+}

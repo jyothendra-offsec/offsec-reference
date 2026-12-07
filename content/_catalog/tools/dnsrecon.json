@@ -1,0 +1,72 @@
+{
+ "id": "dnsrecon",
+ "name": "DNSRecon",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "DNS enumeration: standard records, zone transfer tests, SRV records, reverse sweeps and subdomain brute force.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "dnsrecon"
+ ],
+ "docs": "https://github.com/darkoperator/dnsrecon",
+ "repo": "https://github.com/darkoperator/dnsrecon",
+ "aliases": [
+  "dnsrecon"
+ ],
+ "limitations": "Brute-force mode is active and noisy against the target's name servers.",
+ "defensive": "Large numbers of NXDOMAIN answers for one zone indicate subdomain brute forcing.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "dnsrecon --help (Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-d <domain>",
+   "matches": [
+    "-d"
+   ],
+   "description": "Target domain",
+   "arg": "<domain>"
+  },
+  {
+   "syntax": "-t <type>",
+   "matches": [
+    "-t"
+   ],
+   "description": "Enumeration type: std, axfr, srv, brt, rvl and more",
+   "arg": "<type>"
+  },
+  {
+   "syntax": "-n <server>",
+   "matches": [
+    "-n"
+   ],
+   "description": "Name server to use",
+   "arg": "<server>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "standard-dns-enumeration",
+   "title": "Standard DNS enumeration",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dnsrecon -d <domain> -t std",
+   "explain": {},
+   "purpose": "SOA, NS, A, AAAA, MX and SRV records of the domain."
+  },
+  {
+   "id": "test-zone-transfers",
+   "title": "Test zone transfers",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dnsrecon -d <domain> -t axfr",
+   "explain": {},
+   "purpose": "Asks each name server for a full zone transfer; a success is a misconfiguration to report."
+  }
+ ]
+}

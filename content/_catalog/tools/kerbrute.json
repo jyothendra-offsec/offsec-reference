@@ -1,0 +1,24 @@
+{
+ "id": "kerbrute",
+ "name": "Kerbrute",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Uses Kerberos pre-authentication to enumerate valid domain user names and to spray passwords.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/ropnop/kerbrute",
+ "aliases": [
+  "kerbrute"
+ ],
+ "limitations": "Spraying causes lockouts; listed without usage.",
+ "defensive": "Event 4768 with result codes for unknown users (0x6) and 4771 pre-authentication failures (0x18) from one source.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "puttygen",
+ "name": "PuTTYgen",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "PuTTY key generator; converts keys between PuTTY (.ppk) and OpenSSH formats.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "putty-tools"
+ ],
+ "docs": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter8.html",
+ "aliases": [
+  "puttygen",
+  "putty-tools"
+ ],
+ "limitations": "Converting a key does not remove its passphrase.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "puttygen --help (PuTTY 0.81)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-O private-openssh",
+   "matches": [
+    "-O"
+   ],
+   "description": "Export an OpenSSH private key"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Output file",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "convert-a-putty-key-to-openssh-format",
+   "title": "Convert a PuTTY key to OpenSSH format",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "puttygen <key>.ppk -O private-openssh -o <key>",
+   "explain": {
+    "<key>": "Base name of the key file."
+   }
+  }
+ ]
+}

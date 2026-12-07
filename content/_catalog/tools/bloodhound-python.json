@@ -1,0 +1,80 @@
+{
+ "id": "bloodhound-python",
+ "name": "bloodhound-python",
+ "category": "active-directory",
+ "class": "assessment",
+ "purpose": "Python BloodHound collector (BloodHound.py) for use from non-domain hosts.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "bloodhound.py"
+ ],
+ "docs": "https://github.com/dirkjanm/BloodHound.py",
+ "aliases": [
+  "bloodhound-python",
+  "bloodhound.py"
+ ],
+ "limitations": "Supports fewer collection methods than SharpHound.",
+ "defensive": "As SharpHound.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "bloodhound-python -h (version 1.9.0)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-d <domain>",
+   "matches": [
+    "-d"
+   ],
+   "description": "Domain",
+   "arg": "<domain>"
+  },
+  {
+   "syntax": "-u <user>",
+   "matches": [
+    "-u"
+   ],
+   "description": "User",
+   "arg": "<user>"
+  },
+  {
+   "syntax": "-c <methods>",
+   "matches": [
+    "-c"
+   ],
+   "description": "Collection methods, for example DCOnly",
+   "arg": "<methods>"
+  },
+  {
+   "syntax": "-ns <ip>",
+   "matches": [
+    "-ns"
+   ],
+   "description": "DNS server",
+   "arg": "<ip>"
+  },
+  {
+   "syntax": "--zip",
+   "matches": [
+    "--zip"
+   ],
+   "description": "Zip the JSON output"
+  }
+ ],
+ "commands": [
+  {
+   "id": "prompts-for-the-password-when--p-is-omitted",
+   "title": "Prompts for the password when -p is omitted",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "bloodhound-python -d <domain> -u <user> -c DCOnly -ns <dc-ip> --zip",
+   "purpose": "Prompts for the password when -p is omitted.",
+   "explain": {}
+  }
+ ]
+}

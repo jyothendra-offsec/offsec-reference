@@ -1,0 +1,62 @@
+{
+ "id": "sharphound",
+ "name": "SharpHound",
+ "category": "active-directory",
+ "class": "assessment",
+ "purpose": "Official C# data collector for BloodHound.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "sharphound"
+ ],
+ "docs": "https://bloodhound.specterops.io/collect-data/ce-collection/sharphound",
+ "repo": "https://github.com/SpecterOps/SharpHound",
+ "aliases": [
+  "sharphound"
+ ],
+ "limitations": "Session and local-group collection touch every computer.",
+ "defensive": "LDAP query bursts and SMB/RPC connections to many hosts; Microsoft Defender for Identity alerts on reconnaissance.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "BloodHound documentation",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-c, --collectionmethods",
+   "matches": [
+    "-c",
+    "--collectionmethods"
+   ],
+   "description": "What to collect (Default, All, DCOnly, Session, ...)"
+  },
+  {
+   "syntax": "-d, --domain",
+   "matches": [
+    "-d",
+    "--domain"
+   ],
+   "description": "Domain to collect"
+  },
+  {
+   "syntax": "--outputdirectory",
+   "matches": [
+    "--outputdirectory"
+   ],
+   "description": "Where to write the zip"
+  }
+ ],
+ "commands": [
+  {
+   "id": "dconly-collects-from-ldap-only-without-touching-member-computers",
+   "title": "DCOnly collects from LDAP only, without touching member computers",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "SharpHound.exe -c DCOnly --outputdirectory <dir>",
+   "purpose": "DCOnly collects from LDAP only, without touching member computers.",
+   "explain": {}
+  }
+ ]
+}

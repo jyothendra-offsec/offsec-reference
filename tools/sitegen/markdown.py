@@ -200,10 +200,10 @@ def _resolve_href(href, env, line):
     if href.startswith("tool:"):
         tid = href[5:]
         if tid not in env["tools"].anchor:
-            raise BuildError(f"{env['src']}:{line}: unknown tool {tid!r} (add it to content/_tools.json)")
+            raise BuildError(f"{env['src']}:{line}: unknown tool {tid!r} (add content/_catalog/tools/{tid}.json)")
         target_id, anchor = env["tools"].anchor[tid]
         page.tool_links.add(tid)
-        return rel_url(page.url, env["pages"][target_id].url) + "#" + anchor
+        return rel_url(page.url, env["pages"][target_id].url) + ("#" + anchor if anchor else "")
     if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
         if not href.startswith(("https://", "http://", "mailto:")):
             raise BuildError(f"{env['src']}:{line}: unsupported link scheme in {href!r}")
@@ -298,6 +298,14 @@ def fence_info(info, env, line):
 def _fence(self, tokens, idx, options, env):
     tok = tokens[idx]
     line = tok.map[0] + 1 if tok.map else "?"
+    if tok.info.startswith("osr-command "):
+        if not env["page"].generated:
+            raise BuildError(f"{env['src']}:{line}: osr-command blocks are made by the catalogue only")
+        tid, _, cid = tok.info.split(None, 1)[1].partition("/")
+        tool = env["tools"].tools[tid]
+        cmd = next(c for c in tool["commands"] if c["id"] == cid)
+        env["page"].code_classes.add(cmd.get("class", tool["class"]))
+        return command_card(tool, cmd, env["tools"])
     lang, cls = fence_info(tok.info, env, line)
     env["page"].code_classes.add(cls)
     label, lexer = LANGUAGES[lang]
@@ -326,6 +334,57 @@ def code_block(src, lang, cls, label=None):
             f'<span class="code-actions">{wrap}{copy}</span></div>'
             f'<pre class="code{numbered}" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
             f'</div>\n')
+
+
+def _inline(text):
+    """Escaped text with `code` spans; for catalogue fields shown inside cards."""
+    out = []
+    for i, part in enumerate(re.split(r"`([^`]+)`", str(text))):
+        out.append(f"<code>{html.escape(part)}</code>" if i % 2 else html.escape(part))
+    return "".join(out)
+
+
+def command_card(tool, cmd, catalog):
+    """A documented command: badges, purpose, terminal block, every flag explained, notes."""
+    from .catalog import LEVEL_LABEL, STATUSES, explain_tokens
+    cls = cmd.get("class", tool["class"])
+    status = cmd.get("status", "needs-review")
+    parts = [f'<div class="cmd-card" data-command="{html.escape(tool["id"])}/{html.escape(cmd["id"])}">',
+             '<ul class="cmd-badges">',
+             f'<li class="badge badge-level badge-level-{cmd["level"]}">{LEVEL_LABEL[cmd["level"]]}</li>',
+             f'<li class="badge badge-status badge-status-{status}">{STATUSES[status]}</li>',
+             '</ul>']
+    def norm(x):
+        return re.sub(r"[^a-z0-9]+", " ", x.lower()).strip()
+    if cmd.get("purpose") and norm(cmd["purpose"]) != norm(cmd["title"]):
+        parts.append(f'<p class="cmd-purpose">{_inline(cmd["purpose"])}</p>')
+    parts.append(code_block(cmd["code"], cmd["lang"], cls))
+    explained = explain_tokens(tool, cmd, catalog.placeholders)
+    if explained:
+        parts.append('<dl class="cmd-explain">')
+        for token, role, meaning in explained:
+            parts.append(f'<div class="cmd-explain-row"><dt><code class="cmd-token cmd-token-{role}">'
+                         f'{html.escape(token)}</code></dt><dd>{_inline(meaning)}</dd></div>')
+        parts.append('</dl>')
+    notes = [("output", "Expected output"), ("when", "When to use it"), ("prerequisites", "Prerequisites"),
+             ("mistakes", "Common mistakes"), ("scope", "Scope")]
+    rows = []
+    for key, label in notes:
+        value = cmd.get(key)
+        if not value:
+            continue
+        if isinstance(value, list):
+            body = "<ul>" + "".join(f"<li>{_inline(v)}</li>" for v in value) + "</ul>"
+        else:
+            body = f"<p>{_inline(value)}</p>"
+        rows.append(f'<div class="cmd-note cmd-note-{key}"><h4 class="cmd-note-title">{label}</h4>{body}</div>')
+    if rows:
+        parts.append('<div class="cmd-notes">' + "".join(rows) + "</div>")
+    if cmd.get("docs"):
+        parts.append(f'<p class="cmd-docs"><a class="external" href="{html.escape(cmd["docs"])}" '
+                     f'rel="noopener noreferrer">Official documentation</a></p>')
+    parts.append("</div>\n")
+    return "".join(parts)
 
 
 def _code_block(self, tokens, idx, options, env):

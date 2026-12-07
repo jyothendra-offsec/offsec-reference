@@ -1,0 +1,66 @@
+{
+ "id": "powerview",
+ "name": "PowerView",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "PowerShell AD enumeration module from PowerSploit; also contains modification functions.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "powersploit"
+ ],
+ "docs": "https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon",
+ "aliases": [
+  "powerview"
+ ],
+ "limitations": "Archived and flagged by AMSI. Only Get-* enumeration functions are shown here.",
+ "defensive": "Script Block Logging (4104), AMSI detections, LDAP query bursts.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "PowerSploit Recon README (archived)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "Get-DomainUser",
+   "matches": [],
+   "description": "Users and their attributes"
+  },
+  {
+   "syntax": "Get-DomainGroupMember",
+   "matches": [],
+   "description": "Members of a group"
+  },
+  {
+   "syntax": "Get-DomainComputer",
+   "matches": [],
+   "description": "Computer objects"
+  },
+  {
+   "syntax": "Get-DomainObjectAcl",
+   "matches": [],
+   "description": "ACLs on an object"
+  },
+  {
+   "syntax": "Get-DomainGPO",
+   "matches": [],
+   "description": "Group Policy objects"
+  }
+ ],
+ "commands": [
+  {
+   "id": "accounts-with-service-principal-names-roastable",
+   "title": "Accounts with service principal names (roastable)",
+   "level": "beginner",
+   "lang": "powershell",
+   "code": "Get-DomainUser -SPN | Select-Object samaccountname,serviceprincipalname",
+   "class": "assessment",
+   "purpose": "Accounts with service principal names (roastable).",
+   "explain": {
+    "-SPN": "Return only users with a servicePrincipalName set."
+   }
+  }
+ ]
+}

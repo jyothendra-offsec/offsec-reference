@@ -1,0 +1,40 @@
+{
+ "id": "nslookup",
+ "name": "nslookup",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Interactive and one-shot DNS queries, available on Windows and most Unix systems.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "bind9-dnsutils"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup",
+ "aliases": [
+  "nslookup"
+ ],
+ "limitations": "Less precise than dig for troubleshooting; uses its own resolver logic.",
+ "defensive": "Same visibility as any DNS query.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft nslookup reference",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "find-domain-controllers-through-their-srv-records",
+   "title": "Find domain controllers through their SRV records",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "nslookup -type=SRV _ldap._tcp.dc._msdcs.<domain>",
+   "purpose": "Find domain controllers through their SRV records.",
+   "explain": {
+    "-type=SRV": "Query SRV records instead of the default A records."
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "uac-bypass-cmstp",
+ "name": "uac-bypass-cmstp",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "C# proof of concept that abuses CMSTP.exe with a crafted INF file to run a command with elevated rights without a UAC prompt (credited to zc00l).",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/expl0itabl3/uac-bypass-cmstp",
+ "aliases": [
+  "uac-bypass-cmstp"
+ ],
+ "limitations": "UAC bypass; listed without usage.",
+ "defensive": "cmstp.exe launched with an INF from a user-writable path; child processes of cmstp.exe or dllhost.exe with high integrity.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

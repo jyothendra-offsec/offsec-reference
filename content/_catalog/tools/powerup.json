@@ -1,0 +1,25 @@
+{
+ "id": "powerup",
+ "name": "PowerUp",
+ "category": "windows-assessment",
+ "class": "sensitive",
+ "purpose": "PowerSploit module with privilege-escalation checks and matching abuse functions.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "powersploit"
+ ],
+ "docs": "https://github.com/PowerShellMafia/PowerSploit",
+ "aliases": [
+  "powerup"
+ ],
+ "limitations": "Archived and flagged by AMSI. Its abuse functions are out of scope; use PrivescCheck or SharpUp for checks.",
+ "defensive": "AMSI and Script Block Logging catch the module by name and content.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "PowerSploit repository (archived)",
+  "date": null,
+  "version": null
+ }
+}

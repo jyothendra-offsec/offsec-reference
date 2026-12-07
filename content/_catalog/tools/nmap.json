@@ -1,0 +1,173 @@
+{
+ "id": "nmap",
+ "name": "Nmap",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Network mapper: discovers hosts, open ports, service versions and operating systems, and runs NSE scripts.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "nmap"
+ ],
+ "docs": "https://nmap.org/book/man.html",
+ "repo": "https://github.com/nmap/nmap",
+ "install": "https://nmap.org/download",
+ "aliases": [
+  "nmap"
+ ],
+ "limitations": "Version and OS detection are inferences, not facts; filtered ports and rate limits produce false negatives. NSE scripts in the intrusive, brute, dos and exploit categories change target state and are out of scope for read-only assessment.",
+ "defensive": "Produces many short-lived connections from one source; SYN scans leave half-open connections. Network IDS signatures, firewall logs and NetFlow show sequential port sweeps.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "nmap --help (Nmap 7.94SVN) and the Nmap reference guide",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-sT / -sS",
+   "matches": [
+    "-sT",
+    "-sS"
+   ],
+   "description": "TCP connect scan / SYN scan (SYN needs raw-socket privileges)"
+  },
+  {
+   "syntax": "-sU",
+   "matches": [
+    "-sU"
+   ],
+   "description": "UDP scan"
+  },
+  {
+   "syntax": "-p <ports>, -p-",
+   "matches": [
+    "-p",
+    "-p-"
+   ],
+   "description": "Ports to scan; -p- means 1-65535",
+   "arg": "<ports>"
+  },
+  {
+   "syntax": "--top-ports <n>",
+   "matches": [
+    "--top-ports"
+   ],
+   "description": "Scan the n most common ports",
+   "arg": "<n>"
+  },
+  {
+   "syntax": "-sV",
+   "matches": [
+    "-sV"
+   ],
+   "description": "Probe open ports for service and version"
+  },
+  {
+   "syntax": "-sC",
+   "matches": [
+    "-sC"
+   ],
+   "description": "Run the default script category (same as --script=default)"
+  },
+  {
+   "syntax": "--script <name|category>",
+   "matches": [
+    "--script"
+   ],
+   "description": "Run NSE scripts by name or category",
+   "arg": "<name|category>"
+  },
+  {
+   "syntax": "-O",
+   "matches": [
+    "-O"
+   ],
+   "description": "Operating-system detection"
+  },
+  {
+   "syntax": "-Pn",
+   "matches": [
+    "-Pn"
+   ],
+   "description": "Skip host discovery; treat every host as up"
+  },
+  {
+   "syntax": "-n",
+   "matches": [
+    "-n"
+   ],
+   "description": "Never resolve DNS"
+  },
+  {
+   "syntax": "-T<0-5>",
+   "matches": [
+    "-T"
+   ],
+   "description": "Timing template; lower is slower and quieter",
+   "arg": "<0-5>"
+  },
+  {
+   "syntax": "--open",
+   "matches": [
+    "--open"
+   ],
+   "description": "Show only open (or possibly open) ports"
+  },
+  {
+   "syntax": "--reason",
+   "matches": [
+    "--reason"
+   ],
+   "description": "Show why a port is in its state"
+  },
+  {
+   "syntax": "-oA <basename>",
+   "matches": [
+    "-oA"
+   ],
+   "description": "Write normal, XML and grepable output at once",
+   "arg": "<basename>"
+  },
+  {
+   "syntax": "-iL <file>",
+   "matches": [
+    "-iL"
+   ],
+   "description": "Read targets from a file",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "full-tcp-sweep-of-one-in-scope-host-saved-in-all-three-formats",
+   "title": "Full TCP sweep of one in-scope host, saved in all three formats",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "nmap -sT -p- --open -oA scans/<host>-tcp <target>",
+   "purpose": "Full TCP sweep of one in-scope host, saved in all three formats.",
+   "explain": {}
+  },
+  {
+   "id": "version-detection-and-default-scripts-on-the-ports-found-open",
+   "title": "Version detection and default scripts on the ports found open",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "nmap -sV -sC -p <port-list> -oA scans/<host>-svc <target>",
+   "purpose": "Version detection and default scripts on the ports found open.",
+   "explain": {}
+  },
+  {
+   "id": "udp-is-slow",
+   "title": "UDP is slow",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "sudo nmap -sU --top-ports 50 -oA scans/<host>-udp <target>",
+   "purpose": "UDP is slow; start with the most common ports.",
+   "explain": {}
+  }
+ ]
+}

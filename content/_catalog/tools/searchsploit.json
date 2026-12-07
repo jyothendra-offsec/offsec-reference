@@ -1,0 +1,100 @@
+{
+ "id": "searchsploit",
+ "name": "SearchSploit",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Command-line search of a local copy of the Exploit Database archive.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "exploitdb"
+ ],
+ "docs": "https://www.exploit-db.com/searchsploit",
+ "repo": "https://gitlab.com/exploit-database/exploitdb",
+ "aliases": [
+  "searchsploit"
+ ],
+ "limitations": "Matches titles and versions only; a hit is not proof the target is vulnerable, and archived exploit code must be reviewed before any use.",
+ "defensive": "Offline lookup; no network traffic to the target.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "searchsploit usage text (exploitdb repository, main branch)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-t, --title <term>",
+   "matches": [
+    "-t",
+    "--title"
+   ],
+   "description": "Search titles only",
+   "arg": "<term>"
+  },
+  {
+   "syntax": "-e, --exact <term>",
+   "matches": [
+    "-e",
+    "--exact"
+   ],
+   "description": "Exact, ordered title match",
+   "arg": "<term>"
+  },
+  {
+   "syntax": "-w, --www <term>",
+   "matches": [
+    "-w",
+    "--www"
+   ],
+   "description": "Show Exploit-DB URLs instead of local paths",
+   "arg": "<term>"
+  },
+  {
+   "syntax": "-x, --examine <EDB-ID>",
+   "matches": [
+    "-x",
+    "--examine"
+   ],
+   "description": "Open an entry in the pager to read it",
+   "arg": "<EDB-ID>"
+  },
+  {
+   "syntax": "--nmap <file.xml>",
+   "matches": [
+    "--nmap"
+   ],
+   "description": "Check service versions from Nmap XML output",
+   "arg": "<file.xml>"
+  },
+  {
+   "syntax": "-u, --update",
+   "matches": [
+    "-u",
+    "--update"
+   ],
+   "description": "Update the local archive"
+  }
+ ],
+ "commands": [
+  {
+   "id": "search-exploit-db-by-product-and-version",
+   "title": "Search Exploit-DB by product and version",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "searchsploit -w <product> <version>",
+   "explain": {},
+   "purpose": "Searches the local Exploit-DB copy; -w prints exploit-db.com URLs instead of local paths."
+  },
+  {
+   "id": "search-for-every-service-in-an-nmap-xml-file",
+   "title": "Search for every service in an Nmap XML file",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "searchsploit --nmap scans/<host>-svc.xml",
+   "explain": {}
+  }
+ ]
+}

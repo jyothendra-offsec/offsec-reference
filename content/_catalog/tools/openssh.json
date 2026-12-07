@@ -1,0 +1,78 @@
+{
+ "id": "openssh",
+ "name": "OpenSSH",
+ "category": "tunneling-and-proxies",
+ "class": "administration",
+ "purpose": "Secure shell client and server; local, remote and dynamic port forwarding are built in.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "openssh-client"
+ ],
+ "docs": "https://man.openbsd.org/ssh",
+ "aliases": [
+  "ssh",
+  "scp",
+  "openssh"
+ ],
+ "limitations": "Forwarding can be disabled per server (AllowTcpForwarding, PermitOpen).",
+ "defensive": "Long-lived SSH sessions with forwarding; sshd logs channel opens at VERBOSE log level.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ssh(1) manual page",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-L [bind:]port:host:hostport",
+   "matches": [
+    "-L"
+   ],
+   "description": "Local forward"
+  },
+  {
+   "syntax": "-R [bind:]port:host:hostport",
+   "matches": [
+    "-R"
+   ],
+   "description": "Remote forward"
+  },
+  {
+   "syntax": "-D [bind:]port",
+   "matches": [
+    "-D"
+   ],
+   "description": "Dynamic SOCKS proxy"
+  },
+  {
+   "syntax": "-N",
+   "matches": [
+    "-N"
+   ],
+   "description": "No remote command"
+  },
+  {
+   "syntax": "-J <jump>",
+   "matches": [
+    "-J"
+   ],
+   "description": "Connect through a jump host",
+   "arg": "<jump>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "reach-an-internal-web-service-through-an-authorized-jump-host",
+   "title": "Reach an internal web service through an authorized jump host",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "ssh -N -L 127.0.0.1:8443:<internal-host>:443 <user>@<jump-host>",
+   "purpose": "Reach an internal web service through an authorized jump host.",
+   "explain": {}
+  }
+ ]
+}

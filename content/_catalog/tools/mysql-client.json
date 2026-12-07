@@ -1,0 +1,72 @@
+{
+ "id": "mysql-client",
+ "name": "MySQL client",
+ "category": "databases",
+ "class": "administration",
+ "purpose": "Command-line client for MySQL and MariaDB.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "default-mysql-client"
+ ],
+ "docs": "https://dev.mysql.com/doc/refman/8.4/en/mysql.html",
+ "aliases": [
+  "mysql"
+ ],
+ "limitations": "MariaDB and MySQL clients differ in TLS defaults.",
+ "defensive": "Server general and audit logs record sessions.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "mysql --help (MariaDB 10.11 client)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-h <host>",
+   "matches": [
+    "-h"
+   ],
+   "description": "Server",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "-u <user>",
+   "matches": [
+    "-u"
+   ],
+   "description": "User",
+   "arg": "<user>"
+  },
+  {
+   "syntax": "-p",
+   "matches": [
+    "-p"
+   ],
+   "description": "Prompt for password"
+  },
+  {
+   "syntax": "-e <sql>",
+   "matches": [
+    "-e"
+   ],
+   "description": "Run a statement and exit",
+   "arg": "<sql>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "show-server-version-and-your-privileges",
+   "title": "Show server version and your privileges",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "mysql -h <host> -u <user> -p -e 'SELECT VERSION(); SHOW GRANTS;'",
+   "class": "assessment",
+   "explain": {},
+   "purpose": "Prompts for the password, runs two read-only statements and exits."
+  }
+ ]
+}

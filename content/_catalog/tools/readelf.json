@@ -1,0 +1,54 @@
+{
+ "id": "readelf",
+ "name": "readelf",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "GNU binutils tool that prints ELF headers and sections without running the program, including needed libraries, RPATH and RUNPATH.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "binutils"
+ ],
+ "docs": "https://sourceware.org/binutils/docs/binutils/readelf.html",
+ "aliases": [
+  "readelf",
+  "ldd"
+ ],
+ "limitations": "Static view only: libraries loaded later with dlopen() do not appear.",
+ "defensive": "Use it instead of ldd on untrusted binaries; ldd can execute the program it inspects.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "readelf --help (GNU binutils 2.42)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-d",
+   "matches": [
+    "-d"
+   ],
+   "description": "Dynamic section: NEEDED libraries, RPATH, RUNPATH"
+  },
+  {
+   "syntax": "-h",
+   "matches": [
+    "-h"
+   ],
+   "description": "ELF file header"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-shared-library-dependencies-and-search-paths",
+   "title": "List shared-library dependencies and search paths",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "readelf -d <binary> | grep -E 'NEEDED|RPATH|RUNPATH'",
+   "explain": {
+    "-E": "grep: use extended regular expressions, so | means OR."
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "nanodump",
+ "name": "NanoDump",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "Creates minidumps of the LSASS process, with options to avoid common detections.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/fortra/nanodump",
+ "aliases": [
+  "nanodump"
+ ],
+ "limitations": "Credential theft tooling; listed without usage.",
+ "defensive": "Handle requests to lsass.exe (Sysmon event 10), LSASS protection (RunAsPPL) and Credential Guard block or reduce it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

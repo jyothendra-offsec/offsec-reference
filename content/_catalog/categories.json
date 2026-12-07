@@ -1,0 +1,74 @@
+{
+ "categories": [
+  {
+   "id": "discovery-and-scanning",
+   "title": "Discovery and scanning",
+   "description": "Host discovery, port scanning, service and vulnerability scanning."
+  },
+  {
+   "id": "dns-and-osint",
+   "title": "DNS and open-source intelligence",
+   "description": "Name resolution, zone data, registration records and internet-wide search services."
+  },
+  {
+   "id": "service-clients",
+   "title": "Service enumeration clients",
+   "description": "Clients for SMB, RPC, SNMP, LDAP, NFS, mail and remote desktop services."
+  },
+  {
+   "id": "web-testing",
+   "title": "Web application testing",
+   "description": "Fingerprinting, content discovery, CMS scanners and HTTP clients."
+  },
+  {
+   "id": "passwords-and-hashes",
+   "title": "Passwords and hashes",
+   "description": "Hash identification and cracking, online guessing tools and wordlists."
+  },
+  {
+   "id": "windows-assessment",
+   "title": "Windows assessment",
+   "description": "Local configuration review and privilege-escalation checks on Windows."
+  },
+  {
+   "id": "linux-assessment",
+   "title": "Linux assessment",
+   "description": "Local configuration review and privilege-escalation checks on Linux."
+  },
+  {
+   "id": "active-directory",
+   "title": "Active Directory",
+   "description": "Directory enumeration, attack-path analysis and Kerberos and NTLM tooling."
+  },
+  {
+   "id": "credential-access",
+   "title": "Credential access",
+   "description": "Tools that read credentials from memory, disk or the network."
+  },
+  {
+   "id": "tunneling-and-proxies",
+   "title": "Tunneling and proxies",
+   "description": "Port forwarding, SOCKS proxies and tunnels used to reach segmented networks."
+  },
+  {
+   "id": "databases",
+   "title": "Database clients and tooling",
+   "description": "Database clients and SQL Server assessment tools."
+  },
+  {
+   "id": "frameworks-and-payloads",
+   "title": "Frameworks and payload tooling",
+   "description": "Exploitation frameworks, payload generators and obfuscators. Described without usage."
+  },
+  {
+   "id": "remote-execution-and-transfer",
+   "title": "Remote execution and file transfer",
+   "description": "Remote shells, remote command execution and file transfer utilities."
+  },
+  {
+   "id": "utilities",
+   "title": "Utilities and reporting",
+   "description": "Packet capture, binary inspection, cross-compilation, note-taking and screenshots."
+  }
+ ]
+}

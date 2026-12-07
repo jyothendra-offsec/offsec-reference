@@ -1,0 +1,74 @@
+{
+ "id": "ngrep",
+ "name": "ngrep",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "grep for network traffic: prints packets whose payload matches a pattern.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "ngrep"
+ ],
+ "docs": "https://github.com/jpr5/ngrep",
+ "aliases": [
+  "ngrep"
+ ],
+ "limitations": "Sees only plaintext payloads; needs capture privileges.",
+ "defensive": "Useful to confirm what a service or test actually sends.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ngrep -h (ngrep 1.47)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-d <device>",
+   "matches": [
+    "-d"
+   ],
+   "description": "Capture interface",
+   "arg": "<device>"
+  },
+  {
+   "syntax": "-q",
+   "matches": [
+    "-q"
+   ],
+   "description": "Quiet: no hash marks"
+  },
+  {
+   "syntax": "-i",
+   "matches": [
+    "-i"
+   ],
+   "description": "Ignore case"
+  },
+  {
+   "syntax": "-W byline",
+   "matches": [
+    "-W"
+   ],
+   "description": "Print payloads line by line"
+  },
+  {
+   "syntax": "<pattern> <bpf>",
+   "matches": [],
+   "description": "Match pattern, then a BPF filter",
+   "arg": "<pattern> <bpf>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "watch-plain-http-requests",
+   "title": "Watch plain-HTTP requests",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "sudo ngrep -d <interface> -q -W byline 'GET|POST' 'tcp port 80'",
+   "explain": {},
+   "purpose": "Matches GET or POST in traffic to or from port 80 and prints each packet line by line."
+  }
+ ]
+}

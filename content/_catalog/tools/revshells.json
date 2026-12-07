@@ -1,0 +1,23 @@
+{
+ "id": "revshells",
+ "name": "revshells",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Web page that generates reverse-shell and listener one-liners for many languages.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://www.revshells.com/",
+ "aliases": [
+  "revshells.com",
+  "reverse shell generator"
+ ],
+ "limitations": "Payload generator; not reproduced here.",
+ "defensive": "Shell processes (sh, bash, cmd, powershell) spawned by web servers or databases, and outbound connections from servers to unusual ports.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Website",
+  "date": null,
+  "version": null
+ }
+}

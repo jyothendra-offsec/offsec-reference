@@ -1,0 +1,22 @@
+{
+ "id": "powermad",
+ "name": "Powermad",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "PowerShell tools for MachineAccountQuota and DNS record abuse.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/Kevin-Robertson/Powermad",
+ "aliases": [
+  "powermad"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "New computer objects created by standard users (4741); set ms-DS-MachineAccountQuota to 0.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

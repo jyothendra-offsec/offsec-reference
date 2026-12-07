@@ -1,0 +1,73 @@
+{
+ "id": "dig",
+ "name": "dig",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "DNS lookup utility from BIND for querying any record type and testing zone transfers.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "bind9-dnsutils"
+ ],
+ "docs": "https://bind9.readthedocs.io/en/latest/manpages.html",
+ "aliases": [
+  "dig"
+ ],
+ "limitations": "Shows what one resolver returns; split-horizon DNS gives different answers inside and outside.",
+ "defensive": "A successful AXFR to an untrusted client is a misconfiguration; DNS servers can log and alert on transfer requests.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "dig -h (BIND 9.18)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "@<server>",
+   "matches": [],
+   "description": "Query this server",
+   "arg": "<server>"
+  },
+  {
+   "syntax": "<type>",
+   "matches": [],
+   "description": "Record type: A, AAAA, MX, NS, TXT, SRV, ANY, AXFR",
+   "arg": "<type>"
+  },
+  {
+   "syntax": "+short",
+   "matches": [],
+   "description": "Terse answers"
+  },
+  {
+   "syntax": "-x <ip>",
+   "matches": [
+    "-x"
+   ],
+   "description": "Reverse lookup",
+   "arg": "<ip>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-a-domains-name-servers",
+   "title": "List a domain's name servers",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dig +short NS <domain>",
+   "explain": {}
+  },
+  {
+   "id": "a-refusal-is-the-expected-healthy-result",
+   "title": "A refusal is the expected, healthy result",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dig @<nameserver> <domain> AXFR",
+   "purpose": "A refusal is the expected, healthy result.",
+   "explain": {}
+  }
+ ]
+}

@@ -305,3 +305,13 @@
   .footer-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
   .build-info { grid-column: 1 / -1; }
 }
+
+/* Wide listing pages (catalogue tables): no table of contents, more room for columns. */
+.doc.doc-wide { max-width: calc(72rem + 2 * var(--page-gutter)); }
+@media (min-width: 1280px) {
+  .doc.doc-wide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "crumbs" "header" "body" "footer";
+  }
+}
+.doc-wide .prose > p, .doc-wide .prose > .callout, .doc-wide .doc-lead { max-width: var(--content-max); }

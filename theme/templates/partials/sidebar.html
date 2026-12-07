@@ -10,7 +10,7 @@
 <div class="nav-group"{% if is_current %} data-current{% endif %}>
 <p class="nav-group-title" id="osr-nav-{{ cat.id }}">{{ cat.title }}</p>
 <ul class="nav-list" id="osr-nav-list-{{ cat.id }}" aria-labelledby="osr-nav-{{ cat.id }}">
-{% for p in cat.pages %}
+{% for p in cat.pages if not p.nav_hidden %}
 <li><a class="nav-link" href="{{ href(p) }}"{% if page is not none and p.id == page.id %} aria-current="page"{% endif %}>{{ p.nav_title }}</a></li>
 {% endfor %}
 </ul>

@@ -1,0 +1,73 @@
+{
+ "id": "psql",
+ "name": "psql",
+ "category": "databases",
+ "class": "administration",
+ "purpose": "PostgreSQL interactive terminal.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "postgresql-client"
+ ],
+ "docs": "https://www.postgresql.org/docs/current/app-psql.html",
+ "aliases": [
+  "psql"
+ ],
+ "limitations": "pg_hba.conf decides who may connect.",
+ "defensive": "log_connections records sessions.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "psql --help (PostgreSQL 16)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-h <host>",
+   "matches": [
+    "-h"
+   ],
+   "description": "Server",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "-U <user>",
+   "matches": [
+    "-U"
+   ],
+   "description": "User",
+   "arg": "<user>"
+  },
+  {
+   "syntax": "-d <db>",
+   "matches": [
+    "-d"
+   ],
+   "description": "Database",
+   "arg": "<db>"
+  },
+  {
+   "syntax": "-c <sql>",
+   "matches": [
+    "-c"
+   ],
+   "description": "Run a command",
+   "arg": "<sql>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-roles-and-their-attributes",
+   "title": "List roles and their attributes",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "psql -h <host> -U <user> -d postgres -c '\\du'",
+   "class": "assessment",
+   "purpose": "List roles and their attributes.",
+   "explain": {}
+  }
+ ]
+}

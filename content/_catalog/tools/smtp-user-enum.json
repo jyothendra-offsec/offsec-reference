@@ -1,0 +1,25 @@
+{
+ "id": "smtp-user-enum",
+ "name": "smtp-user-enum",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Enumerates mailbox names through SMTP VRFY, EXPN or RCPT TO responses.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "smtp-user-enum"
+ ],
+ "docs": "https://github.com/pentestmonkey/smtp-user-enum",
+ "aliases": [
+  "smtp-user-enum"
+ ],
+ "limitations": "Most servers disable VRFY/EXPN and answer RCPT TO uniformly.",
+ "defensive": "Many VRFY/RCPT commands from one client in mail-server logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

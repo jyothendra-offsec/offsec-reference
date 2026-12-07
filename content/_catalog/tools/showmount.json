@@ -1,0 +1,44 @@
+{
+ "id": "showmount",
+ "name": "showmount",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Shows the export list of an NFS server.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "nfs-common"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man8/showmount.8.html",
+ "aliases": [
+  "showmount"
+ ],
+ "limitations": "NFSv4-only servers may not answer the MOUNT protocol.",
+ "defensive": "Exports to * or to wide networks are the finding.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "showmount --help (nfs-utils 2.6)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-e",
+   "matches": [
+    "-e"
+   ],
+   "description": "Show the export list"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-nfs-exports",
+   "title": "List NFS exports",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "showmount -e <target>",
+   "explain": {}
+  }
+ ]
+}

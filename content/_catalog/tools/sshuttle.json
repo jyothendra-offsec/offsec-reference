@@ -1,0 +1,60 @@
+{
+ "id": "sshuttle",
+ "name": "sshuttle",
+ "category": "tunneling-and-proxies",
+ "class": "lab-concept",
+ "purpose": "Transparent proxy that routes subnets over SSH without admin rights on the server.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "sshuttle"
+ ],
+ "docs": "https://sshuttle.readthedocs.io/",
+ "aliases": [
+  "sshuttle"
+ ],
+ "limitations": "Needs Python on the remote side; TCP (and DNS) only.",
+ "defensive": "As SSH forwarding.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "sshuttle --help (sshuttle 1.1)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-r <user@host>",
+   "matches": [
+    "-r"
+   ],
+   "description": "SSH server",
+   "arg": "<user@host>"
+  },
+  {
+   "syntax": "<subnets>",
+   "matches": [],
+   "description": "Subnets to route",
+   "arg": "<subnets>"
+  },
+  {
+   "syntax": "--dns",
+   "matches": [
+    "--dns"
+   ],
+   "description": "Also forward DNS"
+  }
+ ],
+ "commands": [
+  {
+   "id": "route-a-subnet-through-ssh",
+   "title": "Route a subnet through SSH",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sshuttle -r <user>@<jump-host> <internal-cidr>",
+   "explain": {},
+   "purpose": "Sends traffic for the subnet through the SSH server, VPN-style, without root on the server."
+  }
+ ]
+}

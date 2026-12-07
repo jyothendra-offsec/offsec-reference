@@ -1,0 +1,27 @@
+{
+ "id": "cherrytree",
+ "name": "CherryTree",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Hierarchical note-taking application with rich text and code nodes.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "cherrytree"
+ ],
+ "docs": "https://www.giuspen.net/cherrytree/",
+ "aliases": [
+  "cherrytree"
+ ],
+ "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "hashcat",
+ "name": "hashcat",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "GPU password recovery tool supporting several hundred hash modes.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "hashcat"
+ ],
+ "docs": "https://hashcat.net/wiki/",
+ "repo": "https://github.com/hashcat/hashcat",
+ "aliases": [
+  "hashcat"
+ ],
+ "limitations": "Cracking hashes you are not authorized to hold is illegal; authorized password audits run offline on isolated hardware. Attack commands are not reproduced here.",
+ "defensive": "Offline: invisible to the network. Prevent it by protecting hashes (LSASS, NTDS.dit, shadow files) and by long passphrases.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "hashcat --help (hashcat 6.2.6)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-m <mode>",
+   "matches": [
+    "-m"
+   ],
+   "description": "Hash mode (see example_hashes)",
+   "arg": "<mode>"
+  },
+  {
+   "syntax": "-a <mode>",
+   "matches": [
+    "-a"
+   ],
+   "description": "Attack mode: 0 dictionary, 1 combination, 3 mask, 6/7 hybrid",
+   "arg": "<mode>"
+  },
+  {
+   "syntax": "--identify",
+   "matches": [
+    "--identify"
+   ],
+   "description": "Guess the hash mode of the input"
+  },
+  {
+   "syntax": "-b",
+   "matches": [
+    "-b"
+   ],
+   "description": "Benchmark"
+  }
+ ],
+ "commands": [
+  {
+   "id": "benchmark-the-ntlm-mode-on-this-hardware",
+   "title": "Benchmark the NTLM mode on this hardware",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "hashcat -b -m 1000",
+   "class": "administration",
+   "purpose": "Benchmark the NTLM mode on this hardware; used to estimate audit duration.",
+   "explain": {}
+  }
+ ]
+}

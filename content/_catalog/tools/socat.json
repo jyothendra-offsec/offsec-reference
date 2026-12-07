@@ -1,0 +1,51 @@
+{
+ "id": "socat",
+ "name": "socat",
+ "category": "tunneling-and-proxies",
+ "class": "lab-concept",
+ "purpose": "Bidirectional relay between two arbitrary data channels (TCP, UDP, files, TLS).",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "socat"
+ ],
+ "docs": "https://www.dest-unreach.org/socat/doc/socat.html",
+ "aliases": [
+  "socat"
+ ],
+ "limitations": "Some builds lack OpenSSL support.",
+ "defensive": "An unexpected listener process on a server.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "socat -h (socat 1.8)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "TCP-LISTEN:<port>,fork",
+   "matches": [],
+   "description": "Listen and fork per connection",
+   "arg": "<port>"
+  },
+  {
+   "syntax": "TCP:<host>:<port>",
+   "matches": [],
+   "description": "Connect to a TCP endpoint",
+   "arg": "<host> <port>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "forward-local-port-8080-to-an-internal-web-server",
+   "title": "Forward local port 8080 to an internal web server",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "socat TCP-LISTEN:8080,fork,reuseaddr TCP:<internal-host>:80",
+   "purpose": "Forward local port 8080 to an internal web server.",
+   "explain": {}
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "openssl",
+ "name": "OpenSSL",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Toolkit for TLS and cryptography: inspect certificates, test TLS connections, compute hashes.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "openssl"
+ ],
+ "docs": "https://docs.openssl.org/master/man1/openssl/",
+ "aliases": [
+  "openssl"
+ ],
+ "limitations": "Command syntax varies between major versions.",
+ "defensive": "Used by defenders to inspect certificates and TLS settings.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "OpenSSL manual pages",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "s_client -connect <host>:<port>",
+   "matches": [
+    "-connect"
+   ],
+   "description": "Open a TLS connection and print the certificate chain",
+   "arg": "<host> <port>"
+  },
+  {
+   "syntax": "x509 -noout -text",
+   "matches": [
+    "-noout",
+    "-text"
+   ],
+   "description": "Print a certificate"
+  }
+ ],
+ "commands": [
+  {
+   "id": "inspect-a-tls-service",
+   "title": "Inspect a TLS service",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "openssl s_client -connect <target>:443 -servername <host> </dev/null",
+   "class": "assessment",
+   "explain": {
+    "-servername": "Server Name Indication (SNI) to send, so a server hosting several names returns the right certificate."
+   },
+   "purpose": "Opens a TLS connection, prints the certificate chain and negotiated protocol, and exits because standard input is empty."
+  }
+ ]
+}

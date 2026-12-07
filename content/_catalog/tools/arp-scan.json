@@ -1,0 +1,56 @@
+{
+ "id": "arp-scan",
+ "name": "arp-scan",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Discovers hosts on the local Ethernet segment with ARP requests, which hosts cannot ignore.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "arp-scan"
+ ],
+ "docs": "https://github.com/royhills/arp-scan",
+ "aliases": [
+  "arp-scan"
+ ],
+ "limitations": "Works only on the directly attached layer-2 segment; needs raw-socket privileges.",
+ "defensive": "ARP bursts are visible to switches with dynamic ARP inspection and to network detection sensors.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "arp-scan --help (arp-scan 1.10.0)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-l, --localnet",
+   "matches": [
+    "-l",
+    "--localnet"
+   ],
+   "description": "Scan the network of the chosen interface"
+  },
+  {
+   "syntax": "-I, --interface=<if>",
+   "matches": [
+    "-I",
+    "--interface"
+   ],
+   "description": "Interface to use",
+   "arg": "<if>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "discover-hosts-on-the-local-network",
+   "title": "Discover hosts on the local network",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sudo arp-scan --interface=<interface> --localnet",
+   "explain": {},
+   "purpose": "Sends ARP requests to every address of the interface's subnet; works only on the local layer-2 segment."
+  }
+ ]
+}

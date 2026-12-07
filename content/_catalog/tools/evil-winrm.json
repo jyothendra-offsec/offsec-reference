@@ -1,0 +1,26 @@
+{
+ "id": "evil-winrm",
+ "name": "Evil-WinRM",
+ "category": "remote-execution-and-transfer",
+ "class": "sensitive",
+ "purpose": "WinRM shell for penetration testing with file transfer, in-memory loading and AMSI bypass features.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "evil-winrm"
+ ],
+ "docs": "https://github.com/Hackplayers/evil-winrm",
+ "aliases": [
+  "evil-winrm"
+ ],
+ "limitations": "Listed without usage; use Enter-PSSession for administration.",
+ "defensive": "WinRM logons (4624 type 3, Microsoft-Windows-WinRM/Operational), wsmprovhost.exe children, AMSI bypass detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "checksec",
+ "name": "checksec",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Reports binary and kernel hardening features (RELRO, canaries, NX, PIE, FORTIFY).",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "checksec"
+ ],
+ "docs": "https://github.com/slimm609/checksec",
+ "aliases": [
+  "checksec"
+ ],
+ "limitations": "Reports compile-time features only.",
+ "defensive": "Defenders use it to verify build hardening.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "check-a-binarys-hardening",
+   "title": "Check a binary's hardening",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "checksec file /usr/bin/<binary>",
+   "explain": {},
+   "purpose": "Reports RELRO, stack canary, NX, PIE and related protections of one file."
+  },
+  {
+   "id": "check-kernel-hardening-options",
+   "title": "Check kernel hardening options",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "checksec kernel",
+   "explain": {}
+  }
+ ]
+}

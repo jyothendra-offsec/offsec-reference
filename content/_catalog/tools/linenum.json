@@ -1,0 +1,65 @@
+{
+ "id": "linenum",
+ "name": "LinEnum",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Scripted local Linux enumeration.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/rebootuser/LinEnum",
+ "aliases": [
+  "linenum"
+ ],
+ "limitations": "Unmaintained since 2020.",
+ "defensive": "As linPEAS.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-t",
+   "matches": [
+    "-t"
+   ],
+   "description": "Thorough (lengthy) tests"
+  },
+  {
+   "syntax": "-r <name>",
+   "matches": [
+    "-r"
+   ],
+   "description": "Report name",
+   "arg": "<name>"
+  },
+  {
+   "syntax": "-e <dir>",
+   "matches": [
+    "-e"
+   ],
+   "description": "Export location",
+   "arg": "<dir>"
+  },
+  {
+   "syntax": "-k <keyword>",
+   "matches": [
+    "-k"
+   ],
+   "description": "Search config files for a keyword",
+   "arg": "<keyword>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "thorough-run-with-a-saved-report",
+   "title": "Thorough run with a saved report",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "./LinEnum.sh -t -r linenum-report -e /tmp/",
+   "explain": {}
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "burp-suite",
+ "name": "Burp Suite",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Intercepting web proxy for manual testing of web applications.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "burpsuite"
+ ],
+ "docs": "https://portswigger.net/burp/documentation",
+ "aliases": [
+  "burp",
+  "burpsuite"
+ ],
+ "limitations": "Active scanning (Professional edition) changes application state.",
+ "defensive": "Traffic passes through the tester's proxy; nothing distinctive at the server.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "PortSwigger documentation",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "dnsenum",
+ "name": "dnsenum",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Perl script that gathers name servers, MX records, zone transfers and brute-forced subdomains.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "dnsenum"
+ ],
+ "docs": "https://github.com/SparrowOchon/dnsenum2",
+ "aliases": [
+  "dnsenum"
+ ],
+ "limitations": "Brute forcing and Google scraping options are slow and noisy.",
+ "defensive": "Same as DNSRecon.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "dnsenum --help (Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--dnsserver <server>",
+   "matches": [
+    "--dnsserver"
+   ],
+   "description": "Use this DNS server for A, NS and MX queries",
+   "arg": "<server>"
+  },
+  {
+   "syntax": "--enum",
+   "matches": [
+    "--enum"
+   ],
+   "description": "Shortcut for threads, Google scraping and whois"
+  },
+  {
+   "syntax": "-f <file>",
+   "matches": [
+    "-f"
+   ],
+   "description": "Subdomain wordlist",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "enumerate-a-domains-dns-records",
+   "title": "Enumerate a domain's DNS records",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dnsenum --dnsserver <nameserver> <domain>",
+   "explain": {}
+  }
+ ]
+}

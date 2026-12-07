@@ -15,7 +15,7 @@ import shutil
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
-from . import assets, content, gitinfo, markdown, policy, provenance, search, tools_ref
+from . import assets, catalog, content, gitinfo, markdown, policy, provenance, search
 from .errors import BuildError
 
 __all__ = ["build", "BuildError"]
@@ -71,6 +71,16 @@ def _jinja(theme_dir):
 def _crumbs(site, page):
     crumbs = [{"title": "Home", "url": "index.html"}]
     cat = page.category
+    if page.parent_id:
+        chain, pid = [], page.parent_id
+        while pid:
+            parent = site.pages[pid]
+            chain.insert(0, {"title": parent.title, "url": parent.url})
+            pid = parent.parent_id
+        index = cat.index if cat is not None else None
+        if index is not None and index.id != chain[0]["url"][:-5]:
+            chain.insert(0, {"title": cat.title, "url": index.url})
+        return crumbs + chain + [{"title": page.title, "url": None}]
     if cat is not None:
         if cat.index is not None and cat.index is not page:
             crumbs.append({"title": cat.title, "url": cat.index.url})
@@ -131,7 +141,7 @@ def build(root, out_dir, base_path="/"):
     for page in site.ordered():
         for tid in page.tool_links:
             backlinks.setdefault(tid, []).append(page)
-    tools_ref.fill(site.tools, site.pages, backlinks)
+    catalog.fill(site.tools, site.pages, backlinks)
     for page in [p for p in site.pages.values() if p.generated]:
         checks.extend((page, *c) for c in markdown.render(page, site.pages, site.tools))
     for page, target_id, fragment, line in checks:

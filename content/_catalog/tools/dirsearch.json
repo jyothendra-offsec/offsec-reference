@@ -1,0 +1,78 @@
+{
+ "id": "dirsearch",
+ "name": "dirsearch",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Python web path scanner with extension handling and recursion.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "dirsearch"
+ ],
+ "docs": "https://github.com/maurosoria/dirsearch",
+ "aliases": [
+  "dirsearch"
+ ],
+ "limitations": "As for other content scanners.",
+ "defensive": "Same as ffuf.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-u <url>",
+   "matches": [
+    "-u"
+   ],
+   "description": "Target URL",
+   "arg": "<url>"
+  },
+  {
+   "syntax": "-e <exts>",
+   "matches": [
+    "-e"
+   ],
+   "description": "Extensions",
+   "arg": "<exts>"
+  },
+  {
+   "syntax": "-w <wordlist>",
+   "matches": [
+    "-w"
+   ],
+   "description": "Wordlist",
+   "arg": "<wordlist>"
+  },
+  {
+   "syntax": "-r",
+   "matches": [
+    "-r"
+   ],
+   "description": "Recursive"
+  },
+  {
+   "syntax": "--max-recursion-depth <n>",
+   "matches": [
+    "--max-recursion-depth"
+   ],
+   "description": "Recursion limit",
+   "arg": "<n>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "brute-force-paths-with-extensions",
+   "title": "Brute-force paths with extensions",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "python3 dirsearch.py -u https://<host> -e php,html,js",
+   "explain": {}
+  }
+ ]
+}

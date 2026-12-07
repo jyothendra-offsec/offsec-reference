@@ -1,0 +1,23 @@
+{
+ "id": "spoolsample",
+ "name": "SpoolSample",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Coerces a Windows host to authenticate to another host through the Print Spooler RPC interface (MS-RPRN).",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/leechristensen/SpoolSample",
+ "aliases": [
+  "spoolsample",
+  "printerbug"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "Disable the Print Spooler on domain controllers and servers that do not print.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "wmic",
+ "name": "WMIC",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "Deprecated WMI command-line utility.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic",
+ "aliases": [
+  "wmic"
+ ],
+ "limitations": "Deprecated and removed from new Windows builds; use Get-CimInstance.",
+ "defensive": "wmic.exe with /node: is a lateral-movement indicator.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn reference",
+  "date": null,
+  "version": null
+ }
+}

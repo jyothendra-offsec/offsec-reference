@@ -1,0 +1,25 @@
+{
+ "id": "responder",
+ "name": "Responder",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "Poisons LLMNR, NBT-NS and mDNS and runs rogue servers to capture Net-NTLM hashes.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "responder"
+ ],
+ "docs": "https://github.com/lgandx/Responder",
+ "aliases": [
+  "responder"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "Disable LLMNR and NetBIOS over TCP/IP; detect with honey names or network monitoring for spoofed name responses.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

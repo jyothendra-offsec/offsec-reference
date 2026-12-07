@@ -1,0 +1,23 @@
+{
+ "id": "invoke-dosfuscation",
+ "name": "Invoke-DOSfuscation",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "PowerShell framework that obfuscates cmd.exe command lines (environment-variable substrings, carets, FOR loops).",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/danielbohannon/Invoke-DOSfuscation",
+ "aliases": [
+  "dosfuscation",
+  "invoke-dosfuscation"
+ ],
+ "limitations": "Obfuscator; described as a concept only.",
+ "defensive": "Process creation events (4688 with command line, Sysmon 1) showing cmd.exe with heavy caret, %VAR:~x,y% substring or FOR /F usage; the project's research paper lists detection ideas.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

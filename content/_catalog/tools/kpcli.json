@@ -1,0 +1,70 @@
+{
+ "id": "kpcli",
+ "name": "kpcli",
+ "category": "passwords-and-hashes",
+ "class": "administration",
+ "purpose": "Command-line client for KeePass databases: browse groups, show entries, add and edit them.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "kpcli"
+ ],
+ "docs": "https://kpcli.sourceforge.io/",
+ "install": "https://packages.debian.org/stable/kpcli",
+ "aliases": [
+  "kpcli"
+ ],
+ "limitations": "KDBX 4 databases can only be imported through a KeePassXC binary (--kpxcexe). Opening a database still needs its master password or key file.",
+ "defensive": "A KeePass database file is only as strong as its master password; .kdbx files found on shares are a finding in themselves.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "kpcli --help (kpcli 3.8.1, Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--kdb=<file>",
+   "matches": [
+    "--kdb"
+   ],
+   "description": "Database to open",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "--key=<file>",
+   "matches": [
+    "--key"
+   ],
+   "description": "Key file",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "--readonly",
+   "matches": [
+    "--readonly"
+   ],
+   "description": "Open read-only; no changes allowed"
+  },
+  {
+   "syntax": "--command=<cmd>",
+   "matches": [
+    "--command"
+   ],
+   "description": "Run one command and exit (repeatable)",
+   "arg": "<cmd>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "open-your-own-database-read-only",
+   "title": "Open your own database read-only",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "kpcli --kdb=<database>.kdbx --readonly",
+   "purpose": "Open your own database read-only; kpcli prompts for the master password.",
+   "explain": {}
+  }
+ ]
+}

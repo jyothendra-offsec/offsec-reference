@@ -1,0 +1,62 @@
+{
+ "id": "enum4linux-ng",
+ "name": "enum4linux-ng",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Python rewrite of enum4linux with structured (JSON/YAML) output.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "enum4linux-ng"
+ ],
+ "docs": "https://github.com/cddmp/enum4linux-ng",
+ "aliases": [
+  "enum4linux-ng"
+ ],
+ "limitations": "Relies on the Samba client tools being installed.",
+ "defensive": "Same as enum4linux.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README (usage text)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-A",
+   "matches": [
+    "-A"
+   ],
+   "description": "All simple enumeration (users, groups, shares, policy, OS, NetBIOS)"
+  },
+  {
+   "syntax": "-u <user> -p <password>",
+   "matches": [
+    "-u",
+    "-p"
+   ],
+   "description": "Credentials",
+   "arg": "<user> <password>"
+  },
+  {
+   "syntax": "-oY / -oJ <file>",
+   "matches": [
+    "-oY",
+    "-oJ"
+   ],
+   "description": "YAML / JSON output",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "run-all-smb-and-rpc-checks",
+   "title": "Run all SMB and RPC checks",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "enum4linux-ng -A <target> -oY scans/<host>-enum4linux",
+   "explain": {}
+  }
+ ]
+}

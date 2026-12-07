@@ -1,0 +1,27 @@
+{
+ "id": "msfvenom",
+ "name": "msfvenom",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Metasploit payload generator and encoder.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "metasploit-framework"
+ ],
+ "docs": "https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html",
+ "aliases": [
+  "msfvenom"
+ ],
+ "limitations": "Payload and evasion tooling is described without usage in this reference.",
+ "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project documentation (purpose only)",
+  "date": null,
+  "version": null
+ }
+}

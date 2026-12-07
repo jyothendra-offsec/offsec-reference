@@ -1,0 +1,98 @@
+{
+ "id": "curl",
+ "name": "curl",
+ "category": "web-testing",
+ "class": "administration",
+ "purpose": "Command-line HTTP(S) and multi-protocol client.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "curl"
+ ],
+ "docs": "https://curl.se/docs/manpage.html",
+ "aliases": [
+  "curl"
+ ],
+ "limitations": "Windows ships curl.exe; in Windows PowerShell 5.1, curl is an alias for Invoke-WebRequest.",
+ "defensive": "Distinct default user agent (curl/<version>).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "curl man page",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-I",
+   "matches": [
+    "-I"
+   ],
+   "description": "HEAD request (headers only)"
+  },
+  {
+   "syntax": "-s",
+   "matches": [
+    "-s"
+   ],
+   "description": "Silent"
+  },
+  {
+   "syntax": "-k",
+   "matches": [
+    "-k"
+   ],
+   "description": "Do not verify TLS (lab only)"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Save body",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "-H <header>",
+   "matches": [
+    "-H"
+   ],
+   "description": "Add a header",
+   "arg": "<header>"
+  },
+  {
+   "syntax": "-x <proxy>",
+   "matches": [
+    "-x"
+   ],
+   "description": "Use a proxy",
+   "arg": "<proxy>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "show-response-headers",
+   "title": "Show response headers",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "curl -sI https://<host>/",
+   "purpose": "Response headers: server banner, cookies and security headers.",
+   "explain": {
+    "-sI": "Combined options: -s silent (no progress meter), -I send a HEAD request and print only the headers."
+   }
+  },
+  {
+   "id": "check-for-an-exposed-git-folder",
+   "title": "Check for an exposed .git folder",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "curl -s -o /dev/null -w '%{http_code}\\n' https://<host>/.git/HEAD",
+   "purpose": "200 means the Git metadata folder is exposed.",
+   "explain": {
+    "-w": "Write-out format printed after the transfer; %{http_code} is the HTTP status code."
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "dnscat2",
+ "name": "dnscat2",
+ "category": "tunneling-and-proxies",
+ "class": "sensitive",
+ "purpose": "Command-and-control channel tunneled over DNS queries.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "dnscat2"
+ ],
+ "docs": "https://github.com/iagox86/dnscat2",
+ "aliases": [
+  "dnscat2"
+ ],
+ "limitations": "C2 tooling; described without usage.",
+ "defensive": "High volumes of long, random-looking subdomain queries to one domain; TXT/CNAME/MX record types.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

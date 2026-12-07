@@ -1,0 +1,62 @@
+{
+ "id": "pspy",
+ "name": "pspy",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Watches process creation without root privileges, revealing cron jobs and scripts run by other users.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "pspy"
+ ],
+ "docs": "https://github.com/DominicBreuker/pspy",
+ "aliases": [
+  "pspy"
+ ],
+ "limitations": "Can miss very short-lived processes.",
+ "defensive": "Uses inotify and /proc scanning; benign but unusual on servers.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-p",
+   "matches": [
+    "-p"
+   ],
+   "description": "Print commands (default on)"
+  },
+  {
+   "syntax": "-f",
+   "matches": [
+    "-f"
+   ],
+   "description": "Print file-system events"
+  },
+  {
+   "syntax": "-i <ms>",
+   "matches": [
+    "-i"
+   ],
+   "description": "Process scan interval in milliseconds",
+   "arg": "<ms>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "watch-processes-and-file-events",
+   "title": "Watch processes and file events",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "./pspy64 -pf -i 1000",
+   "explain": {
+    "-pf": "Combined options: -p print commands, -f print file-system events."
+   },
+   "purpose": "Prints new processes and file-system events as they happen, without root, polling every second."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "gitrob",
+ "name": "Gitrob",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Finds potentially sensitive files pushed to an organisation's public GitHub repositories. Archived project.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/michenriksen/gitrob",
+ "aliases": [
+  "gitrob"
+ ],
+ "limitations": "Archived and unmaintained; prefer Gitleaks or GitHub secret scanning.",
+ "defensive": "Uses the GitHub API; nothing reaches the target's own systems.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "tcpdump",
+ "name": "tcpdump",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Command-line packet capture and filter tool.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "tcpdump"
+ ],
+ "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+ "aliases": [
+  "tcpdump"
+ ],
+ "limitations": "Needs capture privileges.",
+ "defensive": "Defenders use it to verify traffic and test detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "tcpdump --help (tcpdump 4.99)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-i <if>",
+   "matches": [
+    "-i"
+   ],
+   "description": "Interface",
+   "arg": "<if>"
+  },
+  {
+   "syntax": "-n",
+   "matches": [
+    "-n"
+   ],
+   "description": "No name resolution"
+  },
+  {
+   "syntax": "-w <file>",
+   "matches": [
+    "-w"
+   ],
+   "description": "Write pcap",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "<filter>",
+   "matches": [],
+   "description": "BPF filter",
+   "arg": "<filter>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "capture-smb-traffic-to-a-file",
+   "title": "Capture SMB traffic to a file",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "sudo tcpdump -i <interface> -n -w capture.pcap 'host <target> and port 445'",
+   "explain": {}
+  }
+ ]
+}

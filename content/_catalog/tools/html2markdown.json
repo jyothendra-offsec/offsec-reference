@@ -1,0 +1,22 @@
+{
+ "id": "html2markdown",
+ "name": "html2markdown",
+ "category": "web-testing",
+ "class": "administration",
+ "purpose": "Converts HTML into Markdown for reading pages in a terminal.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/JohannesKaufmann/html-to-markdown",
+ "aliases": [
+  "html2markdown"
+ ],
+ "limitations": "Several unrelated tools share this name; the notes do not say which one.",
+ "defensive": "None.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

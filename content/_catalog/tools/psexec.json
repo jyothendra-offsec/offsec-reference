@@ -1,0 +1,22 @@
+{
+ "id": "psexec",
+ "name": "PsExec",
+ "category": "remote-execution-and-transfer",
+ "class": "sensitive",
+ "purpose": "Sysinternals tool that runs processes on remote systems by installing a temporary service.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/psexec",
+ "aliases": [
+  "psexec"
+ ],
+ "limitations": "Legitimate admin tool also used for lateral movement; listed without usage.",
+ "defensive": "Service PSEXESVC installed (7045/4697), ADMIN$ writes (5145), named pipes.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Sysinternals documentation",
+  "date": null,
+  "version": null
+ }
+}

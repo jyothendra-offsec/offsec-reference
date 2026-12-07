@@ -1,0 +1,45 @@
+{
+ "id": "rpcinfo",
+ "name": "rpcinfo",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Lists ONC RPC programs registered with portmapper/rpcbind (port 111).",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "rpcbind"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man8/rpcinfo.8.html",
+ "aliases": [
+  "rpcinfo"
+ ],
+ "limitations": "Only shows registered services.",
+ "defensive": "Exposed rpcbind on untrusted networks is a finding in itself.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "rpcinfo usage text (rpcbind 1.2.6)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-p <host>",
+   "matches": [
+    "-p"
+   ],
+   "description": "Probe the portmapper and list registered programs",
+   "arg": "<host>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-registered-rpc-programs",
+   "title": "List registered RPC programs",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "rpcinfo -p <target>",
+   "explain": {}
+  }
+ ]
+}

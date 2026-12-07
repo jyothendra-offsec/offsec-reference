@@ -1,0 +1,22 @@
+{
+ "id": "malicious-wordpress-plugin",
+ "name": "malicious-wordpress-plugin",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Script that packages a reverse-shell payload as an installable WordPress plugin.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/wetw0rk/malicious-wordpress-plugin",
+ "aliases": [
+  "wordpwn"
+ ],
+ "limitations": "Requires WordPress administrator access; listed without usage.",
+ "defensive": "New plugin installs and activations in the WordPress activity log; new PHP files under wp-content/plugins; outbound connections from the web server.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

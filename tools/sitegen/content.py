@@ -8,7 +8,7 @@ import os
 import re
 from dataclasses import dataclass, field
 
-from . import frontmatter, policy, tools_ref
+from . import catalog, frontmatter, policy
 from .errors import BuildError
 
 PAGE_KEYS = {"title", "description", "status", "origin", "related", "references", "layout", "class", "type"}
@@ -24,7 +24,7 @@ class Category:
     page_ids: list
     pages: list = field(default_factory=list)
     index: "Page" = None
-    generated: str = None  # "tools": pages made from content/_tools.json
+    generated: str = None  # "tools": pages made from content/_catalog
 
     @property
     def topics(self):
@@ -56,6 +56,12 @@ class Page:
     tool_links: set = field(default_factory=set)
     code_classes: set = field(default_factory=set)
     generated: bool = False
+    # Generated catalogue pages: hidden from the sidebar, shown under a parent page, tool data.
+    nav_hidden: bool = False
+    parent_id: str = None
+    tool: dict = None
+    tool_meta: dict = None
+    wide: bool = False
 
     @property
     def title(self):
@@ -99,6 +105,8 @@ class Page:
 
     @property
     def nav_title(self):
+        if self.generated:
+            return self.title
         return "Overview" if self.is_category_index else self.title
 
     @property
@@ -221,7 +229,7 @@ def load(content_dir):
     manifest_path = os.path.join(content_dir, "_site.json")
     data, categories = _load_manifest(manifest_path)
     references = _load_references(os.path.join(content_dir, "_references.json"))
-    tools = tools_ref.load(os.path.join(content_dir, "_tools.json"), references)
+    tools = catalog.load(content_dir, references)
     redirects = _read_json(os.path.join(content_dir, "_redirects.json"), required=False) or {}
 
     pages = {}
@@ -247,7 +255,7 @@ def load(content_dir):
 
     for cat in categories:
         if cat.generated == "tools":
-            for page in tools_ref.pages(tools, cat.id, Page):
+            for page in catalog.pages(tools, cat.id, Page):
                 _require(page.id not in pages, f"content/{page.id}.md clashes with a generated tool page")
                 pages[page.id] = page
                 cat.page_ids.append(page.id)

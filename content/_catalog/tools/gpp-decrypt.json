@@ -1,0 +1,26 @@
+{
+ "id": "gpp-decrypt",
+ "name": "gpp-decrypt",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Decrypts cpassword values from Group Policy Preferences XML (MS14-025).",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "gpp-decrypt"
+ ],
+ "docs": "https://gitlab.com/kalilinux/packages/gpp-decrypt",
+ "aliases": [
+  "gpp-decrypt",
+  "Get-GPPPassword"
+ ],
+ "limitations": "The AES key was published by Microsoft; decryption is trivial. Listed without usage.",
+ "defensive": "Search SYSVOL for cpassword and remove the files; see MS14-025.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Kali package repository",
+  "date": null,
+  "version": null
+ }
+}

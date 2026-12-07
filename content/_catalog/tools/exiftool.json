@@ -1,0 +1,38 @@
+{
+ "id": "exiftool",
+ "name": "ExifTool",
+ "category": "utilities",
+ "class": "assessment",
+ "purpose": "Reads and writes metadata in images, documents and many other formats.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "libimage-exiftool-perl"
+ ],
+ "docs": "https://exiftool.org/",
+ "aliases": [
+  "exiftool"
+ ],
+ "limitations": "Writing metadata changes files; reading is safe.",
+ "defensive": "Organisations should strip metadata (author names, software versions) from published documents.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ExifTool documentation",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "author",
+   "title": "Author",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "exiftool <document>",
+   "purpose": "Author, creator software and dates often reveal user names and versions.",
+   "explain": {}
+  }
+ ]
+}

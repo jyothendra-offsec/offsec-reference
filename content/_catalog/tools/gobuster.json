@@ -1,0 +1,87 @@
+{
+ "id": "gobuster",
+ "name": "Gobuster",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Brute-forces directories and files (dir), DNS names (dns) and virtual hosts (vhost).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "gobuster"
+ ],
+ "docs": "https://github.com/OJ/gobuster",
+ "aliases": [
+  "gobuster"
+ ],
+ "limitations": "No recursion in dir mode; run again on found directories.",
+ "defensive": "Same as ffuf.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "gobuster dir --help (Gobuster 3.6)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "dir -u <url> -w <wordlist>",
+   "matches": [
+    "-u",
+    "-w"
+   ],
+   "description": "Directory mode",
+   "arg": "<url> <wordlist>"
+  },
+  {
+   "syntax": "-x <exts>",
+   "matches": [
+    "-x"
+   ],
+   "description": "File extensions",
+   "arg": "<exts>"
+  },
+  {
+   "syntax": "-s / -b",
+   "matches": [
+    "-s",
+    "-b"
+   ],
+   "description": "Positive / negative status codes"
+  },
+  {
+   "syntax": "-k",
+   "matches": [
+    "-k"
+   ],
+   "description": "Skip TLS verification"
+  },
+  {
+   "syntax": "-t <n>",
+   "matches": [
+    "-t"
+   ],
+   "description": "Threads (default 10)",
+   "arg": "<n>"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Output file",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "directory-brute-force-with-extensions",
+   "title": "Directory brute force with extensions",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "gobuster dir -u https://<host>/ -w <wordlist> -x php,txt -t 10 -o scans/<host>-gobuster.txt",
+   "explain": {}
+  }
+ ]
+}

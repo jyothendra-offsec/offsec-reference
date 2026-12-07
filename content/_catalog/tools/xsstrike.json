@@ -1,0 +1,27 @@
+{
+ "id": "xsstrike",
+ "name": "XSStrike",
+ "category": "web-testing",
+ "class": "sensitive",
+ "purpose": "Cross-site scripting detection suite with a crawler and payload generator.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "xsstrike"
+ ],
+ "docs": "https://github.com/s0md3v/XSStrike",
+ "aliases": [
+  "xsstrike"
+ ],
+ "limitations": "Generates attack payloads; listed without usage.",
+ "defensive": "Bursts of requests with script-like parameters; WAF and web logs show them.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

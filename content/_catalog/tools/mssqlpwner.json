@@ -1,0 +1,27 @@
+{
+ "id": "mssqlpwner",
+ "name": "MSSqlPwner",
+ "category": "databases",
+ "class": "sensitive",
+ "purpose": "Python tool that chains SQL Server links and impersonation for command execution and relay.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "mssqlpwner"
+ ],
+ "docs": "https://github.com/ScorpionesLabs/MSSqlPwner",
+ "aliases": [
+  "mssqlpwner"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "As PowerUpSQL.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

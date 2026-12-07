@@ -1,0 +1,80 @@
+{
+ "id": "linux-audit-auditd",
+ "name": "Linux Audit (auditd)",
+ "category": "linux-assessment",
+ "class": "defensive",
+ "purpose": "Kernel audit framework and daemon: auditctl loads rules, ausearch and aureport query the log.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "auditd"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man8/auditctl.8.html",
+ "aliases": [
+  "auditd",
+  "auditctl",
+  "ausearch",
+  "aureport"
+ ],
+ "limitations": "Rules must exist before the event; high-volume rules (every execve) need tuning.",
+ "defensive": "Watch rules on /etc/passwd, /etc/shadow, /etc/sudoers, cron directories and SSH authorized_keys files catch the changes privilege escalation and persistence make.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "auditctl(8) and ausearch(8) manual pages",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "auditctl -l",
+   "matches": [
+    "-l"
+   ],
+   "description": "List loaded rules"
+  },
+  {
+   "syntax": "auditctl -w <path> -p wa -k <key>",
+   "matches": [
+    "-w",
+    "-p",
+    "-k"
+   ],
+   "description": "Watch writes and attribute changes to a path",
+   "arg": "<path> <key>"
+  },
+  {
+   "syntax": "ausearch -k <key> -i",
+   "matches": [
+    "-k",
+    "-i"
+   ],
+   "description": "Show events for a rule key, interpreted",
+   "arg": "<key>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-loaded-audit-rules",
+   "title": "List loaded audit rules",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sudo auditctl -l",
+   "class": "defensive",
+   "explain": {},
+   "purpose": "Prints the audit rules the kernel currently enforces."
+  },
+  {
+   "id": "search-the-audit-log-by-rule-key",
+   "title": "Search the audit log by rule key",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sudo ausearch -k <key> -i",
+   "class": "defensive",
+   "explain": {
+    "<key>": "Key given to the audit rule with auditctl -k."
+   },
+   "purpose": "Shows the events recorded by rules tagged with the key, with numeric values translated to names."
+  }
+ ]
+}

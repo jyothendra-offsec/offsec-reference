@@ -1,0 +1,28 @@
+{
+ "id": "bloodhound",
+ "name": "BloodHound",
+ "category": "active-directory",
+ "class": "assessment",
+ "purpose": "Graph analysis of Active Directory and Entra ID relationships to find attack paths to privileged objects.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "bloodhound"
+ ],
+ "docs": "https://bloodhound.specterops.io/",
+ "repo": "https://github.com/SpecterOps/BloodHound",
+ "aliases": [
+  "bloodhound"
+ ],
+ "limitations": "Collected data is a map of the domain's weaknesses; protect it like credentials.",
+ "defensive": "Defenders run it to find and remove paths. Collection shows as bursts of LDAP and SMB session queries.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "BloodHound documentation",
+  "date": null,
+  "version": null
+ }
+}

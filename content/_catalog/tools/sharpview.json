@@ -1,0 +1,22 @@
+{
+ "id": "sharpview",
+ "name": "SharpView",
+ "category": "active-directory",
+ "class": "assessment",
+ "purpose": ".NET port of PowerView for domain enumeration.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/tevora-threat/SharpView",
+ "aliases": [
+  "sharpview"
+ ],
+ "limitations": "Same function names as PowerView; flagged by many antivirus products.",
+ "defensive": "LDAP query volume from a single workstation; see BloodHound detection notes.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

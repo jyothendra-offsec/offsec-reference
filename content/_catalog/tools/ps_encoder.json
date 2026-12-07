@@ -1,0 +1,24 @@
+{
+ "id": "ps_encoder",
+ "name": "ps_encoder",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Python script that converts a PowerShell script into a Base64 -EncodedCommand string (Carlos Perez, darkoperator).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/darkoperator/powershell_scripts/blob/master/ps_encoder.py",
+ "aliases": [
+  "ps_encoder"
+ ],
+ "limitations": "Encoding is not encryption and evades nothing that decodes command lines; listed without usage.",
+ "defensive": "powershell.exe with -EncodedCommand or -enc in process command lines; event 4104 logs the decoded script.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

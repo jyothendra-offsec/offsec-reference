@@ -1,0 +1,22 @@
+{
+ "id": "bypass-clm",
+ "name": "bypass-clm",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "C# executable that starts a FullLanguage PowerShell session on hosts enforcing Constrained Language Mode by patching the lockdown policy check in memory.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/calebstewart/bypass-clm",
+ "aliases": [
+  "bypass-clm"
+ ],
+ "limitations": "CLM bypass; listed without usage.",
+ "defensive": "Unsigned executables or InstallUtil hosting System.Management.Automation; enforce App Control so the executable cannot run.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

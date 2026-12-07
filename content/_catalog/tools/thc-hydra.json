@@ -1,0 +1,26 @@
+{
+ "id": "thc-hydra",
+ "name": "THC Hydra",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "Online login guesser for dozens of network protocols and web forms.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "hydra"
+ ],
+ "docs": "https://github.com/vanhauser-thc/thc-hydra",
+ "aliases": [
+  "hydra"
+ ],
+ "limitations": "Online guessing locks accounts and can disrupt services; listed without usage.",
+ "defensive": "Bursts of failed logins: Windows 4625/4771, SSH auth.log failures, web 401s. Lockout and MFA stop it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "hydra -h (Hydra 9.5)",
+  "date": null,
+  "version": null
+ }
+}

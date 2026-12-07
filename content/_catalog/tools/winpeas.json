@@ -1,0 +1,60 @@
+{
+ "id": "winpeas",
+ "name": "winPEAS",
+ "category": "windows-assessment",
+ "class": "assessment",
+ "purpose": "Searches Windows hosts for privilege-escalation paths and credential exposure.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "peass"
+ ],
+ "docs": "https://github.com/peass-ng/PEASS-ng/tree/master/winPEAS/winPEASexe",
+ "aliases": [
+  "winpeas"
+ ],
+ "limitations": "Very noisy and widely detected by antivirus; findings need manual confirmation.",
+ "defensive": "Defender and most EDRs flag the binary; it reads many registry keys and files in seconds.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "winPEAS README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "systeminfo userinfo ...",
+   "matches": [],
+   "description": "Run only the named check groups"
+  },
+  {
+   "syntax": "quiet",
+   "matches": [],
+   "description": "Do not print the banner"
+  },
+  {
+   "syntax": "log",
+   "matches": [],
+   "description": "Write output to out.txt"
+  },
+  {
+   "syntax": "-h",
+   "matches": [
+    "-h"
+   ],
+   "description": "Help"
+  }
+ ],
+ "commands": [
+  {
+   "id": "limit-the-run-to-the-checks-you-need",
+   "title": "Limit the run to the checks you need",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": ".\\winPEASx64.exe quiet systeminfo userinfo servicesinfo",
+   "purpose": "Limit the run to the checks you need.",
+   "explain": {}
+  }
+ ]
+}

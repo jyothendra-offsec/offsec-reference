@@ -1,0 +1,23 @@
+{
+ "id": "sudo_killer",
+ "name": "SUDO_KILLER",
+ "category": "linux-assessment",
+ "class": "sensitive",
+ "purpose": "Checks sudo rules, versions and environment settings for known abuse paths.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/TH3xACE/SUDO_KILLER",
+ "aliases": [
+  "sudo-killer",
+  "sudo_killer"
+ ],
+ "limitations": "Includes exploitation helpers; listed without usage.",
+ "defensive": "sudo logs every sudo invocation to the auth log.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

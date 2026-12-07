@@ -1,0 +1,22 @@
+{
+ "id": "eventviewer-uacbypass",
+ "name": "EventViewer-UACBypass",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Proof of concept that abuses unsafe .NET deserialization in Windows Event Viewer to run a command elevated without a UAC prompt (credited to Orange Tsai).",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/CsEnox/EventViewer-UACBypass",
+ "aliases": [
+  "eventviewer-uacbypass"
+ ],
+ "limitations": "UAC bypass; listed without usage.",
+ "defensive": "Files written to the Event Viewer RecentViews cache followed by mmc.exe spawning shells.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

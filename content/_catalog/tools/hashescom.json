@@ -1,0 +1,23 @@
+{
+ "id": "hashescom",
+ "name": "Hashes.com",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "Web service with a hash-type identifier and a lookup of previously cracked hashes.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://hashes.com/en/tools/hash_identifier",
+ "aliases": [
+  "hashes.com",
+  "hashidentifier"
+ ],
+ "limitations": "Submitting client hashes to a third-party website discloses them; never use the lookup for engagement data. The identifier only guesses from the format.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Service website",
+  "date": null,
+  "version": null
+ }
+}

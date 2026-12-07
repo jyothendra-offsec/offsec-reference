@@ -1,0 +1,60 @@
+{
+ "id": "sysmon",
+ "name": "Sysmon",
+ "category": "utilities",
+ "class": "defensive",
+ "purpose": "Sysinternals System Monitor: a Windows service and driver that logs process creation, network connections, image loads, remote threads, process access and tampering to the event log.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+ "aliases": [
+  "sysmon",
+  "sysmon64"
+ ],
+ "limitations": "Logs only what the configuration selects; an untuned configuration is either noisy or blind. Events go to Microsoft-Windows-Sysmon/Operational.",
+ "defensive": "Primary host telemetry for injection (events 8, 10, 25), process trees (1), network (3) and image loads (7).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Sysmon documentation (command-line options and event IDs)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-i [<config>]",
+   "matches": [
+    "-i"
+   ],
+   "description": "Install the service and driver, optionally with a configuration",
+   "arg": "<config>"
+  },
+  {
+   "syntax": "-c [<config>]",
+   "matches": [
+    "-c"
+   ],
+   "description": "Update the configuration, or print the current one when no file is given",
+   "arg": "<config>"
+  },
+  {
+   "syntax": "-u",
+   "matches": [
+    "-u"
+   ],
+   "description": "Uninstall"
+  }
+ ],
+ "commands": [
+  {
+   "id": "print-the-configuration-currently-in-force",
+   "title": "Print the configuration currently in force",
+   "level": "beginner",
+   "lang": "powershell",
+   "code": "sysmon64.exe -c",
+   "class": "defensive",
+   "purpose": "Print the configuration currently in force.",
+   "explain": {}
+  }
+ ]
+}

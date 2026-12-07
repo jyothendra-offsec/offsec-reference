@@ -34,6 +34,8 @@ META_URL = "https://gitlab.com/kalilinux/packages/kali-meta/-/raw/kali/master/de
 PKG_URL = "https://gitlab.com/kalilinux/packages/{}/-/raw/kali/master/debian/control"
 PKG_PAGE = "https://gitlab.com/kalilinux/packages/{}"
 TOOLS_PAGE = "https://www.kali.org/tools/{}/"
+# Binary packages built from a source package of another name (checked against Kali's GitLab).
+SOURCE_NAMES = {"peass": "peass-ng"}
 
 # Kali menu metapackages and the title used for each on the site. The
 # kali-tools-top10 list is kept as a flag, not a menu.
@@ -160,7 +162,8 @@ def main():
                 menus.setdefault(d, []).append(name)
 
     def one(pkg):
-        control = fetch(PKG_URL.format(pkg), f"pkg/{pkg}.control", args.offline)
+        src_name = SOURCE_NAMES.get(pkg, pkg)
+        control = fetch(PKG_URL.format(src_name), f"pkg/{src_name}.control", args.offline)
         source = None
         para = None
         if control:
@@ -171,7 +174,7 @@ def main():
             if para is not None:
                 src = next((p for p in paragraphs(control) if "Source" in p), {})
                 para.setdefault("Homepage", src.get("Homepage", ""))
-                source = PKG_PAGE.format(pkg)
+                source = PKG_PAGE.format(src_name)
         if para is None:
             para = apt_show(pkg)
             if para:
@@ -187,7 +190,7 @@ def main():
             "package": pkg,
             "menus": sorted(menus[pkg], key=list(MENUS).index),
             "top10": pkg in top10,
-            "kali_tools_page": TOOLS_PAGE.format(pkg),
+            "kali_tools_page": TOOLS_PAGE.format(SOURCE_NAMES.get(pkg, pkg)),
         }
         if para and para.get("Description"):
             synopsis, long = description(para["Description"])

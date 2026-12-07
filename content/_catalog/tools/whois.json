@@ -1,0 +1,37 @@
+{
+ "id": "whois",
+ "name": "whois",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Queries registration databases for domain and IP address ownership.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "whois"
+ ],
+ "docs": "https://www.rfc-editor.org/rfc/rfc3912",
+ "aliases": [
+  "whois"
+ ],
+ "limitations": "Registration privacy and GDPR redaction hide most personal data.",
+ "defensive": "Passive: the target does not see the query.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "whois --help (Debian whois 5.5)",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "domain-registration-record",
+   "title": "Domain registration record",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "whois <domain>",
+   "explain": {}
+  }
+ ]
+}

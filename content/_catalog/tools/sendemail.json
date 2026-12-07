@@ -1,0 +1,26 @@
+{
+ "id": "sendemail",
+ "name": "sendEmail",
+ "category": "service-clients",
+ "class": "administration",
+ "purpose": "Lightweight command-line SMTP client (Perl).",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "sendemail"
+ ],
+ "docs": "https://packages.debian.org/sid/sendemail",
+ "aliases": [
+  "sendemail",
+  "sendEmail"
+ ],
+ "limitations": "Unmaintained upstream.",
+ "defensive": "Same as Swaks.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Debian package description",
+  "date": null,
+  "version": null
+ }
+}

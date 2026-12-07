@@ -1,0 +1,63 @@
+{
+ "id": "certipy",
+ "name": "Certipy",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Python tool to enumerate and abuse Active Directory Certificate Services.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "certipy-ad"
+ ],
+ "docs": "https://github.com/ly4k/Certipy",
+ "aliases": [
+  "certipy"
+ ],
+ "limitations": "Only the read-only find command is shown.",
+ "defensive": "Certificate requests (4886/4887 on the CA), PKINIT authentication (4768 with certificate fields).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "certipy find -h (Certipy 5.1.0)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "find",
+   "matches": [],
+   "description": "Enumerate CAs and templates"
+  },
+  {
+   "syntax": "-vulnerable",
+   "matches": [
+    "-vulnerable"
+   ],
+   "description": "Show only templates with known weaknesses"
+  },
+  {
+   "syntax": "-stdout",
+   "matches": [
+    "-stdout"
+   ],
+   "description": "Print to the terminal"
+  }
+ ],
+ "commands": [
+  {
+   "id": "find-vulnerable-certificate-templates",
+   "title": "Find vulnerable certificate templates",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "certipy find -u '<user>@<domain>' -dc-ip <dc-ip> -vulnerable -stdout",
+   "class": "assessment",
+   "purpose": "Lists AD CS certificate authorities and templates and marks configurations Certipy considers vulnerable. Prompts for the password.",
+   "explain": {
+    "-u": "User to authenticate as, written user@domain.",
+    "-dc-ip": "IP address of the domain controller to query, so the domain name need not resolve."
+   }
+  }
+ ]
+}

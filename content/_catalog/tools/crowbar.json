@@ -1,0 +1,25 @@
+{
+ "id": "crowbar",
+ "name": "Crowbar",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "Online guessing tool for RDP, VNC, OpenVPN and SSH key authentication.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "crowbar"
+ ],
+ "docs": "https://github.com/galkan/crowbar",
+ "aliases": [
+  "crowbar"
+ ],
+ "limitations": "Online guessing locks accounts; listed without usage.",
+ "defensive": "RDP failures: 4625 with logon type 10 or 3 and NLA failures; VNC and SSH authentication failures in service logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

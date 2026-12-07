@@ -1,0 +1,27 @@
+{
+ "id": "lsassy",
+ "name": "lsassy",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "Remotely dumps LSASS memory and parses credentials.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3-lsassy"
+ ],
+ "docs": "https://github.com/login-securite/lsassy",
+ "aliases": [
+  "lsassy"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "LSASS access and dump files; LSA protection blocks it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "tigervnc-viewer",
+ "name": "TigerVNC viewer",
+ "category": "service-clients",
+ "class": "administration",
+ "purpose": "VNC client (vncviewer) for Remote Framebuffer sessions.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "tigervnc-viewer"
+ ],
+ "docs": "https://tigervnc.org/",
+ "repo": "https://github.com/TigerVNC/tigervnc",
+ "aliases": [
+  "vncviewer",
+  "tigervnc"
+ ],
+ "limitations": "Classic VNC authentication is weak (8-character DES challenge); tunnel it over SSH.",
+ "defensive": "VNC servers log connections; exposed VNC is a finding.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "TigerVNC documentation",
+  "date": null,
+  "version": null
+ }
+}

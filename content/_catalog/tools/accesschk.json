@@ -1,0 +1,99 @@
+{
+ "id": "accesschk",
+ "name": "AccessChk",
+ "category": "windows-assessment",
+ "class": "assessment",
+ "purpose": "Sysinternals tool that shows effective permissions on files, registry keys, services and objects.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk",
+ "aliases": [
+  "accesschk"
+ ],
+ "limitations": "First run shows a EULA dialog unless -accepteula is passed.",
+ "defensive": "Signed Microsoft binary; read-only.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Sysinternals documentation",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-c",
+   "matches": [
+    "-c"
+   ],
+   "description": "Service names"
+  },
+  {
+   "syntax": "-k",
+   "matches": [
+    "-k"
+   ],
+   "description": "Registry keys"
+  },
+  {
+   "syntax": "-u",
+   "matches": [
+    "-u"
+   ],
+   "description": "Suppress errors"
+  },
+  {
+   "syntax": "-w",
+   "matches": [
+    "-w"
+   ],
+   "description": "Only objects with write access"
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Verbose"
+  },
+  {
+   "syntax": "-q",
+   "matches": [
+    "-q"
+   ],
+   "description": "No banner"
+  },
+  {
+   "syntax": "-s",
+   "matches": [
+    "-s"
+   ],
+   "description": "Recurse"
+  }
+ ],
+ "commands": [
+  {
+   "id": "services-authenticated-users-can-modify",
+   "title": "Services Authenticated Users can modify",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "accesschk.exe -accepteula -uwcqv \"Authenticated Users\" *",
+   "purpose": "Services that authenticated users can modify.",
+   "explain": {
+    "-accepteula": "Accept the Sysinternals licence without showing the dialog.",
+    "-uwcqv": "Combined switches: -u hide errors, -w show only objects with write access, -c treat the name as a Windows service (* = every service), -q omit the banner, -v verbose (list the specific rights)."
+   }
+  },
+  {
+   "id": "writable-folders-under-program-files",
+   "title": "Writable folders under Program Files",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "accesschk.exe -accepteula -uwqs Users \"C:\\Program Files\"",
+   "purpose": "Writable folders under Program Files.",
+   "explain": {
+    "-accepteula": "Accept the Sysinternals licence without showing the dialog.",
+    "-uwqs": "Combined switches: -u hide errors, -w show only objects with write access, -q omit the banner, -s recurse into subfolders."
+   }
+  }
+ ]
+}

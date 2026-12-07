@@ -1,0 +1,25 @@
+{
+ "id": "autorecon",
+ "name": "AutoRecon",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Multi-threaded reconnaissance wrapper that runs Nmap and follow-up service enumeration tools and stores the results per host.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "autorecon"
+ ],
+ "docs": "https://github.com/Tib3rius/AutoRecon",
+ "aliases": [
+  "autorecon"
+ ],
+ "limitations": "Runs many tools automatically, some of which perform brute force or noisy checks unless configured; review its plugins before use.",
+ "defensive": "The combined traffic of many tools against one host stands out clearly.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

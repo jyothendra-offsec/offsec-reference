@@ -1,0 +1,24 @@
+{
+ "id": "obsidian",
+ "name": "Obsidian",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Markdown note-taking application with local vaults.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://obsidian.md/",
+ "aliases": [
+  "obsidian"
+ ],
+ "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

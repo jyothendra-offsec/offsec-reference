@@ -1,0 +1,22 @@
+{
+ "id": "invoke-obfuscation",
+ "name": "Invoke-Obfuscation",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "PowerShell command and script obfuscator; useful to defenders for testing detections.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/danielbohannon/Invoke-Obfuscation",
+ "aliases": [
+  "invoke-obfuscation"
+ ],
+ "limitations": "Payload and evasion tooling is described without usage in this reference.",
+ "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project documentation (purpose only)",
+  "date": null,
+  "version": null
+ }
+}

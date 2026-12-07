@@ -1,0 +1,27 @@
+{
+ "id": "flameshot",
+ "name": "Flameshot",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Screenshot tool with annotation, for report evidence.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "flameshot"
+ ],
+ "docs": "https://flameshot.org/",
+ "aliases": [
+  "flameshot"
+ ],
+ "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

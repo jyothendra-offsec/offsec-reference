@@ -1,0 +1,29 @@
+{
+ "id": "minikerberos",
+ "name": "minikerberos",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Python Kerberos client library with command-line utilities, including converters between kirbi and ccache ticket files.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3-minikerberos"
+ ],
+ "docs": "https://github.com/skelsec/minikerberos",
+ "aliases": [
+  "kirbi2ccache",
+  "minikerberos-kirbi2ccache",
+  "ccache2kirbi"
+ ],
+ "limitations": "The converters take an input and an output file name; pip installs them with a minikerberos- prefix. Listed without usage.",
+ "defensive": "Ticket files (.kirbi, .ccache) outside normal locations; Kerberos logons from hosts that did not request the ticket.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "minikerberos-kirbi2ccache -h (minikerberos 0.4.13)",
+  "date": null,
+  "version": null
+ }
+}

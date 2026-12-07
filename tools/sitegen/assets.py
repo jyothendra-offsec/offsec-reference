@@ -3,8 +3,8 @@ import hashlib
 import os
 
 CSS = ["tokens.css", "base.css", "layout.css", "components.css", "prose.css",
-       "code.css", "search.css", "home.css", "print.css"]
-JS = ["core.js", "nav.js", "copy.js", "overflow.js", "toc.js", "search.js"]
+       "code.css", "catalog.css", "search.css", "home.css", "print.css"]
+JS = ["core.js", "nav.js", "copy.js", "overflow.js", "toc.js", "tables.js", "search.js"]
 
 
 def _bundle(folder, names):

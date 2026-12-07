@@ -1,0 +1,27 @@
+{
+ "id": "amass",
+ "name": "Amass",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "OWASP project for attack-surface mapping through passive sources and active DNS enumeration.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "amass"
+ ],
+ "docs": "https://github.com/owasp-amass/amass",
+ "aliases": [
+  "amass"
+ ],
+ "limitations": "Passive results depend on configured data-source API keys; command syntax changed between major versions.",
+ "defensive": "Passive mode is invisible to the target; active mode resolves many names.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

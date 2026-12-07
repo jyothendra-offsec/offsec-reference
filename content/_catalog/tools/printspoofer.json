@@ -1,0 +1,23 @@
+{
+ "id": "printspoofer",
+ "name": "PrintSpoofer",
+ "category": "windows-assessment",
+ "class": "sensitive",
+ "purpose": "Abuses SeImpersonatePrivilege through the Print Spooler named pipe to obtain SYSTEM.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/itm4n/PrintSpoofer",
+ "aliases": [
+  "printspoofer",
+  "sharpprintspoofer"
+ ],
+ "limitations": "Exploit tooling; listed without usage.",
+ "defensive": "As for the Potato tools; disabling the spooler where unused removes the path.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

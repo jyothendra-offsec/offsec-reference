@@ -1,0 +1,64 @@
+{
+ "id": "defaultcreds-cheat-sheet",
+ "name": "DefaultCreds-cheat-sheet",
+ "category": "passwords-and-hashes",
+ "class": "assessment",
+ "purpose": "Searchable list of vendor default user names and passwords, with a `creds` command-line client.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/ihebski/DefaultCreds-cheat-sheet",
+ "install": "https://pypi.org/project/defaultcreds-cheat-sheet/",
+ "aliases": [
+  "creds",
+  "defaultcreds"
+ ],
+ "limitations": "The data set is community-maintained and incomplete; vendor documentation remains the primary source. The client downloads the database on first use.",
+ "defensive": "Run the same lookup against your own inventory to find devices still using vendor defaults.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README and creds 0.5.4.0 (PyPI package defaultcreds-cheat-sheet)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "search <product>",
+   "matches": [],
+   "description": "Search the database for a product or vendor",
+   "arg": "<product>"
+  },
+  {
+   "syntax": "search <product> export",
+   "matches": [],
+   "description": "Also write user names and passwords to files under /tmp",
+   "arg": "<product>"
+  },
+  {
+   "syntax": "update",
+   "matches": [],
+   "description": "Download new records"
+  },
+  {
+   "syntax": "--proxy=<url>",
+   "matches": [
+    "--proxy"
+   ],
+   "description": "Send requests through a proxy (0.5.2 and later)",
+   "arg": "<url>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "look-up-a-products-default-credentials",
+   "title": "Look up a product's default credentials",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "creds search <product>",
+   "class": "assessment",
+   "explain": {}
+  }
+ ]
+}

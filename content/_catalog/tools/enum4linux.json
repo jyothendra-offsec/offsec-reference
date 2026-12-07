@@ -1,0 +1,25 @@
+{
+ "id": "enum4linux",
+ "name": "enum4linux",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Perl wrapper around Samba tools that enumerates users, groups, shares and policies over SMB/RPC.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "enum4linux"
+ ],
+ "docs": "https://github.com/CiscoCXSecurity/enum4linux",
+ "aliases": [
+  "enum4linux"
+ ],
+ "limitations": "Unmaintained; enum4linux-ng replaces it.",
+ "defensive": "Many RPC calls from one source over a short time.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

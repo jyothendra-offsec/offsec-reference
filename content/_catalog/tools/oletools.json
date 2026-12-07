@@ -1,0 +1,84 @@
+{
+ "id": "oletools",
+ "name": "oletools",
+ "category": "utilities",
+ "class": "defensive",
+ "purpose": "Python tools to analyse OLE and Office files: olevba extracts and analyses VBA macros, mraptor flags auto-executing macros that write or run code, oleid summarises risk indicators.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3-oletools"
+ ],
+ "docs": "https://github.com/decalage2/oletools/wiki",
+ "repo": "https://github.com/decalage2/oletools",
+ "install": "https://github.com/decalage2/oletools/wiki/Install",
+ "aliases": [
+  "olevba",
+  "mraptor",
+  "oleid"
+ ],
+ "limitations": "Static analysis only: heavily obfuscated macros, encrypted documents and non-VBA content (OLE objects, remote templates) need other checks.",
+ "defensive": "Use it on suspicious attachments in a sandbox VM; mraptor is suitable as a mail-gateway filter for macro-enabled documents.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "olevba and mraptor --help (oletools 0.60.2)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "olevba <file>",
+   "matches": [],
+   "description": "Extract VBA source and list suspicious keywords",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "olevba -a <file>",
+   "matches": [
+    "-a"
+   ],
+   "description": "Analysis results only, without the macro source",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "olevba --decode <file>",
+   "matches": [
+    "--decode"
+   ],
+   "description": "Show decoded obfuscated strings",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "mraptor -r <folder>",
+   "matches": [
+    "-r"
+   ],
+   "description": "Classify every file under a folder, recursively",
+   "arg": "<folder>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "analyse-vba-macros-in-a-document",
+   "title": "Analyse VBA macros in a document",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "olevba -a <file>",
+   "class": "defensive",
+   "explain": {}
+  },
+  {
+   "id": "flag-suspicious-macros",
+   "title": "Flag suspicious macros",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "mraptor <file>",
+   "class": "defensive",
+   "explain": {},
+   "purpose": "Reports whether the macros auto-run and write files or run programs."
+  }
+ ]
+}

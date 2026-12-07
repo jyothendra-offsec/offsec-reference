@@ -1,0 +1,69 @@
+{
+ "id": "wes-ng",
+ "name": "WES-NG",
+ "category": "windows-assessment",
+ "class": "assessment",
+ "purpose": "Windows Exploit Suggester Next Generation: compares systeminfo output with Microsoft's vulnerability feed.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/bitsadmin/wesng",
+ "aliases": [
+  "wes-ng",
+  "wesng",
+  "wes.py"
+ ],
+ "limitations": "Microsoft's feed is incomplete; expect false positives (see the project wiki).",
+ "defensive": "Offline analysis of systeminfo output.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--update",
+   "matches": [
+    "--update"
+   ],
+   "description": "Download the latest definitions"
+  },
+  {
+   "syntax": "<systeminfo.txt>",
+   "matches": [],
+   "description": "Analyse saved systeminfo output",
+   "arg": "<systeminfo.txt>"
+  },
+  {
+   "syntax": "-m, --missing <file>",
+   "matches": [
+    "-m",
+    "--missing"
+   ],
+   "description": "Use a list of missing KBs",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "update-the-vulnerability-definitions",
+   "title": "Update the vulnerability definitions",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "wes.py --update",
+   "explain": {}
+  },
+  {
+   "id": "systeminfotxt-is-saved-on-the-target-with",
+   "title": "Systeminfo.txt is saved on the target with",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "wes.py systeminfo.txt",
+   "purpose": "systeminfo.txt is saved on the target with: systeminfo > systeminfo.txt",
+   "explain": {}
+  }
+ ]
+}

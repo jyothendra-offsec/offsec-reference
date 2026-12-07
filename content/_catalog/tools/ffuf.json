@@ -1,0 +1,119 @@
+{
+ "id": "ffuf",
+ "name": "ffuf",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Fast web fuzzer for content discovery, virtual hosts and parameter values (FUZZ keyword).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "ffuf"
+ ],
+ "docs": "https://github.com/ffuf/ffuf",
+ "aliases": [
+  "ffuf"
+ ],
+ "limitations": "Discovery quality depends on the wordlist; high thread counts can affect small servers.",
+ "defensive": "Thousands of 404s from one client in web logs; WAFs rate-limit or block it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ffuf -h (ffuf 2.1)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-u <url>",
+   "matches": [
+    "-u"
+   ],
+   "description": "Target URL containing FUZZ",
+   "arg": "<url>"
+  },
+  {
+   "syntax": "-w <wordlist>",
+   "matches": [
+    "-w"
+   ],
+   "description": "Wordlist (optionally :KEYWORD)",
+   "arg": "<wordlist>"
+  },
+  {
+   "syntax": "-e <exts>",
+   "matches": [
+    "-e"
+   ],
+   "description": "Extensions appended to FUZZ",
+   "arg": "<exts>"
+  },
+  {
+   "syntax": "-mc / -fc",
+   "matches": [
+    "-mc",
+    "-fc"
+   ],
+   "description": "Match / filter status codes"
+  },
+  {
+   "syntax": "-fs",
+   "matches": [
+    "-fs"
+   ],
+   "description": "Filter by response size"
+  },
+  {
+   "syntax": "-ac",
+   "matches": [
+    "-ac"
+   ],
+   "description": "Auto-calibrate filters"
+  },
+  {
+   "syntax": "-t <n>",
+   "matches": [
+    "-t"
+   ],
+   "description": "Threads (default 40)",
+   "arg": "<n>"
+  },
+  {
+   "syntax": "-H <header>",
+   "matches": [
+    "-H"
+   ],
+   "description": "Add a header, for example Host: FUZZ.<domain> for virtual hosts",
+   "arg": "<header>"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Write output",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "fuzz-paths-with-auto-calibration",
+   "title": "Fuzz paths with auto-calibration",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "ffuf -u https://<host>/FUZZ -w <wordlist> -t 10 -ac -o scans/<host>-ffuf.json",
+   "explain": {},
+   "purpose": "Replaces FUZZ with each word; -ac filters responses that look like the site's default answer."
+  },
+  {
+   "id": "virtual-host-discovery-against-one-in-scope-server",
+   "title": "Virtual-host discovery against one in-scope server",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "ffuf -u https://<host>/ -H 'Host: FUZZ.<domain>' -w <subdomain-wordlist> -ac",
+   "purpose": "Virtual-host discovery against one in-scope server.",
+   "explain": {}
+  }
+ ]
+}

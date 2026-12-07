@@ -1,0 +1,27 @@
+{
+ "id": "ntlmrelayx",
+ "name": "ntlmrelayx",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "Impacket script that relays captured NTLM authentication to SMB, LDAP, HTTP or MSSQL.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "impacket-scripts"
+ ],
+ "docs": "https://github.com/fortra/impacket",
+ "aliases": [
+  "ntlmrelayx"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "Require SMB signing and LDAP signing/channel binding; enable EPA.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ntlmrelayx.py -h (Impacket 0.13.1)",
+  "date": null,
+  "version": null
+ }
+}

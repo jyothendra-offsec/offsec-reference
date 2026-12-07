@@ -1,0 +1,22 @@
+{
+ "id": "dll-hijack-poc",
+ "name": "DLL-Hijack-POC",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Proof-of-concept DLLs for testing DLL hijacking: one runs a hard-coded ping, one adds a local administrator.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/gustanini/DLL-Hijack-POC",
+ "aliases": [
+  "dll-hijack-poc"
+ ],
+ "limitations": "Privilege-escalation proof of concept; listed without usage.",
+ "defensive": "New DLLs in service or application folders; event 4720 and 4732 when a user is created and added to Administrators.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

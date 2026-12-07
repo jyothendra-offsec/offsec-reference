@@ -1,0 +1,39 @@
+{
+ "id": "sharpup",
+ "name": "SharpUp",
+ "category": "windows-assessment",
+ "class": "assessment",
+ "purpose": "C# port of PowerUp's privilege-escalation checks.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/GhostPack/SharpUp",
+ "aliases": [
+  "sharpup"
+ ],
+ "limitations": "Source only; same detection as Seatbelt.",
+ "defensive": "As Seatbelt.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "audit",
+   "matches": [],
+   "description": "Run checks even when not in the Administrators group"
+  }
+ ],
+ "commands": [
+  {
+   "id": "run-every-check",
+   "title": "Run every check",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "SharpUp.exe audit",
+   "explain": {}
+  }
+ ]
+}

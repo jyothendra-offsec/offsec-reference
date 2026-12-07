@@ -1,0 +1,22 @@
+{
+ "id": "shodan",
+ "name": "Shodan",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Search engine of internet-wide scan data: banners, certificates and exposed services.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://help.shodan.io/",
+ "aliases": [
+  "shodan"
+ ],
+ "limitations": "Data can be days or weeks old; most filters need an account.",
+ "defensive": "Passive for the target. Defenders use it to see their own external exposure.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Shodan help center",
+  "date": null,
+  "version": null
+ }
+}

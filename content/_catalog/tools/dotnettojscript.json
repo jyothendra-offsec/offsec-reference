@@ -1,0 +1,22 @@
+{
+ "id": "dotnettojscript",
+ "name": "DotNetToJScript",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Builds JScript/VBScript that loads a .NET assembly from memory.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/tyranid/DotNetToJScript",
+ "aliases": [
+  "dotnettojscript"
+ ],
+ "limitations": "Payload and evasion tooling is described without usage in this reference.",
+ "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project documentation (purpose only)",
+  "date": null,
+  "version": null
+ }
+}

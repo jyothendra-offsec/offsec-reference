@@ -1,0 +1,24 @@
+{
+ "id": "keepnote",
+ "name": "KeepNote",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Note-taking application once popular for penetration test notes (unmaintained).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/mdrasmus/keepnote",
+ "aliases": [
+  "keepnote"
+ ],
+ "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

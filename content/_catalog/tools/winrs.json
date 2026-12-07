@@ -1,0 +1,22 @@
+{
+ "id": "winrs",
+ "name": "winrs",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "Windows Remote Shell: runs a command on a remote host over WinRM.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/winrs",
+ "aliases": [
+  "winrs"
+ ],
+ "limitations": "Needs WinRM and appropriate rights.",
+ "defensive": "winrshost.exe on the target; WinRM logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn reference",
+  "date": null,
+  "version": null
+ }
+}

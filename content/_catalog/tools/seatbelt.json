@@ -1,0 +1,47 @@
+{
+ "id": "seatbelt",
+ "name": "Seatbelt",
+ "category": "windows-assessment",
+ "class": "assessment",
+ "purpose": "C# host survey tool covering security configuration, credentials exposure and user activity.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/GhostPack/Seatbelt",
+ "aliases": [
+  "seatbelt"
+ ],
+ "limitations": "Distributed as source; detected by antivirus when compiled unmodified.",
+ "defensive": "Many WMI and registry reads in a short time.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-group=system|user|all",
+   "matches": [
+    "-group"
+   ],
+   "description": "Run a group of commands"
+  },
+  {
+   "syntax": "<CommandName>",
+   "matches": [],
+   "description": "Run one command",
+   "arg": "<CommandName>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "run-the-system-check-group",
+   "title": "Run the system check group",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "Seatbelt.exe -group=system",
+   "explain": {}
+  }
+ ]
+}

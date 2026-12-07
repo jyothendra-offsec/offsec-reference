@@ -1,0 +1,65 @@
+{
+ "id": "redis-cli",
+ "name": "redis-cli",
+ "category": "databases",
+ "class": "administration",
+ "purpose": "Redis command-line client.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "redis-tools"
+ ],
+ "docs": "https://redis.io/docs/latest/develop/tools/cli/",
+ "aliases": [
+  "redis-cli"
+ ],
+ "limitations": "Unauthenticated Redis lets any client run CONFIG and write files; never expose it.",
+ "defensive": "Redis logs are minimal; restrict with protected-mode, ACLs and binding.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "redis-cli --help (Redis 7.0)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-h <host>",
+   "matches": [
+    "-h"
+   ],
+   "description": "Server",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "-p <port>",
+   "matches": [
+    "-p"
+   ],
+   "description": "Port",
+   "arg": "<port>"
+  },
+  {
+   "syntax": "--user / --pass",
+   "matches": [
+    "--user",
+    "--pass"
+   ],
+   "description": "ACL credentials"
+  }
+ ],
+ "commands": [
+  {
+   "id": "an-answer-without-authentication-means-the-instance-is-open",
+   "title": "An answer without authentication means the instance is open",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "redis-cli -h <host> INFO server",
+   "class": "assessment",
+   "purpose": "An answer without authentication means the instance is open.",
+   "explain": {}
+  }
+ ]
+}

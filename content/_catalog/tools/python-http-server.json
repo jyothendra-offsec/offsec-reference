@@ -1,0 +1,65 @@
+{
+ "id": "python-http-server",
+ "name": "Python HTTP server",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "Python standard-library module that serves the current directory over HTTP.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3"
+ ],
+ "docs": "https://docs.python.org/3/library/http.server.html",
+ "aliases": [
+  "http.server",
+  "SimpleHTTPServer"
+ ],
+ "limitations": "Not for production: no authentication or TLS, serves every file below the folder.",
+ "defensive": "Python process listening on a port.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Python documentation",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--bind <address>",
+   "matches": [
+    "--bind"
+   ],
+   "description": "Address to listen on",
+   "arg": "<address>"
+  },
+  {
+   "syntax": "--directory <dir>",
+   "matches": [
+    "--directory"
+   ],
+   "description": "Folder to serve",
+   "arg": "<dir>"
+  },
+  {
+   "syntax": "<port>",
+   "matches": [],
+   "description": "Port (default 8000)",
+   "arg": "<port>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "serve-a-folder-over-http-on-localhost",
+   "title": "Serve a folder over HTTP on localhost",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "python3 -m http.server 8000 --bind 127.0.0.1 --directory <folder>",
+   "explain": {
+    "-m": "Run the named library module (http.server) as a script."
+   },
+   "purpose": "Serves the folder read-only on port 8000, reachable only from this machine. Bind to another address only when you mean to expose it."
+  }
+ ]
+}

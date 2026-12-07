@@ -1,0 +1,65 @@
+{
+ "id": "adpeas",
+ "name": "adPEAS",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "PowerShell Active Directory enumeration script that reports misconfigurations.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/61106960/adPEAS",
+ "aliases": [
+  "adpeas"
+ ],
+ "limitations": "Can request roastable tickets; run with the documented OPSEC switches only in authorized labs.",
+ "defensive": "As PowerView.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-Domain <name>",
+   "matches": [
+    "-Domain"
+   ],
+   "description": "Target domain",
+   "arg": "<name>"
+  },
+  {
+   "syntax": "-UseWindowsAuth",
+   "matches": [
+    "-UseWindowsAuth"
+   ],
+   "description": "Use the current user's credentials"
+  },
+  {
+   "syntax": "-OPSEC",
+   "matches": [
+    "-OPSEC"
+   ],
+   "description": "Skip checks that create noise"
+  },
+  {
+   "syntax": "-NoSecrets",
+   "matches": [
+    "-NoSecrets"
+   ],
+   "description": "Do not request roastable hashes or decrypt secrets"
+  }
+ ],
+ "commands": [
+  {
+   "id": "run-adpeas-without-collecting-secrets",
+   "title": "Run adPEAS without collecting secrets",
+   "level": "intermediate",
+   "lang": "powershell",
+   "code": "Import-Module .\\adPEAS.ps1; Invoke-adPEAS -Domain <domain> -UseWindowsAuth -OPSEC -NoSecrets",
+   "class": "assessment",
+   "explain": {},
+   "purpose": "Enumerates the domain with the current Windows logon and skips checks that would read secrets."
+  }
+ ]
+}

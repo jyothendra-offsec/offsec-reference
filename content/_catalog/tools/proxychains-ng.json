@@ -1,0 +1,59 @@
+{
+ "id": "proxychains-ng",
+ "name": "proxychains-ng",
+ "category": "tunneling-and-proxies",
+ "class": "lab-concept",
+ "purpose": "Forces TCP connections of dynamically linked programs through SOCKS or HTTP proxies.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "proxychains4"
+ ],
+ "docs": "https://github.com/rofl0r/proxychains-ng",
+ "aliases": [
+  "proxychains",
+  "proxychains4"
+ ],
+ "limitations": "Does not work with statically linked binaries or raw-socket scans (use nmap -sT).",
+ "defensive": "Traffic appears from the proxy host.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "proxychains4 usage text and README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-q",
+   "matches": [
+    "-q"
+   ],
+   "description": "Quiet"
+  },
+  {
+   "syntax": "-f <config>",
+   "matches": [
+    "-f"
+   ],
+   "description": "Configuration file",
+   "arg": "<config>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "scan-through-a-proxy-chain",
+   "title": "Scan through a proxy chain",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "proxychains4 -q nmap -sT -Pn -p 445 <internal-host>",
+   "explain": {
+    "-sT": "Nmap TCP connect scan; the only Nmap scan type that works through a proxy.",
+    "-Pn": "Nmap: skip host discovery (ping probes cannot pass through the proxy).",
+    "-p": "Nmap: ports to scan."
+   },
+   "purpose": "Runs an Nmap connect scan through the configured proxies. Only full TCP connections can be proxied, so SYN and UDP scans do not work this way."
+  }
+ ]
+}

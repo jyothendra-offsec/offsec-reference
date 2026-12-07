@@ -1,0 +1,25 @@
+{
+ "id": "onesixtyone",
+ "name": "onesixtyone",
+ "category": "service-clients",
+ "class": "sensitive",
+ "purpose": "Fast SNMP scanner that tries lists of community strings against many hosts.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "onesixtyone"
+ ],
+ "docs": "https://github.com/trailofbits/onesixtyone",
+ "aliases": [
+  "onesixtyone"
+ ],
+ "limitations": "Guessing community strings is credential guessing; it is listed here without usage.",
+ "defensive": "Bursts of SNMP requests with varying community strings; agents log authentication failures (SNMP authenticationFailure traps).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "onesixtyone usage text (Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ }
+}

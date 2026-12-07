@@ -1,0 +1,40 @@
+{
+ "id": "docker-cli",
+ "name": "Docker CLI",
+ "category": "linux-assessment",
+ "class": "administration",
+ "purpose": "Command-line client for the Docker daemon.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "docker.io"
+ ],
+ "docs": "https://docs.docker.com/reference/cli/docker/",
+ "aliases": [
+  "docker"
+ ],
+ "limitations": "Access to the daemon socket (/var/run/docker.sock or the docker group) is equivalent to root on the host, because it can start a container that mounts the host's file system.",
+ "defensive": "Audit the docker group and socket permissions; consider rootless mode; log container starts with host mounts or --privileged.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "docker --version (29.x)",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "show-docker-security-options",
+   "title": "Show Docker security options",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "docker info --format '{{.SecurityOptions}}'",
+   "purpose": "Shows seccomp, AppArmor/SELinux, rootless and user-namespace settings.",
+   "explain": {
+    "--format": "Format the output with a Go template; {{.SecurityOptions}} prints only that field."
+   }
+  }
+ ]
+}

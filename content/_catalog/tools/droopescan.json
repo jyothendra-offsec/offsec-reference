@@ -1,0 +1,37 @@
+{
+ "id": "droopescan",
+ "name": "droopescan",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Plugin-based scanner for Drupal, SilverStripe, WordPress and other CMSs.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/SamJoan/droopescan",
+ "aliases": [
+  "droopescan"
+ ],
+ "limitations": "Version identification by static files can be wrong.",
+ "defensive": "Many requests for CMS static files.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "droopescan scan --help (droopescan 1.45.1) and README",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "scan-a-drupal-site",
+   "title": "Scan a Drupal site",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "droopescan scan drupal -u https://<host>/",
+   "explain": {
+    "-u": "URL of the site to scan."
+   },
+   "purpose": "Identifies the Drupal version, plugins and themes from publicly reachable files."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "powersharppack",
+ "name": "PowerSharpPack",
+ "category": "windows-assessment",
+ "class": "sensitive",
+ "purpose": "Collection of offensive C# tools wrapped in PowerShell for in-memory loading.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/S3cur3Th1sSh1t/PowerSharpPack",
+ "aliases": [
+  "powersharppack"
+ ],
+ "limitations": "Exists to run tools in memory past defenses; listed without usage.",
+ "defensive": "AMSI scans the embedded assemblies; Script Block Logging records the loader.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

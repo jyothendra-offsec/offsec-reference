@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
 {% block main %}
-<article class="doc">
+<article class="doc{{ ' doc-wide' if page.wide }}">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
 <ol>
 {% for crumb in crumbs %}
@@ -29,8 +29,28 @@
 </ul>
 </header>
 
-{% if page.toc | length >= 2 %}
+{% if (page.toc | length >= 2 and not page.wide) or page.tool_meta %}
 <aside class="doc-toc">
+{% if page.tool_meta %}
+{% set m = page.tool_meta %}
+<section class="tool-meta" aria-labelledby="osr-tool-meta">
+<h2 class="tool-meta-title" id="osr-tool-meta">Tool details</h2>
+<dl>
+<div><dt>Category</dt><dd><a href="{{ href(m.category_url ~ '.html') }}">{{ m.category }}</a></dd></div>
+<div><dt>Platforms</dt><dd>{{ m.platforms }}</dd></div>
+{% if m.packages %}<div><dt>Package{{ "s" if m.packages | length > 1 }}</dt><dd>{% for p in m.packages %}<code>{{ p }}</code>{{ ", " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+{% if m.executables %}<div><dt>Executables</dt><dd>{% for x in m.executables %}<code>{{ x }}</code>{{ ", " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+{% if m.menus %}<div><dt>Kali menus</dt><dd>{{ m.menus | join(", ") }}</dd></div>{% endif %}
+<div><dt>Verification</dt><dd><span class="badge badge-status badge-status-{{ m.status }}">{{ m.status_label }}</span></dd></div>
+{% if m.version %}<div><dt>Version checked</dt><dd>{{ m.version }}{% if m.date %} · <time datetime="{{ m.date }}">{{ m.date | human_date }}</time>{% endif %}</dd></div>{% endif %}
+<div><dt>Documented</dt><dd>{{ m.commands }} command{{ "s" if m.commands != 1 }}, {{ m.flags }} flag entr{{ "ies" if m.flags != 1 else "y" }}</dd></div>
+<div><dt>Documentation</dt><dd><a class="external" href="{{ m.docs }}" rel="noopener noreferrer">{{ m.docs | display_url }}</a></dd></div>
+{% if m.repo %}<div><dt>Source</dt><dd><a class="external" href="{{ m.repo }}" rel="noopener noreferrer">{{ m.repo | display_url }}</a></dd></div>{% endif %}
+</dl>
+<button type="button" class="save-button" data-save-page hidden aria-pressed="false">Save tool</button>
+</section>
+{% endif %}
+{% if page.toc | length >= 2 %}
 <nav class="toc" id="osr-toc" aria-labelledby="osr-toc-title">
 <h2 class="toc-title" id="osr-toc-title">On this page</h2>
 <ol class="toc-list">
@@ -39,6 +59,7 @@
 {% endfor %}
 </ol>
 </nav>
+{% endif %}
 </aside>
 {% endif %}
 

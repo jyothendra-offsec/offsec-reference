@@ -1,0 +1,28 @@
+{
+ "id": "mssqlclient",
+ "name": "mssqlclient",
+ "category": "databases",
+ "class": "sensitive",
+ "purpose": "Impacket TDS client for Microsoft SQL Server with helper commands for xp_cmdshell and impersonation.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "impacket-scripts"
+ ],
+ "docs": "https://github.com/fortra/impacket",
+ "aliases": [
+  "mssqlclient",
+  "mssqlclient.py"
+ ],
+ "limitations": "Helper commands execute OS commands; listed without usage.",
+ "defensive": "SQL Server audit and error logs; xp_cmdshell configuration changes.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "mssqlclient.py -h (Impacket 0.13.1)",
+  "date": null,
+  "version": null
+ }
+}

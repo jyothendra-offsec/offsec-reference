@@ -1049,6 +1049,11 @@
   "url": "https://github.com/Hackplayers/evil-winrm",
   "publisher": "GitHub"
  },
+ "exiftool-docs": {
+  "title": "ExifTool documentation",
+  "url": "https://exiftool.org/exiftool_pod.html",
+  "publisher": "Phil Harvey"
+ },
  "exploit-db": {
   "title": "Exploit Database (searchsploit)",
   "url": "https://www.exploit-db.com/searchsploit",
@@ -1289,6 +1294,11 @@
   "url": "https://man.openbsd.org/nc.1",
   "publisher": "OpenBSD"
  },
+ "man-od": {
+  "title": "od(1) — Linux manual page",
+  "url": "https://man7.org/linux/man-pages/man1/od.1.html",
+  "publisher": "man7.org"
+ },
  "man-passwd-5": {
   "title": "passwd(5)",
   "url": "https://man7.org/linux/man-pages/man5/passwd.5.html",
@@ -1348,6 +1358,21 @@
   "title": "user_namespaces(7)",
   "url": "https://man7.org/linux/man-pages/man7/user_namespaces.7.html",
   "publisher": "Linux man-pages"
+ },
+ "man-useradd": {
+  "title": "useradd(8) — Linux manual page",
+  "url": "https://man7.org/linux/man-pages/man8/useradd.8.html",
+  "publisher": "man7.org"
+ },
+ "man-usermod": {
+  "title": "usermod(8) — Linux manual page",
+  "url": "https://man7.org/linux/man-pages/man8/usermod.8.html",
+  "publisher": "man7.org"
+ },
+ "man-xxd": {
+  "title": "xxd(1) — Linux manual page",
+  "url": "https://man7.org/linux/man-pages/man1/xxd.1.html",
+  "publisher": "man7.org"
  },
  "mdn-csp-header": {
   "title": "Content-Security-Policy header",
@@ -1544,6 +1569,11 @@
   "url": "https://learn.microsoft.com/en-us/defender-endpoint/troubleshoot-microsoft-defender-antivirus",
   "publisher": "Microsoft Learn"
  },
+ "ms-dir": {
+  "title": "dir",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir",
+  "publisher": "Microsoft Learn"
+ },
  "ms-dll-search-order": {
   "title": "Dynamic-link library search order",
   "url": "https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order",
@@ -1699,9 +1729,19 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/applocker/get-applockerpolicy",
   "publisher": "Microsoft Learn"
  },
+ "ms-get-childitem": {
+  "title": "Get-ChildItem",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-childitem",
+  "publisher": "Microsoft Learn"
+ },
  "ms-get-ciminstance": {
   "title": "Get-CimInstance",
   "url": "https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/get-ciminstance",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-filehash": {
+  "title": "Get-FileHash",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash",
   "publisher": "Microsoft Learn"
  },
  "ms-get-hotfix": {
@@ -2067,6 +2107,11 @@
  "ms-service-user-accounts": {
   "title": "Service User Accounts",
   "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-user-accounts",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-set": {
+  "title": "set (environment variable)",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/set_1",
   "publisher": "Microsoft Learn"
  },
  "ms-setup-automation": {
@@ -2972,6 +3017,11 @@
  "python-pty": {
   "title": "pty — Pseudo-terminal utilities",
   "url": "https://docs.python.org/3/library/pty.html",
+  "publisher": "Python documentation"
+ },
+ "python-urllib-parse": {
+  "title": "urllib.parse — Parse URLs into components",
+  "url": "https://docs.python.org/3/library/urllib.parse.html",
   "publisher": "Python documentation"
  },
  "qualys-baron-samedit": {

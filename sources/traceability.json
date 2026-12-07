@@ -1422,6 +1422,66 @@
    "treatment": "migrated",
    "dest": "reporting"
   },
+  "oscp-notes:17": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer"
+  },
+  "oscp-notes:17.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/remote-access",
+   "reason": "RDP drive sharing is covered with the other RDP options"
+  },
+  "oscp-notes:17.2": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#inside-remote-shell-tools",
+   "reason": "\"VmiExec\" corrected to wmiexec"
+  },
+  "oscp-notes:17.3": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#inside-remote-shell-tools"
+  },
+  "oscp-notes:17.4": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#smb"
+  },
+  "oscp-notes:17.5": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#http",
+   "reason": "The stray line with a lab IP and port 800 is dropped; certutil kept as a concept"
+  },
+  "oscp-notes:17.6": {
+   "treatment": "concept",
+   "dest": "post-exploitation/file-transfer",
+   "reason": "The unauthenticated PHP upload endpoint is described, not reproduced; an authenticated SMB share is given instead"
+  },
+  "oscp-notes:17.7": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#raw-tcp-netcat-and-ncat",
+   "reason": "The OpenBSD nc sender needs -N to exit; corrected on the page"
+  },
+  "oscp-notes:17.8": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#text-base64"
+  },
+  "oscp-notes:18": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities"
+  },
+  "oscp-notes:18.1": {
+   "treatment": "concept",
+   "dest": "post-exploitation/shells#how-the-reverse-shell-families-work",
+   "reason": "Reverse-shell one-liners are described by family, not reproduced"
+  },
+  "oscp-notes:18.2": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/shells#stabilising-it",
+   "reason": "The os.system call after pty.spawn in 18.2.5 is corrected on the page"
+  },
+  "oscp-notes:18.3": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities#relevant-tools",
+   "reason": "Scripts credited to BloodHound are corrected to Impacket; the SeRestoreAbuse example with a reverse shell is not reproduced"
+  },
   "oscp-notes:18.4": {
    "treatment": "migrated",
    "dest": "windows-security/remote-access"
@@ -1433,6 +1493,35 @@
   "oscp-notes:18.4.5": {
    "treatment": "concept",
    "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:18.5": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities#decoding-and-encoding",
+   "reason": "ASCII encoding and trailing-newline errors corrected"
+  },
+  "oscp-notes:18.6": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities#curl-requests",
+   "reason": "The --data-urlencode recipe without an argument is corrected"
+  },
+  "oscp-notes:18.7": {
+   "treatment": "concept",
+   "dest": "post-exploitation/utilities",
+   "reason": "The procedure cannot work as written (no authorized_keys entry, upload to a server without PUT); adding SSH keys is covered as persistence"
+  },
+  "oscp-notes:18.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks",
+   "reason": "Add-administrator programs are described as a concept"
+  },
+  "oscp-notes:18.9": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/evidence-and-cleanup#proof"
+  },
+  "oscp-notes:18.10": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities",
+   "reason": "Items on credential hunting, tar checkpoints, writable scripts and Defender are linked to their topic pages"
   },
   "oscp-notes:19": {
    "treatment": "migrated",

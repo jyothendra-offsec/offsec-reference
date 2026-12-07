@@ -6,7 +6,7 @@
 
   var OSR = window.OSR;
   var MIN_ROWS = 12;
-  var FILTER_COLUMNS = ["Category", "Kali menus", "Status", "Level", "Tool"];
+  var FILTER_COLUMNS = ["Category", "Kali menus", "Status", "Level", "Tool", "Group"];
   var MAX_OPTIONS = 60;
   var FILTER_LABELS = { "Kali menus": "Kali menu" };
   var counter = 0;

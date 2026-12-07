@@ -27,6 +27,8 @@ FLAG_KEYS = {"syntax", "matches", "description", "arg", "default", "values", "ve
 COMMAND_KEYS = {"id", "title", "level", "lang", "code", "class", "purpose", "explain", "output", "when",
                 "mistakes", "prerequisites", "scope", "docs", "status"}
 LEVELS = ["beginner", "intermediate", "advanced"]
+# A command marked verified must say all of this.
+VERIFIED_COMMAND_FIELDS = ("purpose", "output", "when", "mistakes", "prerequisites", "scope", "docs")
 PLATFORMS = {"Linux", "Windows", "macOS", "Web", "Any"}
 LANGS = {"bash", "powershell", "cmd", "text"}
 # Verification states. "verified" requires a date, the version checked and what it was checked against.
@@ -163,19 +165,20 @@ def _check_tool(t, path, cat_ids, placeholders):
             raise BuildError(f"{cwhere}: more sensitive than the tool's class")
         if c.get("status", "needs-review") not in STATUSES:
             raise BuildError(f"{cwhere}: status must be one of {sorted(STATUSES)}")
+        if c.get("status") == "verified":
+            missing_fields = [k for k in VERIFIED_COMMAND_FIELDS if not c.get(k)]
+            if missing_fields or t["verification"]["status"] != "verified":
+                raise BuildError(f"{cwhere}: a verified command needs {', '.join(VERIFIED_COMMAND_FIELDS)} and a "
+                                 f"verified tool (missing: {', '.join(missing_fields) or 'tool verification'})")
         if "docs" in c and not _https(c["docs"]):
             raise BuildError(f"{cwhere}: docs must be an https URL")
         missing = [tok for tok, _, meaning in explain_tokens(t, c, placeholders) if not meaning]
         if missing:
             raise BuildError(f"{cwhere}: explain every flag and placeholder; missing: {', '.join(missing)} "
                              "(add them to the command's 'explain', the tool's 'flags' or placeholders.json)")
-        unused = set(c.get("explain", {})) - {tok for tok, _, _ in explain_tokens(t, c, placeholders)}
-        if unused - set(_words(c["code"])):
+        unused = [k for k in c.get("explain", {}) if k not in c["code"]]
+        if unused:
             raise BuildError(f"{cwhere}: 'explain' names text that is not in the command: {sorted(unused)}")
-
-
-def _words(code):
-    return set(re.findall(r"\S+", code)) | {tok for _, tok in highlight.tokens(code, "bash") if tok.strip()}
 
 
 def load(content_dir, references=None):
@@ -426,6 +429,7 @@ def fill(cat, site_pages, backlinks):
     # Tool pages ------------------------------------------------------------
     for t in cat.tools.values():
         pid = "tools/" + t["id"]
+        v = t["verification"]
         parts = ["## Overview", "", t["purpose"], ""]
         if t.get("overview"):
             parts += [t["overview"], ""]
@@ -437,15 +441,25 @@ def fill(cat, site_pages, backlinks):
             for c in t["commands"]:
                 parts += [f"### {c['title']}", "", f"```osr-command {t['id']}/{c['id']}", c["code"], "```", ""]
         if t.get("flags"):
-            parts += ["## Flag reference", "", "| Flag | Argument | Meaning |", "|---|---|---|"]
+            grouped = any(f.get("group") for f in t["flags"])
+            parts += ["## Flag reference", ""]
+            if status_of(t) == "verified":
+                parts += [f"Checked against {v['checked']}, version {v['version']}.", ""]
+            parts += ["| Flag | Argument | Meaning |" + (" Group |" if grouped else ""),
+                      "|---|---|---|" + ("---|" if grouped else "")]
             for f in t["flags"]:
                 extra = []
+                if f.get("values"):
+                    extra.append(f"Values: {_cell(f['values'])}.")
                 if f.get("default"):
                     extra.append(f"Default: {_cell(f['default'])}.")
+                if f.get("example"):
+                    extra.append(f"Example: {_code(_cell(f['example']))}.")
                 if f.get("version"):
                     extra.append(f"Version: {_cell(f['version'])}.")
                 parts.append(f"| {_code(_cell(f['syntax']))} | {_code(_cell(f['arg'])) if f.get('arg') else '—'} "
-                             f"| {_cell(f['description'])}{' ' + ' '.join(extra) if extra else ''} |")
+                             f"| {_cell(f['description'])}{' ' + ' '.join(extra) if extra else ''} |"
+                             + (f" {_cell(f.get('group', '—'))} |" if grouped else ""))
             parts.append("")
         if t.get("io"):
             parts += ["## Input and output", "", t["io"], ""]
@@ -473,7 +487,6 @@ def fill(cat, site_pages, backlinks):
             p = next((p for p in pkgs if p["package"] == name), None)
             if p and _pkg_link(p) and _pkg_link(p).startswith("https://www.kali.org/"):
                 parts.append(f"- Kali package `{name}`: {_link(_pkg_link(p))}")
-        v = t["verification"]
         parts += ["", f"Checked against: {v['checked']}" + (f" (version {v['version']}" + (f", {v['date']}" if v.get("date") else "") + ")" if v.get("version") else "") + ".", ""]
         site_pages[pid].body = "\n".join(parts)
         site_pages[pid].tool_meta = {

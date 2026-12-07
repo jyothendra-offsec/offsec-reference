@@ -12,76 +12,380 @@
  "packages": [
   "gobuster"
  ],
+ "executables": [
+  "gobuster"
+ ],
  "docs": "https://github.com/OJ/gobuster",
  "aliases": [
   "gobuster"
  ],
+ "overview": "Gobuster takes a wordlist and tries each word against a target, in one of several modes: `dir` requests paths on a web server, `dns` resolves subdomains, `vhost` sends the word as the Host header to find virtual hosts, and `fuzz` replaces the FUZZ keyword. In `dir` mode a path counts as found unless its status code is in the blacklist (404 by default). It does not recurse: run it again on each directory it finds.",
+ "io": "Input: a target URL or domain and a wordlist (`-w`, or `-` for standard input). Output: one line per hit, as path, status code, body size and redirect target, on standard output and, with `-o`, in a plain-text file.",
+ "workflow": [
+  "Check that the site is in scope and note any rate limit.",
+  "Request a path that cannot exist and note the status and size the server returns for it.",
+  "Run `dir` mode with a medium wordlist and the extensions the server uses.",
+  "If every path appears found, exclude the size of the not-found page with `--exclude-length`.",
+  "Run again on interesting directories, and review each hit in a browser or with curl."
+ ],
+ "troubleshooting": [
+  [
+   "\"the server returns a status code that matches the provided options for non existing urls\"",
+   "The server answers every path with the same status (for example 200 or a redirect). Exclude the not-found page's size with --exclude-length, or blacklist that status with -b."
+  ],
+  [
+   "\"x509: certificate signed by unknown authority\"",
+   "The site uses a self-signed certificate. Add -k if the scope allows ignoring certificate errors."
+  ],
+  [
+   "Many timeouts or connection resets.",
+   "Too many threads for the server, or a WAF. Lower -t and add --delay."
+  ]
+ ],
  "limitations": "No recursion in dir mode; run again on found directories.",
- "defensive": "Same as ffuf.",
+ "defensive": "Hundreds or thousands of requests from one client in a short time, most ending in 404, with the default User-Agent \"gobuster/<version>\" unless changed. Web server logs and WAF rate rules show it; a burst of 404s for common paths is a reliable signal.",
+ "related": [
+  "ffuf",
+  "feroxbuster",
+  "dirb",
+  "dirsearch",
+  "seclists"
+ ],
  "verification": {
-  "status": "needs-review",
-  "checked": "gobuster dir --help (Gobuster 3.6)",
-  "date": null,
-  "version": null
+  "status": "verified",
+  "checked": "gobuster dir --help, gobuster dns --help and gobuster vhost --help",
+  "date": "2026-12-07",
+  "version": "3.6 (Ubuntu 24.04 package 3.6.0)",
+  "sources": [
+   "https://github.com/OJ/gobuster#usage"
+  ]
  },
  "flags": [
   {
-   "syntax": "dir -u <url> -w <wordlist>",
+   "syntax": "dir",
+   "matches": [],
+   "group": "Mode",
+   "description": "Directory and file enumeration mode: requests <url>/<word> for each word."
+  },
+  {
+   "syntax": "dns",
+   "matches": [],
+   "group": "Mode",
+   "description": "Subdomain mode: resolves <word>.<domain> for each word."
+  },
+  {
+   "syntax": "vhost",
+   "matches": [],
+   "group": "Mode",
+   "description": "Virtual-host mode: sends each word as the Host header to the same server."
+  },
+  {
+   "syntax": "-u, --url <url>",
    "matches": [
     "-u",
-    "-w"
+    "--url"
    ],
-   "description": "Directory mode",
-   "arg": "<url> <wordlist>"
+   "arg": "<url>",
+   "group": "dir, vhost",
+   "description": "The target URL."
   },
   {
-   "syntax": "-x <exts>",
+   "syntax": "-w, --wordlist <file>",
    "matches": [
-    "-x"
+    "-w",
+    "--wordlist"
    ],
-   "description": "File extensions",
-   "arg": "<exts>"
+   "arg": "<file>",
+   "group": "Global",
+   "description": "Path to the wordlist; - reads it from standard input."
   },
   {
-   "syntax": "-s / -b",
+   "syntax": "-x, --extensions <list>",
+   "matches": [
+    "-x",
+    "--extensions"
+   ],
+   "arg": "<list>",
+   "group": "dir",
+   "description": "File extensions to try for each word, comma-separated, for example php,txt (a leading dot is accepted). Each word is also tried without an extension.",
+   "example": "-x php,txt,bak"
+  },
+  {
+   "syntax": "-t, --threads <int>",
+   "matches": [
+    "-t",
+    "--threads"
+   ],
+   "arg": "<int>",
+   "default": "10",
+   "group": "Global",
+   "description": "Number of concurrent requests."
+  },
+  {
+   "syntax": "--delay <duration>",
+   "matches": [
+    "--delay"
+   ],
+   "arg": "<duration>",
+   "values": "a Go duration such as 500ms or 1s",
+   "group": "Global",
+   "description": "Time each thread waits between requests."
+  },
+  {
+   "syntax": "-o, --output <file>",
+   "matches": [
+    "-o",
+    "--output"
+   ],
+   "arg": "<file>",
+   "group": "Global",
+   "description": "Also write the results to this file."
+  },
+  {
+   "syntax": "-q, --quiet",
+   "matches": [
+    "-q",
+    "--quiet"
+   ],
+   "group": "Global",
+   "description": "Do not print the banner and other noise."
+  },
+  {
+   "syntax": "-z, --no-progress",
+   "matches": [
+    "-z",
+    "--no-progress"
+   ],
+   "group": "Global",
+   "description": "Do not print the progress line; useful when saving terminal output."
+  },
+  {
+   "syntax": "-s, --status-codes <codes>",
    "matches": [
     "-s",
-    "-b"
+    "--status-codes"
    ],
-   "description": "Positive / negative status codes"
+   "arg": "<codes>",
+   "group": "dir",
+   "description": "Status codes that count as found, for example 200,204,301. Ignored when a blacklist is set, and the blacklist defaults to 404, so set -b \"\" to use -s."
   },
   {
-   "syntax": "-k",
+   "syntax": "-b, --status-codes-blacklist <codes>",
    "matches": [
-    "-k"
+    "-b",
+    "--status-codes-blacklist"
    ],
-   "description": "Skip TLS verification"
+   "arg": "<codes>",
+   "default": "404",
+   "group": "dir",
+   "description": "Status codes that count as not found; ranges such as 400-404 are allowed."
   },
   {
-   "syntax": "-t <n>",
+   "syntax": "--exclude-length <lengths>",
    "matches": [
-    "-t"
+    "--exclude-length"
    ],
-   "description": "Threads (default 10)",
-   "arg": "<n>"
+   "arg": "<lengths>",
+   "group": "dir, vhost",
+   "description": "Ignore responses with these body lengths, whatever their status; comma-separated, ranges allowed."
   },
   {
-   "syntax": "-o <file>",
+   "syntax": "-k, --no-tls-validation",
    "matches": [
-    "-o"
+    "-k",
+    "--no-tls-validation"
    ],
-   "description": "Output file",
-   "arg": "<file>"
+   "group": "dir, vhost",
+   "description": "Do not verify the server's TLS certificate."
+  },
+  {
+   "syntax": "-r, --follow-redirect",
+   "matches": [
+    "-r",
+    "--follow-redirect"
+   ],
+   "group": "dir, vhost",
+   "description": "Follow redirects and report the final status."
+  },
+  {
+   "syntax": "-H, --headers <header>",
+   "matches": [
+    "-H",
+    "--headers"
+   ],
+   "arg": "<header>",
+   "group": "dir, vhost",
+   "description": "Add a request header; repeat for several, for example -H 'Authorization: Bearer <token>'."
+  },
+  {
+   "syntax": "-c, --cookies <cookies>",
+   "matches": [
+    "-c",
+    "--cookies"
+   ],
+   "arg": "<cookies>",
+   "group": "dir, vhost",
+   "description": "Cookies to send with every request (in dns mode, -c means --show-cname)."
+  },
+  {
+   "syntax": "-a, --useragent <string>",
+   "matches": [
+    "-a",
+    "--useragent"
+   ],
+   "arg": "<string>",
+   "default": "gobuster/3.6",
+   "group": "dir, vhost",
+   "description": "User-Agent header to send."
+  },
+  {
+   "syntax": "--proxy <url>",
+   "matches": [
+    "--proxy"
+   ],
+   "arg": "<url>",
+   "group": "dir, vhost",
+   "description": "Send requests through an HTTP(S) or SOCKS5 proxy, for example http://127.0.0.1:8080 to record them in Burp."
+  },
+  {
+   "syntax": "--timeout <duration>",
+   "matches": [
+    "--timeout"
+   ],
+   "arg": "<duration>",
+   "default": "10s (1s in dns mode)",
+   "group": "Global",
+   "description": "Request or resolver timeout."
+  },
+  {
+   "syntax": "--append-domain",
+   "matches": [
+    "--append-domain"
+   ],
+   "group": "vhost",
+   "description": "Append the URL's domain to each word, so the wordlist can hold bare names such as dev."
+  },
+  {
+   "syntax": "-d, --domain <domain>",
+   "matches": [
+    "-d",
+    "--domain"
+   ],
+   "arg": "<domain>",
+   "group": "dns",
+   "description": "Domain whose subdomains are tried."
+  },
+  {
+   "syntax": "-r, --resolver <server>",
+   "matches": [
+    "--resolver"
+   ],
+   "arg": "<server>",
+   "group": "dns",
+   "description": "DNS server to use, as server or server:port (in dir mode, -r means --follow-redirect)."
+  },
+  {
+   "syntax": "-i, --show-ips",
+   "matches": [
+    "--show-ips"
+   ],
+   "group": "dns",
+   "description": "Print the addresses each found name resolves to."
+  },
+  {
+   "syntax": "--wildcard",
+   "matches": [
+    "--wildcard"
+   ],
+   "group": "dns",
+   "description": "Continue even though the domain has a wildcard record (every name resolves)."
   }
  ],
  "commands": [
   {
    "id": "directory-brute-force-with-extensions",
    "title": "Directory brute force with extensions",
-   "level": "intermediate",
+   "level": "beginner",
    "lang": "bash",
    "code": "gobuster dir -u https://<host>/ -w <wordlist> -x php,txt -t 10 -o scans/<host>-gobuster.txt",
-   "explain": {}
+   "purpose": "Requests each word, and each word with .php and .txt added, and lists every path whose status is not 404.",
+   "explain": {
+    "dir": "Directory and file enumeration mode."
+   },
+   "output": "One line per hit, for example \"/admin (Status: 301) [Size: 0] [--> /admin/]\" or \"/robots.txt (Status: 200) [Size: 2]\", between a banner and \"Finished\". Tested against a local web server.",
+   "when": "After finding a web server, to discover content that no page links to.",
+   "mistakes": [
+    "Reading a 403 as nothing: it means the path exists but access is refused.",
+    "Using a huge wordlist at many threads against a small server."
+   ],
+   "prerequisites": "A wordlist, such as those under /usr/share/seclists/Discovery/Web-Content (package seclists) or /usr/share/wordlists/dirb.",
+   "scope": "Sends one HTTP request per word and extension; every request appears in the server's logs.",
+   "docs": "https://github.com/OJ/gobuster#usage",
+   "status": "verified"
+  },
+  {
+   "id": "handle-a-server-that-answers-every-path",
+   "title": "Handle a server that answers every path",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "gobuster dir -u https://<host>/ -w <wordlist> --exclude-length <size> -q -z",
+   "purpose": "Ignores responses of the not-found page's size, for servers that return 200 or a redirect for paths that do not exist.",
+   "explain": {
+    "<size>": "Body length of the server's answer to a path that cannot exist; read it from a test request with curl."
+   },
+   "output": "Only hits whose size differs from the not-found page, without banner or progress line.",
+   "when": "When gobuster stops with \"the server returns a status code that matches the provided options for non existing urls\", or every word appears found.",
+   "mistakes": [
+    "Excluding a size that real pages share; check a few excluded paths by hand.",
+    "Forgetting that dynamic not-found pages change length (they echo the path); use ffuf with -ac for those."
+   ],
+   "prerequisites": "The size of the not-found page, for example from curl -s -o /dev/null -w '%{size_download}' https://<host>/no-such-path.",
+   "scope": "As for any dir run.",
+   "docs": "https://github.com/OJ/gobuster#usage",
+   "status": "verified"
+  },
+  {
+   "id": "find-virtual-hosts-on-one-server",
+   "title": "Find virtual hosts on one server",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "gobuster vhost -u https://<domain> -w <subdomain-wordlist> --append-domain -t 10",
+   "purpose": "Sends each word plus the domain as the Host header to the same server, and reports names that return a different response.",
+   "explain": {
+    "vhost": "Virtual-host enumeration mode.",
+    "https://<domain>": "URL of the server, written with its main domain name so --append-domain knows what to add."
+   },
+   "output": "Lines such as \"Found: dev.example.com Status: 200 [Size: 1234]\".",
+   "when": "When one address serves several sites and DNS does not list them all.",
+   "mistakes": [
+    "Leaving out --append-domain with a wordlist of bare names; since gobuster 3.2 nothing is appended by default."
+   ],
+   "prerequisites": "The server's main domain name; it must resolve, or add it to /etc/hosts.",
+   "scope": "All requests go to the one server named in the URL.",
+   "docs": "https://github.com/OJ/gobuster#usage",
+   "status": "verified"
+  },
+  {
+   "id": "find-subdomains-through-dns",
+   "title": "Find subdomains through DNS",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "gobuster dns -d <domain> -w <subdomain-wordlist> -i -r <nameserver>",
+   "purpose": "Resolves each word as a subdomain of the domain and prints the names that exist, with their addresses.",
+   "explain": {
+    "dns": "Subdomain enumeration mode.",
+    "-i": "In dns mode: print the addresses each found name resolves to (--show-ips).",
+    "-r": "In dns mode: the resolver to query (--resolver), not follow-redirect as in dir mode."
+   },
+   "output": "Lines such as \"Found: www.example.com\" followed by the addresses when -i is set.",
+   "when": "During external reconnaissance of a domain in scope.",
+   "mistakes": [
+    "Running against a domain with a wildcard record: every name resolves. Gobuster warns and stops unless --wildcard is set."
+   ],
+   "prerequisites": "The domain must be in scope; the queries go to the resolver, not the target.",
+   "scope": "Sends DNS queries to the chosen resolver; nothing reaches the target's web servers.",
+   "docs": "https://github.com/OJ/gobuster#usage",
+   "status": "verified"
   }
  ]
 }

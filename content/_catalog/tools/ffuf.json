@@ -12,17 +12,52 @@
  "packages": [
   "ffuf"
  ],
+ "executables": [
+  "ffuf"
+ ],
  "docs": "https://github.com/ffuf/ffuf",
  "aliases": [
   "ffuf"
  ],
+ "overview": "ffuf replaces a keyword (FUZZ by default) anywhere in a request (path, parameter, header or body) with each word of a wordlist, sends the requests in parallel and shows the responses that pass its matchers and filters. Matchers (`-mc`, `-ms`, `-mw`, `-ml`, `-mr`) select responses; filters (`-fc`, `-fs`, `-fw`, `-fl`, `-fr`) then remove them. Auto-calibration (`-ac`) sends a few requests for random values first and filters responses that look like those, which handles servers that answer every path.",
+ "io": "Input: a URL or raw request containing FUZZ, and one or more wordlists (`-w file` or `-w file:KEYWORD`). Output: one line per result with status, size, words, lines and duration; `-o` with `-of` writes json (default), ejson, html, md, csv, ecsv or all.",
+ "workflow": [
+  "Choose where the keyword goes: path, Host header, parameter name or value.",
+  "Run with -ac, or measure the not-found response and filter its size or word count.",
+  "Limit speed with -t and -rate if the server is small or a limit was agreed.",
+  "Save results with -o and review each hit by hand."
+ ],
+ "troubleshooting": [
+  [
+   "Every word is reported.",
+   "The server answers everything alike. Add -ac, or filter by the size (-fs) or word count (-fw) of the not-found answer."
+  ],
+  [
+   "Nothing is reported, although paths exist.",
+   "The default matcher only shows 200-299, 301, 302, 307, 401, 403, 405 and 500. Use -mc all and filter instead."
+  ],
+  [
+   "\"Encountered error(s): ... connection refused\" or many errors.",
+   "Check the URL and port; lower -t; add -timeout for slow servers."
+  ]
+ ],
  "limitations": "Discovery quality depends on the wordlist; high thread counts can affect small servers.",
- "defensive": "Thousands of 404s from one client in web logs; WAFs rate-limit or block it.",
+ "defensive": "Large numbers of requests from one client in a short time with a changing path, header or parameter, and the default User-Agent \"Fuzz Faster U Fool v<version>\" unless set with -H. Web logs, WAF rate rules and anomaly detection on 404 rates show it.",
+ "related": [
+  "gobuster",
+  "feroxbuster",
+  "wfuzz",
+  "burp-suite",
+  "seclists"
+ ],
  "verification": {
-  "status": "needs-review",
-  "checked": "ffuf -h (ffuf 2.1)",
-  "date": null,
-  "version": null
+  "status": "verified",
+  "checked": "ffuf -h",
+  "date": "2026-12-07",
+  "version": "2.1.0-dev (Ubuntu 24.04 package 2.1.0)",
+  "sources": [
+   "https://github.com/ffuf/ffuf#usage"
+  ]
  },
  "flags": [
   {
@@ -30,81 +65,284 @@
    "matches": [
     "-u"
    ],
-   "description": "Target URL containing FUZZ",
-   "arg": "<url>"
+   "arg": "<url>",
+   "group": "HTTP",
+   "description": "Target URL; put FUZZ where each word goes."
   },
   {
-   "syntax": "-w <wordlist>",
+   "syntax": "-w <file>[:KEYWORD]",
    "matches": [
     "-w"
    ],
-   "description": "Wordlist (optionally :KEYWORD)",
-   "arg": "<wordlist>"
+   "arg": "<file>[:KEYWORD]",
+   "group": "Input",
+   "description": "Wordlist, with an optional keyword name when several wordlists are used."
   },
   {
-   "syntax": "-e <exts>",
+   "syntax": "-H \"Name: Value\"",
+   "matches": [
+    "-H"
+   ],
+   "arg": "\"Name: Value\"",
+   "group": "HTTP",
+   "description": "Add a request header; repeat for several. The keyword can appear in it, for example -H 'Host: FUZZ.example.com'."
+  },
+  {
+   "syntax": "-X <method>",
+   "matches": [
+    "-X"
+   ],
+   "arg": "<method>",
+   "group": "HTTP",
+   "description": "HTTP method."
+  },
+  {
+   "syntax": "-d <data>",
+   "matches": [
+    "-d"
+   ],
+   "arg": "<data>",
+   "group": "HTTP",
+   "description": "POST body."
+  },
+  {
+   "syntax": "-b <cookies>",
+   "matches": [
+    "-b"
+   ],
+   "arg": "<cookies>",
+   "group": "HTTP",
+   "description": "Cookie header data, \"NAME1=VALUE1; NAME2=VALUE2\"."
+  },
+  {
+   "syntax": "-r",
+   "matches": [
+    "-r"
+   ],
+   "group": "HTTP",
+   "description": "Follow redirects.",
+   "default": "off"
+  },
+  {
+   "syntax": "-x <proxy>",
+   "matches": [
+    "-x"
+   ],
+   "arg": "<proxy>",
+   "group": "HTTP",
+   "description": "Send requests through an HTTP or SOCKS5 proxy."
+  },
+  {
+   "syntax": "-timeout <seconds>",
+   "matches": [
+    "-timeout"
+   ],
+   "arg": "<seconds>",
+   "default": "10",
+   "group": "HTTP",
+   "description": "Request timeout."
+  },
+  {
+   "syntax": "-e <extensions>",
    "matches": [
     "-e"
    ],
-   "description": "Extensions appended to FUZZ",
-   "arg": "<exts>"
+   "arg": "<extensions>",
+   "group": "Input",
+   "description": "Comma-separated extensions added to FUZZ, with their dots, for example .php,.txt.",
+   "example": "-e .php,.txt"
   },
   {
-   "syntax": "-mc / -fc",
+   "syntax": "-ic",
    "matches": [
-    "-mc",
+    "-ic"
+   ],
+   "group": "Input",
+   "description": "Ignore wordlist lines that start with #."
+  },
+  {
+   "syntax": "-mode <mode>",
+   "matches": [
+    "-mode"
+   ],
+   "arg": "<mode>",
+   "values": "clusterbomb, pitchfork, sniper",
+   "default": "clusterbomb",
+   "group": "Input",
+   "description": "How several wordlists are combined: every combination (clusterbomb) or line by line (pitchfork)."
+  },
+  {
+   "syntax": "-mc <codes>",
+   "matches": [
+    "-mc"
+   ],
+   "arg": "<codes>",
+   "default": "200-299,301,302,307,401,403,405,500",
+   "group": "Matcher",
+   "description": "Show responses with these status codes; all shows every response."
+  },
+  {
+   "syntax": "-ms / -mw / -ml <n>",
+   "matches": [
+    "-ms",
+    "-mw",
+    "-ml"
+   ],
+   "arg": "<n>",
+   "group": "Matcher",
+   "description": "Show responses of this size in bytes, number of words or number of lines."
+  },
+  {
+   "syntax": "-mr <regexp>",
+   "matches": [
+    "-mr"
+   ],
+   "arg": "<regexp>",
+   "group": "Matcher",
+   "description": "Show responses whose body matches the regular expression."
+  },
+  {
+   "syntax": "-fc <codes>",
+   "matches": [
     "-fc"
    ],
-   "description": "Match / filter status codes"
+   "arg": "<codes>",
+   "group": "Filter",
+   "description": "Hide responses with these status codes."
   },
   {
-   "syntax": "-fs",
+   "syntax": "-fs / -fw / -fl <n>",
    "matches": [
-    "-fs"
+    "-fs",
+    "-fw",
+    "-fl"
    ],
-   "description": "Filter by response size"
+   "arg": "<n>",
+   "group": "Filter",
+   "description": "Hide responses of this size, word count or line count; comma-separated, ranges allowed."
+  },
+  {
+   "syntax": "-fr <regexp>",
+   "matches": [
+    "-fr"
+   ],
+   "arg": "<regexp>",
+   "group": "Filter",
+   "description": "Hide responses whose body matches the regular expression."
   },
   {
    "syntax": "-ac",
    "matches": [
     "-ac"
    ],
-   "description": "Auto-calibrate filters"
+   "group": "General",
+   "description": "Auto-calibrate: request random values first and filter responses that resemble them.",
+   "default": "off"
   },
   {
    "syntax": "-t <n>",
    "matches": [
     "-t"
    ],
-   "description": "Threads (default 40)",
-   "arg": "<n>"
+   "arg": "<n>",
+   "default": "40",
+   "group": "General",
+   "description": "Number of concurrent threads."
   },
   {
-   "syntax": "-H <header>",
+   "syntax": "-rate <n>",
    "matches": [
-    "-H"
+    "-rate"
    ],
-   "description": "Add a header, for example Host: FUZZ.<domain> for virtual hosts",
-   "arg": "<header>"
+   "arg": "<n>",
+   "default": "0 (no limit)",
+   "group": "General",
+   "description": "Maximum requests per second."
+  },
+  {
+   "syntax": "-p <delay>",
+   "matches": [
+    "-p"
+   ],
+   "arg": "<delay>",
+   "group": "General",
+   "description": "Seconds of delay between requests, or a random range such as 0.1-2.0."
+  },
+  {
+   "syntax": "-maxtime <seconds>",
+   "matches": [
+    "-maxtime"
+   ],
+   "arg": "<seconds>",
+   "group": "General",
+   "description": "Stop the whole run after this many seconds."
+  },
+  {
+   "syntax": "-s",
+   "matches": [
+    "-s"
+   ],
+   "group": "General",
+   "description": "Silent mode: print only the matching words."
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "group": "General",
+   "description": "Verbose: print the full URL and any redirect location."
   },
   {
    "syntax": "-o <file>",
    "matches": [
     "-o"
    ],
-   "description": "Write output",
-   "arg": "<file>"
+   "arg": "<file>",
+   "group": "Output",
+   "description": "Write results to a file."
+  },
+  {
+   "syntax": "-of <format>",
+   "matches": [
+    "-of"
+   ],
+   "arg": "<format>",
+   "values": "json, ejson, html, md, csv, ecsv, all",
+   "default": "json",
+   "group": "Output",
+   "description": "Format of the output file."
+  },
+  {
+   "syntax": "-V",
+   "matches": [
+    "-V"
+   ],
+   "group": "General",
+   "description": "Print the version."
   }
  ],
  "commands": [
   {
    "id": "fuzz-paths-with-auto-calibration",
    "title": "Fuzz paths with auto-calibration",
-   "level": "intermediate",
+   "level": "beginner",
    "lang": "bash",
    "code": "ffuf -u https://<host>/FUZZ -w <wordlist> -t 10 -ac -o scans/<host>-ffuf.json",
-   "explain": {},
-   "purpose": "Replaces FUZZ with each word; -ac filters responses that look like the site's default answer."
+   "purpose": "Replaces FUZZ with each word; -ac hides responses that look like the site's answer to a random path.",
+   "explain": {
+    "FUZZ": "The keyword ffuf replaces with each word of the wordlist."
+   },
+   "output": "A banner with the settings, then one line per result such as \"admin [Status: 301, Size: 0, Words: 1, Lines: 1, Duration: 1ms]\"; the JSON file holds the same results. Tested against a local web server.",
+   "when": "Content discovery on a web server, especially one that answers unknown paths with 200.",
+   "mistakes": [
+    "Forgetting FUZZ in the URL: ffuf then refuses to start.",
+    "Trusting -ac blindly: compare a few filtered paths by hand."
+   ],
+   "prerequisites": "A wordlist.",
+   "scope": "One request per word; every request is logged by the server.",
+   "docs": "https://github.com/ffuf/ffuf#usage",
+   "status": "verified"
   },
   {
    "id": "virtual-host-discovery-against-one-in-scope-server",
@@ -112,8 +350,37 @@
    "level": "intermediate",
    "lang": "bash",
    "code": "ffuf -u https://<host>/ -H 'Host: FUZZ.<domain>' -w <subdomain-wordlist> -ac",
-   "purpose": "Virtual-host discovery against one in-scope server.",
-   "explain": {}
+   "purpose": "Sends the same request with a different Host header for each word, and shows names whose response differs from the default site.",
+   "explain": {},
+   "output": "One line per virtual host whose response passes the calibration filter, with its status, size and word count.",
+   "when": "When a server is known to host several sites that DNS does not reveal.",
+   "mistakes": [
+    "Pointing -u at a host name that itself is the default site, then filtering it out; use the server's address or main name."
+   ],
+   "prerequisites": "The server address and the parent domain.",
+   "scope": "All requests go to one server.",
+   "docs": "https://github.com/ffuf/ffuf#usage",
+   "status": "verified"
+  },
+  {
+   "id": "try-extensions-and-show-only-the-names",
+   "title": "Try extensions and show only the names",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "ffuf -u https://<host>/FUZZ -w <wordlist> -e .txt,.html -mc 200,301 -s",
+   "purpose": "Tries each word bare and with each extension, keeps 200 and 301 responses, and prints only the matching names.",
+   "explain": {
+    "FUZZ": "The keyword ffuf replaces with each word of the wordlist."
+   },
+   "output": "Bare names, one per line, for example admin, notes.txt, index.html. Tested against a local web server.",
+   "when": "When you want a plain list to pipe into another tool.",
+   "mistakes": [
+    "Writing extensions without dots: -e txt makes names such as admintxt, because ffuf appends the text as given."
+   ],
+   "prerequisites": "A wordlist.",
+   "scope": "One request per word and extension.",
+   "docs": "https://github.com/ffuf/ffuf#usage",
+   "status": "verified"
   }
  ]
 }

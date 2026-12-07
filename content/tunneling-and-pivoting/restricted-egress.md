@@ -89,7 +89,7 @@ hosts come from the web server process.
 ## Relevant tools
 
 - [dnscat2](tool:dnscat2).
-- [tcpdump](tool:tcpdump) and [tshark](tool:tshark), to capture and
+- [tcpdump](tool:tcpdump) and [TShark](tool:wireshark-and-tshark), to capture and
   inspect DNS and ICMP traffic.
 - [dig](tool:dig), to check which resolvers a host can reach.
 

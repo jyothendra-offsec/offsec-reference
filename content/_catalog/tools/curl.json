@@ -12,63 +12,264 @@
  "packages": [
   "curl"
  ],
+ "executables": [
+  "curl"
+ ],
  "docs": "https://curl.se/docs/manpage.html",
  "aliases": [
   "curl"
  ],
+ "overview": "curl sends one request per URL and writes the response body to standard output. For assessment work it is the quickest way to see exactly what a web server returns: status code, headers, redirects, TLS details and timing, without a browser adding requests of its own.",
+ "io": "Input: one or more URLs, plus options for method, headers, body, cookies and proxy. Output: the response body on stdout (or a file with -o/-O); headers with -i or -I; connection and TLS details on stderr with -v; a custom summary line with -w.",
+ "workflow": [
+  "Look at the headers first (-sI) to learn the server, redirects and cookies.",
+  "Follow redirects (-L) to see where a URL ends up.",
+  "Use -v when a connection fails, to see DNS, TCP and TLS steps.",
+  "Use -w with -o /dev/null to script status checks across many URLs."
+ ],
+ "troubleshooting": [
+  [
+   "curl: (60) SSL certificate problem",
+   "The certificate is not trusted by the local CA store. Check the chain with -v. Use -k only in a lab where the risk is understood."
+  ],
+  [
+   "Output is binary or garbled.",
+   "The response is compressed or not text. Add --compressed, or save it with -o and inspect the file."
+  ],
+  [
+   "A 301/302 with an empty body.",
+   "Add -L to follow the Location header."
+  ],
+  [
+   "curl: (28) Operation timed out",
+   "Set --connect-timeout and -m explicitly, and check routing or proxy settings."
+  ]
+ ],
  "limitations": "Windows ships curl.exe; in Windows PowerShell 5.1, curl is an alias for Invoke-WebRequest.",
- "defensive": "Distinct default user agent (curl/<version>).",
+ "defensive": "The default User-Agent is curl/<version>. Web and proxy logs show it unless -A changes it. A single client requesting many paths, or only HEAD requests, stands out in access logs.",
+ "related": [
+  "burp-suite",
+  "whatweb",
+  "nikto",
+  "ffuf"
+ ],
  "verification": {
-  "status": "needs-review",
-  "checked": "curl man page",
-  "date": null,
-  "version": null
+  "status": "verified",
+  "checked": "curl --help all, and test runs against a local HTTP server and an HTTPS site",
+  "date": "2026-12-07",
+  "version": "8.5.0 (Ubuntu 24.04)",
+  "sources": [
+   "https://curl.se/docs/manpage.html"
+  ]
  },
  "flags": [
   {
-   "syntax": "-I",
+   "syntax": "-s, --silent",
    "matches": [
-    "-I"
+    "-s",
+    "--silent"
    ],
-   "description": "HEAD request (headers only)"
+   "group": "Output",
+   "description": "Hide the progress meter and error messages."
   },
   {
-   "syntax": "-s",
+   "syntax": "-S, --show-error",
    "matches": [
-    "-s"
+    "-S",
+    "--show-error"
    ],
-   "description": "Silent"
+   "group": "Output",
+   "description": "With -s, still print errors."
   },
   {
-   "syntax": "-k",
+   "syntax": "-I, --head",
    "matches": [
-    "-k"
+    "-I",
+    "--head"
    ],
-   "description": "Do not verify TLS (lab only)"
+   "group": "Request",
+   "description": "Send a HEAD request and print only the response headers."
   },
   {
-   "syntax": "-o <file>",
+   "syntax": "-i, --include",
    "matches": [
-    "-o"
+    "-i",
+    "--include"
    ],
-   "description": "Save body",
-   "arg": "<file>"
+   "group": "Output",
+   "description": "Print the response headers before the body."
   },
   {
-   "syntax": "-H <header>",
+   "syntax": "-v, --verbose",
    "matches": [
-    "-H"
+    "-v",
+    "--verbose"
    ],
-   "description": "Add a header",
-   "arg": "<header>"
+   "group": "Output",
+   "description": "Print connection, TLS and request/response header details to stderr."
   },
   {
-   "syntax": "-x <proxy>",
+   "syntax": "-o, --output <file>",
    "matches": [
-    "-x"
+    "-o",
+    "--output"
    ],
-   "description": "Use a proxy",
-   "arg": "<proxy>"
+   "arg": "<file>",
+   "group": "Output",
+   "description": "Write the body to a file instead of stdout; /dev/null discards it."
+  },
+  {
+   "syntax": "-O, --remote-name",
+   "matches": [
+    "-O",
+    "--remote-name"
+   ],
+   "group": "Output",
+   "description": "Save the body under the file name from the URL."
+  },
+  {
+   "syntax": "-w, --write-out <format>",
+   "matches": [
+    "-w",
+    "--write-out"
+   ],
+   "arg": "<format>",
+   "group": "Output",
+   "description": "Print a summary after the transfer using variables such as %{http_code}, %{time_total}, %{size_download} and %{url_effective}.",
+   "example": "-w '%{http_code}\\n'"
+  },
+  {
+   "syntax": "-L, --location",
+   "matches": [
+    "-L",
+    "--location"
+   ],
+   "group": "Request",
+   "description": "Follow redirects (Location headers)."
+  },
+  {
+   "syntax": "-X, --request <method>",
+   "matches": [
+    "-X",
+    "--request"
+   ],
+   "arg": "<method>",
+   "group": "Request",
+   "description": "Request method to use, for example OPTIONS or PUT."
+  },
+  {
+   "syntax": "-H, --header <header>",
+   "matches": [
+    "-H",
+    "--header"
+   ],
+   "arg": "<header>",
+   "group": "Request",
+   "description": "Add or replace a request header, \"Name: value\"; repeat for several."
+  },
+  {
+   "syntax": "-A, --user-agent <name>",
+   "matches": [
+    "-A",
+    "--user-agent"
+   ],
+   "arg": "<name>",
+   "group": "Request",
+   "description": "Set the User-Agent header."
+  },
+  {
+   "syntax": "-d, --data <data>",
+   "matches": [
+    "-d",
+    "--data"
+   ],
+   "arg": "<data>",
+   "group": "Request",
+   "description": "Send data in a POST body (application/x-www-form-urlencoded)."
+  },
+  {
+   "syntax": "-b, --cookie <data|file>",
+   "matches": [
+    "-b",
+    "--cookie"
+   ],
+   "arg": "<data|file>",
+   "group": "Request",
+   "description": "Send cookies from a string (\"name=value\") or read them from a file."
+  },
+  {
+   "syntax": "-c, --cookie-jar <file>",
+   "matches": [
+    "-c",
+    "--cookie-jar"
+   ],
+   "arg": "<file>",
+   "group": "Request",
+   "description": "Save received cookies to a file after the transfer."
+  },
+  {
+   "syntax": "-k, --insecure",
+   "matches": [
+    "-k",
+    "--insecure"
+   ],
+   "group": "TLS",
+   "description": "Do not verify the server certificate. Lab use only: it removes protection against interception."
+  },
+  {
+   "syntax": "-x, --proxy <[protocol://]host[:port]>",
+   "matches": [
+    "-x",
+    "--proxy"
+   ],
+   "arg": "<[protocol://]host[:port]>",
+   "group": "Connection",
+   "description": "Send the request through a proxy, for example an intercepting proxy on 127.0.0.1:8080."
+  },
+  {
+   "syntax": "--resolve <host:port:addr>",
+   "matches": [
+    "--resolve"
+   ],
+   "arg": "<host:port:addr>",
+   "group": "Connection",
+   "description": "Use this address for host:port instead of DNS, keeping the host name in the Host header and TLS SNI."
+  },
+  {
+   "syntax": "--connect-timeout <seconds>",
+   "matches": [
+    "--connect-timeout"
+   ],
+   "arg": "<seconds>",
+   "group": "Connection",
+   "description": "Maximum time for the connection phase."
+  },
+  {
+   "syntax": "-m, --max-time <seconds>",
+   "matches": [
+    "-m",
+    "--max-time"
+   ],
+   "arg": "<seconds>",
+   "group": "Connection",
+   "description": "Maximum time for the whole transfer."
+  },
+  {
+   "syntax": "-f, --fail",
+   "matches": [
+    "-f",
+    "--fail"
+   ],
+   "group": "Output",
+   "description": "Exit with an error and no body on HTTP status 400 or above; useful in scripts."
+  },
+  {
+   "syntax": "--compressed",
+   "matches": [
+    "--compressed"
+   ],
+   "group": "Request",
+   "description": "Ask for a compressed response and decompress it."
   }
  ],
  "commands": [
@@ -78,10 +279,39 @@
    "level": "beginner",
    "lang": "bash",
    "code": "curl -sI https://<host>/",
-   "purpose": "Response headers: server banner, cookies and security headers.",
+   "purpose": "Prints only the response headers: status line, server banner, cookies and security headers.",
    "explain": {
-    "-sI": "Combined options: -s silent (no progress meter), -I send a HEAD request and print only the headers."
-   }
+    "-sI": "Combined options: -s hides the progress meter, -I sends a HEAD request and prints only the headers."
+   },
+   "output": "A status line such as \"HTTP/1.1 200 OK\" followed by headers such as Server, Content-Type, Set-Cookie and Location.",
+   "when": "First look at a web service, and to check security headers (Strict-Transport-Security, Content-Security-Policy).",
+   "mistakes": [
+    "Some applications answer HEAD differently from GET (405, or different headers). Compare with curl -si, which uses GET and shows headers and body."
+   ],
+   "prerequisites": "The host must be in scope.",
+   "scope": "One HEAD request.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
+  },
+  {
+   "id": "follow-redirects-and-show-each-hop",
+   "title": "Follow redirects and show each hop",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "curl -sIL <url>",
+   "purpose": "Shows the headers of every response in a redirect chain, ending with the final page.",
+   "explain": {
+    "-sIL": "Combined options: -s silent, -I headers only, -L follow Location headers."
+   },
+   "output": "One header block per hop, for example \"HTTP/1.0 301 Moved Permanently\" with \"Location: /admin/\", then the final \"200 OK\" block.",
+   "when": "To find where a short link, login page or HTTP-to-HTTPS redirect ends, and whether a redirect leaves the scope.",
+   "mistakes": [
+    "Following redirects to hosts outside the agreed scope. Read the Location values before using -L on unfamiliar URLs."
+   ],
+   "prerequisites": "The URL must be in scope.",
+   "scope": "One HEAD request per hop; curl stops after 50 redirects by default.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
   },
   {
    "id": "check-for-an-exposed-git-folder",
@@ -89,10 +319,104 @@
    "level": "intermediate",
    "lang": "bash",
    "code": "curl -s -o /dev/null -w '%{http_code}\\n' https://<host>/.git/HEAD",
-   "purpose": "200 means the Git metadata folder is exposed.",
+   "purpose": "Prints only the status code. 200 means the Git metadata folder is published; 404 or 403 means it is not served.",
    "explain": {
-    "-w": "Write-out format printed after the transfer; %{http_code} is the HTTP status code."
-   }
+    "-w": "Write-out format printed after the transfer; %{http_code} is the HTTP status code and \\n a newline.",
+    "/dev/null": "Discard the body so only the status code is printed."
+   },
+   "output": "A single number such as 404 or 200.",
+   "when": "A web root that was deployed by copying a repository.",
+   "mistakes": [
+    "Treating 200 as proof without looking at the body: some servers return 200 for every path. Fetch the file and check that it reads like \"ref: refs/heads/main\"."
+   ],
+   "prerequisites": "The host must be in scope.",
+   "scope": "One GET request.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
+  },
+  {
+   "id": "status-and-timing-for-a-url",
+   "title": "Status and timing for a URL",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "curl -s -o /dev/null -w '%{http_code} %{time_total}\\n' <url>",
+   "purpose": "Prints the status code and the total time in seconds, without the body.",
+   "explain": {
+    "-w": "Write-out format: %{http_code} status code, %{time_total} total seconds for the transfer.",
+    "/dev/null": "Discard the body."
+   },
+   "output": "One line such as \"200 0.001016\".",
+   "when": "Scripted checks over a list of URLs, and to compare response times.",
+   "mistakes": [
+    "Forgetting -o /dev/null: the body is printed before the summary line."
+   ],
+   "prerequisites": "The URL must be in scope.",
+   "scope": "One GET request.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
+  },
+  {
+   "id": "request-a-virtual-host-at-a-chosen-address",
+   "title": "Request a virtual host at a chosen address",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "curl -s --resolve <hostname>:443:<ip> https://<hostname>/",
+   "purpose": "Connects to the given address while sending the host name in the Host header and TLS SNI, as a browser would after DNS.",
+   "explain": {
+    "--resolve": "Pin <hostname>:443 to <ip> for this command only; DNS and /etc/hosts are not consulted for that pair.",
+    "443": "The port the pin applies to; it must match the port in the URL."
+   },
+   "output": "The body served for that host name at that address.",
+   "when": "Lab hosts without DNS records, and checking a site on a specific back-end server.",
+   "mistakes": [
+    "Using a different port in the URL than in --resolve: the pin is ignored and normal DNS is used."
+   ],
+   "prerequisites": "The address and host name must be in scope.",
+   "scope": "One GET request to the given address.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
+  },
+  {
+   "id": "show-the-tls-handshake-and-certificate",
+   "title": "Show the TLS handshake and certificate",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "curl -sv -o /dev/null https://<host>/",
+   "purpose": "Prints the negotiated TLS version and cipher, ALPN result and the server certificate's subject, dates and issuer.",
+   "explain": {
+    "-sv": "Combined options: -s hides the progress meter, -v prints connection and TLS details to stderr.",
+    "/dev/null": "Discard the body."
+   },
+   "output": "Lines starting with \"*\", such as \"* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384\" and \"* Server certificate:\", followed by subject, start date, expire date and issuer.",
+   "when": "Checking certificate expiry or issuer, and diagnosing TLS failures.",
+   "mistakes": [
+    "Piping the output: the details go to stderr, so use 2>&1 before grep."
+   ],
+   "prerequisites": "The host must be in scope.",
+   "scope": "One GET request.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
+  },
+  {
+   "id": "send-a-request-through-an-intercepting-proxy",
+   "title": "Send a request through an intercepting proxy",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "curl -s -x http://127.0.0.1:8080 -k <url>",
+   "purpose": "Routes the request through a local intercepting proxy so it appears in its history.",
+   "explain": {
+    "http://127.0.0.1:8080": "The proxy's listener; 8080 is a common default for intercepting proxies.",
+    "-k": "Accept the proxy's own certificate for HTTPS URLs."
+   },
+   "output": "The response body; the request and response also appear in the proxy.",
+   "when": "Replaying a request found on the command line in a proxy for closer study.",
+   "mistakes": [
+    "Leaving -k in scripts that run outside the lab."
+   ],
+   "prerequisites": "A proxy listening on that address; the URL must be in scope.",
+   "scope": "One request, through the proxy.",
+   "docs": "https://curl.se/docs/manpage.html",
+   "status": "verified"
   }
  ]
 }

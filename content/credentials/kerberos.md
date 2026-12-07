@@ -221,7 +221,9 @@ Get-WinEvent -LogName Security -MaxEvents 500 -FilterXPath "*[System[EventID=476
 - Clock skew over five minutes between the client and the KDC, which makes
   every request fail.
 - Injecting a ticket into a session and then connecting with explicit
-  credentials, which bypasses the injected ticket.
+  credentials, which bypasses the injected ticket. The notes' examples do
+  this (`PsExec.exe -u <domain>\<user>` and `Enter-PSSession -Credential`);
+  with a ticket in the session, omit the credential options.
 - Leaving exported `.kirbi` and `.ccache` files on hosts after a test.
 
 ## Detection opportunities

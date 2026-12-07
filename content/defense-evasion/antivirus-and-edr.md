@@ -112,6 +112,13 @@ that receives script content):
 Get-ChildItem -Path 'HKLM:\SOFTWARE\Microsoft\AMSI\Providers' -ErrorAction SilentlyContinue
 ```
 
+Check that AMSI is loaded in running PowerShell processes (listing another
+user's process modules needs administrator rights):
+
+```powershell class=defensive
+Get-Process -Name powershell | ForEach-Object { $_.Modules | Where-Object { $_.ModuleName -eq 'amsi.dll' } }
+```
+
 Show virtualization-based security, memory integrity (HVCI) and Credential
 Guard status:
 

@@ -79,6 +79,14 @@ offers encoders (`-e`) and, in current versions, shellcode encryption
 (`--encrypt`). Encoders were designed to remove bad characters, not to evade
 antivirus.
 
+The OSCP notes' payload table adds `asp` and `jsp` web formats, `macho` for
+macOS, `js_le` (little-endian JavaScript shellcode), and command payloads for
+Bash, Perl and Python (`cmd/unix/reverse_*`, written as `raw` scripts). It also
+lists `windows/adduser`, which creates a local account rather than opening a
+shell, and `windows/exec`, which runs one command. The bad-character entries
+pair `-b` (bytes the shellcode must not contain) with the `x86/shikata_ga_nai`
+and `x86/fnstenv_mov` encoders, which is the encoders' intended purpose.
+
 ### Hand-written payloads
 
 The OSEP notes compile payloads themselves when generated ones are caught:

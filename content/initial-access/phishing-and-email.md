@@ -93,8 +93,11 @@ entirely, which is why they are common in real campaigns.
 
 The OSEP notes send harmless macros before any payload. One only makes the
 target contact the tester's server when opened (a "callback ping"); others
-report the processor architecture through `curl` or PowerShell so that later
-stages match the target. Both confirm that macros run and that outbound HTTP
+report whether Office is 32-bit or 64-bit through `curl` or PowerShell, so that
+later stages match the process they will run in. The architecture macro infers
+this from the path of `winword.exe` in `Win32_Process` (no
+`Program Files (x86)` means 64-bit). That guess is wrong for 32-bit Office on
+32-bit Windows, which installs under `Program Files`. Both confirm that macros run and that outbound HTTP
 is allowed. To defenders the pattern looks the same as a real attack: an
 Office process starting a command interpreter or making a web request right
 after a document opens.

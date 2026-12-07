@@ -19,6 +19,7 @@ references:
   - ms-smb-signing
   - ms-smb-hardening
   - ms-smbv1
+  - samba-cve-2017-7494
   - ms-event-5145
   - nmap-nsedoc
 ---
@@ -145,6 +146,24 @@ remediation ticket:
 nxc smb <cidr> --gen-relay-list scans/smb-signing-not-required.txt
 ```
 
+### Known SMB vulnerabilities
+
+`smb-vuln-ms17-010` is in Nmap's `safe` category and only inspects the
+server's responses:
+
+```bash
+nmap -p 445 --script smb-vuln-ms17-010 <target>
+```
+
+The other `smb-vuln-*` scripts are in the `intrusive` category, and several
+are also `dos` or `exploit`. `smb-vuln-cve-2017-7494` (SambaCry) uploads a
+shared library to a writable share and asks the server to load it, even with
+`check-version`. For SambaCry, compare the Samba version reported by
+`smb-os-discovery` with the
+[Samba advisory](https://www.samba.org/samba/security/CVE-2017-7494.html) and
+the distribution's package version (distributions backport the fix without
+changing the upstream version number). Then check whether any share is writable.
+
 ### RPC endpoints
 
 ```bash
@@ -185,6 +204,7 @@ rpcclient -U '<domain>/<user>' <target> -c 'querydominfo;getdompwinfo'
 | `queryaliasmem builtin <rid>` | Members of a local group, for example `0x220` (Administrators) |
 | `lsaquery` | Domain name and SID |
 | `lookupnames <name>`, `lookupsids <sid>` | Name to SID and back |
+| `queryuseraliases builtin <sid>` / `domain <sid>` | Local (alias) groups the SID belongs to |
 | `lsaenumsid` | SIDs known to the LSA (needs rights) |
 | `netshareenumall` | All shares, including hidden ones |
 | `dsroledominfo`, `dsenumdomtrusts` | Machine role; domain trusts |
@@ -260,6 +280,10 @@ The pattern matches the Samba version string in NetBIOS session traffic.
   failures; `enum4linux-ng` reports them.
 - Running `smb-brute` or `--psexec` options from old notes: they guess
   passwords or execute code, which is not enumeration.
+- Running `--script "smb-vuln-*"` with `--script-args unsafe=1`, as the source
+  notes do. The pattern pulls in scripts from the `dos` and `exploit`
+  categories, and `unsafe=1` enables checks that can crash the service. Run
+  only named scripts whose categories you have checked.
 
 ## Detection opportunities
 

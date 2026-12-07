@@ -48,8 +48,10 @@ passwords across many accounts), using Hydra and CrackMapExec/NetExec.
 ### Online brute force
 
 Brute force fixes the account and varies the password. Hydra does this for
-dozens of protocols; the source uses it against SSH, FTP, SMB, Telnet and
-MySQL with one user name (`-l`) and a password list (`-P`). Each guess is a
+dozens of protocols; the source uses it against SSH, FTP, SMB, Telnet,
+MySQL, PostgreSQL, SMTP and HTTP basic authentication (`http-get`) with one
+user name (`-l`) and a password list (`-P`), and with a password list alone
+against VNC, Redis and SNMP, which have no user names. Each guess is a
 full login attempt, so the rate is limited by the service: SSH servers drop
 parallel connections beyond their `MaxStartups` limit, and Hydra itself
 suggests reducing the default 16 parallel tasks for SSH.
@@ -206,6 +208,10 @@ awk '$9 == 401 {print $1}' <access-log> | sort | uniq -c | sort -rn | head
   every account it touches, which is a denial of service.
 - Calling a run "spraying" when it passes a password list and a user list
   with `--continue-on-success`. That is every password for every user.
+- Running `crackmapexec smtp` or `pop3`, as in the OSCP spraying notes:
+  neither CrackMapExec nor NetExec has those protocols (NetExec 1.5.1 offers
+  nfs, ldap, ftp, ssh, mssql, smb, wmi, winrm, vnc and rdp). Mail logins need
+  a different tool, such as Hydra's `smtp` and `pop3` modules.
 - Passing the user list as the password list (the OSEP RDP example uses
   `-p "[USERS_LIST].txt"`), and passing `-d` to NetExec's FTP and SSH
   protocols, which do not accept it (as in both notes).

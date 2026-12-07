@@ -1039,6 +1039,88 @@
    ]
   },
   {
+   "id": "snmpbulkwalk",
+   "name": "snmpbulkwalk",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "Net-SNMP tool that walks an SNMP subtree with GETBULK requests, fetching many values per round trip.",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "docs": "https://www.net-snmp.org/docs/man/snmpbulkwalk.html",
+   "checked": "snmpbulkwalk -h (Net-SNMP 5.9.4)",
+   "options": [
+    [
+     "-v 2c|3",
+     "Protocol version (GETBULK needs v2c or v3)"
+    ],
+    [
+     "-c <community>",
+     "Community string (v2c)"
+    ],
+    [
+     "<oid>",
+     "Subtree to walk"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "snmpbulkwalk -v 2c -c public <target> 1.3.6.1.2.1.25.4.2.1.2",
+     "lang": "bash",
+     "note": "Running process names (HOST-RESOURCES-MIB)."
+    }
+   ],
+   "limitations": "GETBULK does not exist in SNMPv1: with -v 1 the tool stops with 'Cannot send V2 PDU on V1 session'. Community strings travel in clear text.",
+   "defensive": "Same as snmpwalk: agents can log bad community strings and restrict managers by source address.",
+   "aliases": [
+    "snmpbulkwalk"
+   ]
+  },
+  {
+   "id": "snmp-check",
+   "name": "snmp-check",
+   "category": "service-clients",
+   "class": "assessment",
+   "purpose": "SNMP enumerator that prints system, network, process, software and account details from an agent in one report.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://www.kali.org/tools/snmpcheck/",
+   "install": "https://www.kali.org/tools/snmpcheck/",
+   "checked": "Kali tool page (snmpcheck package); help text not run locally",
+   "options": [
+    [
+     "-c <community>",
+     "Community string (default public)"
+    ],
+    [
+     "-v 1|2c",
+     "SNMP version"
+    ],
+    [
+     "-p <port>",
+     "Agent port (default 161)"
+    ],
+    [
+     "-w",
+     "Check for write access"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "snmp-check -c public <target>",
+     "lang": "bash"
+    }
+   ],
+   "limitations": "Defaults (version, timeout) differ between releases; check snmp-check -h on your install. The -w option tests whether the community string allows writes; it is a separate check, not part of the default report, and needs permission to test write access.",
+   "defensive": "A burst of GETNEXT requests across many MIBs from one source; restrict SNMP managers by address and alert on reads from unexpected hosts.",
+   "aliases": [
+    "snmp-check",
+    "snmpcheck"
+   ]
+  },
+  {
    "id": "ldapsearch",
    "name": "ldapsearch",
    "category": "service-clients",

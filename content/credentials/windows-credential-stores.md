@@ -191,6 +191,10 @@ source:
 | `token::elevate` | Impersonates a SYSTEM token | Listed under "no credentials required"; it still needs administrator rights |
 | `lsadump::sam`, `lsadump::secrets`, `lsadump::cache`, `lsadump::trust` | SAM hashes, LSA secrets, DCC2 cache, trust keys | — |
 | `sekurlsa::logonpasswords` | All credential packages from LSASS | — |
+| `sekurlsa::msv`, `::wdigest`, `::kerberos`, `::tspkg`, `::ssp`, `::credman` | One credential package each (NTLM, WDigest, Kerberos, TsPkg, SSP, Credential Manager) | Listed in the notes as "cached credentials"; they read live LSASS memory, not the domain credential cache |
+| `lsadump::sam /system:<file> /sam:<file>` | Reads SAM hashes from saved hive files instead of the live registry | Offline; same result as `secretsdump.py -sam -system LOCAL` |
+| `privilege::list` | — | Listed in the OSEP notes; Mimikatz has no such command (the privilege module offers `debug`, `driver`, `security`, `tcb`, `backup`, `restore`, `sysenv`, `id` and `name`) |
+| `lsadump::lsa /inject` | Reads account hashes from the LSA server process (on a DC, domain accounts) | Patches or injects into LSASS |
 | `sekurlsa::pth` | Starts a process that authenticates with a supplied NT hash or AES key (overpass-the-hash) | See [NTLM](ntlm.md#pass-the-hash) |
 | `sekurlsa::tickets /export` | Lists and exports **all** Kerberos tickets in LSASS | Source: "for a specific user" |
 | `kerberos::ptt` | Injects a ticket into the current session | — |

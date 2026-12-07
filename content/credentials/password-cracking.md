@@ -107,7 +107,9 @@ first colon.
 KeePass mode 13400 covers KeePass 1 and KeePass 2 databases that use the AES
 key derivation function. Databases protected with Argon2, available since the
 KDBX 4 format, are not covered by that mode in hashcat 6.2.6. Once a database
-is opened with its master password, the notes browse it with `kpcli`.
+is opened with its master password, the notes browse it with `kpcli`: `ls`
+lists groups and entries, `show -f <entry>` shows an entry with the password
+in clear (`-f`), and `get <entry> <field>` prints a single field.
 
 The SSH example in the notes runs `chmod 600` on the key first. That is
 needed before `ssh` will use the key, not for `ssh2john`.

@@ -17,6 +17,7 @@ references:
   - man-exports
   - man-showmount
   - netsnmp-snmpwalk
+  - netsnmp-snmpbulkwalk
   - netsnmp-snmpd-conf
   - redis-security
   - nvd-cve-2020-13151
@@ -93,7 +94,10 @@ as `INFO`.
 ### Aerospike (3000–3003)
 
 Port 3003 is Aerospike's info port, which answers plain-text commands such as
-`version`, `build`, `namespaces` and `statistics`. CVE-2020-13151 let
+`version`, `build`, `namespaces` and `statistics`. The same port also
+accepts commands that change the cluster, such as `config-set`, `log-set`,
+`truncate`, `truncate-namespace` and `sindex-delete`. The source notes list
+them all as "information gathering"; send only read commands. CVE-2020-13151 let
 unauthenticated users of affected Community Edition releases (see the NVD
 entry for versions) run code through Lua user-defined functions on the
 service port (3000). Report the version and
@@ -115,6 +119,8 @@ the help text before sending anything else; commands named `shutdown`,
 | [rpcinfo](tool:rpcinfo) | List RPC programs |
 | [showmount](tool:showmount) | List NFS exports and their allowed clients |
 | [snmpwalk](tool:snmpwalk) | Walk an SNMP subtree |
+| [snmpbulkwalk](tool:snmpbulkwalk) | Walk a subtree with GETBULK (v2c/v3), faster on large tables |
+| [snmp-check](tool:snmp-check) | One report of system, network, process and software details |
 | [onesixtyone](tool:onesixtyone) | Community string guessing across hosts (described, not shown) |
 | [redis-cli](tool:redis-cli) | Redis client |
 | [netcat](tool:netcat) | Banner grabbing on unknown ports |
@@ -148,6 +154,8 @@ snmpwalk -v 2c -c <community> <target> 1.3.6.1.2.1.1
 snmpwalk -v 2c -c <community> <target> 1.3.6.1.2.1.25.4.2.1.2
 snmpwalk -v 2c -c <community> <target> NET-SNMP-EXTEND-MIB::nsExtendOutputFull
 sudo nmap -sU -p 161 --script snmp-info,snmp-processes,snmp-win32-users <target>
+snmpbulkwalk -v 2c -c <community> <target> 1.3.6.1.2.1.25.4.2.1.2
+snmp-check -c <community> <target>
 ```
 
 ### Redis
@@ -188,6 +196,9 @@ nc -nv -w 5 <target> <port>
 - Mounting NFS read-write during enumeration. Use `ro` unless writing is in
   scope.
 - Walking SNMP from the root (`.1`) on large devices; it can take minutes.
+- Running `snmpbulkwalk -v 1`: GETBULK was added in SNMPv2, so the tool
+  refuses version 1 ("Cannot send V2 PDU on V1 session"). Use `snmpwalk` for
+  v1 agents.
   Walk the subtrees you need.
 - Running Redis commands from cheat sheets (`CONFIG SET`, `FLUSHALL`,
   `SHUTDOWN`, `SLAVEOF`) on a production instance. They change or destroy

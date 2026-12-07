@@ -86,8 +86,11 @@ such a bypass (OSEP 14.4) depends on the same steps.
 ### Microsoft Defender
 
 With administrator rights the source removes Defender's signature
-definitions with `MpCmdRun.exe`. Tamper protection blocks most such changes,
-and Defender logs configuration and protection-state changes.
+definitions with `MpCmdRun.exe`, and turns off real-time monitoring, network
+inspection and scanning of downloads through `Set-MpPreference`. Tamper
+protection blocks these changes on managed devices. Defender logs each
+configuration change (event 5007) and real-time protection being disabled
+(event 5001), so the change itself is a high-confidence alert.
 
 ### LSA protection (PPL)
 

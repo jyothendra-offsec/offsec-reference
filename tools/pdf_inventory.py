@@ -89,6 +89,78 @@ def _sha256(path):
     return h.hexdigest()
 
 
+def _struct_roots(pdf):
+    """The document's structure tree as plain dicts, read with pdfminer.
+
+    pdfplumber's per-page ``page.structure_tree`` prunes an element to the page
+    named by its /Pg entry, and its document-level tree drops the /Pg of a
+    marked-content reference, so the rows of a table or the lines of a code
+    block that continue on the next page were lost or misplaced (13.7 % of the
+    glyphs of one source and 45.6 % of the other). This walk keeps every
+    reference with the page it is on and keeps children in document order;
+    a marked-content id becomes a ``{"type": "MCR"}`` leaf.
+    """
+    from pdfminer.pdftypes import PDFObjRef, resolve1
+    from pdfminer.psparser import PSLiteral
+    from pdfminer.utils import decode_text
+
+    pages = {p.page_obj.pageid: i for i, p in enumerate(pdf.pages, start=1)}
+    root = resolve1(pdf.doc.catalog.get("StructTreeRoot"))
+    if not root:
+        return []
+    role_map = resolve1(root.get("RoleMap")) or {}
+
+    def tag(obj):
+        s = resolve1(obj.get("S"))
+        n = s.name if isinstance(s, PSLiteral) else ""
+        n = n.decode("latin-1") if isinstance(n, bytes) else n
+        mapped = resolve1(role_map.get(n)) if n in role_map else None
+        return mapped.name if isinstance(mapped, PSLiteral) else n
+
+    def page_of(obj, inherited):
+        pg = obj.get("Pg")
+        return pages.get(pg.objid, inherited) if isinstance(pg, PDFObjRef) else inherited
+
+    seen = set()
+
+    def conv(ref, page):
+        if isinstance(ref, PDFObjRef):
+            if ref.objid in seen:
+                return None
+            seen.add(ref.objid)
+        obj = resolve1(ref)
+        if not isinstance(obj, dict):
+            return None
+        page = page_of(obj, page)
+        alt = resolve1(obj.get("Alt"))
+        node = {"type": tag(obj), "page": page, "alt_text": decode_text(alt) if isinstance(alt, bytes) else alt,
+                "mcids": [], "children": []}
+        kids = resolve1(obj.get("K")) if "K" in obj else []
+        if not isinstance(kids, list):
+            kids = [obj["K"]]
+        for kid in kids:
+            k = resolve1(kid)
+            if isinstance(k, int):
+                node["children"].append({"type": "MCR", "mcids": [(page, k)], "children": []})
+            elif isinstance(k, dict) and "MCID" in k and "Stm" in k:
+                continue  # marked content inside a form XObject, not the page's content stream
+            elif isinstance(k, dict) and "MCID" in k:
+                node["children"].append({"type": "MCR", "mcids": [(page_of(k, page), resolve1(k["MCID"]))],
+                                         "children": []})
+            elif isinstance(k, dict) and "Obj" in k:
+                continue  # object reference (annotation or XObject): no text
+            else:
+                child = conv(kid, page)
+                if child is not None:
+                    node["children"].append(child)
+        return node
+
+    kids = resolve1(root.get("K"))
+    if not isinstance(kids, list):
+        kids = [root["K"]]
+    return [n for n in (conv(k, None) for k in kids) if n is not None]
+
+
 def _mcids(el):
     out = list(el.get("mcids") or [])
     for ch in el.get("children") or []:
@@ -104,7 +176,7 @@ def _join(chars, keep_lines=False):
     parts, prev = [], None
     for c in chars:
         if prev is not None:
-            if abs(c["top"] - prev["top"]) > max(prev["height"], c["height"]) * 0.6:
+            if c["page_number"] != prev["page_number"] or abs(c["top"] - prev["top"]) > max(prev["height"], c["height"]) * 0.6:
                 parts.append("\n" if keep_lines else " ")
             elif c["x0"] - prev["x1"] > c["size"] * 0.25 and parts and not parts[-1].endswith(" "):
                 parts.append(" ")
@@ -114,18 +186,52 @@ def _join(chars, keep_lines=False):
     return "\n".join(l.rstrip() for l in text.split("\n")) if keep_lines else " ".join(text.split())
 
 
-def _blocks(page, page_no):
-    """Reading-order blocks of one page from its structure tree."""
-    by = collections.defaultdict(list)
-    for c in page.chars:
-        if c.get("mcid") is not None:
-            by[c["mcid"]].append(c)
-    out = []
+def _is_footer(c):
+    return c["fontname"].endswith("LiberationSans") and c["top"] > 740
 
-    def add(kind, el, **extra):
-        chars = _chars(el, by)
-        top = min((c["top"] for c in chars), default=None)
-        out.append({"page": page_no, "type": kind, "top": top, "chars": chars, **extra})
+
+def _doc_blocks(pdf):
+    """Reading-order blocks of the whole document from its structure tree.
+
+    A block that runs across a page break keeps all its glyphs; its position
+    (page, top) is where it starts. Returns (blocks, unclaimed) where
+    ``unclaimed`` counts glyphs that carry a marked-content id no structure
+    element refers to; they are recovered by position like untagged glyphs.
+    """
+    by = collections.defaultdict(list)
+    images = {}
+    untagged = collections.defaultdict(list)
+    for no, page in enumerate(pdf.pages, start=1):
+        for c in page.chars:
+            if c.get("mcid") is not None:
+                by[(no, c["mcid"])].append(c)
+            elif not _is_footer(c):
+                untagged[no].append(c)
+        for im in page.images:
+            if im.get("mcid") is not None:
+                images.setdefault((no, im["mcid"]), im["top"])
+    out, claimed = [], set()
+
+    def add(kind, el, nested=False, **extra):
+        keys = [m for m in _mcids(el) if m not in claimed]
+        chars = [] if nested else [c for m in keys for c in by.get(m, [])]
+        if not nested:
+            claimed.update(keys)
+        if chars:
+            first = chars[0]["page_number"]
+            top = min(c["top"] for c in chars if c["page_number"] == first)
+        else:  # an image-only figure: place it by its image
+            refs = [m for m in _mcids(el) if m[0] is not None]
+            first = refs[0][0] if refs else el.get("page")
+            top = min((images[m] for m in refs if m in images and m[0] == first), default=None)
+        out.append({"page": first, "type": kind, "top": top, "chars": chars, **extra})
+
+    def figures_in(el):
+        for ch in el.get("children") or []:
+            if ch.get("type") == "Figure":
+                yield ch
+            else:
+                yield from figures_in(ch)
 
     def walk(el):
         t = el.get("type")
@@ -133,6 +239,8 @@ def _blocks(page, page_no):
             add("H", el, level=HEADINGS[t])
         elif t in ("P", "L"):
             add("P" if t == "P" else "L", el)
+            for fig in figures_in(el):
+                add("FIGURE", fig, nested=True)
         elif t == "Code":
             add("CODE", el)
         elif t == "Table":
@@ -153,30 +261,40 @@ def _blocks(page, page_no):
             for ch in el.get("children") or []:
                 walk(ch)
 
-    for el in page.structure_tree:
+    for el in _struct_roots(pdf):
         walk(el)
-    # Glyphs without a marked-content id (0.4 % of one source): keep them as
-    # text runs so headings and paragraph tails are not lost.
-    orphans = collections.OrderedDict()
-    for c in page.chars:
-        if c.get("mcid") is None and not (c["fontname"].endswith("LiberationSans") and c["top"] > 740):
-            orphans.setdefault(round(c["top"]), []).append(c)
-    for top, chars in orphans.items():
-        chars.sort(key=lambda c: c["x0"])
-        out.append({"page": page_no, "type": "ORPHAN", "top": top, "chars": chars})
-    return out
+    out = [b for b in out if b["page"] is not None]
+    unclaimed = 0
+    for key, chars in by.items():
+        if key not in claimed:
+            unclaimed += len(chars)
+            untagged[key[0]].extend(c for c in chars if not _is_footer(c))
+    # Glyphs without a (claimed) marked-content id: keep them as text runs so
+    # headings and paragraph tails are not lost.
+    for no in sorted(untagged):
+        runs = collections.OrderedDict()
+        for c in sorted(untagged[no], key=lambda c: (round(c["top"]), c["x0"])):
+            runs.setdefault(round(c["top"]), []).append(c)
+        for top, chars in runs.items():
+            out.append({"page": no, "type": "ORPHAN", "top": top, "chars": chars})
+    return out, unclaimed
 
 
-def _split_at(blocks, y):
-    """Split text blocks that run across height y, so a heading can go between."""
+def _split_at(blocks, page_no, y):
+    """Split text blocks that run across height y of page_no, so a heading can go between."""
     out = []
+
+    def before(c):
+        return c["page_number"] < page_no or (c["page_number"] == page_no and c["top"] < y - 1)
+
     for b in blocks:
         chars = b["chars"]
-        if b["type"] in ("P", "L", "ORPHAN") and chars and min(c["top"] for c in chars) < y - 1 <= max(c["top"] for c in chars):
-            above = [c for c in chars if c["top"] < y - 1]
-            below = [c for c in chars if c["top"] >= y - 1]
-            out.append({**b, "chars": above, "top": min(c["top"] for c in above)})
-            out.append({**b, "chars": below, "top": min(c["top"] for c in below)})
+        above = [c for c in chars if before(c)]
+        below = [c for c in chars if not before(c)]
+        if b["type"] in ("P", "L", "ORPHAN") and above and below:
+            out.append({**b, "chars": above})
+            out.append({**b, "chars": below, "page": below[0]["page_number"],
+                        "top": min(c["top"] for c in below if c["page_number"] == below[0]["page_number"])})
         else:
             out.append(b)
     return out
@@ -232,31 +350,30 @@ def _load_tools():
     return tools
 
 
-def extract(source_id, pdf_path):
+def extract(source_id, pdf_path, dump_text=None):
     import pdfplumber  # imported here so `report` needs only the standard library
 
-    blocks, links = [], []
+    links = []
     with pdfplumber.open(pdf_path) as pdf:
         meta = pdf.metadata or {}
         page_count = len(pdf.pages)
+        blocks, unclaimed = _doc_blocks(pdf)
         fixes = CORRECTIONS.get(source_id, [])
         corrections = []
+        for fix in fixes:
+            no = fix["page"]
+            page = pdf.pages[no - 1]
+            y = next((l["top"] for l in page.extract_text_lines() if l["text"].strip().startswith(fix["before"])), None)
+            if y is None:
+                raise SystemExit(f"correction {fix['number']}: {fix['before']!r} not found on page {no}")
+            blocks = _split_at(blocks, no, y)
+            blocks.append({"page": no, "type": "H", "top": y - 0.01, "chars": [], "level": 0,
+                           "fixed": f"{fix['number']} {fix['title']}"})
+            corrections.append({"number": fix["number"], "page": no, "note": fix["note"]})
         for no, page in enumerate(pdf.pages, start=1):
-            page_blocks = _blocks(page, no)
-            for fix in (f for f in fixes if f["page"] == no):
-                y = next((l["top"] for l in page.extract_text_lines() if l["text"].strip().startswith(fix["before"])), None)
-                if y is None:
-                    raise SystemExit(f"correction {fix['number']}: {fix['before']!r} not found on page {no}")
-                page_blocks = _split_at(page_blocks, y)
-                page_blocks.append({"page": no, "type": "H", "top": y - 0.01, "chars": [], "level": 0,
-                                    "fixed": f"{fix['number']} {fix['title']}"})
-                corrections.append({"number": fix["number"], "page": no, "note": fix["note"]})
-            blocks.extend(page_blocks)
             for h in page.hyperlinks:
                 if h.get("uri"):
                     links.append({"page": no, "top": h["top"], "uri": h["uri"]})
-            if no % 50 == 0:
-                print(f"  page {no}/{page_count}", file=sys.stderr)
 
     orphans = [b for b in blocks if b["type"] == "ORPHAN"]
     stats = collections.Counter(b["type"] for b in blocks)
@@ -264,7 +381,7 @@ def extract(source_id, pdf_path):
     glyphs_orphan = sum(len(b["chars"]) for b in orphans)
 
     # Sections in reading order; the document title (first H1) is the root.
-    sections, current, numbered, doc_title = [], None, None, ""
+    sections, current, numbered, doc_title, dumped = [], None, None, "", []
     synthetic = []  # counters for unnumbered documents
     ordered = sorted(blocks, key=lambda b: (b["page"], b["top"] if b["top"] is not None else 0))
     tools = _load_tools()
@@ -299,7 +416,11 @@ def extract(source_id, pdf_path):
         if current is None:
             continue
         text = _join(b["chars"], keep_lines=b["type"] == "CODE")
-        current["page_end"] = b["page"]
+        if dump_text is not None:
+            dumped.append({"section": current["number"], "page": b["page"], "type": b["type"],
+                           "text": _join(b["chars"], keep_lines=b["type"] in ("CODE", "L")),
+                           **({"rows": b["rows"]} if b["type"] == "TABLE" else {})})
+        current["page_end"] = max(current["page_end"], b["chars"][-1]["page_number"] if b["chars"] else b["page"])
         current["words"] += len(text.split())
         if b["type"] == "CODE":
             current["code_blocks"] += 1
@@ -381,11 +502,14 @@ def extract(source_id, pdf_path):
         "created": meta.get("CreationDate", ""),
         "document_title": _clean_title(doc_title),
         "extraction": {
-            "method": "PDF structure tree (tagged PDF) read with pdfplumber; glyphs without a "
-                      "marked-content id recovered by position",
+            "method": "document-level PDF structure tree (tagged PDF) read with pdfplumber, so "
+                      "blocks that continue across a page break keep all their glyphs; glyphs "
+                      "without a marked-content id, or with one no element claims, recovered by "
+                      "position",
             "blocks": {k: v for k, v in sorted(stats.items())},
             "glyphs": glyphs_total,
             "glyphs_recovered_by_position": glyphs_orphan,
+            "glyphs_unclaimed_by_structure": unclaimed,
             "image_objects": sum(1 for b in blocks if b["type"] == "FIGURE"),
             "unique_links": len({l["uri"] for l in links}),
         },
@@ -398,6 +522,11 @@ def extract(source_id, pdf_path):
         json.dump(manifest, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"wrote {os.path.relpath(path, ROOT)}: {len(out_sections)} sections, {page_count} pages")
+    if dump_text is not None:
+        with open(dump_text, "w", encoding="utf-8") as f:
+            for d in dumped:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n")
+        print(f"wrote {dump_text}: {len(dumped)} blocks (local review copy; contains source text, do not commit)")
 
 
 # --------------------------------------------------------------------------
@@ -571,11 +700,14 @@ def main():
     ex = sub.add_parser("extract", help="write sources/SOURCE_ID.json from a tagged PDF")
     ex.add_argument("source_id")
     ex.add_argument("pdf")
+    ex.add_argument("--dump-text", metavar="PATH",
+                    help="also write the section-tagged text of every block to PATH (JSON lines) for "
+                         "review; it holds source text, so keep it out of the repository (sources/pdf/)")
     rp = sub.add_parser("report", help="write docs/PDF-INVENTORY.md")
     rp.add_argument("--check", action="store_true", help="fail if the committed report is out of date")
     args = parser.parse_args()
     if args.command == "extract":
-        extract(args.source_id, args.pdf)
+        extract(args.source_id, args.pdf, args.dump_text)
         return 0
     return report(args.check)
 

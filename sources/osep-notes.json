@@ -10,18 +10,20 @@
  "created": "D:20261123150453+00'00'",
  "document_title": "OSEP Notes by Jyothendra",
  "extraction": {
-  "method": "PDF structure tree (tagged PDF) read with pdfplumber; glyphs without a marked-content id recovered by position",
+  "method": "document-level PDF structure tree (tagged PDF) read with pdfplumber, so blocks that continue across a page break keep all their glyphs; glyphs without a marked-content id, or with one no element claims, recovered by position",
   "blocks": {
-   "CODE": 444,
-   "FIGURE": 19,
+   "CODE": 447,
+   "FIGURE": 23,
    "H": 221,
-   "L": 463,
-   "P": 245,
+   "L": 460,
+   "ORPHAN": 233,
+   "P": 242,
    "TABLE": 5
   },
-  "glyphs": 158383,
-  "glyphs_recovered_by_position": 0,
-  "image_objects": 19,
+  "glyphs": 296497,
+  "glyphs_recovered_by_position": 4259,
+  "glyphs_unclaimed_by_structure": 4259,
+  "image_objects": 23,
   "unique_links": 33
  },
  "corrections": [],
@@ -71,16 +73,42 @@
    "title": "Manual Review — Original Sections Left Unchanged",
    "pages": [
     1,
-    1
+    7
    ],
-   "own_words": 69,
-   "code_blocks": 0,
+   "own_words": 595,
+   "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {},
-   "tools": {},
+   "tools": {
+    "bloodhound": 2,
+    "dotnettojscript": 2,
+    "fullpowers": 1,
+    "impacket": 1,
+    "ldapsearch": 1,
+    "ligolo-ng": 1,
+    "metasploit-framework": 16,
+    "mimikatz": 3,
+    "minidump": 1,
+    "mssqlclient": 1,
+    "mssqlpwner": 1,
+    "netcat": 1,
+    "netexec": 1,
+    "nmap": 1,
+    "openssh": 5,
+    "potato-tools": 1,
+    "powerupsql": 2,
+    "powerview": 1,
+    "printspoofer": 2,
+    "sharphound": 1,
+    "spoolsample": 2,
+    "sqlrecon": 3,
+    "sshuttle": 1,
+    "supersharpshooter": 2,
+    "thc-hydra": 1
+   },
    "lab_data": {}
   },
   {
@@ -271,9 +299,9 @@
    "title": "Determine Target Architecture",
    "pages": [
     9,
-    10
+    11
    ],
-   "own_words": 113,
+   "own_words": 387,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -281,14 +309,20 @@
    "links": [],
    "commands": {
     "Dim": 9,
-    "Option": 2,
-    "Sub": 2,
-    "essList": 1,
-    "ncy": 1,
-    "processName": 1
+    "End": 8,
+    "Sub": 6,
+    "SendProcessInfo": 4,
+    "Set": 4,
+    "result": 4,
+    "Else": 2,
+    "For": 2,
+    "If": 2,
+    "Name": 2,
+    "Next": 2,
+    "Option": 2
    },
    "tools": {
-    "curl": 1,
+    "curl": 3,
     "netcat": 1
    },
    "lab_data": {}
@@ -302,31 +336,33 @@
     11,
     14
    ],
-   "own_words": 293,
+   "own_words": 819,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Dim": 8,
+    "Dim": 11,
+    "End": 5,
     "Private": 5,
-    "End": 3,
+    "For": 3,
     "If": 3,
+    "Next": 3,
     "Exit": 2,
     "ShellcodeRunner": 2,
     "Sub": 2,
+    "res": 2,
     "As": 1,
-    "Function": 1,
-    "Long": 1,
-    "LongPtr": 1,
-    "Sleep": 1
+    "Function": 1
    },
    "tools": {
-    "metasploit-framework": 4,
-    "msfvenom": 1
+    "metasploit-framework": 5,
+    "msfvenom": 2
    },
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "osep-notes:5.1.6",
@@ -337,25 +373,25 @@
     14,
     16
    ],
-   "own_words": 197,
+   "own_words": 362,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Dim": 5,
     "using": 5,
+    "End": 3,
     "Private": 3,
+    "For": 2,
+    "MyMacro": 2,
+    "Next": 2,
+    "Sub": 2,
+    "res": 2,
     "As": 1,
     "Function": 1,
-    "If": 1,
-    "LongPtr": 1,
-    "class": 1,
-    "eadParameter": 1,
-    "ect": 1,
-    "ion": 1,
-    "msfconsole": 1,
-    "msfvenom": 1
+    "If": 1
    },
    "tools": {
     "metasploit-framework": 4,
@@ -370,27 +406,27 @@
    "title": "PowerShell Stager - Encrypted & Obfuscated",
    "pages": [
     16,
-    18
+    19
    ],
-   "own_words": 289,
+   "own_words": 342,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "End": 6,
+    "Function": 5,
     "output": 5,
-    "Function": 4,
     "public": 4,
-    "End": 3,
     "uint": 3,
+    "Dim": 2,
     "thischar": 2,
     "using": 2,
     "Add-Type": 1,
     "Almonds": 1,
-    "Do": 1,
-    "INSERT": 1,
-    "If": 1
+    "Apples": 1,
+    "Do": 1
    },
    "tools": {
     "metasploit-framework": 1,
@@ -407,25 +443,25 @@
     19,
     21
    ],
-   "own_words": 179,
+   "own_words": 252,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "public": 4,
+    "End": 3,
     "Sub": 3,
-    "End": 2,
+    "uint": 3,
+    "MyMacro": 2,
     "using": 2,
+    "Add-Type": 1,
     "Dim": 1,
+    "INSERT": 1,
     "If": 1,
     "Kernel32": 1,
-    "MyMacro": 1,
-    "Shell": 1,
-    "msfconsole": 1,
-    "msfvenom": 1,
-    "python3": 1,
-    "reverse_https": 1
+    "Shell": 1
    },
    "tools": {
     "metasploit-framework": 4,
@@ -443,29 +479,29 @@
     21,
     25
    ],
-   "own_words": 269,
+   "own_words": 1171,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Private": 8,
-    "As": 1,
-    "If": 1,
-    "Long": 1,
-    "cess": 1,
-    "ess": 1,
-    "ination": 1,
-    "lOldProtect": 1,
-    "lpAddress": 1,
-    "msfconsole": 1,
-    "msfvenom": 1,
-    "ngPtr": 1
+    "Dim": 17,
+    "Private": 10,
+    "End": 7,
+    "For": 4,
+    "Next": 4,
+    "Sub": 4,
+    "patched": 4,
+    "temp": 4,
+    "Func_addr": 2,
+    "Function": 2,
+    "If": 2,
+    "Set": 2
    },
    "tools": {
-    "metasploit-framework": 4,
-    "msfvenom": 1,
+    "metasploit-framework": 5,
+    "msfvenom": 2,
     "netcat": 1
    },
    "lab_data": {}
@@ -479,29 +515,29 @@
     25,
     30
    ],
-   "own_words": 329,
+   "own_words": 1240,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Private": 9,
-    "If": 2,
-    "ize": 2,
-    "OldProtect": 1,
-    "Process": 1,
-    "Val": 1,
-    "dress": 1,
-    "hProcess": 1,
-    "ileName": 1,
-    "msfconsole": 1,
-    "msfvenom": 1,
-    "nFlags": 1
+    "Private": 23,
+    "Dim": 19,
+    "svcHostBase": 12,
+    "End": 9,
+    "As": 4,
+    "If": 4,
+    "entrypoint_rva": 4,
+    "Else": 3,
+    "For": 2,
+    "Next": 2,
+    "PEBinfo": 2,
+    "Sub": 2
    },
    "tools": {
-    "metasploit-framework": 4,
-    "msfvenom": 1
+    "metasploit-framework": 5,
+    "msfvenom": 2
    },
    "lab_data": {}
   },
@@ -533,14 +569,14 @@
     30,
     31
    ],
-   "own_words": 128,
+   "own_words": 135,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "var": 3,
+    "var": 4,
     "Stream.Position": 1,
     "Stream.Type": 1,
     "if": 1,
@@ -563,7 +599,7 @@
     31,
     33
    ],
-   "own_words": 182,
+   "own_words": 291,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -573,12 +609,13 @@
    ],
    "commands": {
     "using": 8,
-    "static": 2,
+    "IntPtr": 4,
+    "static": 4,
+    "public": 3,
+    "int": 2,
     "if": 1,
-    "int": 1,
     "msfconsole": 1,
     "msfvenom": 1,
-    "public": 1,
     "reverse_https": 1
    },
    "tools": {
@@ -646,7 +683,7 @@
     33,
     36
    ],
-   "own_words": 351,
+   "own_words": 380,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
@@ -658,13 +695,13 @@
     "var": 2,
     "Also": 1,
     "Management.Automation.dll": 1,
+    "PowerShell": 1,
     "Release": 1,
     "Right-clicking": 1,
+    "Runspace": 1,
     "String": 1,
     "certutil.exe": 1,
-    "class": 1,
-    "client": 1,
-    "der": 1
+    "class": 1
    },
    "tools": {
     "certutil": 2,
@@ -683,7 +720,7 @@
     36,
     38
    ],
-   "own_words": 221,
+   "own_words": 349,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
@@ -693,9 +730,12 @@
    ],
    "commands": {
     "using": 8,
+    "IntPtr": 4,
+    "static": 4,
+    "public": 3,
+    "int": 2,
     "msfconsole": 1,
     "msfvenom": 1,
-    "public": 1,
     "python3": 1,
     "reverse_https": 1,
     "sendEmail": 1
@@ -718,7 +758,7 @@
     38,
     40
    ],
-   "own_words": 184,
+   "own_words": 187,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
@@ -790,7 +830,7 @@
     40,
     43
    ],
-   "own_words": 155,
+   "own_words": 392,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -800,16 +840,17 @@
    ],
    "commands": {
     "using": 7,
+    "static": 5,
+    "if": 3,
+    "IntPtr": 2,
+    "for": 2,
+    "key": 2,
+    "return": 2,
+    "with": 2,
+    "DateTime": 1,
     "Encryption": 1,
-    "def": 1,
-    "import": 1,
-    "msfconsole": 1,
-    "msfvenom": 1,
-    "namespace": 1,
-    "or": 1,
-    "python": 1,
-    "python3": 1,
-    "reverse_https": 1
+    "b4efb": 1,
+    "class": 1
    },
    "tools": {
     "metasploit-framework": 3,
@@ -826,18 +867,21 @@
     43,
     45
    ],
-   "own_words": 146,
+   "own_words": 379,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "static": 10,
+    "IntPtr": 8,
     "using": 4,
-    "static": 3,
     "class": 2,
     "namespace": 2,
+    "uint": 2,
     "Get-Process": 1,
+    "int": 1,
     "msfvenom": 1,
     "or": 1,
     "tasklist": 1
@@ -893,9 +937,9 @@
    "title": "Reverse Shell",
    "pages": [
     46,
-    46
+    48
    ],
-   "own_words": 148,
+   "own_words": 290,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -903,20 +947,22 @@
    "links": [],
    "commands": {
     "include": 4,
+    "return": 4,
+    "SOCKET": 2,
+    "char": 2,
+    "if": 2,
+    "int": 2,
     "DWORD": 1,
+    "HANDLE": 1,
     "PROCESS_INFORMATION": 1,
-    "SOCKET": 1,
     "STARTUPINFO": 1,
-    "char": 1,
-    "pragma": 1,
-    "si.cb": 1,
-    "si.dwFlags": 1,
-    "si.hStdInput": 1,
-    "tdc++": 1,
-    "x86_64-w64-mingw32-g++": 1
+    "WSADATA": 1,
+    "pragma": 1
    },
    "tools": {},
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "osep-notes:5.2.7",
@@ -925,26 +971,27 @@
    "title": "Reverse Shell Alternative",
    "pages": [
     48,
-    48
+    51
    ],
-   "own_words": 117,
+   "own_words": 370,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "return": 9,
+    "if": 7,
     "include": 4,
+    "SOCKET": 2,
+    "int": 2,
     "DWORD": 1,
+    "HANDLE": 1,
     "PROCESS_INFORMATION": 1,
-    "SOCKET": 1,
     "STARTUPINFO": 1,
-    "pragma": 1,
-    "si.cb": 1,
-    "si.dwFlags": 1,
-    "si.hStdInput": 1,
-    "tdc++": 1,
-    "x86_64-w64-mingw32-g++": 1
+    "WSADATA": 1,
+    "char": 1,
+    "const": 1
    },
    "tools": {},
    "lab_data": {
@@ -958,29 +1005,30 @@
    "title": "Add New Admin",
    "pages": [
     51,
-    51
+    54
    ],
-   "own_words": 85,
+   "own_words": 345,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "return": 6,
     "include": 5,
     "DWORD": 4,
+    "case": 4,
+    "if": 3,
+    "BOOL": 2,
     "For": 2,
     "define": 2,
-    "BOOL": 1,
-    "BYTE": 1,
-    "LOCALGROUP_MEMBERS_INFO_0": 1,
-    "NET_API_STATUS": 1,
-    "SID_NAME_USE": 1,
-    "USER_INFO_1": 1,
-    "i686-w64-mingw32-gcc": 1,
-    "x86_64-w64-mingw32-gcc": 1
+    "endif": 2,
+    "ifdef": 2,
+    "rc": 2,
+    "BYTE": 1
    },
    "tools": {
+    "adduser": 3,
     "mingw-w64": 1
    },
    "lab_data": {}
@@ -1011,9 +1059,9 @@
    "title": "New Admin with C",
    "pages": [
     54,
-    55
+    57
    ],
-   "own_words": 132,
+   "own_words": 325,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -1022,20 +1070,21 @@
     "https://github.com/gustanini/DLL-Hijack-POC/tree/main"
    ],
    "commands": {
+    "return": 6,
     "include": 5,
     "DWORD": 4,
+    "case": 4,
+    "if": 3,
+    "BOOL": 2,
     "define": 2,
-    "BOOL": 1,
+    "endif": 2,
+    "ifdef": 2,
+    "rc": 2,
     "BYTE": 1,
-    "LOCALGROUP_MEMBERS_INFO_0": 1,
-    "NET_API_STATUS": 1,
-    "R_PRIV_ADMIN": 1,
-    "SID_NAME_USE": 1,
-    "TCHAR": 1,
-    "USER_INFO_1": 1,
-    "rc": 1
+    "LOCALGROUP_MEMBERS_INFO_0": 1
    },
    "tools": {
+    "adduser": 1,
     "mingw-w64": 1
    },
    "lab_data": {}
@@ -1072,6 +1121,7 @@
     "switch": 1
    },
    "tools": {
+    "adduser": 2,
     "mingw-w64": 1
    },
    "lab_data": {}
@@ -1102,9 +1152,9 @@
    "title": "Obfuscated Reverse Shell",
    "pages": [
     58,
-    59
+    60
    ],
-   "own_words": 118,
+   "own_words": 169,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -1118,11 +1168,11 @@
     "try": 2,
     "Display": 1,
     "banana": 1,
+    "bruh": 1,
+    "dback": 1,
+    "dback2": 1,
     "elderberry": 1,
-    "elderberry.AutoFlush": 1,
-    "fig": 1,
-    "grape": 1,
-    "honeydew": 1
+    "elderberry.AutoFlush": 1
    },
    "tools": {},
    "lab_data": {}
@@ -1134,9 +1184,9 @@
    "title": "Meterpreter Reverse Shell",
    "pages": [
     60,
-    60
+    61
    ],
-   "own_words": 87,
+   "own_words": 193,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -1145,11 +1195,16 @@
    "commands": {
     "Param": 2,
     "function": 2,
+    "return": 2,
     "type.": 2,
     "If": 1,
-    "msfvenom": 1,
-    "return": 1,
-    "type": 1
+    "Replace": 1,
+    "VirtualAlloc": 1,
+    "VirtualAllocAddr": 1,
+    "VirtualAllocDelegateType": 1,
+    "Where-Object": 1,
+    "assem": 1,
+    "hThread": 1
    },
    "tools": {
     "metasploit-framework": 1,
@@ -1208,7 +1263,7 @@
     62,
     64
    ],
-   "own_words": 370,
+   "own_words": 396,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -1217,7 +1272,7 @@
    "commands": {
     "private": 5,
     "using": 5,
-    "IntPtr": 2,
+    "IntPtr": 4,
     "for": 2,
     "shellcodeHere": 2,
     "AutoEventWireup": 1,
@@ -1241,29 +1296,32 @@
    "title": "JSP",
    "pages": [
     64,
-    66
+    69
    ],
-   "own_words": 166,
+   "own_words": 583,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "InputStream": 1,
-    "OutputStream": 1,
-    "it": 1,
-    "mple.": 1,
-    "nnect": 1,
-    "page": 1,
-    "pecified": 1,
-    "public": 1,
-    "static": 1,
-    "this.is": 1,
-    "this.os": 1
+    "try": 7,
+    "if": 5,
+    "String": 4,
+    "new": 4,
+    "InputStream": 3,
+    "OutputStream": 3,
+    "Process": 3,
+    "StreamConnector": 3,
+    "while": 3,
+    "BufferedReader": 2,
+    "BufferedWriter": 2,
+    "Socket": 2
    },
    "tools": {},
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "osep-notes:5.2.19",
@@ -1312,29 +1370,29 @@
     69,
     76
    ],
-   "own_words": 516,
+   "own_words": 1157,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "if": 15,
+    "for": 7,
+    "byteInt": 6,
+    "payloadFormatted": 6,
     "using": 5,
+    "decodingFunc": 4,
     "import": 4,
-    "if": 2,
-    "msfconsole": 2,
-    "msfvenom": 2,
-    "public": 2,
-    "BOLD": 1,
-    "Basic": 1,
-    "By": 1,
-    "ENDC": 1,
-    "FAIL": 1,
-    "OKBLUE": 1
+    "elif": 3,
+    "int": 3,
+    "payload": 3,
+    "Encode": 2,
+    "Provide": 2
    },
    "tools": {
-    "metasploit-framework": 9,
-    "msfvenom": 3,
+    "metasploit-framework": 11,
+    "msfvenom": 9,
     "python-http-server": 1
    },
    "lab_data": {}
@@ -1365,20 +1423,32 @@
    "title": "Process Hollowing with Sleeper for AV Detection",
    "pages": [
     76,
-    77
+    81
    ],
-   "own_words": 272,
+   "own_words": 1021,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "public": 27,
+    "public": 35,
+    "IntPtr": 5,
+    "uint": 5,
+    "static": 4,
+    "bool": 2,
+    "et": 2,
+    "lue": 2,
+    "of": 2,
+    "result": 2,
     "using": 2,
-    "namespace": 1
+    "DateTime": 1,
+    "ProcessBasicInfo": 1
    },
-   "tools": {},
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
    "lab_data": {}
   },
   {
@@ -1388,18 +1458,32 @@
    "title": "NativeProcInjection",
    "pages": [
     81,
-    81
+    84
    ],
-   "own_words": 92,
+   "own_words": 483,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "using": 4
+    "public": 10,
+    "IntPtr": 7,
+    "static": 5,
+    "using": 5,
+    "private": 3,
+    "UInt64": 2,
+    "string": 2,
+    "uint": 2,
+    "var": 2,
+    "CLIENT_ID": 1,
+    "OBJECT_ATTRIBUTES": 1,
+    "ProcessThreadCollection": 1
    },
-   "tools": {},
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
    "lab_data": {}
   },
   {
@@ -1409,25 +1493,34 @@
    "title": "NtMapInjection",
    "pages": [
     84,
-    85
+    90
    ],
-   "own_words": 266,
+   "own_words": 1564,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "private": 7,
+    "private": 8,
+    "IntPtr": 6,
+    "static": 5,
     "using": 5,
-    "static": 4,
-    "class": 1,
-    "namespace": 1,
-    "ong": 1,
-    "public": 1
+    "int": 4,
+    "uint": 4,
+    "UInt64": 3,
+    "long": 3,
+    "string": 3,
+    "var": 3,
+    "ProcessThreadCollection": 2,
+    "public": 2
    },
-   "tools": {},
-   "lab_data": {}
+   "tools": {
+    "msfvenom": 2
+   },
+   "lab_data": {
+    "ipv4": 2
+   }
   },
   {
    "id": "osep-notes:5.3.6",
@@ -1436,22 +1529,32 @@
    "title": "NtQueueApc",
    "pages": [
     90,
-    90
+    96
    ],
-   "own_words": 168,
+   "own_words": 1221,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "private": 6,
-    "public": 3,
+    "public": 34,
+    "IntPtr": 16,
+    "private": 10,
+    "uint": 8,
+    "static": 7,
+    "ref": 6,
+    "if": 5,
+    "out": 5,
+    "throw": 5,
+    "string": 4,
     "using": 3,
-    "class": 1,
-    "namespace": 1
+    "bool": 2
    },
-   "tools": {},
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
    "lab_data": {}
   },
   {
@@ -1461,20 +1564,32 @@
    "title": "Process Hollow",
    "pages": [
     96,
-    97
+    100
    ],
-   "own_words": 222,
+   "own_words": 553,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "public": 24,
+    "public": 34,
+    "IntPtr": 13,
+    "static": 6,
+    "uint": 6,
+    "int": 3,
+    "out": 3,
+    "ref": 3,
+    "string": 3,
+    "bool": 2,
+    "const": 2,
     "using": 2,
-    "class": 1
+    "PROCESS_BASIC_INFORMATION": 1
    },
-   "tools": {},
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
    "lab_data": {}
   },
   {
@@ -1484,9 +1599,9 @@
    "title": "TryHarder",
    "pages": [
     100,
-    101
+    104
    ],
-   "own_words": 133,
+   "own_words": 477,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -1495,20 +1610,27 @@
     "https://github.com/saulg00dmin"
    ],
    "commands": {
-    "public": 10,
+    "public": 24,
+    "private": 14,
     "using": 6,
+    "IntPtr": 4,
+    "return": 2,
+    "PROCESS_INFORMATION": 1,
+    "STARTUPINFO": 1,
     "assem": 1,
     "class": 1,
     "data": 1,
-    "msfvenom": 1,
-    "python3": 1
+    "if": 1,
+    "msfvenom": 1
    },
    "tools": {
     "metasploit-framework": 1,
     "msfvenom": 2,
     "python-http-server": 1
    },
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "osep-notes:5.3.9",
@@ -1536,26 +1658,32 @@
    "title": "Shellcode Hollower",
    "pages": [
     104,
-    104
+    109
    ],
-   "own_words": 67,
+   "own_words": 1060,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "public": 7,
-    "using": 2,
-    "assem": 1,
-    "class": 1,
-    "data": 1,
-    "method": 1,
-    "namespace": 1,
-    "tches": 1,
-    "type": 1
+    "public": 33,
+    "IntPtr": 13,
+    "uint": 7,
+    "int": 6,
+    "out": 5,
+    "static": 5,
+    "if": 4,
+    "ref": 3,
+    "return": 3,
+    "string": 3,
+    "bool": 2,
+    "const": 2
    },
-   "tools": {},
+   "tools": {
+    "metasploit-framework": 1,
+    "msfvenom": 1
+   },
    "lab_data": {}
   },
   {
@@ -1567,19 +1695,25 @@
     109,
     113
    ],
-   "own_words": 112,
+   "own_words": 911,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [],
    "commands": {
-    "public": 11,
+    "public": 12,
+    "IntPtr": 7,
     "using": 5,
+    "static": 4,
     "private": 3,
-    "static": 2,
-    "data": 1,
-    "namespace": 1
+    "uint": 2,
+    "CLIENT_ID": 1,
+    "OBJECT_ATTRIBUTES": 1,
+    "ProcessThreadCollection": 1,
+    "assem": 1,
+    "class": 1,
+    "clientid.UniqueProcess": 1
    },
    "tools": {},
    "lab_data": {}
@@ -1650,7 +1784,7 @@
     113,
     115
    ],
-   "own_words": 246,
+   "own_words": 261,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
@@ -1661,6 +1795,7 @@
     "Run": 2,
     "The": 2,
     "or": 2,
+    "After": 1,
     "Verify": 1,
     "iwr": 1,
     "le": 1,
@@ -1669,7 +1804,7 @@
     "unning": 1
    },
    "tools": {
-    "ligolo-ng": 7
+    "ligolo-ng": 8
    },
    "lab_data": {
     "ipv4": 1
@@ -1684,7 +1819,7 @@
     115,
     116
    ],
-   "own_words": 51,
+   "own_words": 56,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -1696,7 +1831,7 @@
     "or": 1
    },
    "tools": {
-    "ligolo-ng": 3,
+    "ligolo-ng": 5,
     "msfvenom": 1,
     "netcat": 2
    },
@@ -1713,14 +1848,14 @@
     116,
     119
    ],
-   "own_words": 255,
+   "own_words": 283,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
-   "figures": 5,
+   "figures": 7,
    "links": [],
    "commands": {
-    "ip": 2,
+    "ip": 3,
     "Our": 1,
     "The": 1,
     "Verify": 1,
@@ -1731,7 +1866,7 @@
     "warded": 1
    },
    "tools": {
-    "ligolo-ng": 9
+    "ligolo-ng": 16
    },
    "lab_data": {
     "ipv4": 2
@@ -1746,7 +1881,7 @@
     119,
     120
    ],
-   "own_words": 258,
+   "own_words": 261,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -1759,7 +1894,7 @@
     "ip": 1
    },
    "tools": {
-    "ligolo-ng": 8,
+    "ligolo-ng": 9,
     "mysql-client": 2,
     "nmap": 1,
     "openssh": 2
@@ -1777,7 +1912,7 @@
     120,
     121
    ],
-   "own_words": 46,
+   "own_words": 53,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -1789,7 +1924,7 @@
     "python3": 1
    },
    "tools": {
-    "ligolo-ng": 2,
+    "ligolo-ng": 3,
     "python-http-server": 1
    },
    "lab_data": {
@@ -1822,13 +1957,13 @@
    "title": "Agent AppLocker Bypass",
    "pages": [
     121,
-    122
+    123
    ],
-   "own_words": 168,
+   "own_words": 196,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [
     "https://github.com/LorisDietrich/ApplockerBypassExternalBinary"
    ],
@@ -1842,10 +1977,10 @@
     "lo.exe": 1
    },
    "tools": {
-    "bitsadmin": 2,
-    "certutil": 3,
+    "bitsadmin": 3,
+    "certutil": 4,
     "curl": 3,
-    "ligolo-ng": 2
+    "ligolo-ng": 5
    },
    "lab_data": {}
   },
@@ -1933,7 +2068,7 @@
     124,
     125
    ],
-   "own_words": 125,
+   "own_words": 131,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -1945,6 +2080,7 @@
     "Delete": 1,
     "Verify": 1,
     "We": 1,
+    "e.": 1,
     "ifconfig": 1,
     "ipconfig": 1,
     "run": 1,
@@ -2051,16 +2187,16 @@
    "title": "Enumeration",
    "pages": [
     126,
-    126
+    128
    ],
-   "own_words": 20,
+   "own_words": 218,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Category",
-     "Command",
-     "Description"
+     "Category Category Category",
+     "Command Command Command",
+     "Description Description Description"
     ]
    ],
    "figures": 0,
@@ -2198,7 +2334,7 @@
     "load": 1
    },
    "tools": {
-    "metasploit-framework": 5
+    "metasploit-framework": 7
    },
    "lab_data": {}
   },
@@ -2230,7 +2366,7 @@
     131,
     132
    ],
-   "own_words": 82,
+   "own_words": 86,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -2238,10 +2374,12 @@
    "links": [],
    "commands": {
     "Check": 2,
+    "ls": 2,
     "ors": 1,
     "whoami": 1
    },
    "tools": {
+    "printspoofer": 3,
     "spoolsample": 2
    },
    "lab_data": {}
@@ -2255,29 +2393,30 @@
     132,
     136
    ],
-   "own_words": 151,
+   "own_words": 744,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Obtain": 4,
+    "Create": 2,
+    "Param": 2,
+    "function": 2,
+    "if": 2,
     "msfvenom": 2,
+    "Absolute": 1,
+    "Close": 1,
+    "CreateProcess": 1,
     "Decoding": 1,
-    "Shellcode": 1,
-    "SpoolSampleModified.exe": 1,
-    "arp": 1,
-    "filter": 1,
-    "for": 1,
-    "if": 1,
-    "key": 1,
-    "md.exe": 1,
-    "msfconsole": 1,
-    "python3": 1
+    "GetModuleHandle": 1,
+    "GetProcAddress": 1
    },
    "tools": {
     "metasploit-framework": 4,
     "msfvenom": 2,
+    "printspoofer": 1,
     "python-http-server": 1
    },
    "lab_data": {}
@@ -2291,23 +2430,25 @@
     136,
     137
    ],
-   "own_words": 33,
+   "own_words": 47,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [
     "https://github.com/tylerdotrar/SigmaPotato"
    ],
    "commands": {
     "DownloadData": 1,
+    "Establish": 1,
+    "Execute": 1,
     "WebClient": 1,
     "nc": 1,
     "python3": 1
    },
    "tools": {
     "netcat": 1,
-    "potato-tools": 2,
+    "potato-tools": 4,
     "python-http-server": 1
    },
    "lab_data": {}
@@ -2321,27 +2462,29 @@
     137,
     139
    ],
-   "own_words": 186,
+   "own_words": 195,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
-   "figures": 4,
+   "figures": 5,
    "links": [
     "https://www.emmanuelsolis.com/resources/privilege_escalation/FullPowers.exe"
    ],
    "commands": {
     "Basic": 1,
     "CMD": 1,
+    "PowerShell": 1,
     "Specify": 1,
     "Start": 1,
     "Trying": 1,
     "bring": 1,
     "cerutil.exe": 1,
+    "iwr": 1,
     "python3": 1,
     "whoami": 1
    },
    "tools": {
-    "fullpowers": 7,
+    "fullpowers": 10,
     "netcat": 1,
     "potato-tools": 1,
     "printspoofer": 1,
@@ -2356,7 +2499,7 @@
    "title": "AlwaysInstallElevated",
    "pages": [
     139,
-    142
+    143
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -2402,7 +2545,7 @@
     140,
     141
    ],
-   "own_words": 73,
+   "own_words": 80,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -2414,8 +2557,10 @@
     "Directly": 1,
     "Function": 1,
     "IEX": 1,
+    "Import-Module": 1,
     "Invoke-RunasCs": 1,
     "Normal": 1,
+    "iwr": 1,
     "mp": 1,
     "msiexec": 1
    },
@@ -2461,9 +2606,9 @@
    "title": "Exploit - Meterpreter Built In Module",
    "pages": [
     141,
-    142
+    143
    ],
-   "own_words": 211,
+   "own_words": 223,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -2474,14 +2619,17 @@
     "Option": 2,
     "run": 2,
     "Create": 1,
+    "Execute": 1,
+    "Start": 1,
     "cat": 1,
     "msfvenom": 1,
+    "msiexec": 1,
     "nt": 1,
     "sessions": 1,
     "use": 1
    },
    "tools": {
-    "metasploit-framework": 5,
+    "metasploit-framework": 14,
     "msfvenom": 1
    },
    "lab_data": {}
@@ -2514,30 +2662,31 @@
     143,
     144
    ],
-   "own_words": 227,
+   "own_words": 243,
    "code_blocks": 10,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "For": 2,
     "Get-CimInstance": 2,
     "move": 2,
+    "msfvenom": 2,
     "sc.exe": 2,
     "Cross-Compile": 1,
     "First": 1,
-    "For": 1,
     "Object": 1,
     "Perform": 1,
     "Remember": 1,
     "Restart-Service": 1,
-    "ct": 1,
-    "icacls": 1
+    "ct": 1
    },
    "tools": {
+    "adduser": 5,
     "icacls": 1,
     "mingw-w64": 1,
-    "msfvenom": 2
+    "msfvenom": 3
    },
    "lab_data": {}
   },
@@ -2606,7 +2755,7 @@
     146,
     147
    ],
-   "own_words": 86,
+   "own_words": 120,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -2614,16 +2763,21 @@
    "links": [],
    "commands": {
     "Get-MpComputerStatus": 2,
+    "If": 2,
+    "Alternative": 1,
     "CMD": 1,
     "Get-AppLockerPolicy": 1,
     "Get-ItemProperty": 1,
+    "Get-Process": 1,
     "PPL": 1,
     "PowerShell": 1,
     "RestrictedLanguage": 1,
     "lse": 1,
     "reg": 1
    },
-   "tools": {},
+   "tools": {
+    "linux-smart-enumeration-lse": 1
+   },
    "lab_data": {}
   },
   {
@@ -2648,7 +2802,10 @@
     "Compile": 1,
     "In": 1
    },
-   "tools": {},
+   "tools": {
+    "bypass-clm": 2,
+    "fullbypass": 2
+   },
    "lab_data": {}
   },
   {
@@ -2676,6 +2833,7 @@
     "Light-Obfuscation": 1
    },
    "tools": {
+    "amsifail": 1,
     "invoke-obfuscation": 1
    },
    "lab_data": {}
@@ -2687,15 +2845,17 @@
    "title": "Disable Defender (if we have Admin Privs)",
    "pages": [
     148,
-    148
+    149
    ],
-   "own_words": 5,
+   "own_words": 13,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
-   "commands": {},
+   "commands": {
+    "Set-MpPreference": 1
+   },
    "tools": {},
    "lab_data": {}
   },
@@ -2732,7 +2892,7 @@
     149,
     151
    ],
-   "own_words": 272,
+   "own_words": 280,
    "code_blocks": 9,
    "tables": 0,
    "table_headers": [],
@@ -2816,7 +2976,7 @@
    "title": "Credentials",
    "pages": [
     151,
-    163
+    164
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -2854,15 +3014,15 @@
    "title": "Commands Without Credentials",
    "pages": [
     151,
-    151
+    152
    ],
-   "own_words": 9,
+   "own_words": 105,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Purpose",
-     "Command Example"
+     "Purpose Purpose",
+     "Command Example Command Example"
     ]
    ],
    "figures": 0,
@@ -2878,21 +3038,23 @@
    "title": "Commands That Required Credentials",
    "pages": [
     152,
-    152
+    153
    ],
-   "own_words": 60,
+   "own_words": 114,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Purpose",
-     "Command Example"
+     "Purpose Purpose",
+     "Command Example Command Example"
     ]
    ],
    "figures": 0,
    "links": [],
    "commands": {},
-   "tools": {},
+   "tools": {
+    "mimikatz": 1
+   },
    "lab_data": {}
   },
   {
@@ -2941,14 +3103,14 @@
     154,
     155
    ],
-   "own_words": 206,
+   "own_words": 212,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "mimikatz": 3,
+    "mimikatz": 5,
     "PID": 1,
     "Process": 1,
     "We": 1,
@@ -2956,7 +3118,8 @@
     "reg": 1
    },
    "tools": {
-    "mimikatz": 7
+    "defaultcreds-cheat-sheet": 1,
+    "mimikatz": 9
    },
    "lab_data": {}
   },
@@ -2969,11 +3132,11 @@
     155,
     156
    ],
-   "own_words": 53,
+   "own_words": 55,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [
     "https://github.com/chvancooten/OSEP-Code-Snippets/tree/main/MiniDump"
    ],
@@ -2984,7 +3147,8 @@
     "mimikatz.exe": 1
    },
    "tools": {
-    "mimikatz": 4
+    "mimikatz": 4,
+    "minidump": 5
    },
    "lab_data": {}
   },
@@ -2995,9 +3159,9 @@
    "title": "Kiwi Meterpreter Built In Module",
    "pages": [
     156,
-    157
+    158
    ],
-   "own_words": 192,
+   "own_words": 231,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -3008,20 +3172,23 @@
     "Command": 1,
     "Kiwi": 1,
     "Loading": 1,
+    "Success.": 1,
     "Sync": 1,
+    "Username": 1,
     "creds_all": 1,
     "creds_kerberos": 1,
     "creds_livessp": 1,
     "creds_ssp": 1,
-    "creds_tspkg": 1,
-    "creds_wdigest": 1,
-    "dcsync": 1
+    "creds_tspkg": 1
    },
    "tools": {
-    "metasploit-framework": 4,
-    "mimikatz": 2
+    "defaultcreds-cheat-sheet": 8,
+    "metasploit-framework": 7,
+    "mimikatz": 3
    },
-   "lab_data": {}
+   "lab_data": {
+    "hex32": 1
+   }
   },
   {
    "id": "osep-notes:9.1.7",
@@ -3032,7 +3199,7 @@
     158,
     159
    ],
-   "own_words": 120,
+   "own_words": 163,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
@@ -3041,16 +3208,18 @@
     "https://github.com/Extravenger/OSEPlayground/tree/main/10%20-%20Post%20Exploitation/Mimikatz"
    ],
    "commands": {
-    "Invoke-Mimikatz": 7,
+    "Invoke-Mimikatz": 12,
+    "List": 3,
+    "Dump": 2,
     "tch": 2,
-    "Dump": 1,
     "Get": 1,
+    "Lists": 1,
     "Local": 1,
     "Sometimes": 1,
     "python3": 1
    },
    "tools": {
-    "mimikatz": 7,
+    "mimikatz": 12,
     "python-http-server": 1
    },
    "lab_data": {}
@@ -3083,23 +3252,29 @@
     159,
     160
    ],
-   "own_words": 64,
+   "own_words": 102,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "mimikatz": 4,
     "Privilege": 2,
-    "mimikatz": 2,
+    "User": 2,
+    "Domain": 1,
+    "Hash": 1,
+    "Local": 1,
     "Pass-the-Hash": 1,
+    "RID": 1,
     "Rule": 1,
-    "hashcat": 1,
-    "impacket-smbclient": 1
+    "SID": 1,
+    "SysKey": 1,
+    "Token": 1
    },
    "tools": {
     "hashcat": 1,
-    "mimikatz": 4,
+    "mimikatz": 6,
     "smbclient": 1
    },
    "lab_data": {}
@@ -3138,29 +3313,31 @@
    "title": "Pass-The-Hash",
    "pages": [
     161,
-    161
+    162
    ],
-   "own_words": 50,
+   "own_words": 58,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Using": 3,
+    "Using": 4,
     "mimikatz": 3,
     "impacket-psexec": 2,
     "Hash": 1,
     "Privilege": 1,
     "RID": 1,
     "User": 1,
-    "impacket-wmiexec": 1
+    "impacket-wmiexec": 1,
+    "xfreerdp": 1
    },
    "tools": {
     "impacket-remote-execution": 3,
     "mimikatz": 3,
     "psexec": 1,
-    "smbclient": 1
+    "smbclient": 1,
+    "xfreerdp": 2
    },
    "lab_data": {}
   },
@@ -3202,7 +3379,7 @@
    "title": "Spray Credentials",
    "pages": [
     163,
-    163
+    164
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -3245,27 +3422,31 @@
    "title": "NetExec",
    "pages": [
     163,
-    163
+    164
    ],
-   "own_words": 113,
+   "own_words": 165,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "netexec": 6,
+    "netexec": 10,
     "SSH": 3,
+    "continue-on-success": 2,
     "FTP": 1,
+    "Multiple": 1,
+    "POP3": 1,
     "RDP": 1,
     "SMB": 1,
+    "SMTP": 1,
     "WinRM": 1,
     "tinue-on-success": 1
    },
    "tools": {
     "ftp-tftp-and-telnet-clients": 2,
-    "netexec": 6,
-    "openssh": 5
+    "netexec": 10,
+    "openssh": 6
    },
    "lab_data": {}
   },
@@ -3276,7 +3457,7 @@
    "title": "Linux",
    "pages": [
     164,
-    184
+    185
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -3295,7 +3476,7 @@
    "title": "Initial Access",
    "pages": [
     164,
-    169
+    170
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -3418,20 +3599,25 @@
    "title": "Netcat",
    "pages": [
     165,
-    165
+    166
    ],
-   "own_words": 8,
+   "own_words": 49,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "nc": 2,
+    "Add": 1,
     "Using": 1,
-    "nc": 1
+    "Without": 1,
+    "echo": 1,
+    "mkfifo": 1,
+    "rm": 1
    },
    "tools": {
-    "netcat": 1
+    "netcat": 4
    },
    "lab_data": {}
   },
@@ -3484,9 +3670,9 @@
    "title": "XOR Payload Encoder",
    "pages": [
     166,
-    166
+    167
    ],
-   "own_words": 42,
+   "own_words": 61,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -3494,7 +3680,8 @@
    "links": [],
    "commands": {
     "include": 3,
-    "int": 2,
+    "int": 3,
+    "return": 1,
     "unsigned": 1
    },
    "tools": {
@@ -3535,9 +3722,9 @@
    "title": "Shared Library LD PRELOAD",
    "pages": [
     168,
-    168
+    169
    ],
-   "own_words": 127,
+   "own_words": 157,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -3545,12 +3732,13 @@
    "links": [],
    "commands": {
     "include": 5,
+    "return": 3,
     "if": 2,
     "define": 1,
+    "else": 1,
     "int": 1,
     "intptr_t": 1,
     "old_geteuid": 1,
-    "return": 1,
     "uid_t": 1,
     "unsigned": 1
    },
@@ -3568,9 +3756,9 @@
    "title": "Shared Library LD LIBRARY Path",
    "pages": [
     169,
-    169
+    170
    ],
-   "own_words": 67,
+   "own_words": 98,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -3578,9 +3766,11 @@
    "links": [],
    "commands": {
     "include": 5,
-    "int": 3,
+    "int": 4,
     "H.o": 1,
     "char": 1,
+    "for": 1,
+    "intptr_t": 1,
     "rary_LD_LIBRARY_PATH.c": 1,
     "static": 1,
     "void": 1
@@ -3595,7 +3785,7 @@
    "title": "Privilege Escalation",
    "pages": [
     170,
-    174
+    175
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -3614,23 +3804,24 @@
    "title": "Enumeration",
    "pages": [
     170,
-    170
+    171
    ],
-   "own_words": 250,
+   "own_words": 267,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Enumeration Type",
-     "Command(s)",
-     "Description"
+     "Enumeration Type Enumeration Type",
+     "Command(s) Command(s)",
+     "Description Description"
     ]
    ],
    "figures": 0,
    "links": [],
    "commands": {},
    "tools": {
-    "strings": 1
+    "strings": 1,
+    "unix-privesc-check": 1
    },
    "lab_data": {}
   },
@@ -3721,7 +3912,9 @@
     "openssl": 1,
     "su": 1
    },
-   "tools": {},
+   "tools": {
+    "openssl": 1
+   },
    "lab_data": {}
   },
   {
@@ -3731,9 +3924,9 @@
    "title": "/etc/shadow",
    "pages": [
     172,
-    172
+    173
    ],
-   "own_words": 90,
+   "own_words": 98,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -3741,12 +3934,13 @@
    "links": [],
    "commands": {
     "John": 2,
+    "hashcat": 2,
     "john": 2,
-    "cat": 1,
-    "hashcat": 1
+    "Hashcat": 1,
+    "cat": 1
    },
    "tools": {
-    "hashcat": 2,
+    "hashcat": 4,
     "john-the-ripper": 4
    },
    "lab_data": {}
@@ -3851,16 +4045,16 @@
    "title": "Cronjobs",
    "pages": [
     174,
-    174
+    175
    ],
-   "own_words": 123,
+   "own_words": 129,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "cat": 6,
+    "cat": 9,
     "ls": 4,
     "crontab": 1,
     "echo": 1,
@@ -3879,7 +4073,7 @@
    "title": "Lateral Movement",
    "pages": [
     175,
-    184
+    185
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -3940,7 +4134,7 @@
     175,
     176
    ],
-   "own_words": 63,
+   "own_words": 70,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -3950,12 +4144,14 @@
     "ssh2john": 3,
     "cat": 2,
     "Copy": 1,
+    "Crack": 1,
     "Extract": 1,
     "find": 1,
+    "john": 1,
     "ssh": 1
    },
    "tools": {
-    "john-the-ripper": 3,
+    "john-the-ripper": 4,
     "openssh": 4
    },
    "lab_data": {}
@@ -4083,7 +4279,7 @@
     179,
     180
    ],
-   "own_words": 225,
+   "own_words": 248,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -4091,6 +4287,7 @@
    "links": [],
    "commands": {
     "Check": 1,
+    "Copy": 1,
     "ME": 1,
     "OVm": 1,
     "USER_ID": 1,
@@ -4100,10 +4297,11 @@
     "cd": 1,
     "chmod": 1,
     "cp": 1,
-    "created": 1,
-    "customData": 1
+    "created": 1
    },
-   "tools": {},
+   "tools": {
+    "john-the-ripper": 1
+   },
    "lab_data": {
     "ipv4": 3
    }
@@ -4136,7 +4334,7 @@
     180,
     181
    ],
-   "own_words": 176,
+   "own_words": 222,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -4155,6 +4353,7 @@
     "smbclient": 1
    },
    "tools": {
+    "mit-kerberos-clients": 3,
     "smbclient": 1
    },
    "lab_data": {}
@@ -4168,27 +4367,29 @@
     181,
     183
    ],
-   "own_words": 364,
+   "own_words": 417,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "renew": 3,
-    "klist": 2,
+    "renew": 6,
+    "klist": 3,
+    "Default": 2,
+    "OM": 2,
+    "Ticket": 2,
+    "Valid": 2,
     "ls": 2,
+    "Adding": 1,
     "Cleaning": 1,
-    "Default": 1,
-    "OM": 1,
     "Requesting": 1,
-    "Ticket": 1,
-    "Valid": 1,
     "Verifying": 1,
-    "chown": 1,
-    "cp": 1
+    "chown": 1
    },
-   "tools": {},
+   "tools": {
+    "mit-kerberos-clients": 5
+   },
    "lab_data": {}
   },
   {
@@ -4198,17 +4399,18 @@
    "title": "Using Impacket Suite with Kerberos",
    "pages": [
     183,
-    184
+    185
    ],
-   "own_words": 191,
+   "own_words": 204,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "python3": 2,
+    "python3": 3,
     "Gather": 1,
+    "Getting": 1,
     "Listing": 1,
     "Proxy": 1,
     "Welcome": 1,
@@ -4217,13 +4419,15 @@
     "krb5cc_minenow": 1,
     "proxy_dns": 1,
     "proxychains.conf": 1,
-    "scp": 1,
-    "ssh": 1
+    "scp": 1
    },
    "tools": {
     "impacket": 2,
+    "impacket-remote-execution": 1,
+    "mit-kerberos-clients": 1,
     "openssh": 3,
-    "proxychains-ng": 7
+    "proxychains-ng": 8,
+    "psexec": 2
    },
    "lab_data": {
     "ipv4": 5
@@ -4236,7 +4440,7 @@
    "title": "MSSQL",
    "pages": [
     185,
-    195
+    196
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -4371,7 +4575,7 @@
     187,
     188
    ],
-   "own_words": 203,
+   "own_words": 246,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -4391,10 +4595,12 @@
    },
    "tools": {
     "netcat": 1,
-    "proxychains-ng": 3,
+    "proxychains-ng": 6,
     "python-http-server": 1
    },
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 2
+   }
   },
   {
    "id": "osep-notes:11.4",
@@ -4453,7 +4659,7 @@
    "title": "Privilege Escalation",
    "pages": [
     189,
-    195
+    196
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -4585,15 +4791,19 @@
    "title": "MSSQLClient",
    "pages": [
     190,
-    190
+    191
    ],
-   "own_words": 6,
+   "own_words": 20,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "xp_cmdshell": 2,
+    "Enable": 1,
+    "Execute": 1,
+    "enable_xp_cmdshell": 1,
     "mssqlclient.py": 1
    },
    "tools": {
@@ -4651,9 +4861,9 @@
    "title": "SQLRecon",
    "pages": [
     191,
-    191
+    192
    ],
-   "own_words": 22,
+   "own_words": 44,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -4662,10 +4872,12 @@
     "https://gist.github.com/skahwah/c92a8ce41f529f40c14715c91b8f90ce"
    ],
    "commands": {
-    "Enable": 1
+    "Enable": 1,
+    "Execute": 1,
+    "arhead.dll": 1
    },
    "tools": {
-    "sqlrecon": 1
+    "sqlrecon": 3
    },
    "lab_data": {
     "hex32": 1
@@ -4702,32 +4914,32 @@
    "title": "MSSQLPwner (Easy mode)",
    "pages": [
     192,
-    195
+    196
    ],
-   "own_words": 373,
+   "own_words": 676,
    "code_blocks": 8,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "get-sqlquery": 5,
+    "get-sqlquery": 9,
     "exec": 3,
+    "DB02": 2,
     "Get-SQLQuery": 2,
     "Identify": 2,
+    "ec": 2,
     "hell": 2,
     "select": 2,
     "EXEC": 1,
-    "Invoke-SQLOSCmd": 1,
-    "Not": 1,
-    "Sysadmin": 1,
-    "dvanced": 1,
-    "echo": 1
+    "Execute": 1,
+    "Get-SQLConnectionTest": 1,
+    "Invoke-SQLOSCmd": 1
    },
    "tools": {
     "metasploit-framework": 1,
-    "mssqlpwner": 2,
-    "powerupsql": 7
+    "mssqlpwner": 3,
+    "powerupsql": 11
    },
    "lab_data": {
     "ipv4": 2,
@@ -4762,7 +4974,7 @@
     196,
     198
    ],
-   "own_words": 480,
+   "own_words": 498,
    "code_blocks": 9,
    "tables": 0,
    "table_headers": [],
@@ -4773,17 +4985,17 @@
    ],
    "commands": {
     "Invoke-BloodHound": 4,
+    "Invoke-WebRequest": 3,
+    "Download": 2,
     "or": 2,
     "Collect": 1,
-    "Download": 1,
     "Example": 1,
     "Find": 1,
     "Get-ADDomainController": 1,
     "Having": 1,
     "IEX": 1,
     "ION": 1,
-    "Import": 1,
-    "Import-Module": 1
+    "Import": 1
    },
    "tools": {
     "bloodhound": 6,
@@ -4791,7 +5003,7 @@
     "openssh": 2,
     "psql": 2,
     "sharpgpoabuse": 1,
-    "sharphound": 14
+    "sharphound": 16
    },
    "lab_data": {}
   },
@@ -4802,7 +5014,7 @@
    "title": "LDAP",
    "pages": [
     198,
-    200
+    202
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -4844,24 +5056,26 @@
    "title": "Ldapsearch",
    "pages": [
     199,
-    199
+    200
    ],
-   "own_words": 134,
+   "own_words": 208,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "ldapsearch": 10,
+    "ldapsearch": 15,
     "Basic": 2,
+    "Search": 2,
+    "Searching": 2,
     "Enumerate": 1,
     "Get": 1,
     "Retrieve": 1,
-    "Search": 1
+    "Specifies": 1
    },
    "tools": {
-    "ldapsearch": 10
+    "ldapsearch": 15
    },
    "lab_data": {}
   },
@@ -4872,17 +5086,21 @@
    "title": "Useful Search Terms",
    "pages": [
     200,
-    200
+    202
    ],
-   "own_words": 70,
+   "own_words": 271,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Search": 8,
-    "General": 1
+    "Search": 29,
+    "For": 2,
+    "General": 1,
+    "Other": 1,
+    "Security-Related": 1,
+    "Specific": 1
    },
    "tools": {},
    "lab_data": {}
@@ -5107,7 +5325,7 @@
    },
    "tools": {
     "hashcat": 1,
-    "impacket": 1
+    "impacket": 2
    },
    "lab_data": {}
   },
@@ -5130,7 +5348,7 @@
     "python3": 1
    },
    "tools": {
-    "impacket": 1
+    "impacket": 2
    },
    "lab_data": {}
   },
@@ -5394,6 +5612,7 @@
    "tools": {
     "enter-pssession": 1,
     "mimikatz": 1,
+    "mit-kerberos-clients": 1,
     "psexec": 1,
     "rubeus": 4,
     "spoolsample": 3
@@ -5409,7 +5628,7 @@
     207,
     208
    ],
-   "own_words": 328,
+   "own_words": 345,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -5419,6 +5638,7 @@
     "Extract": 4,
     "mimikatz": 4,
     "Get-ADGroupMember": 2,
+    "findstr": 2,
     "impacket-secretsdump": 2,
     "Alternative": 1,
     "Crack": 1,
@@ -5426,12 +5646,12 @@
     "Get-ACL": 1,
     "Import-Module": 1,
     "Second": 1,
-    "Select-Object": 1,
-    "Where-Object": 1
+    "Select-Object": 1
    },
    "tools": {
     "hashcat": 1,
-    "mimikatz": 5
+    "mimikatz": 5,
+    "secretsdump": 2
    },
    "lab_data": {}
   },
@@ -5442,9 +5662,9 @@
    "title": "Golden Tickets",
    "pages": [
     208,
-    209
+    210
    ],
-   "own_words": 237,
+   "own_words": 241,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
@@ -5452,9 +5672,10 @@
    "links": [],
    "commands": {
     "mimikatz": 4,
+    "or": 3,
     "For": 2,
-    "or": 2,
     "Confirm": 1,
+    "Enter-PSSession": 1,
     "New-Object": 1,
     "PsExec.exe": 1,
     "dir": 1,
@@ -5463,7 +5684,9 @@
    },
    "tools": {
     "bloodhound": 1,
+    "enter-pssession": 1,
     "mimikatz": 5,
+    "mit-kerberos-clients": 1,
     "psexec": 1
    },
    "lab_data": {}
@@ -5477,7 +5700,7 @@
     210,
     211
    ],
-   "own_words": 226,
+   "own_words": 249,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
@@ -5488,16 +5711,16 @@
    "commands": {
     "Get-DomainComputer": 3,
     "Find": 2,
+    "Get-ChildItem": 2,
     "Get-DomainGPO": 2,
+    "Identify": 2,
     "Import-Module": 2,
     "PowerView": 2,
+    "dir": 2,
     "get-netcomputer": 2,
     "Get-ADComputer": 1,
-    "Get-ChildItem": 1,
-    "Get-DomainOU": 1,
-    "Identify": 1,
-    "Native": 1,
-    "PowerShell": 1
+    "Get-ADObject": 1,
+    "Get-DomainOU": 1
    },
    "tools": {
     "powerview": 5
@@ -5511,7 +5734,7 @@
    "title": "Utilities",
    "pages": [
     211,
-    222
+    223
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5626,7 +5849,7 @@
    "title": "Encryptors",
    "pages": [
     212,
-    217
+    221
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5647,11 +5870,11 @@
     212,
     213
    ],
-   "own_words": 44,
+   "own_words": 47,
    "code_blocks": 0,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [
     "https://www.emmanuelsolis.com/osep.html"
    ],
@@ -5666,26 +5889,27 @@
    "title": "Shellcode Encryptor for .BINs",
    "pages": [
     213,
-    213
+    217
    ],
-   "own_words": 56,
+   "own_words": 527,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "if": 10,
+    "byteInt": 6,
+    "payloadFormatted": 6,
+    "decodingFunc": 4,
+    "encodedPayload": 4,
+    "for": 4,
     "import": 4,
-    "BOLD": 1,
-    "Basic": 1,
-    "By": 1,
-    "ENDC": 1,
-    "FAIL": 1,
-    "OKBLUE": 1,
-    "OKGREEN": 1,
-    "class": 1,
-    "from": 1,
-    "if": 1
+    "load": 4,
+    "elif": 3,
+    "Encode": 2,
+    "int": 2,
+    "payLen": 2
    },
    "tools": {},
    "lab_data": {}
@@ -5697,29 +5921,32 @@
    "title": "Shellcode Encryptor for Meterpreter",
    "pages": [
     217,
-    217
+    221
    ],
-   "own_words": 103,
+   "own_words": 590,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "if": 11,
+    "byteInt": 6,
+    "payloadFormatted": 6,
+    "decodingFunc": 4,
+    "for": 4,
     "import": 4,
-    "BOLD": 1,
-    "Basic": 1,
-    "By": 1,
-    "ENDC": 1,
-    "FAIL": 1,
-    "OKBLUE": 1,
-    "OKGREEN": 1,
-    "Parse": 1,
-    "class": 1,
-    "def": 1,
-    "from": 1
+    "elif": 3,
+    "payload": 3,
+    "Encode": 2,
+    "Provide": 2,
+    "int": 2,
+    "payLen": 2
    },
-   "tools": {},
+   "tools": {
+    "metasploit-framework": 2,
+    "msfvenom": 6
+   },
    "lab_data": {}
   },
   {
@@ -5729,7 +5956,7 @@
    "title": "RDP Connecting",
    "pages": [
     221,
-    222
+    223
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5779,29 +6006,31 @@
    "title": "Enable RDP If Disabled",
    "pages": [
     221,
-    222
+    223
    ],
-   "own_words": 205,
+   "own_words": 315,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Get-WmiObject": 2,
+    "Add-ADGroupMember": 3,
+    "Get-WmiObject": 3,
+    "ervices": 3,
+    "Enable-NetFirewallRule": 2,
     "Option": 2,
-    "ervices": 2,
-    "Add-ADGroupMember": 1,
+    "Set": 2,
+    "Set-ItemProperty": 2,
     "Add-LocalGroupMember": 1,
     "ComputerName": 1,
-    "Enable-NetFirewallRule": 1,
     "Enabled": 1,
     "Get": 1,
-    "Get-NetFirewallRule": 1,
-    "If": 1,
-    "New-ADUser": 1
+    "Get-NetFirewallRule": 1
    },
-   "tools": {},
+   "tools": {
+    "rdesktop": 1
+   },
    "lab_data": {}
   }
  ]

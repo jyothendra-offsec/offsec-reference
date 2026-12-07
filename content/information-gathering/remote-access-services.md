@@ -66,6 +66,14 @@ PuTTY's `.ppk` format need converting first. See
 [SSH security](../linux-security/ssh-security.md) for keys, agents and
 hardening.
 
+Accounts limited to file transfer are often enforced by a wrapper: a forced
+command or login shell that inspects `SSH_ORIGINAL_COMMAND` and runs only
+`scp` or `sftp`. The wrapper is part of the security boundary. If the account
+can overwrite the wrapper (for example by uploading over it with `scp`), it
+decides what runs at the next login. The wrapper must be owned by root and
+read-only to the account. The source notes describe replacing such a wrapper
+with one that starts a reverse shell; that is not reproduced here.
+
 ### Telnet (23/TCP)
 
 Telnet is an unencrypted remote terminal. Its presence is a finding on its
@@ -161,6 +169,14 @@ ssh -i <key> <user>@<target>
 puttygen <key>.ppk -O private-openssh -o <key>
 ```
 
+Copy files over SSH with an account you are authorized to use (`-P` is the
+port for `scp`, unlike `ssh -p`; `-r` copies directories):
+
+```bash
+scp -P <port> -i <key> <user>@<target>:<remote-file> ./
+scp -r <local-dir> <user>@<target>:<remote-dir>/
+```
+
 Connect to an old server that only offers legacy algorithms (lab and legacy
 systems only; record the server's algorithms as a finding):
 
@@ -199,6 +215,15 @@ Connect with an account issued for the assessment:
 xfreerdp /v:<target> /u:<user> /d:<domain> /dynamic-resolution +clipboard
 ```
 
+`/drive:<name>,<local-dir>` shares a local folder into the session, which is
+also how files cross the connection. Use it only where the rules of engagement
+allow file transfer; the server can block it with the *Do not allow drive
+redirection* policy. `/size:1920x1080` sets a fixed resolution and
+`+auto-reconnect` reconnects after a network drop. The notes also use
+`rdesktop -u <user> -g 1920x1080 <target>`, an older client with the same
+purpose; check that it supports NLA on your version before using it against
+servers that require it.
+
 ### VNC
 
 ```bash
@@ -230,6 +255,8 @@ nmap -sV -p 5985,5986 <target>
 | `PreferredAuthentications=none` | Ask the SSH server which methods it accepts without authenticating |
 | `KexAlgorithms=+...`, `HostKeyAlgorithms=+...` | Re-enable a legacy algorithm for one connection |
 | `chmod 600` | OpenSSH refuses private keys readable by others |
+| `scp -P <port>`, `-r`, `-i <key>` | SCP port (capital P), recursive copy, identity file |
+| `ssh -c <cipher>` | Offer only this cipher; the connection fails if the server does not support it |
 | `tftp -c get <file>` | Run one TFTP command and exit |
 | `/v:`, `/u:`, `/d:` | FreeRDP server, user and domain |
 | `/cert:ignore` | Skip certificate validation (lab only; record the untrusted certificate) |

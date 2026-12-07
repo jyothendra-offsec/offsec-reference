@@ -10,19 +10,20 @@
  "created": "D:20261207052347+00'00'",
  "document_title": "OSCP Notes by Jyothendra",
  "extraction": {
-  "method": "PDF structure tree (tagged PDF) read with pdfplumber; glyphs without a marked-content id recovered by position",
+  "method": "document-level PDF structure tree (tagged PDF) read with pdfplumber, so blocks that continue across a page break keep all their glyphs; glyphs without a marked-content id, or with one no element claims, recovered by position",
   "blocks": {
    "CODE": 1314,
-   "FIGURE": 36,
+   "FIGURE": 37,
    "H": 640,
-   "L": 1384,
-   "ORPHAN": 53,
-   "P": 696,
+   "L": 1365,
+   "ORPHAN": 88,
+   "P": 693,
    "TABLE": 24
   },
-  "glyphs": 386477,
-  "glyphs_recovered_by_position": 1991,
-  "image_objects": 36,
+  "glyphs": 450286,
+  "glyphs_recovered_by_position": 2985,
+  "glyphs_unclaimed_by_structure": 994,
+  "image_objects": 37,
   "unique_links": 191
  },
  "corrections": [
@@ -142,6 +143,9 @@
     "Specify": 1
    },
    "tools": {
+    "gitleaks": 1,
+    "gitrob": 1,
+    "netcraft-site-report": 1,
     "shodan": 1,
     "whois": 4
    },
@@ -245,23 +249,23 @@
    "title": "Personal Methodology",
    "pages": [
     2,
-    2
+    3
    ],
-   "own_words": 86,
+   "own_words": 99,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Purpose",
-     "Command",
-     "Notes"
+     "Purpose Purpose",
+     "Command Command",
+     "Notes Notes"
     ]
    ],
    "figures": 0,
    "links": [],
    "commands": {},
    "tools": {
-    "nmap": 5
+    "nmap": 6
    },
    "lab_data": {}
   },
@@ -488,18 +492,18 @@
     5,
     9
    ],
-   "own_words": 734,
+   "own_words": 845,
    "code_blocks": 16,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "scp": 19,
+    "scp": 29,
     "Upload": 7,
     "ssh": 7,
+    "Download": 6,
     "nmap": 6,
-    "Download": 3,
     "SSH": 3,
     "hydra": 3,
     "find": 2,
@@ -512,12 +516,13 @@
     "john-the-ripper": 3,
     "netcat": 4,
     "nmap": 7,
-    "openssh": 62,
+    "openssh": 75,
+    "puttygen": 1,
     "seclists": 2,
     "thc-hydra": 3
    },
    "lab_data": {
-    "ipv4": 9
+    "ipv4": 15
    }
   },
   {
@@ -554,14 +559,14 @@
     9,
     11
    ],
-   "own_words": 217,
+   "own_words": 247,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "VRFY": 5,
+    "VRFY": 6,
     "Interaction": 2,
     "import": 2,
     "nc": 2,
@@ -664,7 +669,7 @@
     13,
     15
    ],
-   "own_words": 466,
+   "own_words": 494,
    "code_blocks": 15,
    "tables": 0,
    "table_headers": [],
@@ -674,28 +679,30 @@
    ],
    "commands": {
     "rubeus.exe": 5,
+    "python3": 4,
     "nmap": 3,
     "or": 3,
-    "python3": 3,
     "Check": 2,
     "Create": 2,
+    "Request": 2,
     "hashcat": 2,
     "impacket-GetTGT": 2,
     "john": 2,
     "Crack": 1,
-    "Dump": 1,
-    "Enumerate": 1
+    "Dump": 1
    },
    "tools": {
     "hashcat": 3,
-    "impacket-remote-execution": 2,
+    "impacket": 6,
+    "impacket-remote-execution": 4,
     "john-the-ripper": 3,
     "kerbrute": 3,
     "mimikatz": 2,
     "nmap": 4,
     "psexec": 1,
     "rubeus": 8,
-    "seclists": 1
+    "seclists": 1,
+    "secretsdump": 1
    },
    "lab_data": {}
   },
@@ -773,14 +780,14 @@
     16,
     19
    ],
-   "own_words": 399,
+   "own_words": 406,
    "code_blocks": 12,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Get": 7,
+    "Get": 8,
     "rpcclient": 7,
     "List": 5,
     "lookupnames": 3,
@@ -795,6 +802,7 @@
    },
    "tools": {
     "crackmapexec": 3,
+    "impacket": 1,
     "nmap": 6,
     "rpcclient": 11
    },
@@ -809,7 +817,7 @@
     19,
     22
    ],
-   "own_words": 402,
+   "own_words": 473,
    "code_blocks": 12,
    "tables": 0,
    "table_headers": [],
@@ -819,24 +827,25 @@
    ],
    "commands": {
     "crackmapexec": 11,
+    "enum4linux": 8,
+    "nmap": 8,
     "smbclient": 6,
-    "nmap": 4,
     "psexec.py": 4,
     "smbmap": 4,
     "wmiexec.py": 4,
-    "enum4linux": 3,
     "Credentials": 2,
     "Extract": 2,
     "Pass": 2,
     "Testing": 2,
-    "mount": 2
+    "atexec.py": 2
    },
    "tools": {
     "crackmapexec": 14,
-    "enum4linux": 5,
-    "impacket-remote-execution": 10,
+    "enum4linux": 10,
+    "impacket-remote-execution": 12,
     "nbtscan": 1,
-    "nmap": 7,
+    "ngrep": 1,
+    "nmap": 11,
     "psexec": 6,
     "smbclient": 6,
     "smbmap": 5,
@@ -875,7 +884,9 @@
     "searchsploit": 1
    },
    "tools": {
-    "nmap": 2
+    "nmap": 2,
+    "openssl": 1,
+    "searchsploit": 1
    },
    "lab_data": {}
   },
@@ -888,7 +899,7 @@
     23,
     24
    ],
-   "own_words": 172,
+   "own_words": 184,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
@@ -905,10 +916,11 @@
     "Community": 1,
     "Onesixtyone": 1,
     "Popular": 1,
+    "Snmp-check": 1,
+    "Snmpbulkwalk": 1,
     "Snmpwalk": 1,
     "for": 1,
-    "ndOutputFull": 1,
-    "trings-onesixtyone.txt": 1
+    "ndOutputFull": 1
    },
    "tools": {
     "nmap": 4,
@@ -928,25 +940,31 @@
    "title": "389, 636, 3268 & 3269: LDAP",
    "pages": [
     24,
-    25
+    27
    ],
-   "own_words": 102,
+   "own_words": 443,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Search": 5,
+    "Search": 31,
+    "ldapsearch": 11,
     "Basic": 2,
-    "ldapsearch": 2,
+    "For": 2,
+    "Searching": 2,
+    "Enumerate": 1,
     "General": 1,
-    "kerbrute": 1,
-    "nmap": 1
+    "Get": 1,
+    "Other": 1,
+    "Retrieve": 1,
+    "Security-Related": 1,
+    "Specific": 1
    },
    "tools": {
     "kerbrute": 1,
-    "ldapsearch": 3,
+    "ldapsearch": 12,
     "nmap": 2
    },
    "lab_data": {}
@@ -958,9 +976,9 @@
    "title": "1433: MSSQL",
    "pages": [
     27,
-    28
+    29
    ],
-   "own_words": 194,
+   "own_words": 279,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
@@ -969,19 +987,19 @@
    "commands": {
     "EXEC": 5,
     "GO": 5,
+    "SELECT": 4,
     "Connect": 2,
     "RECONFIGURE": 2,
-    "SELECT": 2,
+    "crackmapexec": 2,
     "nmap": 2,
     "sqsh": 2,
     "Check": 1,
+    "DELETE": 1,
     "Enumerate": 1,
-    "crackmapexec": 1,
-    "e.exe": 1,
-    "test": 1
+    "INSERT": 1
    },
    "tools": {
-    "crackmapexec": 2,
+    "crackmapexec": 3,
     "nmap": 3,
     "powercat": 2,
     "sqsh": 4
@@ -1025,9 +1043,9 @@
    "title": "3003: CGMS (possible)",
    "pages": [
     29,
-    30
+    31
    ],
-   "own_words": 139,
+   "own_words": 155,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -1035,6 +1053,7 @@
    "links": [],
    "commands": {
     "nc": 2,
+    "version": 2,
     "Check": 1,
     "Connect": 1,
     "Download": 1,
@@ -1044,8 +1063,7 @@
     "bins": 1,
     "build": 1,
     "build_os": 1,
-    "build_time": 1,
-    "cluster-name": 1
+    "build_time": 1
    },
    "tools": {
     "netcat": 3
@@ -1061,7 +1079,7 @@
     31,
     32
    ],
-   "own_words": 159,
+   "own_words": 174,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
@@ -1074,12 +1092,12 @@
     "Brute": 1,
     "DESCRIBE": 1,
     "Database": 1,
+    "FLUSH": 1,
+    "GRANT": 1,
     "NT": 1,
+    "Privilege": 1,
     "Successfully": 1,
-    "USE": 1,
-    "crackmapexec": 1,
-    "hydra": 1,
-    "icacls": 1
+    "USE": 1
    },
    "tools": {
     "crackmapexec": 2,
@@ -1099,28 +1117,32 @@
    "title": "3389: RDP",
    "pages": [
     32,
-    32
+    33
    ],
-   "own_words": 82,
+   "own_words": 122,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Connect": 2,
+    "Connect": 5,
+    "xfreerdp": 3,
     "Using": 2,
-    "xfreerdp": 2,
+    "rdesktop": 2,
     "crackmapexec": 1,
     "crowbar": 1,
     "hydra": 1,
-    "nmap": 1
+    "nmap": 1,
+    "x1080": 1
    },
    "tools": {
     "crackmapexec": 2,
+    "crowbar": 2,
     "nmap": 2,
+    "rdesktop": 4,
     "thc-hydra": 1,
-    "xfreerdp": 3
+    "xfreerdp": 4
    },
    "lab_data": {}
   },
@@ -1133,19 +1155,19 @@
     33,
     34
    ],
-   "own_words": 286,
+   "own_words": 308,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "SELECT": 4,
-    "DROP": 3,
-    "CREATE": 2,
+    "SELECT": 5,
+    "DROP": 4,
+    "CREATE": 3,
+    "COPY": 2,
     "Execute": 2,
     "List": 2,
-    "COPY": 1,
     "DELETE": 1,
     "Delete": 1,
     "Example": 1,
@@ -1259,7 +1281,8 @@
    },
    "tools": {
     "nmap": 2,
-    "redis-cli": 2
+    "redis-cli": 2,
+    "searchsploit": 1
    },
    "lab_data": {}
   },
@@ -1325,7 +1348,7 @@
     37,
     38
    ],
-   "own_words": 120,
+   "own_words": 124,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -1333,6 +1356,7 @@
    "links": [],
    "commands": {
     "Download": 1,
+    "Expected": 1,
     "Go": 1,
     "apt": 1,
     "cd": 1,
@@ -1426,7 +1450,7 @@
     38,
     39
    ],
-   "own_words": 102,
+   "own_words": 155,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -1434,19 +1458,24 @@
    "links": [],
    "commands": {
     "curl": 3,
+    "Scan": 2,
     "Use": 2,
+    "When": 2,
+    "nikto": 2,
+    "whatweb": 2,
     "Detect": 1,
-    "Scan": 1,
-    "When": 1,
+    "Obtain": 1,
     "builtwith": 1,
     "erabilities.": 1,
-    "wappalyzer": 1,
-    "whatweb": 1
+    "openssl": 1,
+    "wappalyzer": 1
    },
    "tools": {
     "curl": 3,
+    "nikto": 2,
+    "openssl": 1,
     "wappalyzer": 2,
-    "whatweb": 1
+    "whatweb": 2
    },
    "lab_data": {}
   },
@@ -1457,7 +1486,7 @@
    "title": "Directory Discovery",
    "pages": [
     39,
-    42
+    43
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -1476,25 +1505,32 @@
    "title": "FFUF",
    "pages": [
     39,
-    39
+    40
    ],
-   "own_words": 48,
+   "own_words": 118,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "ffuf": 4,
+    "ffuf": 11,
+    "Set": 2,
+    "Use": 2,
     "Basic": 1,
+    "Example": 1,
     "Filter": 1,
+    "Match": 1,
     "Output": 1,
     "Recursive": 1
    },
    "tools": {
-    "ffuf": 4
+    "dirb": 2,
+    "ffuf": 11
    },
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "oscp-notes:3.1.2.2",
@@ -1597,23 +1633,36 @@
    "title": "DIRSEARCH",
    "pages": [
     41,
-    41
+    42
    ],
-   "own_words": 25,
+   "own_words": 113,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "dirsearch": 2,
+    "dirsearch": 10,
     "Basic": 1,
-    "Filter": 1
+    "Example": 1,
+    "Exclude": 1,
+    "Filter": 1,
+    "Ignore": 1,
+    "Save": 1,
+    "Set": 1,
+    "Specify": 1,
+    "Use": 1,
+    "ium-files.txt": 1,
+    "medium.txt": 1
    },
    "tools": {
-    "dirsearch": 2
+    "dirbuster": 1,
+    "dirsearch": 10,
+    "seclists": 1
    },
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "oscp-notes:3.1.2.6",
@@ -1622,26 +1671,28 @@
    "title": "WFUZZ",
    "pages": [
     42,
-    42
+    43
    ],
-   "own_words": 82,
+   "own_words": 104,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "wfuzz": 6,
+    "wfuzz": 7,
     "Find": 2,
     "Enumerate": 1,
     "Fuzz": 1,
     "Skip": 1,
-    "Subdomain": 1
+    "Subdomain": 1,
+    "Use": 1,
+    "t-2.3-medium.txt": 1
    },
    "tools": {
     "amass": 1,
-    "dirbuster": 5,
-    "wfuzz": 6
+    "dirbuster": 6,
+    "wfuzz": 7
    },
    "lab_data": {}
   },
@@ -1824,9 +1875,9 @@
    "title": "Git Exposed",
    "pages": [
     45,
-    45
+    46
    ],
-   "own_words": 149,
+   "own_words": 172,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -1835,17 +1886,18 @@
     "https://github.com/arthaud/git-dumper"
    ],
    "commands": {
+    "git": 4,
     "Check": 2,
-    "git": 2,
     "grep": 2,
+    "Automatic": 1,
     "Dump": 1,
     "Read": 1,
+    "Restore": 1,
     "Search": 1,
     "Then": 1,
     "View": 1,
     "cat": 1,
-    "cd": 1,
-    "git-dumper": 1
+    "cd": 1
    },
    "tools": {
     "git-dumper": 4
@@ -1884,6 +1936,8 @@
    "tools": {
     "cewl": 1,
     "droopescan": 1,
+    "malicious-wordpress-plugin": 3,
+    "wp-cli": 4,
     "wpscan": 8
    },
    "lab_data": {
@@ -1988,6 +2042,7 @@
    "tools": {
     "cewl": 1,
     "curl": 1,
+    "dirb": 1,
     "dirbuster": 2,
     "john-the-ripper": 1,
     "seclists": 7
@@ -2020,7 +2075,7 @@
    "title": "Theory",
    "pages": [
     49,
-    50
+    49
    ],
    "own_words": 110,
    "code_blocks": 0,
@@ -2031,7 +2086,7 @@
      "Description"
     ]
    ],
-   "figures": 2,
+   "figures": 0,
    "links": [],
    "commands": {},
    "tools": {},
@@ -2067,11 +2122,11 @@
     50,
     50
    ],
-   "own_words": 35,
+   "own_words": 41,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 2,
    "links": [],
    "commands": {},
    "tools": {},
@@ -2105,9 +2160,9 @@
    "title": "PrivEsc Using Session Hijacking",
    "pages": [
     51,
-    51
+    52
    ],
-   "own_words": 142,
+   "own_words": 144,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -2159,7 +2214,8 @@
     "return": 1
    },
    "tools": {
-    "curl": 1
+    "curl": 1,
+    "jscompress": 1
    },
    "lab_data": {
     "ipv4": 1
@@ -2191,7 +2247,8 @@
    },
    "tools": {
     "burp-suite": 1,
-    "ffuf": 1
+    "ffuf": 1,
+    "xsstrike": 3
    },
    "lab_data": {}
   },
@@ -2428,7 +2485,9 @@
     "git": 1,
     "python": 1
    },
-   "tools": {},
+   "tools": {
+    "lfisuite": 2
+   },
    "lab_data": {}
   },
   {
@@ -2633,7 +2692,7 @@
    "title": "Files and Paths to Target (LFI & RFI)",
    "pages": [
     58,
-    58
+    60
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -2676,9 +2735,9 @@
    "title": "Common Windows Files",
    "pages": [
     58,
-    58
+    60
    ],
-   "own_words": 39,
+   "own_words": 183,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -2688,7 +2747,9 @@
     "Additional": 1,
     "Popular": 1
    },
-   "tools": {},
+   "tools": {
+    "mysql-client": 23
+   },
    "lab_data": {}
   },
   {
@@ -2842,15 +2903,17 @@
     62,
     64
    ],
-   "own_words": 393,
+   "own_words": 432,
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
    "figures": 1,
    "links": [],
    "commands": {
+    "echo": 7,
     "For": 3,
-    "echo": 3,
+    "done": 2,
+    "for": 2,
     "if": 2,
     "Code": 1,
     "Example": 1,
@@ -2858,9 +2921,7 @@
     "GIF89a": 1,
     "Payload": 1,
     "Script": 1,
-    "This": 1,
-    "We": 1,
-    "file": 1
+    "This": 1
    },
    "tools": {},
    "lab_data": {}
@@ -2885,7 +2946,9 @@
    "commands": {
     "or": 1
    },
-   "tools": {},
+   "tools": {
+    "revshells": 1
+   },
    "lab_data": {}
   },
   {
@@ -3201,7 +3264,7 @@
    "title": "for MSSQL (Windows)",
    "pages": [
     68,
-    69
+    70
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -3327,17 +3390,19 @@
    "title": "Commands Execution",
    "pages": [
     69,
-    69
+    70
    ],
-   "own_words": 66,
+   "own_words": 167,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "EXEC": 3,
+    "EXEC": 6,
     "RECONFIGURE": 2,
+    "To": 2,
+    "Alternative": 1,
     "Setup": 1,
     "Start": 1,
     "nc": 1,
@@ -3398,7 +3463,7 @@
     70,
     71
    ],
-   "own_words": 194,
+   "own_words": 217,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -3409,6 +3474,7 @@
     "GROUP": 1,
     "LIKE": 1,
     "LIMIT": 1,
+    "OUTFILE": 1,
     "column": 1,
     "ple": 1,
     "tring": 1
@@ -3449,7 +3515,7 @@
     71,
     74
    ],
-   "own_words": 576,
+   "own_words": 609,
    "code_blocks": 17,
    "tables": 0,
    "table_headers": [],
@@ -3457,7 +3523,7 @@
    "links": [],
    "commands": {
     "MySQL": 15,
-    "MSSQL": 10,
+    "MSSQL": 11,
     "FROM": 2,
     "wfuzz": 2,
     "CHEMA.COLUMNS": 1,
@@ -3547,18 +3613,19 @@
    "title": "Extracting Table and Column Names",
    "pages": [
     75,
-    75
+    76
    ],
-   "own_words": 62,
+   "own_words": 77,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "MSSQL": 2,
     "MySQL": 2,
-    "MSSQL": 1,
-    "a.columns": 1
+    "a.columns": 1,
+    "object_id": 1
    },
    "tools": {
     "mysql-client": 2
@@ -3625,7 +3692,7 @@
     76,
     79
    ],
-   "own_words": 520,
+   "own_words": 535,
    "code_blocks": 8,
    "tables": 0,
    "table_headers": [],
@@ -3633,11 +3700,11 @@
    "links": [],
    "commands": {
     "Replace": 6,
+    "MSSQL": 4,
     "MySQL": 4,
     "done": 4,
     "for": 4,
     "wfuzz": 4,
-    "MSSQL": 3,
     "Uses": 3,
     "Adjust": 2,
     "The": 2,
@@ -3660,7 +3727,7 @@
     79,
     80
    ],
-   "own_words": 140,
+   "own_words": 158,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -3708,16 +3775,17 @@
    "title": "SQL Truncation",
    "pages": [
     80,
-    80
+    81
    ],
-   "own_words": 112,
+   "own_words": 167,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Example": 1
+    "Example": 1,
+    "aracters": 1
    },
    "tools": {},
    "lab_data": {}
@@ -3838,15 +3906,15 @@
     82,
     83
    ],
-   "own_words": 144,
+   "own_words": 171,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "EXEC": 1,
-    "RECONFIGURE": 1
+    "EXEC": 4,
+    "RECONFIGURE": 2
    },
    "tools": {
     "certutil": 1
@@ -4229,11 +4297,11 @@
     88,
     90
    ],
-   "own_words": 142,
+   "own_words": 146,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
-   "figures": 2,
+   "figures": 1,
    "links": [],
    "commands": {},
    "tools": {},
@@ -4248,11 +4316,11 @@
     90,
     90
    ],
-   "own_words": 66,
+   "own_words": 70,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [],
    "commands": {},
    "tools": {},
@@ -4288,7 +4356,7 @@
     90,
     93
    ],
-   "own_words": 51,
+   "own_words": 63,
    "code_blocks": 0,
    "tables": 0,
    "table_headers": [],
@@ -4335,7 +4403,7 @@
     91,
     92
    ],
-   "own_words": 127,
+   "own_words": 138,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -4375,15 +4443,17 @@
    "title": "Compare User Roles",
    "pages": [
     92,
-    92
+    93
    ],
-   "own_words": 120,
+   "own_words": 128,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Id": 1,
+    "Name": 1,
     "attributes": 1,
     "type": 1,
     "url": 1
@@ -4642,7 +4712,10 @@
     "pip3": 1,
     "python3": 1
    },
-   "tools": {},
+   "tools": {
+    "bashfuscator": 8,
+    "invoke-dosfuscation": 8
+   },
    "lab_data": {}
   },
   {
@@ -4654,26 +4727,27 @@
     96,
     97
    ],
-   "own_words": 150,
+   "own_words": 170,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "Using": 2,
+    "Using": 3,
+    "curl": 3,
     "Bash": 1,
     "LDAP": 1,
     "RMI": 1,
     "Use": 1,
     "You": 1,
     "bash": 1,
-    "curl": 1,
     "nc": 1
    },
    "tools": {
-    "curl": 2,
-    "netcat": 1
+    "curl": 4,
+    "netcat": 1,
+    "ysoserial": 1
    },
    "lab_data": {}
   },
@@ -4776,7 +4850,8 @@
     "wsgidav": 1
    },
    "tools": {
-    "powercat": 1
+    "powercat": 1,
+    "wsgidav": 1
    },
    "lab_data": {
     "ipv4": 1
@@ -4984,18 +5059,18 @@
    "title": "Linux Targets",
    "pages": [
     102,
-    103
+    104
    ],
-   "own_words": 344,
+   "own_words": 392,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "echo": 3,
     "msfvenom": 3,
-    "echo": 2,
-    "Alternative": 1,
+    "Alternative": 2,
     "End": 1,
     "Execution": 1,
     "If": 1,
@@ -5009,7 +5084,7 @@
    "tools": {
     "metasploit-framework": 2,
     "msfvenom": 4,
-    "netcat": 2,
+    "netcat": 3,
     "python-http-server": 1,
     "swaks": 2
    },
@@ -5024,7 +5099,7 @@
     104,
     106
    ],
-   "own_words": 731,
+   "own_words": 733,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -5060,7 +5135,7 @@
    "title": "Antivirus Evasion & Metasploit",
    "pages": [
     106,
-    110
+    111
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5079,7 +5154,7 @@
    "title": "In-Memory Injection with PowerShell Script",
    "pages": [
     106,
-    107
+    108
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5121,9 +5196,9 @@
    "title": "Script",
    "pages": [
     106,
-    107
+    108
    ],
-   "own_words": 298,
+   "own_words": 463,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -5132,18 +5207,18 @@
     "https://github.com/darkoperator/powershell_scripts/blob/master/ps_encoder.py"
    ],
    "commands": {
+    "if": 5,
     "import": 5,
+    "def": 3,
+    "for": 3,
     "powershell_command": 3,
     "public": 3,
     "blank_command": 2,
-    "def": 2,
-    "for": 2,
+    "print": 2,
     "Add": 1,
     "Allocate": 1,
-    "Copy": 1,
-    "Define": 1,
-    "Encodes": 1,
-    "Execute": 1
+    "By": 1,
+    "Copy": 1
    },
    "tools": {},
    "lab_data": {}
@@ -5212,7 +5287,7 @@
    "title": "Msfvenom",
    "pages": [
     109,
-    110
+    111
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5259,22 +5334,30 @@
    "title": "Main Payloads",
    "pages": [
     109,
-    109
+    110
    ],
-   "own_words": 39,
+   "own_words": 189,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "msfvenom": 3,
+    "msfvenom": 13,
     "Apache": 2,
+    "ASP": 1,
+    "ASPX": 1,
+    "Bash": 1,
+    "JSP": 1,
+    "JavaScript": 1,
     "Linux": 1,
+    "Perl": 1,
+    "Python": 1,
+    "WAR": 1,
     "Windows": 1
    },
    "tools": {
-    "msfvenom": 3
+    "msfvenom": 13
    },
    "lab_data": {}
   },
@@ -5285,23 +5368,24 @@
    "title": "Additional Payloads",
    "pages": [
     110,
-    110
+    111
    ],
-   "own_words": 119,
+   "own_words": 330,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "MSFVenom Payload Generation One-Liner",
-     "Description"
+     "MSFVenom Payload Generation One-Liner MSFVenom Payload Generation One-Liner",
+     "Description Description"
     ]
    ],
    "figures": 0,
    "links": [],
    "commands": {},
    "tools": {
-    "metasploit-framework": 9,
-    "msfvenom": 8
+    "adduser": 1,
+    "metasploit-framework": 11,
+    "msfvenom": 25
    },
    "lab_data": {}
   },
@@ -5331,27 +5415,33 @@
    "title": "Brute-Force",
    "pages": [
     111,
-    111
+    112
    ],
-   "own_words": 52,
+   "own_words": 110,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "hydra": 5,
+    "hydra": 11,
     "FTP": 1,
+    "HTTP": 1,
     "MySQL": 1,
+    "PostgreSQL": 1,
+    "Redis": 1,
     "SMB": 1,
+    "SMTP": 1,
+    "SNMP": 1,
     "SSH": 1,
-    "Telnet": 1
+    "Telnet": 1,
+    "VNC": 1
    },
    "tools": {
     "ftp-tftp-and-telnet-clients": 4,
     "mysql-client": 2,
     "openssh": 2,
-    "thc-hydra": 5
+    "thc-hydra": 11
    },
    "lab_data": {}
   },
@@ -5362,29 +5452,30 @@
    "title": "Spraying Credentials",
    "pages": [
     112,
-    112
+    113
    ],
-   "own_words": 103,
+   "own_words": 127,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "crackmapexec": 6,
+    "crackmapexec": 8,
     "FTP": 1,
     "Multiple": 1,
+    "POP3": 1,
     "RDP": 1,
     "SMB": 1,
+    "SMTP": 1,
     "SSH": 1,
     "Spraying": 1,
     "WinRM": 1,
     "hydra": 1,
-    "mes.txt": 1,
-    "n-success": 1
+    "mes.txt": 1
    },
    "tools": {
-    "crackmapexec": 7,
+    "crackmapexec": 9,
     "dirb": 1,
     "ftp-tftp-and-telnet-clients": 2,
     "openssh": 2,
@@ -5399,7 +5490,7 @@
    "title": "Crack Files",
    "pages": [
     113,
-    113
+    114
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -5458,7 +5549,8 @@
     "pdfcrack": 1
    },
    "tools": {
-    "john-the-ripper": 3
+    "john-the-ripper": 3,
+    "pdfcrack": 2
    },
    "lab_data": {}
   },
@@ -5469,9 +5561,9 @@
    "title": "ZIP Files",
    "pages": [
     113,
-    113
+    114
    ],
-   "own_words": 66,
+   "own_words": 72,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -5479,6 +5571,7 @@
    "links": [],
    "commands": {
     "Perform": 1,
+    "fcrackzip": 1,
     "hashcat": 1,
     "john": 1,
     "or": 1,
@@ -5623,15 +5716,16 @@
    "title": "Password Managers",
    "pages": [
     115,
-    115
+    116
    ],
-   "own_words": 99,
+   "own_words": 140,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Show": 3,
     "Convert": 1,
     "Crack": 1,
     "Get-ChildItem": 1,
@@ -5640,13 +5734,15 @@
     "Remember": 1,
     "Search": 1,
     "cd": 1,
+    "get": 1,
     "hashcat": 1,
-    "keepass2john": 1,
-    "kpcli": 1
+    "keepass2john": 1
    },
    "tools": {
     "hashcat": 2,
-    "john-the-ripper": 2
+    "john-the-ripper": 2,
+    "kpcli": 1,
+    "openssh": 1
    },
    "lab_data": {}
   },
@@ -5699,7 +5795,8 @@
     "ust": 1
    },
    "tools": {
-    "hashcat": 1
+    "hashcat": 1,
+    "hashescom": 1
    },
    "lab_data": {}
   },
@@ -5729,15 +5826,15 @@
    "title": "Do Not Require Credentials",
    "pages": [
     116,
-    116
+    117
    ],
-   "own_words": 32,
+   "own_words": 105,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Purpose",
-     "Command Example"
+     "Purpose Purpose",
+     "Command Example Command Example"
     ]
    ],
    "figures": 0,
@@ -5781,15 +5878,16 @@
     117,
     118
    ],
-   "own_words": 158,
+   "own_words": 184,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "mimikatz.exe": 3,
+    "mimikatz.exe": 5,
     "powershell": 3,
+    "Example": 2,
     "Evil-WinRM": 1,
     "PsExec": 1,
     "VMIExec": 1,
@@ -5798,13 +5896,12 @@
     "echo": 1,
     "encodedCommand": 1,
     "evil-winrm": 1,
-    "impacket-psexec": 1,
-    "impacket-vmiexec": 1
+    "impacket-psexec": 1
    },
    "tools": {
     "evil-winrm": 3,
     "impacket-remote-execution": 1,
-    "mimikatz": 15,
+    "mimikatz": 17,
     "psexec": 1
    },
    "lab_data": {}
@@ -5818,7 +5915,7 @@
     118,
     119
    ],
-   "own_words": 98,
+   "own_words": 101,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -5826,12 +5923,12 @@
    "links": [],
    "commands": {
     "mimikatz": 4,
+    "Privilege": 2,
     "User": 2,
     "Domain": 1,
     "Hash": 1,
     "Local": 1,
     "Pass-the-Hash": 1,
-    "Privilege": 1,
     "RID": 1,
     "Rule": 1,
     "SID": 1,
@@ -5958,7 +6055,8 @@
    ],
    "commands": {},
    "tools": {
-    "crackstation": 1
+    "crackstation": 1,
+    "hashescom": 1
    },
    "lab_data": {}
   },
@@ -6004,7 +6102,9 @@
     "pip3": 1,
     "update": 1
    },
-   "tools": {},
+   "tools": {
+    "defaultcreds-cheat-sheet": 11
+   },
    "lab_data": {}
   },
   {
@@ -6014,9 +6114,9 @@
    "title": "Most Common Credentials",
    "pages": [
     122,
-    122
+    123
    ],
-   "own_words": 49,
+   "own_words": 127,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -6027,7 +6127,8 @@
     "Commonly": 1
    },
    "tools": {
-    "exiftool": 1
+    "exiftool": 1,
+    "mysql-client": 3
    },
    "lab_data": {}
   },
@@ -6160,20 +6261,21 @@
     124,
     126
    ],
-   "own_words": 283,
+   "own_words": 327,
    "code_blocks": 6,
    "tables": 1,
    "table_headers": [
     [
-     "Protocol",
-     "See Pwn3d! in output"
+     "Protocol Protocol",
+     "See Pwn3d! in output See Pwn3d! in output"
     ]
    ],
    "figures": 0,
    "links": [],
    "commands": {
-    "netexec": 16,
+    "netexec": 20,
     "Using": 2,
+    "Examples": 1,
     "SMB": 1,
     "SSH": 1,
     "uccess": 1,
@@ -6182,10 +6284,12 @@
    },
    "tools": {
     "ftp-tftp-and-telnet-clients": 1,
-    "netexec": 16,
+    "netexec": 20,
     "openssh": 3
    },
-   "lab_data": {}
+   "lab_data": {
+    "hex32": 2
+   }
   },
   {
    "id": "oscp-notes:6.20.3",
@@ -6309,6 +6413,7 @@
    "tools": {
     "lsassy": 2,
     "mimikatz": 2,
+    "nanodump": 2,
     "netexec": 14
    },
    "lab_data": {}
@@ -6322,7 +6427,7 @@
     128,
     129
    ],
-   "own_words": 40,
+   "own_words": 49,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -6330,7 +6435,10 @@
    "links": [],
    "commands": {
     "bh_enabled": 1,
+    "bh_pass": 1,
+    "bh_port": 1,
     "bh_uri": 1,
+    "bh_user": 1,
     "netexec": 1
    },
    "tools": {
@@ -6482,19 +6590,19 @@
    "title": "Check if the DC is vulnerable to zerologon, petitpotam, nopac",
    "pages": [
     129,
-    129
+    130
    ],
-   "own_words": 18,
+   "own_words": 27,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "netexec": 2
+    "netexec": 3
    },
    "tools": {
-    "netexec": 2,
+    "netexec": 3,
     "petitpotam": 1
    },
    "lab_data": {}
@@ -6581,7 +6689,7 @@
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [],
    "commands": {
     "SMB": 4,
@@ -6612,11 +6720,11 @@
     131,
     131
    ],
-   "own_words": 78,
+   "own_words": 84,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [],
    "commands": {
     "nxc": 2,
@@ -6624,7 +6732,7 @@
     "bers": 1
    },
    "tools": {
-    "netexec": 3
+    "netexec": 4
    },
    "lab_data": {}
   },
@@ -6688,16 +6796,16 @@
    "title": "Enumeration",
    "pages": [
     132,
-    132
+    133
    ],
-   "own_words": 27,
+   "own_words": 215,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Category",
-     "Command",
-     "Description"
+     "Category Category",
+     "Command Command",
+     "Description Description"
     ]
    ],
    "figures": 0,
@@ -6715,7 +6823,7 @@
     133,
     134
    ],
-   "own_words": 187,
+   "own_words": 217,
    "code_blocks": 9,
    "tables": 0,
    "table_headers": [],
@@ -6725,7 +6833,10 @@
     "Get-ChildItem": 8,
     "Get-Acl": 2,
     "ntlyContinue": 2,
+    "Other": 1,
     "Replace": 1,
+    "for": 1,
+    "gs.": 1,
     "nd": 1,
     "ntinue": 1,
     "ompted": 1,
@@ -6808,9 +6919,9 @@
    "title": "Enable All Tokens",
    "pages": [
     135,
-    135
+    137
    ],
-   "own_words": 60,
+   "own_words": 294,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -6820,9 +6931,18 @@
     "https://www.leeholmes.com/adjusting-token-privileges-in-powershell/"
    ],
    "commands": {
-    "using": 4,
+    "internal": 8,
+    "public": 5,
+    "using": 5,
+    "retVal": 3,
+    "IntPtr": 2,
+    "TokPriv1Luid": 1,
+    "bool": 1,
     "definition": 1,
-    "whoami": 1
+    "foreach": 1,
+    "hproc": 1,
+    "namespace": 1,
+    "ong": 1
    },
    "tools": {},
    "lab_data": {}
@@ -6834,18 +6954,18 @@
    "title": "Token Privileges Table",
    "pages": [
     137,
-    137
+    142
    ],
-   "own_words": 132,
+   "own_words": 1543,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Privilege",
-     "Impact",
-     "Tool",
-     "Execution path",
-     "Remarks"
+     "Privilege Privilege Privilege Privilege Privilege Privilege",
+     "Impact Impact Impact Impact Impact Impact",
+     "Tool Tool Tool Tool Tool Tool",
+     "Execution path Execution path Execution path Execution path Execution path Execution path",
+     "Remarks Remarks Remarks Remarks Remarks Remarks"
     ]
    ],
    "figures": 0,
@@ -6882,9 +7002,17 @@
    ],
    "commands": {},
    "tools": {
-    "potato-tools": 2
+    "icacls": 1,
+    "impacket": 2,
+    "impacket-remote-execution": 2,
+    "potato-tools": 5,
+    "printspoofer": 1,
+    "psexec": 2,
+    "secretsdump": 2
    },
-   "lab_data": {}
+   "lab_data": {
+    "ipv4": 1
+   }
   },
   {
    "id": "oscp-notes:7.4.4",
@@ -6895,7 +7023,7 @@
     142,
     145
    ],
-   "own_words": 207,
+   "own_words": 236,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -6906,17 +7034,19 @@
    "commands": {
     "Basic": 1,
     "CMD": 1,
+    "FullPowers.exe": 1,
     "PowerShell": 1,
     "Specify": 1,
     "Start": 1,
     "Trying": 1,
+    "at": 1,
     "cerutil.exe": 1,
     "iwr": 1,
     "python3": 1,
     "whoami": 1
    },
    "tools": {
-    "fullpowers": 11,
+    "fullpowers": 13,
     "potato-tools": 1,
     "printspoofer": 1,
     "python-http-server": 1
@@ -6951,7 +7081,7 @@
     145,
     146
    ],
-   "own_words": 231,
+   "own_words": 244,
    "code_blocks": 10,
    "tables": 0,
    "table_headers": [],
@@ -6972,6 +7102,7 @@
     "icacls": 1
    },
    "tools": {
+    "adduser": 5,
     "icacls": 1,
     "mingw-w64": 1,
     "msfvenom": 3
@@ -7024,25 +7155,25 @@
     148,
     150
    ],
-   "own_words": 406,
+   "own_words": 422,
    "code_blocks": 8,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "List": 3,
     "Display": 2,
     "For": 2,
-    "List": 2,
     "move": 2,
     "msfvenom": 2,
+    "net": 2,
     "BOOL": 1,
     "Bring": 1,
     "Cross-Compile": 1,
     "DWORD": 1,
     "Get-CimInstance": 1,
-    "HMODULE": 1,
-    "LPVOID": 1
+    "HMODULE": 1
    },
    "tools": {
     "mingw-w64": 1,
@@ -7059,29 +7190,31 @@
    "title": "Unquoted Service Paths",
    "pages": [
     150,
-    150
+    151
    ],
-   "own_words": 232,
+   "own_words": 292,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Replace": 2,
     "Bypass": 1,
+    "Check": 1,
     "Create": 1,
     "Download": 1,
+    "Get-Service": 1,
     "Get-UnquotedService": 1,
+    "Get-WinEvent": 1,
     "List": 1,
-    "icacls": 1,
-    "iwr": 1,
-    "powershell": 1,
-    "rogram": 1,
-    "wmic": 1
+    "Restart": 1,
+    "Restart-Service": 1,
+    "Verify": 1
    },
    "tools": {
     "icacls": 1,
-    "powerup": 5,
+    "powerup": 6,
     "wmic": 1
    },
    "lab_data": {}
@@ -7310,7 +7443,7 @@
     152,
     154
    ],
-   "own_words": 92,
+   "own_words": 107,
    "code_blocks": 0,
    "tables": 0,
    "table_headers": [],
@@ -7362,7 +7495,9 @@
     "samdump2": 1
    },
    "tools": {
-    "mimikatz": 2
+    "mimikatz": 2,
+    "samdump2": 1,
+    "secretsdump": 1
    },
    "lab_data": {}
   },
@@ -7388,7 +7523,8 @@
     "reg.exe": 1
    },
    "tools": {
-    "mimikatz": 2
+    "mimikatz": 2,
+    "secretsdump": 1
    },
    "lab_data": {}
   },
@@ -7413,7 +7549,8 @@
     "mimikatz": 1
    },
    "tools": {
-    "mimikatz": 2
+    "mimikatz": 2,
+    "secretsdump": 1
    },
    "lab_data": {}
   },
@@ -7467,7 +7604,7 @@
    "title": "AlwaysElevated Registry Check",
    "pages": [
     155,
-    155
+    156
    ],
    "own_words": 38,
    "code_blocks": 0,
@@ -7527,9 +7664,9 @@
    "title": "Exploiting the Vulnerability",
    "pages": [
     155,
-    155
+    156
    ],
-   "own_words": 132,
+   "own_words": 183,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -7537,15 +7674,17 @@
    "links": [],
    "commands": {
     "set": 3,
+    "The": 2,
     "Using": 2,
     "If": 1,
+    "This": 1,
+    "action": 1,
     "it": 1,
     "licious.msi": 1,
     "msfconsole": 1,
     "msfvenom": 1,
-    "nc": 1,
-    "run": 1,
-    "use": 1
+    "msiexec": 1,
+    "nc": 1
    },
    "tools": {
     "metasploit-framework": 2,
@@ -7814,6 +7953,7 @@
     "rubeus": 1,
     "seatbelt": 1,
     "sharpup": 1,
+    "sharpview": 1,
     "winpeas": 1
    },
    "lab_data": {}
@@ -7957,7 +8097,7 @@
     162,
     163
    ],
-   "own_words": 54,
+   "own_words": 66,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -7966,12 +8106,13 @@
     "https://github.com/zcgonvh/EfsPotato"
    ],
    "commands": {
-    "EfsPotato.exe": 3,
+    "EfsPotato.exe": 4,
+    "Adds": 1,
     "Creates": 1
    },
    "tools": {
     "netcat": 1,
-    "potato-tools": 4
+    "potato-tools": 5
    },
    "lab_data": {}
   },
@@ -8075,7 +8216,7 @@
     164,
     165
    ],
-   "own_words": 55,
+   "own_words": 67,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -8085,12 +8226,13 @@
     "https://github.com/itm4n/PrintSpoofer"
    ],
    "commands": {
-    "PrintSpoofer.exe": 3,
+    "PrintSpoofer.exe": 4,
+    "Adds": 1,
     "Creates": 1
    },
    "tools": {
     "netcat": 1,
-    "printspoofer": 3
+    "printspoofer": 4
    },
    "lab_data": {}
   },
@@ -8267,9 +8409,9 @@
    "title": "CVE-2023-29360",
    "pages": [
     167,
-    167
+    168
    ],
-   "own_words": 118,
+   "own_words": 122,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
@@ -8280,9 +8422,10 @@
     "https://github.com/sickn3ss/exploits/tree/master/CVE-2023-29360/x64/Release"
    ],
    "commands": {
+    "whoami": 2,
     "Hardware": 1,
     "Microsoft": 1,
-    "whoami": 1
+    "nt": 1
    },
    "tools": {},
    "lab_data": {}
@@ -8296,7 +8439,7 @@
     168,
     169
    ],
-   "own_words": 158,
+   "own_words": 173,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
@@ -8310,15 +8453,16 @@
    ],
    "commands": {
     "JuicyPotato.exe": 4,
-    "RoguePotato.exe": 3,
+    "RoguePotato.exe": 4,
+    "Adds": 2,
     "Creates": 2,
-    "Adds": 1,
+    "enkat": 1,
     "istrators": 1,
     "word123": 1
    },
    "tools": {
     "netcat": 2,
-    "potato-tools": 13
+    "potato-tools": 14
    },
    "lab_data": {}
   },
@@ -8341,7 +8485,9 @@
     "reg": 2,
     "impacket-secretsdump": 1
    },
-   "tools": {},
+   "tools": {
+    "secretsdump": 1
+   },
    "lab_data": {}
   },
   {
@@ -8374,13 +8520,13 @@
    "title": "SeImpersonate",
    "pages": [
     169,
-    170
+    169
    ],
    "own_words": 46,
    "code_blocks": 0,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [
     "https://github.com/emmasolis1/oscp"
    ],
@@ -8400,11 +8546,11 @@
     170,
     172
    ],
-   "own_words": 131,
+   "own_words": 147,
    "code_blocks": 8,
    "tables": 0,
    "table_headers": [],
-   "figures": 3,
+   "figures": 4,
    "links": [
     "https://github.com/emmasolis1/oscp"
    ],
@@ -8599,7 +8745,9 @@
     "openssl": 1,
     "su": 1
    },
-   "tools": {},
+   "tools": {
+    "openssl": 1
+   },
    "lab_data": {}
   },
   {
@@ -8638,7 +8786,7 @@
    "title": "Setuid Binaries and Capabilities",
    "pages": [
     176,
-    177
+    178
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -8734,16 +8882,16 @@
    "title": "Table of Capabilities",
    "pages": [
     177,
-    177
+    178
    ],
-   "own_words": 179,
+   "own_words": 401,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "Capability Name",
-     "Description",
-     "Potential Impact"
+     "Capability Name Capability Name",
+     "Description Description",
+     "Potential Impact Potential Impact"
     ]
    ],
    "figures": 0,
@@ -8782,17 +8930,17 @@
    "title": "Kernel Exploitations",
    "pages": [
     178,
-    178
+    179
    ],
-   "own_words": 41,
+   "own_words": 165,
    "code_blocks": 0,
    "tables": 1,
    "table_headers": [
     [
-     "CVE Identifier",
-     "Description",
-     "Target Kernel Versions",
-     "Exploit URL"
+     "CVE Identifier CVE Identifier",
+     "Description Description",
+     "Target Kernel Versions Target Kernel Versions",
+     "Exploit URL Exploit URL"
     ]
    ],
    "figures": 0,
@@ -9600,7 +9748,7 @@
    "code_blocks": 7,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [],
    "commands": {
     "netsh": 5,
@@ -9660,11 +9808,11 @@
     188,
     189
    ],
-   "own_words": 256,
+   "own_words": 258,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [],
    "commands": {
     "ip": 4,
@@ -9678,7 +9826,7 @@
     "iwr": 1
    },
    "tools": {
-    "ligolo-ng": 7
+    "ligolo-ng": 8
    },
    "lab_data": {
     "ipv4": 1
@@ -9693,11 +9841,11 @@
     189,
     192
    ],
-   "own_words": 266,
+   "own_words": 293,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
-   "figures": 6,
+   "figures": 7,
    "links": [],
    "commands": {
     "ip": 3,
@@ -9709,7 +9857,7 @@
     "listener_list": 1
    },
    "tools": {
-    "ligolo-ng": 9
+    "ligolo-ng": 16
    },
    "lab_data": {
     "ipv4": 3
@@ -9724,7 +9872,7 @@
     192,
     193
    ],
-   "own_words": 258,
+   "own_words": 262,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -9737,7 +9885,7 @@
     "ip": 1
    },
    "tools": {
-    "ligolo-ng": 9,
+    "ligolo-ng": 10,
     "mysql-client": 2,
     "nmap": 1,
     "openssh": 2
@@ -9755,7 +9903,7 @@
     193,
     194
    ],
-   "own_words": 58,
+   "own_words": 70,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -9767,7 +9915,7 @@
     "or": 1
    },
    "tools": {
-    "ligolo-ng": 2,
+    "ligolo-ng": 3,
     "msfvenom": 1,
     "netcat": 2
    },
@@ -9784,7 +9932,7 @@
     194,
     195
    ],
-   "own_words": 60,
+   "own_words": 81,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -9796,7 +9944,7 @@
     "python3": 1
    },
    "tools": {
-    "ligolo-ng": 2,
+    "ligolo-ng": 3,
     "python-http-server": 1
    },
    "lab_data": {
@@ -10156,7 +10304,7 @@
     "crackmapexec": 2,
     "enum4linux": 2,
     "gobuster": 1,
-    "impacket": 1,
+    "impacket": 2,
     "kerbrute": 1,
     "ldapsearch": 1,
     "nmap": 3,
@@ -10208,7 +10356,7 @@
     201,
     204
    ],
-   "own_words": 542,
+   "own_words": 582,
    "code_blocks": 17,
    "tables": 0,
    "table_headers": [],
@@ -10218,29 +10366,30 @@
    ],
    "commands": {
     "rubeus.exe": 5,
+    "hashcat": 4,
+    "or": 4,
     "python3": 4,
+    "Crack": 3,
     "nmap": 3,
-    "or": 3,
     "Check": 2,
     "Create": 2,
+    "GetNPUsers.py": 2,
     "Request": 2,
-    "hashcat": 2,
     "impacket-GetTGT": 2,
-    "Crack": 1,
-    "Dump": 1,
-    "Enumerate": 1
+    "john": 2
    },
    "tools": {
-    "hashcat": 3,
-    "impacket": 4,
-    "impacket-remote-execution": 2,
-    "john-the-ripper": 1,
+    "hashcat": 6,
+    "impacket": 13,
+    "impacket-remote-execution": 4,
+    "john-the-ripper": 3,
     "kerbrute": 4,
     "mimikatz": 2,
     "nmap": 4,
     "psexec": 1,
     "rubeus": 8,
-    "seclists": 1
+    "seclists": 1,
+    "secretsdump": 1
    },
    "lab_data": {}
   },
@@ -10251,28 +10400,31 @@
    "title": "LDAP Enumeration (Port 389/636)",
    "pages": [
     204,
-    205
+    207
    ],
-   "own_words": 172,
+   "own_words": 496,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "ldapsearch": 7,
-    "Search": 6,
+    "Search": 31,
+    "ldapsearch": 15,
     "Basic": 2,
+    "For": 2,
     "List": 2,
+    "Searching": 2,
+    "Enumerate": 1,
     "General": 1,
     "Get": 1,
-    "kerbrute": 1,
-    "nmap": 1,
-    "or": 1
+    "Other": 1,
+    "Retrieve": 1,
+    "Security-Related": 1
    },
    "tools": {
     "kerbrute": 1,
-    "ldapsearch": 8,
+    "ldapsearch": 16,
     "nmap": 2
    },
    "lab_data": {}
@@ -10286,7 +10438,7 @@
     207,
     210
    ],
-   "own_words": 475,
+   "own_words": 540,
    "code_blocks": 14,
    "tables": 0,
    "table_headers": [],
@@ -10295,10 +10447,10 @@
     "https://github.com/3ndG4me/AutoBlue-MS17-010"
    ],
    "commands": {
-    "crackmapexec": 10,
+    "crackmapexec": 13,
     "enum4linux": 8,
+    "nmap": 8,
     "smbclient": 8,
-    "nmap": 5,
     "psexec.py": 4,
     "smbmap": 4,
     "wmiexec.py": 4,
@@ -10309,11 +10461,12 @@
     "atexec.py": 2
    },
    "tools": {
-    "crackmapexec": 16,
+    "crackmapexec": 19,
     "enum4linux": 11,
     "impacket-remote-execution": 12,
     "nbtscan": 1,
-    "nmap": 8,
+    "ngrep": 1,
+    "nmap": 11,
     "psexec": 6,
     "rpcclient": 1,
     "smbclient": 9,
@@ -10337,7 +10490,7 @@
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [],
    "commands": {
     "crackmapexec": 2,
@@ -10363,11 +10516,11 @@
     211,
     214
    ],
-   "own_words": 369,
+   "own_words": 393,
    "code_blocks": 13,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [],
    "commands": {
     "Using": 11,
@@ -10381,10 +10534,10 @@
     "function": 2,
     "ner.Name": 2,
     "nltest": 2,
-    "Checking": 1
+    "Bash": 1
    },
    "tools": {
-    "ldapsearch": 5,
+    "ldapsearch": 6,
     "nslookup": 2,
     "wmic": 1
    },
@@ -10642,7 +10795,7 @@
     219,
     220
    ],
-   "own_words": 126,
+   "own_words": 129,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -10650,16 +10803,17 @@
    "links": [],
    "commands": {
     "dir": 2,
+    "gpp-decrypt": 2,
     "Check": 1,
     "Example": 1,
     "Look": 1,
-    "gpp-decrypt": 1,
     "net": 1,
     "smbclient": 1,
+    "sup3r53cr3tGP0pa55": 1,
     "type": 1
    },
    "tools": {
-    "gpp-decrypt": 1,
+    "gpp-decrypt": 2,
     "smbclient": 1
    },
    "lab_data": {}
@@ -10826,7 +10980,8 @@
     "Invoke-adPEAS": 10
    },
    "tools": {
-    "bloodhound": 4
+    "bloodhound": 4,
+    "defaultcreds-cheat-sheet": 1
    },
    "lab_data": {}
   },
@@ -10933,7 +11088,9 @@
     "https://github.com/emmasolis1/oscp"
    ],
    "commands": {},
-   "tools": {},
+   "tools": {
+    "gmsapasswordreader": 2
+   },
    "lab_data": {}
   },
   {
@@ -10957,6 +11114,7 @@
    },
    "tools": {
     "evil-winrm": 1,
+    "gmsapasswordreader": 3,
     "hashcat": 1
    },
    "lab_data": {}
@@ -11006,6 +11164,7 @@
     "ties": 1
    },
    "tools": {
+    "gmsapasswordreader": 1,
     "ldapsearch": 3,
     "powerview": 3
    },
@@ -11363,21 +11522,21 @@
    "title": "Shares Enumeration",
    "pages": [
     230,
-    230
+    231
    ],
-   "own_words": 32,
+   "own_words": 50,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "crackmapexec": 2,
-    "Enumerate": 1,
-    "List": 1
+    "crackmapexec": 3,
+    "List": 2,
+    "Enumerate": 1
    },
    "tools": {
-    "crackmapexec": 2
+    "crackmapexec": 3
    },
    "lab_data": {}
   },
@@ -11552,7 +11711,7 @@
    },
    "tools": {
     "hashcat": 2,
-    "impacket": 3,
+    "impacket": 4,
     "john-the-ripper": 1,
     "rubeus": 3
    },
@@ -11583,7 +11742,7 @@
    },
    "tools": {
     "hashcat": 2,
-    "impacket": 2,
+    "impacket": 4,
     "rubeus": 3
    },
    "lab_data": {}
@@ -11597,14 +11756,14 @@
     233,
     234
    ],
-   "own_words": 242,
+   "own_words": 248,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "mimikatz": 4,
+    "mimikatz": 5,
     "or": 3,
     "Get-ADUser": 2,
     "Confirm": 1,
@@ -11618,7 +11777,8 @@
     "the": 1
    },
    "tools": {
-    "mimikatz": 5
+    "mimikatz": 6,
+    "mit-kerberos-clients": 1
    },
    "lab_data": {}
   },
@@ -11648,7 +11808,8 @@
     "whoami": 1
    },
    "tools": {
-    "mimikatz": 7
+    "mimikatz": 7,
+    "mit-kerberos-clients": 1
    },
    "lab_data": {}
   },
@@ -11679,7 +11840,8 @@
    },
    "tools": {
     "hashcat": 1,
-    "mimikatz": 5
+    "mimikatz": 5,
+    "secretsdump": 2
    },
    "lab_data": {}
   },
@@ -11692,19 +11854,20 @@
     236,
     237
    ],
-   "own_words": 104,
+   "own_words": 138,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
-   "figures": 1,
+   "figures": 0,
    "links": [],
    "commands": {
-    "mimikatz": 5,
+    "mimikatz": 16,
     "hashcat": 1
    },
    "tools": {
     "hashcat": 1,
-    "mimikatz": 7
+    "mimikatz": 18,
+    "minidump": 1
    },
    "lab_data": {}
   },
@@ -11717,11 +11880,11 @@
     237,
     238
    ],
-   "own_words": 129,
+   "own_words": 132,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
-   "figures": 0,
+   "figures": 1,
    "links": [],
    "commands": {
     "mimikatz": 2,
@@ -11741,7 +11904,7 @@
     238,
     239
    ],
-   "own_words": 152,
+   "own_words": 155,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
@@ -11782,7 +11945,7 @@
    "title": "Spraying Creds with Script",
    "pages": [
     239,
-    240
+    249
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -11822,27 +11985,27 @@
    "title": "Source Code of the Script",
    "pages": [
     240,
-    240
+    249
    ],
-   "own_words": 287,
+   "own_words": 1702,
    "code_blocks": 1,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "user": 2,
-    "Does": 1,
-    "Download": 1,
-    "No": 1,
-    "Only": 1,
-    "Pass": 1,
-    "Perform": 1,
-    "PoC": 1,
-    "Remote": 1,
-    "Requires": 1,
-    "Should": 1,
-    "Specify": 1
+    "If": 22,
+    "Else": 11,
+    "Function": 8,
+    "Write-Host": 8,
+    "Return": 7,
+    "results": 7,
+    "Get": 6,
+    "Write-Verbose": 6,
+    "passwords": 6,
+    "Method": 5,
+    "Param": 5,
+    "data": 5
    },
    "tools": {},
    "lab_data": {}
@@ -11905,20 +12068,22 @@
     249,
     250
    ],
-   "own_words": 94,
+   "own_words": 116,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "crackmapexec": 4,
+    "crackmapexec": 6,
+    "or": 2,
     "ng": 1,
     "nue-on-error": 1,
-    "nue-on-success": 1
+    "nue-on-success": 1,
+    "ord-spray": 1
    },
    "tools": {
-    "crackmapexec": 4
+    "crackmapexec": 6
    },
    "lab_data": {}
   },
@@ -12026,7 +12191,9 @@
     "vssadmin": 1
    },
    "tools": {
-    "mimikatz": 2
+    "mimikatz": 2,
+    "secretsdump": 2,
+    "vshadow": 1
    },
    "lab_data": {}
   },
@@ -12051,7 +12218,9 @@
     "Select-Object": 1,
     "kinit": 1
    },
-   "tools": {},
+   "tools": {
+    "mit-kerberos-clients": 1
+   },
    "lab_data": {}
   },
   {
@@ -12183,7 +12352,7 @@
     "impacket": 1,
     "powerview": 1,
     "responder": 2,
-    "secretsdump": 2
+    "secretsdump": 3
    },
    "lab_data": {}
   },
@@ -12276,7 +12445,7 @@
     256,
     258
    ],
-   "own_words": 398,
+   "own_words": 456,
    "code_blocks": 6,
    "tables": 1,
    "table_headers": [
@@ -12288,8 +12457,10 @@
    "figures": 0,
    "links": [],
    "commands": {
-    "Using": 3,
+    "Using": 5,
     "From": 2,
+    "Enter-PSSession": 1,
+    "PsExec.exe": 1,
     "This": 1,
     "Transfer": 1,
     "cryption": 1,
@@ -12297,15 +12468,17 @@
     "export": 1,
     "kirbi2ccache": 1,
     "klist": 1,
-    "mimikatz": 1,
-    "nvert": 1,
-    "psexec.py": 1
+    "mimikatz": 1
    },
    "tools": {
+    "defaultcreds-cheat-sheet": 1,
+    "enter-pssession": 1,
     "evil-winrm": 2,
     "impacket-remote-execution": 1,
     "mimikatz": 4,
-    "psexec": 2,
+    "minikerberos": 1,
+    "mit-kerberos-clients": 1,
+    "psexec": 4,
     "wmic": 1
    },
    "lab_data": {}
@@ -12336,9 +12509,9 @@
    "title": "Techniques and Preparation",
    "pages": [
     258,
-    258
+    259
    ],
-   "own_words": 163,
+   "own_words": 169,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -12348,11 +12521,13 @@
     "You": 1,
     "hell": 1,
     "mimikatz": 1,
+    "ning": 1,
     "powershell": 1
    },
    "tools": {
     "crackmapexec": 1,
-    "mimikatz": 1
+    "mimikatz": 1,
+    "psexec": 1
    },
    "lab_data": {}
   },
@@ -12822,22 +12997,22 @@
    "title": "RDP",
    "pages": [
     265,
-    265
+    266
    ],
-   "own_words": 93,
+   "own_words": 105,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "crackmapexec": 5,
+    "crackmapexec": 6,
+    "Using": 3,
     "Test": 2,
-    "Using": 2,
     "Authenticate": 1
    },
    "tools": {
-    "crackmapexec": 5
+    "crackmapexec": 6
    },
    "lab_data": {}
   },
@@ -13256,7 +13431,7 @@
     270,
     272
    ],
-   "own_words": 774,
+   "own_words": 775,
    "code_blocks": 0,
    "tables": 0,
    "table_headers": [],
@@ -13420,7 +13595,7 @@
     273,
     274
    ],
-   "own_words": 72,
+   "own_words": 75,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
@@ -13622,16 +13797,18 @@
     275,
     276
    ],
-   "own_words": 45,
+   "own_words": 62,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Add": 1,
     "Direct": 1,
     "FIFO": 1,
     "Using": 1,
+    "echo": 1,
     "rm": 1,
     "sh": 1
    },
@@ -14258,9 +14435,11 @@
    "commands": {},
    "tools": {
     "bloodhound": 2,
-    "impacket": 1,
+    "impacket": 2,
     "kerbrute": 1,
-    "powercat": 1
+    "mit-kerberos-clients": 2,
+    "powercat": 1,
+    "puttygen": 1
    },
    "lab_data": {}
   },
@@ -14308,6 +14487,7 @@
    "commands": {},
    "tools": {
     "bloodhound": 1,
+    "gmsapasswordreader": 1,
     "netcat": 2,
     "rubeus": 1
    },
@@ -14338,10 +14518,11 @@
    "commands": {},
    "tools": {
     "bloodhound": 4,
-    "impacket": 2,
+    "impacket": 4,
     "impacket-remote-execution": 1,
     "kerbrute": 1,
-    "psexec": 1
+    "psexec": 1,
+    "targetedkerberoast": 1
    },
    "lab_data": {}
   },
@@ -14388,7 +14569,7 @@
    "title": "Connect to RDP",
    "pages": [
     281,
-    282
+    283
    ],
    "own_words": 0,
    "code_blocks": 0,
@@ -14504,29 +14685,31 @@
    "title": "Enable RDP If Disabled",
    "pages": [
     282,
-    282
+    283
    ],
-   "own_words": 211,
+   "own_words": 298,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "Add-ADGroupMember": 3,
     "Get-WmiObject": 3,
     "omputerName": 3,
+    "Enable-NetFirewallRule": 2,
     "Option": 2,
     "Set": 2,
-    "Add-ADGroupMember": 1,
+    "Set-ItemProperty": 2,
     "Add-LocalGroupMember": 1,
     "ComputerName": 1,
     "DenyTSConnections": 1,
-    "Enable-NetFirewallRule": 1,
     "Enabled": 1,
-    "Get": 1,
-    "Get-NetFirewallRule": 1
+    "Get": 1
    },
-   "tools": {},
+   "tools": {
+    "rdesktop": 1
+   },
    "lab_data": {}
   },
   {
@@ -14538,16 +14721,16 @@
     283,
     284
    ],
-   "own_words": 117,
+   "own_words": 124,
    "code_blocks": 6,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "echo": 11,
+    "echo": 12,
     "Decode": 6,
-    "Encode": 5
+    "Encode": 6
    },
    "tools": {},
    "lab_data": {}
@@ -14797,23 +14980,25 @@
     287,
     288
    ],
-   "own_words": 87,
+   "own_words": 123,
    "code_blocks": 3,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
+    "break": 4,
+    "case": 4,
     "include": 3,
     "Cross-Compile": 2,
+    "return": 2,
     "x86_64-w64-mingw32-gcc": 2,
     "BOOL": 1,
-    "case": 1,
     "int": 1,
-    "return": 1,
     "switch": 1
    },
    "tools": {
+    "adduser": 4,
     "mingw-w64": 2
    },
    "lab_data": {}
@@ -14853,25 +15038,25 @@
     288,
     291
    ],
-   "own_words": 442,
+   "own_words": 487,
    "code_blocks": 11,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "echo": 6,
+    "echo": 8,
     "List": 3,
+    "dir": 3,
     "find": 3,
+    "ls": 3,
     "Create": 2,
     "Dir": 2,
     "Example": 2,
+    "Find": 2,
     "Shows": 2,
     "The": 2,
-    "ls": 2,
-    "reg": 2,
-    "Add": 1,
-    "After": 1
+    "reg": 2
    },
    "tools": {
     "exiftool": 1,
@@ -14960,11 +15145,13 @@
    ],
    "commands": {},
    "tools": {
+    "defaultcreds-cheat-sheet": 2,
     "exiftool": 2,
     "ftp-tftp-and-telnet-clients": 3,
     "john-the-ripper": 2,
     "mysql-client": 1,
     "netcat": 3,
+    "pdfcrack": 1,
     "strings": 2,
     "thc-hydra": 1,
     "wireshark-and-tshark": 1
@@ -15011,6 +15198,7 @@
    "tools": {
     "exiftool": 1,
     "ftp-tftp-and-telnet-clients": 2,
+    "searchsploit": 1,
     "strings": 1
    },
    "lab_data": {}
@@ -15033,6 +15221,7 @@
    "commands": {},
    "tools": {
     "nmap": 1,
+    "searchsploit": 1,
     "thc-hydra": 1
    },
    "lab_data": {}
@@ -15097,7 +15286,9 @@
    "figures": 0,
    "links": [],
    "commands": {},
-   "tools": {},
+   "tools": {
+    "searchsploit": 1
+   },
    "lab_data": {}
   },
   {
@@ -15135,7 +15326,9 @@
    "figures": 0,
    "links": [],
    "commands": {},
-   "tools": {},
+   "tools": {
+    "searchsploit": 1
+   },
    "lab_data": {}
   },
   {
@@ -15156,6 +15349,7 @@
    "commands": {},
    "tools": {
     "nmap": 1,
+    "searchsploit": 1,
     "snmpwalk": 1
    },
    "lab_data": {}
@@ -15365,7 +15559,9 @@
    "figures": 0,
    "links": [],
    "commands": {},
-   "tools": {},
+   "tools": {
+    "searchsploit": 2
+   },
    "lab_data": {}
   },
   {
@@ -15387,6 +15583,7 @@
    "tools": {
     "cadaver": 1,
     "curl": 1,
+    "defaultcreds-cheat-sheet": 1,
     "droopescan": 1,
     "kerbrute": 1,
     "nikto": 1,
@@ -15503,7 +15700,8 @@
    "links": [],
    "commands": {},
    "tools": {
-    "cewl": 1
+    "cewl": 1,
+    "defaultcreds-cheat-sheet": 1
    },
    "lab_data": {}
   },
@@ -15583,6 +15781,7 @@
    "links": [],
    "commands": {},
    "tools": {
+    "defaultcreds-cheat-sheet": 1,
     "linpeas": 1,
     "linux-exploit-suggester": 1,
     "openssh": 1,
@@ -15670,6 +15869,7 @@
     "strings": 1
    },
    "tools": {
+    "defaultcreds-cheat-sheet": 6,
     "openssh": 3,
     "strings": 2
    },
@@ -15703,14 +15903,18 @@
     306,
     308
    ],
-   "own_words": 60,
+   "own_words": 81,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "net": 3,
+    "net": 4,
+    "Get-ChildItem": 1,
+    "Get-LocalGroupMember": 1,
+    "Get-LocalUser": 1,
+    "Get-WmiObject": 1,
     "whoami": 1
    },
    "tools": {
@@ -15748,6 +15952,7 @@
     "to": 1
    },
    "tools": {
+    "adduser": 1,
     "wmic": 5
    },
    "lab_data": {}
@@ -15795,29 +16000,30 @@
     309,
     313
    ],
-   "own_words": 690,
+   "own_words": 804,
    "code_blocks": 5,
    "tables": 0,
    "table_headers": [],
    "figures": 0,
    "links": [],
    "commands": {
-    "accesschk.exe": 4,
-    "using": 4,
+    "accesschk.exe": 7,
+    "using": 6,
     "wsl": 3,
+    "Find": 2,
+    "Get-ChildItem": 2,
     "Get-ScheduledTask": 2,
+    "SilentlyContinue": 2,
     "filtering": 2,
+    "icacls": 2,
     "msfvenom": 2,
     "reg": 2,
-    "schtasks": 2,
-    "Find": 1,
-    "PATH": 1,
-    "any": 1,
-    "check": 1
+    "schtasks": 2
    },
    "tools": {
-    "accesschk": 11,
-    "icacls": 2,
+    "accesschk": 14,
+    "adduser": 2,
+    "icacls": 5,
     "msfvenom": 3,
     "netcat": 2,
     "wmic": 4
@@ -15835,7 +16041,7 @@
     313,
     318
    ],
-   "own_words": 558,
+   "own_words": 594,
    "code_blocks": 20,
    "tables": 0,
    "table_headers": [],
@@ -15848,14 +16054,15 @@
     "Check": 2,
     "Get-Childitem": 2,
     "Invoke-SessionGopher": 2,
+    "cat": 2,
     "if": 2,
     "netsh": 2,
     "After": 1,
     "Before": 1,
-    "Cipher": 1,
-    "ConsoleHost_history.txt": 1
+    "Bookmarks": 1
    },
    "tools": {
+    "defaultcreds-cheat-sheet": 12,
     "gpp-decrypt": 1,
     "netcat": 1,
     "netsh-portproxy": 4,
@@ -15949,6 +16156,7 @@
     "sc": 1
    },
    "tools": {
+    "secretsdump": 2,
     "strings": 1
    },
    "lab_data": {}
@@ -15979,9 +16187,9 @@
    "title": "Lateral Movement",
    "pages": [
     319,
-    319
+    320
    ],
-   "own_words": 65,
+   "own_words": 80,
    "code_blocks": 2,
    "tables": 0,
    "table_headers": [],
@@ -15989,18 +16197,18 @@
    "links": [],
    "commands": {
     "Evil-WinRM": 2,
-    "PsExec": 1,
+    "PsExec": 2,
+    "VMIExec": 2,
+    "evil-winrm": 2,
+    "impacket-psexec": 2,
+    "impacket-wmiexec": 2,
     "RDP": 1,
-    "VMIExec": 1,
-    "evil-winrm": 1,
-    "impacket-psexec": 1,
-    "impacket-wmiexec": 1,
     "xfreerdp": 1
    },
    "tools": {
-    "evil-winrm": 3,
-    "impacket-remote-execution": 2,
-    "psexec": 1,
+    "evil-winrm": 4,
+    "impacket-remote-execution": 4,
+    "psexec": 2,
     "xfreerdp": 1
    },
    "lab_data": {
@@ -16016,7 +16224,7 @@
     320,
     321
    ],
-   "own_words": 323,
+   "own_words": 340,
    "code_blocks": 4,
    "tables": 0,
    "table_headers": [],
@@ -16024,11 +16232,12 @@
    "links": [],
    "commands": {
     "crackmapexec": 4,
+    "Test": 3,
     "Check": 2,
-    "Test": 2,
     "impacket-smbclient": 2,
     "Look": 1,
     "dir": 1,
+    "ins": 1,
     "on-success": 1,
     "schtasks": 1,
     "smbclient": 1
@@ -16083,7 +16292,8 @@
     "mimikatz": 1
    },
    "tools": {
-    "mimikatz": 2
+    "mimikatz": 2,
+    "secretsdump": 2
    },
    "lab_data": {}
   },

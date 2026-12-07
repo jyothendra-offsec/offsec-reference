@@ -59,6 +59,16 @@ The notes list the combinations they try first. In general form:
 | Product or host name | `<hostname>` / `<hostname>` | Chosen to be memorable on a single-purpose system |
 | E-mail-style admin login | `admin@<domain>` / `admin` | Web applications that use an e-mail address as the login |
 | User names found during enumeration | `<user>` / `<user>` | Names harvested from document metadata, web pages or directory listings |
+| Weak administrator password | `admin` / `password`, `admin` / `1234`, `admin` / `admin123` | Set during setup and never replaced |
+| Role account named after its job | `guest`, `test`, `user`, `support`, `manager`, `operator`, `service`, each with the same password | Shared or test accounts created for convenience |
+| Database service account | `postgres` / `postgres`, `mysql` / `mysql` | Set by an administrator or an installation script |
+
+Two of the notes' comments are wrong about the products. Windows has no
+default password for `Administrator`: one is set during setup, or the account
+is disabled. PostgreSQL ships without a password for `postgres` (local `peer`
+authentication), and MySQL's initial account is `root`, not `mysql`. So
+`postgres` / `postgres` and `mysql` / `mysql` are common choices made by
+administrators, not vendor defaults.
 
 The notes' own examples include user names found in lab files with
 `exiftool`; those lab values are not reproduced here.

@@ -446,6 +446,182 @@
    "treatment": "concept",
    "dest": "defense-evasion/payloads-and-frameworks#output-formats"
   },
+  "oscp-notes:6": {
+   "treatment": "migrated",
+   "dest": "credentials/index"
+  },
+  "oscp-notes:6.1": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#online-brute-force"
+  },
+  "oscp-notes:6.2": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#password-spraying"
+  },
+  "oscp-notes:6.3": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files"
+  },
+  "oscp-notes:6.4": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#web-login-forms"
+  },
+  "oscp-notes:6.5": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#web-login-forms"
+  },
+  "oscp-notes:6.6": {
+   "treatment": "migrated",
+   "dest": "credentials/password-cracking#estimating-cracking-time"
+  },
+  "oscp-notes:6.7": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#rules-and-mutation"
+  },
+  "oscp-notes:6.8": {
+   "treatment": "migrated",
+   "dest": "credentials/password-cracking#hash-modes"
+  },
+  "oscp-notes:6.9": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files"
+  },
+  "oscp-notes:6.10": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files"
+  },
+  "oscp-notes:6.11": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#linux-password-hashes"
+  },
+  "oscp-notes:6.12": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes"
+  },
+  "oscp-notes:6.12.3": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory"
+  },
+  "oscp-notes:6.13": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#nt-hashes"
+  },
+  "oscp-notes:6.14": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#pass-the-hash"
+  },
+  "oscp-notes:6.15": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#capturing-and-cracking-net-ntlmv2"
+  },
+  "oscp-notes:6.16": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#ntlm-relay"
+  },
+  "oscp-notes:6.17": {
+   "treatment": "migrated",
+   "dest": "credentials/password-cracking#online-lookup-services"
+  },
+  "oscp-notes:6.18": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials"
+  },
+  "oscp-notes:6.18.1": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials#default-credential-databases"
+  },
+  "oscp-notes:6.18.2": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials#common-combinations"
+  },
+  "oscp-notes:6.18.3": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials#guessing-strategy"
+  },
+  "oscp-notes:6.18.4": {
+   "treatment": "merged",
+   "dest": "credentials/default-credentials#default-credential-databases"
+  },
+  "oscp-notes:6.19": {
+   "treatment": "migrated",
+   "dest": "credentials/password-attacks#wordlists"
+  },
+  "oscp-notes:7.2": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "oscp-notes:7.3": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#powershell-history"
+  },
+  "oscp-notes:7.10": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#deployment-and-configuration-files"
+  },
+  "oscp-notes:7.10.1": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "oscp-notes:7.10.2": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "oscp-notes:7.10.4": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#vnc-and-application-settings"
+  },
+  "oscp-notes:7.11": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#ntdsdit-and-shadow-copies"
+  },
+  "oscp-notes:7.11.1": {
+   "treatment": "migrated",
+   "dest": "credentials/windows-credential-stores#where-windows-keeps-credentials"
+  },
+  "oscp-notes:7.11.2": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#sam-and-lsa-secrets"
+  },
+  "oscp-notes:7.11.4": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#sam-and-lsa-secrets"
+  },
+  "oscp-notes:7.11.5": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#where-windows-keeps-credentials"
+  },
+  "oscp-notes:8.12": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "oscp-notes:11.2": {
+   "treatment": "migrated",
+   "dest": "credentials/kerberos#how-kerberos-works"
+  },
+  "oscp-notes:11.3": {
+   "treatment": "merged",
+   "dest": "credentials/windows-credential-stores#lsass-memory"
+  },
+  "oscp-notes:13.6": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#cached-domain-credentials"
+  },
+  "oscp-notes:13.7": {
+   "treatment": "migrated",
+   "dest": "credentials/ntlm#how-ntlm-works"
+  },
+  "oscp-notes:13.8": {
+   "treatment": "migrated",
+   "dest": "credentials/kerberos#how-kerberos-works"
+  },
+  "oscp-notes:13.10": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#ntdsdit-and-shadow-copies"
+  },
+  "oscp-notes:13.13": {
+   "treatment": "concept",
+   "dest": "credentials/kerberos#pass-the-ticket"
+  },
   "osep-notes:1": {
    "treatment": "merged",
    "dest": "sources-and-credits"
@@ -609,6 +785,54 @@
   "osep-notes:8.8": {
    "treatment": "concept",
    "dest": "defense-evasion/security-control-bypass#rdp-restricted-admin-and-pass-the-hash"
+  },
+  "osep-notes:9": {
+   "treatment": "migrated",
+   "dest": "credentials/index"
+  },
+  "osep-notes:9.1": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory"
+  },
+  "osep-notes:9.1.1": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes"
+  },
+  "osep-notes:9.1.2": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes"
+  },
+  "osep-notes:9.1.4": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsa-protection-and-credential-guard"
+  },
+  "osep-notes:9.2": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#nt-hashes"
+  },
+  "osep-notes:9.2.2": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#capturing-and-cracking-net-ntlmv2"
+  },
+  "osep-notes:9.3": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#pass-the-hash"
+  },
+  "osep-notes:9.4": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#ntlm-relay"
+  },
+  "osep-notes:9.5": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#password-spraying"
+  },
+  "osep-notes:10.2.3": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "osep-notes:10.3.1": {
+   "treatment": "merged",
+   "dest": "credentials/credential-hunting#linux-files-and-histories"
   },
   "osep-notes:14": {
    "treatment": "migrated",

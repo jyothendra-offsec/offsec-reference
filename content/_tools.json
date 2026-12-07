@@ -5554,6 +5554,187 @@
     "sysmon",
     "sysmon64"
    ]
+  },
+  {
+   "id": "kpcli",
+   "name": "kpcli",
+   "category": "passwords-and-hashes",
+   "class": "administration",
+   "purpose": "Command-line client for KeePass databases: browse groups, show entries, add and edit them.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://kpcli.sourceforge.io/",
+   "install": "https://packages.debian.org/stable/kpcli",
+   "checked": "kpcli --help (kpcli 3.8.1, Ubuntu 24.04 package)",
+   "options": [
+    [
+     "--kdb=<file>",
+     "Database to open"
+    ],
+    [
+     "--key=<file>",
+     "Key file"
+    ],
+    [
+     "--readonly",
+     "Open read-only; no changes allowed"
+    ],
+    [
+     "--command=<cmd>",
+     "Run one command and exit (repeatable)"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "kpcli --kdb=<database>.kdbx --readonly",
+     "lang": "bash",
+     "note": "Open your own database read-only; kpcli prompts for the master password."
+    }
+   ],
+   "limitations": "KDBX 4 databases can only be imported through a KeePassXC binary (--kpxcexe). Opening a database still needs its master password or key file.",
+   "defensive": "A KeePass database file is only as strong as its master password; .kdbx files found on shares are a finding in themselves.",
+   "aliases": [
+    "kpcli"
+   ]
+  },
+  {
+   "id": "defaultcreds-cheat-sheet",
+   "name": "DefaultCreds-cheat-sheet",
+   "category": "passwords-and-hashes",
+   "class": "assessment",
+   "purpose": "Searchable list of vendor default user names and passwords, with a `creds` command-line client.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/ihebski/DefaultCreds-cheat-sheet",
+   "install": "https://pypi.org/project/defaultcreds-cheat-sheet/",
+   "checked": "Project README and creds 0.5.4.0 (PyPI package defaultcreds-cheat-sheet)",
+   "options": [
+    [
+     "search <product>",
+     "Search the database for a product or vendor"
+    ],
+    [
+     "search <product> export",
+     "Also write user names and passwords to files under /tmp"
+    ],
+    [
+     "update",
+     "Download new records"
+    ],
+    [
+     "--proxy=<url>",
+     "Send requests through a proxy (0.5.2 and later)"
+    ]
+   ],
+   "examples": [
+    {
+     "code": "creds search <product>",
+     "lang": "bash",
+     "class": "assessment"
+    }
+   ],
+   "limitations": "The data set is community-maintained and incomplete; vendor documentation remains the primary source. The client downloads the database on first use.",
+   "defensive": "Run the same lookup against your own inventory to find devices still using vendor defaults.",
+   "aliases": [
+    "creds",
+    "defaultcreds"
+   ]
+  },
+  {
+   "id": "hashescom",
+   "name": "Hashes.com",
+   "category": "passwords-and-hashes",
+   "class": "sensitive",
+   "purpose": "Web service with a hash-type identifier and a lookup of previously cracked hashes.",
+   "platforms": [
+    "Web"
+   ],
+   "docs": "https://hashes.com/en/tools/hash_identifier",
+   "checked": "Service website",
+   "limitations": "Submitting client hashes to a third-party website discloses them; never use the lookup for engagement data. The identifier only guesses from the format.",
+   "defensive": "Not applicable.",
+   "aliases": [
+    "hashes.com",
+    "hashidentifier"
+   ]
+  },
+  {
+   "id": "minidump",
+   "name": "MiniDump",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "C# program from a public OSEP code-snippet collection that writes a minidump of the LSASS process for offline parsing.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://github.com/chvancooten/OSEP-Code-Snippets",
+   "checked": "Project README",
+   "limitations": "Credential theft tooling; listed without usage.",
+   "defensive": "Handle requests to lsass.exe with read access (Sysmon event 10), MiniDumpWriteDump calls, new .dmp files; LSA protection (RunAsPPL) and Credential Guard block or reduce it.",
+   "aliases": [
+    "minidump",
+    "minidump.exe"
+   ]
+  },
+  {
+   "id": "samdump2",
+   "name": "samdump2",
+   "category": "credential-access",
+   "class": "sensitive",
+   "purpose": "Reads the boot key from a SYSTEM hive and extracts password hashes from an offline SAM hive.",
+   "platforms": [
+    "Linux"
+   ],
+   "docs": "https://ophcrack.sourceforge.io/",
+   "checked": "samdump2 -h (samdump2 3.0.0, Ubuntu 24.04 package)",
+   "limitations": "Its own help text limits it to Windows 2000, NT, XP and Vista SAM files; it does not handle the AES-encrypted hashes of current Windows. Listed without usage.",
+   "defensive": "Offline; detect the hive copy instead (reg save of HKLM\\SAM and HKLM\\SYSTEM, 4688 and Sysmon 11).",
+   "aliases": [
+    "samdump2"
+   ]
+  },
+  {
+   "id": "vshadow",
+   "name": "VShadow",
+   "category": "utilities",
+   "class": "administration",
+   "purpose": "Volume Shadow Copy Service sample tool from the Windows SDK that creates, lists and deletes shadow copies.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/windows/win32/vss/vshadow-tool-and-sample",
+   "checked": "Microsoft Learn: VShadow tool and sample",
+   "limitations": "Not part of Windows; it ships with the Windows SDK. Creating shadow copies on a domain controller gives access to NTDS.dit.",
+   "defensive": "Shadow copy creation on domain controllers outside backup windows; vshadow.exe, vssadmin and diskshadow in process creation logs.",
+   "aliases": [
+    "vshadow",
+    "vshadow.exe"
+   ]
+  },
+  {
+   "id": "minikerberos",
+   "name": "minikerberos",
+   "category": "active-directory",
+   "class": "sensitive",
+   "purpose": "Python Kerberos client library with command-line utilities, including converters between kirbi and ccache ticket files.",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "docs": "https://github.com/skelsec/minikerberos",
+   "checked": "minikerberos-kirbi2ccache -h (minikerberos 0.4.13)",
+   "limitations": "The converters take an input and an output file name; pip installs them with a minikerberos- prefix. Listed without usage.",
+   "defensive": "Ticket files (.kirbi, .ccache) outside normal locations; Kerberos logons from hosts that did not request the ticket.",
+   "aliases": [
+    "kirbi2ccache",
+    "minikerberos-kirbi2ccache",
+    "ccache2kirbi"
+   ]
   }
  ]
 }

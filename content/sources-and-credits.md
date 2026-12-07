@@ -75,13 +75,20 @@ credits are kept on the pages that discuss the work, and collected here:
 | zc00l | UAC bypass through `CMSTP.exe` | [User Account Control](windows-security/user-account-control.md) |
 | Orange Tsai | UAC bypass through Event Viewer deserialization | [User Account Control](windows-security/user-account-control.md) |
 
-Two OSEP passages, the XOR shellcode encryption script (5.2.2) and the XOR
-shellcode GUI encryptor (14.5.1), point to "my GitHub repo for OSEP", and the
-second links to [emmanuelsolis.com/osep.html](https://www.emmanuelsolis.com/osep.html).
-Other sections link to files hosted on the same site. These passages may
-come from Emmanuel Solis's published OSEP notes; that has not been verified.
-The page link is kept so that the credit is preserved. The hosted files
-are not linked: this reference links to each tool's upstream project instead.
+Both sets of notes link to Emmanuel Solis's public repositories
+([emmasolis1/oscp](https://github.com/emmasolis1/oscp) and
+[emmasolis1/OSEP](https://github.com/emmasolis1/OSEP)) and website
+([emmanuelsolis.com](https://www.emmanuelsolis.com/)): 24 OSCP sections, mostly
+Windows privilege escalation (token privileges and the potato family),
+PowerView, BloodHound, Group Policy and the methodology checklist, and six
+OSEP sections. Two OSEP passages (5.2.2 and 14.5.1) refer to "my GitHub
+repo for OSEP", and 14.5.1 links to
+[emmanuelsolis.com/osep.html](https://www.emmanuelsolis.com/osep.html). This suggests that parts of
+the notes were adapted from Emmanuel Solis's published OSCP and OSEP notes,
+but the notes do not say so, and it has not been confirmed with either
+author. The repository and site links are kept here so that the credit is
+preserved. Binaries hosted on the site are not linked; this reference links
+to each tool's upstream project instead.
 
 The opening pages of the OSEP notes ask readers to keep testing within the
 written scope of the course, exam or lab and to preserve source credits.

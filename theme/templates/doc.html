@@ -84,7 +84,7 @@
 <section class="doc-section section-provenance" aria-labelledby="osr-provenance">
 <h2 id="osr-provenance">Source notes</h2>
 {% for g in page.provenance %}
-<p>Adapted from <cite>{{ g.title }}</cite> by {{ g.author }}{% if g["items"] | length > 1 %} ({{ g["items"] | length }} sections){% endif %}:</p>
+<p>Adapted from <cite>{{ g.title }}</cite>{% if g.author not in g.title %} by {{ g.author }}{% endif %}{% if g["items"] | length > 1 %} ({{ g["items"] | length }} sections){% endif %}:</p>
 <ul class="provenance-list">
 {% for i in g["items"] %}
 <li><span class="provenance-num">§{{ i.number }}</span> {{ i.title }} <span class="link-list-meta">{{ "p. " ~ i.pages[0] if i.pages[0] == i.pages[1] else "pp. " ~ i.pages[0] ~ "–" ~ i.pages[1] }}{% if i.treatment == "concept" %} · concept only{% endif %}</span></li>

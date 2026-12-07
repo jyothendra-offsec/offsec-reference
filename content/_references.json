@@ -299,6 +299,11 @@
   "url": "https://attack.mitre.org/techniques/T1110/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1110-001": {
+  "title": "T1110.001 Brute Force: Password Guessing",
+  "url": "https://attack.mitre.org/techniques/T1110/001/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1110-002": {
   "title": "T1110.002 Brute Force: Password Cracking",
   "url": "https://attack.mitre.org/techniques/T1110/002/",
@@ -502,6 +507,16 @@
  "attack-t1555": {
   "title": "T1555 Credentials from Password Stores",
   "url": "https://attack.mitre.org/techniques/T1555/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1555-004": {
+  "title": "T1555.004 Credentials from Password Stores: Windows Credential Manager",
+  "url": "https://attack.mitre.org/techniques/T1555/004/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1555-005": {
+  "title": "T1555.005 Credentials from Password Stores: Password Managers",
+  "url": "https://attack.mitre.org/techniques/T1555/005/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1557-001": {
@@ -709,9 +724,24 @@
   "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "publisher": "CISA"
  },
+ "cisa-llmnr": {
+  "title": "Disable Link-Local Multicast Name Resolution (LLMNR) service (CM0053)",
+  "url": "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0053",
+  "publisher": "CISA"
+ },
  "cisa-log4j": {
   "title": "AA21-356A Mitigating Log4Shell and Other Log4j-Related Vulnerabilities",
   "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa21-356a",
+  "publisher": "CISA"
+ },
+ "cisa-sbd-default-passwords": {
+  "title": "Secure by Design Alert: How Manufacturers Can Protect Customers by Eliminating Default Passwords",
+  "url": "https://www.cisa.gov/resources-tools/resources/secure-design-alert-how-manufacturers-can-protect-customers-eliminating-default-passwords",
+  "publisher": "CISA"
+ },
+ "cisa-wdigest": {
+  "title": "Disable credential caching in the WDigest authentication protocol (CM0087)",
+  "url": "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0087",
   "publisher": "CISA"
  },
  "curl-manpage": {
@@ -849,6 +879,11 @@
   "url": "https://d3fend.mitre.org/",
   "publisher": "MITRE"
  },
+ "defaultcreds-cheat-sheet": {
+  "title": "DefaultCreds-cheat-sheet",
+  "url": "https://github.com/ihebski/DefaultCreds-cheat-sheet",
+  "publisher": "GitHub"
+ },
  "dnscat2": {
   "title": "dnscat2",
   "url": "https://github.com/iagox86/dnscat2",
@@ -868,6 +903,11 @@
   "title": "EICAR anti-malware test file",
   "url": "https://www.eicar.org/download-anti-malware-testfile/",
   "publisher": "EICAR"
+ },
+ "evil-winrm-readme": {
+  "title": "Evil-WinRM README",
+  "url": "https://github.com/Hackplayers/evil-winrm",
+  "publisher": "GitHub"
  },
  "exploit-db": {
   "title": "Exploit Database (searchsploit)",
@@ -924,10 +964,25 @@
   "url": "https://hashcat.net/wiki/doku.php?id=example_hashes",
   "publisher": "hashcat project"
  },
+ "hashcat-mask-attack": {
+  "title": "Mask attack",
+  "url": "https://hashcat.net/wiki/doku.php?id=mask_attack",
+  "publisher": "hashcat wiki"
+ },
+ "hashcat-rule-based": {
+  "title": "Rule-based attack",
+  "url": "https://hashcat.net/wiki/doku.php?id=rule_based_attack",
+  "publisher": "hashcat wiki"
+ },
  "hashcat-wiki": {
   "title": "hashcat wiki",
   "url": "https://hashcat.net/wiki/",
   "publisher": "hashcat project"
+ },
+ "hashes-com-identifier": {
+  "title": "Hash type identifier",
+  "url": "https://hashes.com/en/tools/hash_identifier",
+  "publisher": "Hashes.com"
  },
  "impacket": {
   "title": "Impacket",
@@ -1084,9 +1139,19 @@
   "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/klist.html",
   "publisher": "MIT Kerberos"
  },
+ "ms-about-psreadline": {
+  "title": "about_PSReadLine",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline",
+  "publisher": "Microsoft Learn"
+ },
  "ms-access-tokens": {
   "title": "Access tokens",
   "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-account-lockout-threshold": {
+  "title": "Account lockout threshold",
+  "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/account-lockout-threshold",
   "publisher": "Microsoft Learn"
  },
  "ms-ad-best-practices": {
@@ -1157,6 +1222,11 @@
  "ms-citool": {
   "title": "CiTool.exe commands",
   "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/operations/citool-commands",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-cmdkey": {
+  "title": "cmdkey",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmdkey",
   "publisher": "Microsoft Learn"
  },
  "ms-createprocess": {
@@ -1284,6 +1354,11 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl",
   "publisher": "Microsoft Learn"
  },
+ "ms-get-addefaultdomainpasswordpolicy": {
+  "title": "Get-ADDefaultDomainPasswordPolicy",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy",
+  "publisher": "Microsoft Learn"
+ },
  "ms-get-applockerpolicy": {
   "title": "Get-AppLockerPolicy",
   "url": "https://learn.microsoft.com/en-us/powershell/module/applocker/get-applockerpolicy",
@@ -1334,9 +1409,24 @@
   "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview",
   "publisher": "Microsoft Learn"
  },
+ "ms-kerberos-rc4": {
+  "title": "Detect and remediate RC4 usage in Kerberos",
+  "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-klist": {
+  "title": "klist",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/klist",
+  "publisher": "Microsoft Learn"
+ },
  "ms-krbtgt-reset": {
   "title": "AD forest recovery: resetting the krbtgt password",
   "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-lan-manager-auth-level": {
+  "title": "Network security: LAN Manager authentication level",
+  "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-lan-manager-authentication-level",
   "publisher": "Microsoft Learn"
  },
  "ms-laps": {
@@ -1392,6 +1482,11 @@
  "ms-netsh-portproxy": {
   "title": "netsh interface portproxy",
   "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-nlmp": {
+  "title": "[MS-NLMP] NT LAN Manager (NTLM) Authentication Protocol: Overview",
+  "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/c50a85f0-5940-42d8-9e82-ed206902e919",
   "publisher": "Microsoft Learn"
  },
  "ms-ntfs-ads": {
@@ -1474,6 +1569,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights",
   "publisher": "Microsoft Learn"
  },
+ "ms-setup-automation": {
+  "title": "Windows Setup automation overview",
+  "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview",
+  "publisher": "Microsoft Learn"
+ },
  "ms-smb-hardening": {
   "title": "SMB security hardening",
   "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security-hardening",
@@ -1482,6 +1582,11 @@
  "ms-smb-signing": {
   "title": "What is Server Message Block signing?",
   "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing-overview",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-smb-signing-control": {
+  "title": "Control SMB signing behavior",
+  "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing",
   "publisher": "Microsoft Learn"
  },
  "ms-smbv1": {
@@ -1584,6 +1689,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/",
   "publisher": "Microsoft Learn"
  },
+ "ms-uac-remote-restrictions": {
+  "title": "Description of User Account Control and remote restrictions (KB951016)",
+  "url": "https://support.microsoft.com/help/951016",
+  "publisher": "Microsoft Support"
+ },
  "ms-user-rights": {
   "title": "User Rights Assignment",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/user-rights-assignment",
@@ -1592,6 +1702,11 @@
  "ms-vss": {
   "title": "Volume Shadow Copy Service",
   "url": "https://learn.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-vssadmin-list-shadows": {
+  "title": "vssadmin list shadows",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows",
   "publisher": "Microsoft Learn"
  },
  "ms-windows-commands": {
@@ -1613,6 +1728,11 @@
   "title": "How to use msfvenom",
   "url": "https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html",
   "publisher": "Rapid7"
+ },
+ "msrc-kb2871997": {
+  "title": "An overview of KB2871997",
+  "url": "https://msrc.microsoft.com/blog/2014/06/an-overview-of-kb2871997",
+  "publisher": "Microsoft Security Response Center"
  },
  "msrc-ntlm-relay-2024": {
   "title": "Mitigating NTLM relay attacks by default",
@@ -1708,6 +1828,11 @@
   "title": "Nmap port scanning techniques",
   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
   "publisher": "Nmap project"
+ },
+ "nmap-smb2-security-mode": {
+  "title": "smb2-security-mode NSE script",
+  "url": "https://nmap.org/nsedoc/scripts/smb2-security-mode.html",
+  "publisher": "Nmap"
  },
  "nmap-timing": {
   "title": "Nmap timing and performance",
@@ -1888,6 +2013,11 @@
   "title": "OS Command Injection Defense Cheat Sheet",
   "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html",
   "publisher": "OWASP"
+ },
+ "owasp-cs-credential-stuffing": {
+  "title": "Credential Stuffing Prevention Cheat Sheet",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html",
+  "publisher": "OWASP Cheat Sheet Series"
  },
  "owasp-cs-csp": {
   "title": "Content Security Policy Cheat Sheet",

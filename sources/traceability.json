@@ -936,6 +936,10 @@
    "treatment": "migrated",
    "dest": "credentials/password-attacks#wordlists"
   },
+  "oscp-notes:7": {
+   "treatment": "migrated",
+   "dest": "windows-security/index"
+  },
   "oscp-notes:7.1": {
    "treatment": "migrated",
    "dest": "windows-security/enumeration#local-users-and-groups"
@@ -1075,9 +1079,37 @@
    "treatment": "concept",
    "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
   },
+  "oscp-notes:7.13": {
+   "treatment": "migrated",
+   "dest": "windows-security/assessment-tools"
+  },
+  "oscp-notes:7.13.3": {
+   "treatment": "concept",
+   "dest": "windows-security/assessment-tools#dual-use-bundles-in-the-notes"
+  },
+  "oscp-notes:7.13.4": {
+   "treatment": "merged",
+   "dest": "windows-security/assessment-tools"
+  },
+  "oscp-notes:7.13.5": {
+   "treatment": "merged",
+   "dest": "windows-security/assessment-tools"
+  },
+  "oscp-notes:7.13.8": {
+   "treatment": "concept",
+   "dest": "windows-security/assessment-tools#dual-use-bundles-in-the-notes"
+  },
   "oscp-notes:7.14": {
    "treatment": "concept",
    "dest": "windows-security/privileges-and-tokens#the-potato-family"
+  },
+  "oscp-notes:7.15": {
+   "treatment": "migrated",
+   "dest": "windows-security/kernel-vulnerabilities"
+  },
+  "oscp-notes:7.15.1": {
+   "treatment": "concept",
+   "dest": "windows-security/kernel-vulnerabilities#the-vulnerabilities-in-the-notes"
   },
   "oscp-notes:7.15.2": {
    "treatment": "concept",
@@ -1291,6 +1323,18 @@
   "oscp-notes:13.13": {
    "treatment": "concept",
    "dest": "credentials/kerberos#pass-the-ticket"
+  },
+  "oscp-notes:18.4": {
+   "treatment": "migrated",
+   "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:18.4.2": {
+   "treatment": "concept",
+   "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:18.4.5": {
+   "treatment": "concept",
+   "dest": "windows-security/remote-access"
   },
   "osep-notes:1": {
    "treatment": "merged",
@@ -1550,6 +1594,10 @@
    "dest": "defense-evasion/process-injection#variants-in-the-source",
    "reason": "Covered with its parent section 5.3"
   },
+  "osep-notes:7": {
+   "treatment": "migrated",
+   "dest": "windows-security/index"
+  },
   "osep-notes:7.1": {
    "treatment": "migrated",
    "dest": "windows-security/enumeration#local-users-and-groups"
@@ -1612,7 +1660,7 @@
   },
   "osep-notes:8.6": {
    "treatment": "concept",
-   "dest": "windows-security/user-account-control"
+   "dest": "windows-security/user-account-control#auto-elevation"
   },
   "osep-notes:8.7": {
    "treatment": "concept",

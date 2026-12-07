@@ -1039,6 +1039,11 @@
   "url": "https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/",
   "publisher": "FoxGlove Security"
  },
+ "freerdp": {
+  "title": "FreeRDP",
+  "url": "https://github.com/FreeRDP/FreeRDP",
+  "publisher": "FreeRDP project"
+ },
  "fuzzdb": {
   "title": "FuzzDB",
   "url": "https://github.com/fuzzdb-project/fuzzdb",
@@ -1494,9 +1499,19 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules",
   "publisher": "Microsoft Learn"
  },
+ "ms-enter-pssession": {
+  "title": "Enter-PSSession",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enter-pssession",
+  "publisher": "Microsoft Learn"
+ },
  "ms-event-1102": {
   "title": "Event 1102: The audit log was cleared",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-1102",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-event-4104": {
+  "title": "Logging PowerShell script blocks (about_Logging_Windows)",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows",
   "publisher": "Microsoft Learn"
  },
  "ms-event-4624": {
@@ -1639,6 +1654,11 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/defender/get-mpcomputerstatus",
   "publisher": "Microsoft Learn"
  },
+ "ms-get-netfirewallrule": {
+  "title": "Get-NetFirewallRule",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/netsecurity/get-netfirewallrule",
+  "publisher": "Microsoft Learn"
+ },
  "ms-get-nettcpconnection": {
   "title": "Get-NetTCPConnection",
   "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection",
@@ -1692,6 +1712,11 @@
  "ms-kb5005413": {
   "title": "KB5005413: Mitigating NTLM Relay Attacks on Active Directory Certificate Services",
   "url": "https://support.microsoft.com/en-us/topic/kb5005413-mitigating-ntlm-relay-attacks-on-active-directory-certificate-services-ad-cs-3612b773-4043-4aa9-b23d-b87910cd3429",
+  "publisher": "Microsoft Support"
+ },
+ "ms-kb5027215": {
+  "title": "KB5027215: June 13, 2023 cumulative update for Windows 10 21H2 and 22H2",
+  "url": "https://support.microsoft.com/help/5027215",
   "publisher": "Microsoft Support"
  },
  "ms-kcd": {
@@ -2079,6 +2104,11 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection",
   "publisher": "Microsoft Learn"
  },
+ "ms-test-wsman": {
+  "title": "Test-WSMan",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.wsman.management/test-wsman",
+  "publisher": "Microsoft Learn"
+ },
  "ms-uac": {
   "title": "User Account Control",
   "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/",
@@ -2117,6 +2147,11 @@
  "ms-win32-product": {
   "title": "Win32_Product class",
   "url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/aa394378(v=vs.85)",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-win32-tsgeneralsetting": {
+  "title": "Win32_TSGeneralSetting class",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tsgeneralsetting",
   "publisher": "Microsoft Learn"
  },
  "ms-windows-commands": {
@@ -2162,6 +2197,11 @@
  "msrc-servicing-criteria": {
   "title": "Microsoft Security Servicing Criteria for Windows",
   "url": "https://www.microsoft.com/en-us/msrc/windows-security-servicing-criteria",
+  "publisher": "Microsoft Security Response Center"
+ },
+ "msrc-update-guide": {
+  "title": "Security Update Guide",
+  "url": "https://msrc.microsoft.com/update-guide",
   "publisher": "Microsoft Security Response Center"
  },
  "mysql-client": {
@@ -2684,6 +2724,11 @@
   "url": "https://github.com/peass-ng/PEASS-ng",
   "publisher": "GitHub"
  },
+ "peass-parsers": {
+  "title": "PEASS-ng output parsers",
+  "url": "https://github.com/peass-ng/PEASS-ng/tree/master/parsers",
+  "publisher": "PEASS-ng (GitHub)"
+ },
  "pentaroot-wp-theme": {
   "title": "Exploit WordPress backdoor theme pages",
   "url": "https://pentaroot.com/exploit-wordpress-backdoor-theme-pages/",
@@ -2804,6 +2849,11 @@
   "url": "https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt",
   "publisher": "Qualys"
  },
+ "rdesktop": {
+  "title": "rdesktop",
+  "url": "https://www.rdesktop.org/",
+  "publisher": "rdesktop project"
+ },
  "redis-security": {
   "title": "Redis security",
   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
@@ -2839,20 +2889,60 @@
   "url": "https://github.com/ohpe/juicy-potato",
   "publisher": "ohpe"
  },
+ "repo-powercat": {
+  "title": "powercat",
+  "url": "https://github.com/besimorhino/powercat",
+  "publisher": "besimorhino (GitHub)"
+ },
+ "repo-powermad": {
+  "title": "Powermad",
+  "url": "https://github.com/Kevin-Robertson/Powermad",
+  "publisher": "Kevin Robertson (GitHub)"
+ },
+ "repo-powersharppack": {
+  "title": "PowerSharpPack",
+  "url": "https://github.com/S3cur3Th1sSh1t/PowerSharpPack",
+  "publisher": "S3cur3Th1sSh1t (GitHub)"
+ },
+ "repo-powersploit-powerup": {
+  "title": "PowerUp (PowerSploit Privesc module)",
+  "url": "https://github.com/PowerShellMafia/PowerSploit/tree/master/Privesc",
+  "publisher": "PowerShellMafia (GitHub, archived)"
+ },
+ "repo-powerview": {
+  "title": "PowerView (PowerSploit dev branch)",
+  "url": "https://github.com/PowerShellMafia/PowerSploit/blob/dev/Recon/PowerView.ps1",
+  "publisher": "PowerShellMafia (GitHub, archived)"
+ },
  "repo-printspoofer": {
   "title": "PrintSpoofer",
   "url": "https://github.com/itm4n/PrintSpoofer",
   "publisher": "itm4n"
+ },
+ "repo-privesccheck": {
+  "title": "PrivescCheck",
+  "url": "https://github.com/itm4n/PrivescCheck",
+  "publisher": "itm4n (GitHub)"
  },
  "repo-roguepotato": {
   "title": "RoguePotato",
   "url": "https://github.com/antonioCoco/RoguePotato",
   "publisher": "antonioCoco"
  },
+ "repo-seatbelt": {
+  "title": "Seatbelt",
+  "url": "https://github.com/GhostPack/Seatbelt",
+  "publisher": "GhostPack (GitHub)"
+ },
  "repo-sharpefspotato": {
   "title": "SharpEfsPotato",
   "url": "https://github.com/bugch3ck/SharpEfsPotato",
   "publisher": "bugch3ck"
+ },
+ "repo-sharpup": {
+  "title": "SharpUp",
+  "url": "https://github.com/GhostPack/SharpUp",
+  "publisher": "GhostPack (GitHub)"
  },
  "repo-sigmapotato": {
   "title": "SigmaPotato",
@@ -2868,6 +2958,11 @@
   "title": "UACME",
   "url": "https://github.com/hfiref0x/UACME",
   "publisher": "hfiref0x"
+ },
+ "repo-wesng": {
+  "title": "Windows Exploit Suggester - Next Generation (WES-NG)",
+  "url": "https://github.com/bitsadmin/wesng",
+  "publisher": "bitsadmin (GitHub)"
  },
  "rfc-1057": {
   "title": "RFC 1057 RPC: Remote Procedure Call Protocol Specification",

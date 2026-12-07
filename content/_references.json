@@ -74,6 +74,11 @@
   "url": "https://attack.mitre.org/techniques/T1007/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1012": {
+  "title": "T1012 Query Registry",
+  "url": "https://attack.mitre.org/techniques/T1012/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1016": {
   "title": "T1016 System Network Configuration Discovery",
   "url": "https://attack.mitre.org/techniques/T1016/",
@@ -124,6 +129,11 @@
   "url": "https://attack.mitre.org/techniques/T1027/002/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1033": {
+  "title": "T1033 System Owner/User Discovery",
+  "url": "https://attack.mitre.org/techniques/T1033/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1040": {
   "title": "T1040 Network Sniffing",
   "url": "https://attack.mitre.org/techniques/T1040/",
@@ -142,6 +152,11 @@
  "attack-t1049": {
   "title": "T1049 System Network Connections Discovery",
   "url": "https://attack.mitre.org/techniques/T1049/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1053": {
+  "title": "T1053 Scheduled Task/Job",
+  "url": "https://attack.mitre.org/techniques/T1053/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1053-003": {
@@ -229,6 +244,11 @@
   "url": "https://attack.mitre.org/techniques/T1069/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1069-001": {
+  "title": "T1069.001 Permission Groups Discovery: Local Groups",
+  "url": "https://attack.mitre.org/techniques/T1069/001/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1070": {
   "title": "T1070 Indicator Removal",
   "url": "https://attack.mitre.org/techniques/T1070/",
@@ -272,6 +292,11 @@
  "attack-t1087": {
   "title": "T1087 Account Discovery",
   "url": "https://attack.mitre.org/techniques/T1087/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1087-001": {
+  "title": "T1087.001 Account Discovery: Local Account",
+  "url": "https://attack.mitre.org/techniques/T1087/001/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1087-002": {
@@ -329,9 +354,19 @@
   "url": "https://attack.mitre.org/techniques/T1112/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1134": {
+  "title": "T1134 Access Token Manipulation",
+  "url": "https://attack.mitre.org/techniques/T1134/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1134-001": {
   "title": "T1134.001 Access Token Manipulation: Token Impersonation/Theft",
   "url": "https://attack.mitre.org/techniques/T1134/001/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1134-002": {
+  "title": "T1134.002 Access Token Manipulation: Create Process with Token",
+  "url": "https://attack.mitre.org/techniques/T1134/002/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1135": {
@@ -442,6 +477,11 @@
  "attack-t1505-003": {
   "title": "T1505.003 Server Software Component: Web Shell",
   "url": "https://attack.mitre.org/techniques/T1505/003/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1518": {
+  "title": "T1518 Software Discovery",
+  "url": "https://attack.mitre.org/techniques/T1518/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1518-001": {
@@ -622,6 +662,11 @@
  "attack-t1574": {
   "title": "T1574 Hijack Execution Flow",
   "url": "https://attack.mitre.org/techniques/T1574/",
+  "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1574-001": {
+  "title": "T1574.001 Hijack Execution Flow: DLL",
+  "url": "https://attack.mitre.org/techniques/T1574/001/",
   "publisher": "MITRE ATT&CK"
  },
  "attack-t1574-006": {
@@ -934,6 +979,11 @@
   "url": "https://d3fend.mitre.org/",
   "publisher": "MITRE"
  },
+ "decoder-roguepotato": {
+  "title": "No more JuicyPotato? Old story, welcome RoguePotato!",
+  "url": "https://decoder.cloud/2020/05/11/no-more-juicypotato-old-story-welcome-roguepotato/",
+  "publisher": "decoder.cloud"
+ },
  "defaultcreds-cheat-sheet": {
   "title": "DefaultCreds-cheat-sheet",
   "url": "https://github.com/ihebski/DefaultCreds-cheat-sheet",
@@ -983,6 +1033,11 @@
   "title": "Common Vulnerability Scoring System",
   "url": "https://www.first.org/cvss/",
   "publisher": "FIRST"
+ },
+ "foxglove-rottenpotato": {
+  "title": "Rotten Potato: privilege escalation from service accounts to SYSTEM",
+  "url": "https://foxglovesecurity.com/2016/09/26/rotten-potato-privilege-escalation-from-service-accounts-to-system/",
+  "publisher": "FoxGlove Security"
  },
  "fuzzdb": {
   "title": "FuzzDB",
@@ -1064,6 +1119,16 @@
   "url": "https://github.com/fortra/impacket",
   "publisher": "Fortra"
  },
+ "itm4n-localservice-privileges": {
+  "title": "Give me back my privileges! Please?",
+  "url": "https://itm4n.github.io/localservice-privileges/",
+  "publisher": "itm4n"
+ },
+ "itm4n-printspoofer": {
+  "title": "PrintSpoofer: abusing impersonation privileges on Windows 10 and Server 2019",
+  "url": "https://itm4n.github.io/printspoofer-abusing-impersonate-privileges/",
+  "publisher": "itm4n"
+ },
  "john": {
   "title": "John the Ripper",
   "url": "https://www.openwall.com/john/",
@@ -1083,6 +1148,11 @@
   "title": "Kubernetes security concepts",
   "url": "https://kubernetes.io/docs/concepts/security/",
   "publisher": "Kubernetes"
+ },
+ "leeholmes-token-privileges": {
+  "title": "Adjusting Token Privileges in PowerShell (2010)",
+  "url": "https://leeholmes.com/adjusting-token-privileges-in-powershell",
+  "publisher": "Lee Holmes"
  },
  "ligolo-ng-docs": {
   "title": "Ligolo-ng documentation",
@@ -1234,6 +1304,11 @@
   "url": "https://docs.metasploit.com/",
   "publisher": "Rapid7"
  },
+ "metasploit-getsystem": {
+  "title": "Meterpreter getsystem",
+  "url": "https://docs.rapid7.com/metasploit/meterpreter-getsystem/",
+  "publisher": "Rapid7"
+ },
  "mimikatz": {
   "title": "mimikatz",
   "url": "https://github.com/gentilkiwi/mimikatz",
@@ -1274,6 +1349,16 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline",
   "publisher": "Microsoft Learn"
  },
+ "ms-about-redirection": {
+  "title": "about_Redirection",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_redirection",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-about-scripts": {
+  "title": "about_Scripts (running and dot-sourcing scripts)",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scripts",
+  "publisher": "Microsoft Learn"
+ },
  "ms-access-tokens": {
   "title": "Access tokens",
   "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens",
@@ -1302,6 +1387,11 @@
  "ms-adcs": {
   "title": "Active Directory Certificate Services overview",
   "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/active-directory-certificate-services-overview",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-adjusttokenprivileges": {
+  "title": "AdjustTokenPrivileges function",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges",
   "publisher": "Microsoft Learn"
  },
  "ms-always-install-elevated": {
@@ -1337,6 +1427,16 @@
  "ms-audit-policy": {
   "title": "Advanced security audit policy settings",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-audit-policy-settings",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-auditpol-get": {
+  "title": "auditpol get",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/auditpol-get",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-autologon": {
+  "title": "Configure Windows to automate logon",
+  "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/user-profiles-and-logon/turn-on-automatic-logon",
   "publisher": "Microsoft Learn"
  },
  "ms-cached-logons": {
@@ -1389,6 +1489,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
   "publisher": "Microsoft Learn"
  },
+ "ms-driver-block-rules": {
+  "title": "Microsoft recommended driver block rules",
+  "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules",
+  "publisher": "Microsoft Learn"
+ },
  "ms-event-1102": {
   "title": "Event 1102: The audit log was cleared",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-1102",
@@ -1414,6 +1519,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4672",
   "publisher": "Microsoft Learn"
  },
+ "ms-event-4673": {
+  "title": "4673(S, F): A privileged service was called",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4673",
+  "publisher": "Microsoft Learn"
+ },
  "ms-event-4688": {
   "title": "Event 4688: A new process has been created",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4688",
@@ -1427,6 +1537,16 @@
  "ms-event-4698": {
   "title": "Event 4698: A scheduled task was created",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4698",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-event-4702": {
+  "title": "4702(S): A scheduled task was updated",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4702",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-event-4703": {
+  "title": "4703(S): A user right was adjusted",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4703",
   "publisher": "Microsoft Learn"
  },
  "ms-event-4720": {
@@ -1499,9 +1619,44 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/cimcmdlets/get-ciminstance",
   "publisher": "Microsoft Learn"
  },
+ "ms-get-hotfix": {
+  "title": "Get-HotFix",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-hotfix",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-localgroupmember": {
+  "title": "Get-LocalGroupMember",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/get-localgroupmember",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-localuser": {
+  "title": "Get-LocalUser",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.localaccounts/get-localuser",
+  "publisher": "Microsoft Learn"
+ },
  "ms-get-mpcomputerstatus": {
   "title": "Get-MpComputerStatus",
   "url": "https://learn.microsoft.com/en-us/powershell/module/defender/get-mpcomputerstatus",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-nettcpconnection": {
+  "title": "Get-NetTCPConnection",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-process": {
+  "title": "Get-Process",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-scheduledtask": {
+  "title": "Get-ScheduledTask",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/get-scheduledtask",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-get-service": {
+  "title": "Get-Service",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service",
   "publisher": "Microsoft Learn"
  },
  "ms-gmsa": {
@@ -1517,6 +1672,16 @@
  "ms-icacls": {
   "title": "icacls",
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-impersonate-client-right": {
+  "title": "Impersonate a client after authentication",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/impersonate-a-client-after-authentication",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-impersonation-levels": {
+  "title": "Impersonation Levels (Authorization)",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/impersonation-levels",
   "publisher": "Microsoft Learn"
  },
  "ms-internet-macros": {
@@ -1584,6 +1749,11 @@
   "url": "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection",
   "publisher": "Microsoft Learn"
  },
+ "ms-mandatory-integrity-control": {
+  "title": "Mandatory Integrity Control",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control",
+  "publisher": "Microsoft Learn"
+ },
  "ms-mdi-assessments": {
   "title": "Microsoft Defender for Identity security posture assessments",
   "url": "https://learn.microsoft.com/en-us/defender-for-identity/security-assessment",
@@ -1604,6 +1774,21 @@
   "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2014/ms14-025",
   "publisher": "Microsoft Learn"
  },
+ "ms-ms16-075": {
+  "title": "Microsoft Security Bulletin MS16-075: Security Update for Windows SMB Server",
+  "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-075",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-ms16-077": {
+  "title": "Microsoft Security Bulletin MS16-077: Security Update for WPAD",
+  "url": "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-077",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-msiexec": {
+  "title": "msiexec",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msiexec",
+  "publisher": "Microsoft Learn"
+ },
  "ms-naming-files": {
   "title": "Naming Files, Paths, and Namespaces",
   "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
@@ -1612,6 +1797,16 @@
  "ms-netsh-portproxy": {
   "title": "netsh interface portproxy",
   "url": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-netsh-wlan": {
+  "title": "Netsh commands for wireless local area network (WLAN)",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc755301(v=ws.11)",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-netstat": {
+  "title": "netstat",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat",
   "publisher": "Microsoft Learn"
  },
  "ms-nlmp": {
@@ -1639,6 +1834,11 @@
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview",
   "publisher": "Microsoft Learn"
  },
+ "ms-privilege-constants": {
+  "title": "Privilege Constants (Authorization)",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/privilege-constants",
+  "publisher": "Microsoft Learn"
+ },
  "ms-privileged-access": {
   "title": "Enterprise access model",
   "url": "https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model",
@@ -1664,9 +1864,19 @@
   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows",
   "publisher": "Microsoft Learn"
  },
+ "ms-query-user": {
+  "title": "query user",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/query-user",
+  "publisher": "Microsoft Learn"
+ },
  "ms-rdp-nla": {
   "title": "Allow access to your PC with Remote Desktop",
   "url": "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-reg-query": {
+  "title": "reg query",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/reg-query",
   "publisher": "Microsoft Learn"
  },
  "ms-remote-credential-guard": {
@@ -1684,9 +1894,29 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain",
   "publisher": "Microsoft Learn"
  },
+ "ms-run-keys": {
+  "title": "Run and RunOnce Registry Keys",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-runas": {
+  "title": "runas",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771525(v=ws.11)",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-sc-qc": {
+  "title": "sc.exe qc",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-qc",
+  "publisher": "Microsoft Learn"
+ },
  "ms-sc-query": {
   "title": "sc.exe query",
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-sc-sdshow": {
+  "title": "sc.exe sdshow",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-sdshow",
   "publisher": "Microsoft Learn"
  },
  "ms-schtasks": {
@@ -1694,9 +1924,24 @@
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks",
   "publisher": "Microsoft Learn"
  },
+ "ms-secedit-export": {
+  "title": "secedit /export",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/secedit-export",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-security-groups": {
+  "title": "Active Directory security groups",
+  "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups",
+  "publisher": "Microsoft Learn"
+ },
  "ms-service-security": {
   "title": "Service security and access rights",
   "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-service-user-accounts": {
+  "title": "Service User Accounts",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-user-accounts",
   "publisher": "Microsoft Learn"
  },
  "ms-setup-automation": {
@@ -1784,6 +2029,11 @@
   "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk",
   "publisher": "Microsoft Sysinternals"
  },
+ "ms-sysinternals-autologon": {
+  "title": "Autologon",
+  "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autologon",
+  "publisher": "Microsoft Learn"
+ },
  "ms-sysinternals-autoruns": {
   "title": "Autoruns",
   "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
@@ -1804,9 +2054,24 @@
   "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
   "publisher": "Microsoft Sysinternals"
  },
+ "ms-systeminfo": {
+  "title": "systeminfo",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/systeminfo",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-takeown": {
+  "title": "takeown",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/takeown",
+  "publisher": "Microsoft Learn"
+ },
  "ms-tamper-protection": {
   "title": "Protect security settings with tamper protection",
   "url": "https://learn.microsoft.com/en-us/defender-endpoint/prevent-changes-to-security-settings-with-tamper-protection",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-tasklist": {
+  "title": "tasklist",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tasklist",
   "publisher": "Microsoft Learn"
  },
  "ms-test-netconnection": {
@@ -1824,6 +2089,11 @@
   "url": "https://support.microsoft.com/help/951016",
   "publisher": "Microsoft Support"
  },
+ "ms-uac-settings": {
+  "title": "User Account Control settings and configuration",
+  "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/settings-and-configuration",
+  "publisher": "Microsoft Learn"
+ },
  "ms-user-rights": {
   "title": "User Rights Assignment",
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/user-rights-assignment",
@@ -1839,6 +2109,16 @@
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows",
   "publisher": "Microsoft Learn"
  },
+ "ms-whoami": {
+  "title": "whoami",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-win32-product": {
+  "title": "Win32_Product class",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/aa394378(v=vs.85)",
+  "publisher": "Microsoft Learn"
+ },
  "ms-windows-commands": {
   "title": "Windows commands reference",
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
@@ -1848,6 +2128,11 @@
   "title": "Installation and configuration for Windows Remote Management",
   "url": "https://learn.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management",
   "publisher": "Microsoft Learn"
+ },
+ "ms-wmic-removal": {
+  "title": "Windows Management Instrumentation Command-line (WMIC) removal from Windows",
+  "url": "https://support.microsoft.com/help/5067470",
+  "publisher": "Microsoft Support"
  },
  "ms-wsl": {
   "title": "Windows Subsystem for Linux documentation",
@@ -1859,6 +2144,11 @@
   "url": "https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html",
   "publisher": "Rapid7"
  },
+ "msrc-cve-2021-36934": {
+  "title": "CVE-2021-36934: Windows Elevation of Privilege Vulnerability",
+  "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2021-36934",
+  "publisher": "Microsoft Security Response Center"
+ },
  "msrc-kb2871997": {
   "title": "An overview of KB2871997",
   "url": "https://msrc.microsoft.com/blog/2014/06/an-overview-of-kb2871997",
@@ -1867,6 +2157,11 @@
  "msrc-ntlm-relay-2024": {
   "title": "Mitigating NTLM relay attacks by default",
   "url": "https://msrc.microsoft.com/blog/2024/12/mitigating-ntlm-relay-attacks-by-default",
+  "publisher": "Microsoft Security Response Center"
+ },
+ "msrc-servicing-criteria": {
+  "title": "Microsoft Security Servicing Criteria for Windows",
+  "url": "https://www.microsoft.com/en-us/msrc/windows-security-servicing-criteria",
   "publisher": "Microsoft Security Response Center"
  },
  "mysql-client": {
@@ -2014,6 +2309,11 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-6518",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2016-3225": {
+  "title": "CVE-2016-3225",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-3225",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2016-5195": {
   "title": "CVE-2016-5195 (copy-on-write race, Dirty COW)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-5195",
@@ -2064,6 +2364,11 @@
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-1472",
   "publisher": "NIST NVD"
  },
+ "nvd-cve-2021-1675": {
+  "title": "CVE-2021-1675",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-1675",
+  "publisher": "NIST NVD"
+ },
  "nvd-cve-2021-3156": {
   "title": "CVE-2021-3156 (sudo Baron Samedit)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3156",
@@ -2082,6 +2387,11 @@
  "nvd-cve-2021-3560": {
   "title": "CVE-2021-3560 (polkit D-Bus authentication bypass)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3560",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2021-36934": {
+  "title": "CVE-2021-36934",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-36934",
   "publisher": "NIST NVD"
  },
  "nvd-cve-2021-4034": {
@@ -2117,6 +2427,11 @@
  "nvd-cve-2022-0847": {
   "title": "CVE-2022-0847 (Dirty Pipe)",
   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0847",
+  "publisher": "NIST NVD"
+ },
+ "nvd-cve-2022-21882": {
+  "title": "CVE-2022-21882",
+  "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-21882",
   "publisher": "NIST NVD"
  },
  "nvd-cve-2022-25486": {
@@ -2459,6 +2774,11 @@
   "url": "https://www.postgresql.org/docs/current/predefined-roles.html",
   "publisher": "PostgreSQL"
  },
+ "priv2admin": {
+  "title": "Priv2Admin: from Windows privileges to administrative access",
+  "url": "https://github.com/gtworek/Priv2Admin",
+  "publisher": "Grzegorz Tworek"
+ },
  "proxychains-ng": {
   "title": "proxychains-ng",
   "url": "https://github.com/rofl0r/proxychains-ng",
@@ -2488,6 +2808,66 @@
   "title": "Redis security",
   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/",
   "publisher": "Redis"
+ },
+ "repo-dcompotato": {
+  "title": "DCOMPotato",
+  "url": "https://github.com/zcgonvh/DCOMPotato",
+  "publisher": "zcgonvh"
+ },
+ "repo-efspotato": {
+  "title": "EfsPotato",
+  "url": "https://github.com/zcgonvh/EfsPotato",
+  "publisher": "zcgonvh"
+ },
+ "repo-eventviewer-uacbypass": {
+  "title": "EventViewer-UACBypass",
+  "url": "https://github.com/CsEnox/EventViewer-UACBypass",
+  "publisher": "CsEnox"
+ },
+ "repo-godpotato": {
+  "title": "GodPotato",
+  "url": "https://github.com/BeichenDream/GodPotato",
+  "publisher": "BeichenDream"
+ },
+ "repo-hotpotato": {
+  "title": "Potato (Hot Potato)",
+  "url": "https://github.com/foxglovesec/Potato",
+  "publisher": "FoxGlove Security"
+ },
+ "repo-juicypotato": {
+  "title": "Juicy Potato",
+  "url": "https://github.com/ohpe/juicy-potato",
+  "publisher": "ohpe"
+ },
+ "repo-printspoofer": {
+  "title": "PrintSpoofer",
+  "url": "https://github.com/itm4n/PrintSpoofer",
+  "publisher": "itm4n"
+ },
+ "repo-roguepotato": {
+  "title": "RoguePotato",
+  "url": "https://github.com/antonioCoco/RoguePotato",
+  "publisher": "antonioCoco"
+ },
+ "repo-sharpefspotato": {
+  "title": "SharpEfsPotato",
+  "url": "https://github.com/bugch3ck/SharpEfsPotato",
+  "publisher": "bugch3ck"
+ },
+ "repo-sigmapotato": {
+  "title": "SigmaPotato",
+  "url": "https://github.com/tylerdotrar/SigmaPotato",
+  "publisher": "tylerdotrar"
+ },
+ "repo-sweetpotato": {
+  "title": "SweetPotato",
+  "url": "https://github.com/CCob/SweetPotato",
+  "publisher": "CCob"
+ },
+ "repo-uacme": {
+  "title": "UACME",
+  "url": "https://github.com/hfiref0x/UACME",
+  "publisher": "hfiref0x"
  },
  "rfc-1057": {
   "title": "RFC 1057 RPC: Remote Procedure Call Protocol Specification",

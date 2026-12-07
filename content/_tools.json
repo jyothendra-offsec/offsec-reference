@@ -2531,6 +2531,23 @@
    ]
   },
   {
+   "id": "autoruns",
+   "name": "Autoruns",
+   "category": "windows-assessment",
+   "class": "defensive",
+   "purpose": "Sysinternals viewer for every automatic start location: Run keys, services, scheduled tasks, drivers, Winlogon, Explorer and Office add-ins, with signature checks.",
+   "platforms": [
+    "Windows"
+   ],
+   "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns",
+   "checked": "Sysinternals documentation",
+   "limitations": "Shows configuration, not behaviour; entries hidden by a rootkit are not listed.",
+   "defensive": "Baseline autostart entries and compare snapshots to find new persistence.",
+   "aliases": [
+    "autorunsc"
+   ]
+  },
+  {
    "id": "potato-tools",
    "name": "Potato tools",
    "category": "windows-assessment",

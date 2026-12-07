@@ -9,19 +9,25 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-from sitegen import content, frontmatter, markdown  # noqa: E402
+from sitegen import content, frontmatter, highlight, markdown  # noqa: E402
 from sitegen.errors import BuildError  # noqa: E402
 
 
+class NoTools:
+    """Stand-in for the tool registry: knows no tools."""
+    anchor = {}
+
+
 def make_page(pid, body="", **meta):
-    meta = {"title": pid, "description": "About " + pid, **meta}
+    # Overview pages skip the fixed topic sections, so a test body can be a single construct.
+    meta = {"title": pid, "description": "About " + pid, "type": "overview", "class": "assessment", **meta}
     return content.Page(pid, pid + ".md", f"content/{pid}.md", meta, body)
 
 
 def render(body, pid="cat/page", others=()):
     page = make_page(pid, textwrap.dedent(body))
     pages = {pid: page, **{oid: make_page(oid) for oid in others}}
-    checks = markdown.render(page, pages)
+    checks = markdown.render(page, pages, NoTools())
     return page, checks
 
 
@@ -126,7 +132,9 @@ class Code(unittest.TestCase):
         self.assertIn('<span class="code-lang">bash</span>', page.html)
         self.assertIn('<button type="button" class="code-copy" hidden aria-label="Copy bash code">', page.html)
         self.assertIn('<code class="language-bash">', page.html)
-        self.assertIn('<span class="c1"># list rights</span>', page.html)
+        self.assertIn('<span class="t-com"># list rights</span>', page.html)
+        self.assertIn('<span class="t-cmd">sudo</span>', page.html)
+        self.assertIn('<button type="button" class="code-wrap" hidden', page.html)
 
     def test_highlighting_keeps_the_exact_text(self):
         source = "PS> Get-Item 'C:\\x' | % { $_ }\nC:\\> dir & echo \"a<b>\"\n"
@@ -139,13 +147,62 @@ class Code(unittest.TestCase):
     def test_rejects_unlabelled_or_unknown_code(self):
         cases = {
             "no language": "```\nls\n```\n",
-            "unknown language": "```python\nprint(1)\n```\n",
+            "unknown language": "```cobol\nDISPLAY 1\n```\n",
             "indented block": "Text\n\n    ls -la\n",
         }
         for name, body in cases.items():
             with self.subTest(name):
                 with self.assertRaises(BuildError):
                     render(body)
+
+
+class Highlight(unittest.TestCase):
+    """The command tokenizer: roles of words, and the text kept exactly."""
+
+    def roles(self, src, lang="bash"):
+        return [(cls, text) for cls, text in highlight.tokens(src, lang) if cls]
+
+    def test_command_flags_values_placeholders_and_paths(self):
+        roles = self.roles("sudo nmap -sV -p 22,80 --script=default <target> -oA scans/web")
+        self.assertEqual(roles, [("t-cmd", "sudo"), ("t-cmd", "nmap"), ("t-flag", "-sV"), ("t-flag", "-p"),
+                                 ("t-arg", "22,80"), ("t-flag", "--script=default"), ("t-ph", "<target>"),
+                                 ("t-flag", "-oA"), ("t-path", "scans/web")])
+
+    def test_pipes_start_a_new_command_and_redirections_are_operators(self):
+        roles = self.roles("cat a.txt 2>&1 | grep -i x > out.txt")
+        self.assertIn(("t-op", "2>&1"), roles)
+        self.assertIn(("t-cmd", "grep"), roles)
+        self.assertIn(("t-op", ">"), roles)
+
+    def test_strings_comments_variables_and_loops(self):
+        roles = self.roles('for h in $(cat hosts); do curl -s "http://$h/"; done # all')
+        self.assertEqual(roles[:3], [("t-kw", "for"), ("t-var", "h"), ("t-kw", "in")])
+        self.assertIn(("t-str", '"http://$h/"'), roles)
+        self.assertIn(("t-com", "# all"), roles)
+
+    def test_cmd_switches(self):
+        roles = self.roles('netstat -ano | findstr /i "LISTENING"', "cmd")
+        self.assertIn(("t-flag", "/i"), roles)
+        self.assertIn(("t-cmd", "findstr"), roles)
+
+    def test_powershell_cmdlets_and_parameters(self):
+        roles = self.roles("Get-LocalGroupMember -Group Administrators", "powershell")
+        self.assertIn(("t-cmd", "Get-LocalGroupMember"), roles)
+        self.assertIn(("t-flag", "-Group"), roles)
+
+    def test_every_language_keeps_the_exact_text(self):
+        samples = ["a 'b c' \"d\\\"e\" <x y> \\\n  --f=g $(h) `i` ${j} # k\n",
+                   "unterminated 'quote\n", "x <unclosed\n", "echo a&&b||c;d", "\t\n\n", ""]
+        for lang in markdown.LANGUAGES:
+            for src in samples:
+                with self.subTest(lang=lang, src=src):
+                    out = highlight.highlight(src, lang, markdown.LANGUAGES[lang][1]
+                                              if lang not in ("bash", "cmd") else None)
+                    lines = out.split("\n")
+                    text = highlight.visible_text(out)
+                    # One trailing newline ends the last line rather than opening a new one.
+                    self.assertEqual(text, src[:-1] if src.endswith("\n") else src)
+                    self.assertTrue(all(l.startswith('<span class="cl">') for l in lines))
 
 
 class Links(unittest.TestCase):
@@ -216,11 +273,13 @@ class Loading(unittest.TestCase):
                 f.write(text)
         with open(os.path.join(tmp.name, "_site.json"), "w", encoding="utf-8") as f:
             json.dump({"title": "t", "nav": nav}, f)
+        with open(os.path.join(tmp.name, "_references.json"), "w", encoding="utf-8") as f:
+            json.dump({"ref-a": {"title": "A", "url": "https://example.org/a"}}, f)
         return tmp.name
 
     @staticmethod
     def doc(extra=""):
-        return f"---\ntitle: Page\ndescription: A page.\n{extra}---\nBody.\n"
+        return f"---\ntitle: Page\ndescription: A page.\ntype: overview\nclass: assessment\n{extra}---\nBody.\n"
 
     def test_valid_site_loads_in_nav_order(self):
         root = self.make_site({"a/index.md": self.doc(), "a/two.md": self.doc(), "a/one.md": self.doc()},
@@ -237,6 +296,8 @@ class Loading(unittest.TestCase):
             "unknown key": ({"a/one.md": self.doc("author: me\n")}, nav),
             "bad status": ({"a/one.md": self.doc("status: verified\n")}, nav),
             "missing related": ({"a/one.md": self.doc("related:\n  - a/none\n")}, nav),
+            "unknown reference": ({"a/one.md": self.doc("references:\n  - ref-none\n")}, nav),
+            "missing class": ({"a/one.md": "---\ntitle: Page\ndescription: A page.\n---\nBody.\n"}, nav),
             "bad file name": ({"a/One Page.md": self.doc()},
                               [{"id": "a", "title": "A", "pages": ["a/One Page"]}]),
             "index not first": ({"a/one.md": self.doc(), "a/index.md": self.doc()},

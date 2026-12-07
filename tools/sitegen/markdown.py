@@ -7,7 +7,8 @@ CommonMark (markdown-it-py) with tables, raw HTML disabled, and these additions:
 * GitHub alerts (`> [!NOTE]`, `> [!WARNING]`, ...) become callouts. A warning
   that opens with `**Needs review:**` becomes a "Needs review" callout and is
   counted for the page status.
-* Fenced code is highlighted at build time with Pygments and wrapped with a
+* Fenced code is highlighted at build time (highlight.py: a command-line tokenizer for
+  bash and cmd, Pygments for the rest), numbered by line, and wrapped with a header:
   language label, its content class and, for administration, defensive and
   read-only assessment blocks only, a copy button (hidden until JavaScript
   enables it). Every fence must name a known language; `class=<key>` after it
@@ -23,8 +24,6 @@ import posixpath
 import re
 
 from markdown_it import MarkdownIt
-from pygments import highlight
-from pygments.formatters import HtmlFormatter
 import functools
 
 from pygments.lexers import (BashLexer, BatchLexer, CLexer, CSharpLexer, IniLexer, JavaLexer, JavascriptLexer, JsonLexer,
@@ -33,6 +32,7 @@ from pygments.lexers import (BashLexer, BatchLexer, CLexer, CSharpLexer, IniLexe
 
 from . import policy
 from .errors import BuildError
+from .highlight import highlight as highlight_block
 
 # Fence info string -> (label shown on the block, Pygments lexer class).
 LANGUAGES = {
@@ -67,7 +67,6 @@ CALLOUTS = {
 RESERVED_ID_PREFIX = "osr-"
 
 _ALERT = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*")
-_FORMATTER = HtmlFormatter(nowrap=True)
 _ICON_PATHS = {
     "note": '<circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v4"/><path d="M8 4.75v.01"/>',
     "tip": '<path d="M5.75 11.5h4.5M6.5 13.75h3"/><path d="M8 2.25a3.75 3.75 0 0 0-2.25 6.75c.5.38.75.85.75 1.35v.15h3v-.15c0-.5.25-.97.75-1.35A3.75 3.75 0 0 0 8 2.25Z"/>',
@@ -302,13 +301,30 @@ def _fence(self, tokens, idx, options, env):
     lang, cls = fence_info(tok.info, env, line)
     env["page"].code_classes.add(cls)
     label, lexer = LANGUAGES[lang]
-    code = highlight(tok.content, lexer(stripnl=False, ensurenl=False), _FORMATTER).rstrip("\n")
-    copy = (f'<button type="button" class="code-copy" hidden aria-label="Copy {label} code">Copy</button>'
+    return code_block(tok.content.rstrip("\n"), lang, cls)
+
+
+def code_block(src, lang, cls, label=None):
+    """Terminal-style block: header (language, class, wrap, copy) and line-numbered body.
+
+    The copy button copies the text of the <code> element, which `highlight` guarantees
+    is exactly `src`; line numbers are CSS counters and are not part of that text.
+    """
+    lang_label, lexer = LANGUAGES[lang]
+    label = label or lang_label
+    code = highlight_block(src, lang, None if lang in ("bash", "cmd") else lexer)
+    lines = src.count("\n") + 1
+    copy = (f'<button type="button" class="code-copy" hidden aria-label="Copy {html.escape(label)} code">Copy</button>'
             if policy.copy_allowed(cls) else "")
+    wrap = ('<button type="button" class="code-wrap" hidden aria-pressed="false" '
+            'aria-label="Wrap long lines">Wrap</button>')
+    numbered = " is-numbered" if lines > 1 else ""
     return (f'<div class="code-block code-{cls}">'
-            f'<div class="code-head"><span class="code-lang">{label}</span>'
+            f'<div class="code-head"><span class="code-dots" aria-hidden="true"></span>'
+            f'<span class="code-lang">{html.escape(label)}</span>'
             f'<span class="code-class" title="{html.escape(policy.label(cls))}">{policy.short(cls)}</span>'
-            f'{copy}</div><pre class="code" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
+            f'<span class="code-actions">{wrap}{copy}</span></div>'
+            f'<pre class="code{numbered}" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
             f'</div>\n')
 
 

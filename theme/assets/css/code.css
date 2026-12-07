@@ -55,14 +55,67 @@ pre.code {
 pre.code:focus-visible { outline-offset: -2px; border-radius: 0 0 var(--radius) var(--radius); }
 pre.code code { display: block; width: max-content; min-width: 100%; }
 
-/* Pygments token classes */
-.code .c, .code .c1, .code .cm, .code .ch, .code .cs, .code .cp, .code .cpf { color: var(--syntax-comment); font-style: italic; }
-.code .k, .code .kc, .code .kd, .code .kn, .code .kp, .code .kr, .code .kt, .code .nt { color: var(--syntax-keyword); }
-.code .s, .code .s1, .code .s2, .code .sa, .code .sb, .code .sc, .code .dl, .code .sd,
-.code .se, .code .sh, .code .si, .code .sx, .code .sr, .code .ss { color: var(--syntax-string); }
-.code .nb, .code .nf, .code .fm, .code .nc, .code .bp { color: var(--syntax-function); }
-.code .nv, .code .vc, .code .vg, .code .vi, .code .vm, .code .na { color: var(--syntax-variable); }
-.code .m, .code .mb, .code .mf, .code .mh, .code .mi, .code .il, .code .mo, .code .no { color: var(--syntax-number); }
-.code .o, .code .ow, .code .p { color: var(--syntax-operator); }
-.code .gp { color: var(--syntax-comment); }
-.code .err { color: inherit; background: none; border: 0; }
+/* Window dots: decoration only */
+.code-dots { display: inline-flex; gap: 5px; margin-right: var(--space-1); }
+.code-dots::before, .code-dots::after, .code-dots { --dot: 8px; }
+.code-dots::before, .code-dots::after {
+  content: "";
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+.code-head { justify-content: flex-start; }
+.code-actions { display: inline-flex; gap: var(--space-2); margin-left: auto; }
+.code-wrap {
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+.code-wrap:hover { border-color: var(--color-text-subtle); color: var(--color-heading); }
+.code-wrap[aria-pressed="true"] { border-color: var(--color-accent-border); color: var(--color-accent); }
+
+/* Lines. Numbers and prompts are generated content, so they are not copied or selected. */
+pre.code .cl { display: block; min-height: calc(1em * var(--leading-code)); }
+pre.code.is-numbered code { counter-reset: line; }
+pre.code.is-numbered .cl { position: relative; padding-left: 3.25em; }
+pre.code.is-numbered .cl::before {
+  counter-increment: line;
+  content: counter(line);
+  position: absolute;
+  left: 0;
+  width: 2.25em;
+  color: var(--syntax-gutter);
+  text-align: right;
+  user-select: none;
+}
+pre.code:not(.is-numbered) code.language-bash .cl::before,
+pre.code:not(.is-numbered) code.language-cmd .cl::before,
+pre.code:not(.is-numbered) code.language-powershell .cl::before {
+  color: var(--syntax-gutter);
+  user-select: none;
+}
+pre.code:not(.is-numbered) code.language-bash .cl::before { content: "$ "; }
+pre.code:not(.is-numbered) code.language-cmd .cl::before { content: "> "; }
+pre.code:not(.is-numbered) code.language-powershell .cl::before { content: "PS> "; }
+
+/* Wrapped mode: long lines break, continuation lines indent under their text. */
+pre.code.is-wrapped code { width: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Token roles (highlight.py) */
+.code .t-cmd { color: var(--syntax-command); font-weight: var(--weight-medium); }
+.code .t-flag { color: var(--syntax-flag); }
+.code .t-arg, .code .t-num { color: var(--syntax-value); }
+.code .t-str { color: var(--syntax-string); }
+.code .t-com { color: var(--syntax-comment); font-style: italic; }
+.code .t-path { color: var(--syntax-path); }
+.code .t-ph { color: var(--syntax-placeholder); font-style: italic; }
+.code .t-var { color: var(--syntax-variable); }
+.code .t-kw { color: var(--syntax-keyword); }
+.code .t-op { color: var(--syntax-operator); }
+.code .t-warn { color: var(--syntax-warning); }

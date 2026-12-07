@@ -134,6 +134,11 @@
   "url": "https://attack.mitre.org/techniques/T1033/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1037-004": {
+  "title": "T1037.004 Boot or Logon Initialization Scripts: RC Scripts",
+  "url": "https://attack.mitre.org/techniques/T1037/004/",
+  "publisher": "MITRE"
+ },
  "attack-t1040": {
   "title": "T1040 Network Sniffing",
   "url": "https://attack.mitre.org/techniques/T1040/",
@@ -513,6 +518,21 @@
   "title": "T1543.003 Create or Modify System Process: Windows Service",
   "url": "https://attack.mitre.org/techniques/T1543/003/",
   "publisher": "MITRE ATT&CK"
+ },
+ "attack-t1546-003": {
+  "title": "T1546.003 Event Triggered Execution: Windows Management Instrumentation Event Subscription",
+  "url": "https://attack.mitre.org/techniques/T1546/003/",
+  "publisher": "MITRE"
+ },
+ "attack-t1546-004": {
+  "title": "T1546.004 Event Triggered Execution: Unix Shell Configuration Modification",
+  "url": "https://attack.mitre.org/techniques/T1546/004/",
+  "publisher": "MITRE"
+ },
+ "attack-t1546-008": {
+  "title": "T1546.008 Event Triggered Execution: Accessibility Features",
+  "url": "https://attack.mitre.org/techniques/T1546/008/",
+  "publisher": "MITRE"
  },
  "attack-t1547-001": {
   "title": "T1547.001 Registry Run Keys / Startup Folder",
@@ -1184,6 +1204,11 @@
   "url": "https://lolbas-project.github.io/",
   "publisher": "LOLBAS project"
  },
+ "lolbas-certutil": {
+  "title": "Certutil.exe",
+  "url": "https://lolbas-project.github.io/lolbas/Binaries/Certutil/",
+  "publisher": "LOLBAS Project"
+ },
  "lxd-security-harden": {
   "title": "How to harden security (LXD)",
   "url": "https://documentation.ubuntu.com/lxd/latest/howto/security_harden/",
@@ -1259,6 +1284,11 @@
   "url": "https://man7.org/linux/man-pages/man8/mount.8.html",
   "publisher": "Linux man-pages"
  },
+ "man-nc-openbsd": {
+  "title": "nc(1) — OpenBSD manual page",
+  "url": "https://man.openbsd.org/nc.1",
+  "publisher": "OpenBSD"
+ },
  "man-passwd-5": {
   "title": "passwd(5)",
   "url": "https://man7.org/linux/man-pages/man5/passwd.5.html",
@@ -1268,6 +1298,11 @@
   "title": "proc(5)",
   "url": "https://man7.org/linux/man-pages/man5/proc.5.html",
   "publisher": "Linux man-pages"
+ },
+ "man-script": {
+  "title": "script(1) — Linux manual page",
+  "url": "https://man7.org/linux/man-pages/man1/script.1.html",
+  "publisher": "man7.org"
  },
  "man-sha256sum": {
   "title": "sha256sum(1)",
@@ -1293,6 +1328,11 @@
   "title": "strace(1)",
   "url": "https://man7.org/linux/man-pages/man1/strace.1.html",
   "publisher": "Linux man-pages"
+ },
+ "man-stty": {
+  "title": "stty(1) — Linux manual page",
+  "url": "https://man7.org/linux/man-pages/man1/stty.1.html",
+  "publisher": "man7.org"
  },
  "man-sudoers": {
   "title": "sudoers manual",
@@ -1442,6 +1482,11 @@
  "ms-applocker": {
   "title": "AppLocker overview",
   "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/applocker-overview",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-arp": {
+  "title": "arp",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/arp",
   "publisher": "Microsoft Learn"
  },
  "ms-asr-rules": {
@@ -1634,6 +1679,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/",
   "publisher": "Microsoft Learn"
  },
+ "ms-ftp-binary": {
+  "title": "ftp binary",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ftp-binary",
+  "publisher": "Microsoft Learn"
+ },
  "ms-get-acl": {
   "title": "Get-Acl",
   "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl",
@@ -1727,6 +1777,16 @@
  "ms-internet-macros": {
   "title": "Macros from the internet are blocked by default in Office",
   "url": "https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-invoke-webrequest": {
+  "title": "Invoke-WebRequest",
+  "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-ipconfig": {
+  "title": "ipconfig",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
   "publisher": "Microsoft Learn"
  },
  "ms-kb5005413": {
@@ -1859,6 +1919,11 @@
   "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-nlmp/c50a85f0-5940-42d8-9e82-ed206902e919",
   "publisher": "Microsoft Learn"
  },
+ "ms-nltest": {
+  "title": "Nltest",
+  "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935(v=ws.11)",
+  "publisher": "Microsoft Learn"
+ },
  "ms-ntfs-ads": {
   "title": "File Streams (Local File Systems)",
   "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-streams",
@@ -1944,6 +2009,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain",
   "publisher": "Microsoft Learn"
  },
+ "ms-route": {
+  "title": "route",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/route_ws2008",
+  "publisher": "Microsoft Learn"
+ },
  "ms-run-keys": {
   "title": "Run and RunOnce Registry Keys",
   "url": "https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys",
@@ -1972,6 +2042,11 @@
  "ms-schtasks": {
   "title": "schtasks commands",
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-schtasks-query": {
+  "title": "schtasks query",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-query",
   "publisher": "Microsoft Learn"
  },
  "ms-secedit-export": {
@@ -2164,6 +2239,11 @@
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/vssadmin-list-shadows",
   "publisher": "Microsoft Learn"
  },
+ "ms-webclient": {
+  "title": "WebClient Class",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.net.webclient",
+  "publisher": "Microsoft Learn"
+ },
  "ms-whoami": {
   "title": "whoami",
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
@@ -2187,6 +2267,11 @@
  "ms-winrm": {
   "title": "Installation and configuration for Windows Remote Management",
   "url": "https://learn.microsoft.com/en-us/windows/win32/winrm/installation-and-configuration-for-windows-remote-management",
+  "publisher": "Microsoft Learn"
+ },
+ "ms-wmi-permanent-events": {
+  "title": "Monitoring and Responding to Events with Standard Consumers",
+  "url": "https://learn.microsoft.com/en-us/windows/win32/wmisdk/monitoring-and-responding-to-events-with-standard-consumers",
   "publisher": "Microsoft Learn"
  },
  "ms-wmic-removal": {
@@ -2879,6 +2964,16 @@
   "url": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter7.html",
   "publisher": "PuTTY"
  },
+ "python-http-server": {
+  "title": "http.server — HTTP servers",
+  "url": "https://docs.python.org/3/library/http.server.html",
+  "publisher": "Python documentation"
+ },
+ "python-pty": {
+  "title": "pty — Pseudo-terminal utilities",
+  "url": "https://docs.python.org/3/library/pty.html",
+  "publisher": "Python documentation"
+ },
  "qualys-baron-samedit": {
   "title": "Baron Samedit: Heap-based buffer overflow in Sudo (CVE-2021-3156)",
   "url": "https://www.qualys.com/2021/01/26/cve-2021-3156/baron-samedit-heap-based-overflow-sudo.txt",
@@ -3008,6 +3103,11 @@
   "title": "Windows Exploit Suggester - Next Generation (WES-NG)",
   "url": "https://github.com/bitsadmin/wesng",
   "publisher": "bitsadmin (GitHub)"
+ },
+ "revshells-generator": {
+  "title": "reverse-shell-generator (revshells.com)",
+  "url": "https://github.com/0dayCTF/reverse-shell-generator",
+  "publisher": "0dayCTF"
  },
  "rfc-1057": {
   "title": "RFC 1057 RPC: Remote Procedure Call Protocol Specification",

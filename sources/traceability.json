@@ -1324,6 +1324,14 @@
    "treatment": "concept",
    "dest": "credentials/kerberos#pass-the-ticket"
   },
+  "oscp-notes:15": {
+   "treatment": "excluded",
+   "reason": "The section is an empty placeholder (\"Pending Section...\") with no content to migrate."
+  },
+  "oscp-notes:16": {
+   "treatment": "migrated",
+   "dest": "reporting"
+  },
   "oscp-notes:18.4": {
    "treatment": "migrated",
    "dest": "windows-security/remote-access"
@@ -1335,6 +1343,42 @@
   "oscp-notes:18.4.5": {
    "treatment": "concept",
    "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:19": {
+   "treatment": "migrated",
+   "dest": "methodology"
+  },
+  "oscp-notes:19.1": {
+   "treatment": "migrated",
+   "dest": "methodology#3-service-enumeration"
+  },
+  "oscp-notes:19.2": {
+   "treatment": "migrated",
+   "dest": "methodology#4-web-applications"
+  },
+  "oscp-notes:19.3": {
+   "treatment": "migrated",
+   "dest": "privilege-escalation/index"
+  },
+  "oscp-notes:19.3.1": {
+   "treatment": "migrated",
+   "dest": "privilege-escalation/linux-checklist"
+  },
+  "oscp-notes:19.3.1.1": {
+   "treatment": "concept",
+   "dest": "privilege-escalation/linux-checklist#overview"
+  },
+  "oscp-notes:19.3.2": {
+   "treatment": "migrated",
+   "dest": "privilege-escalation/windows-checklist"
+  },
+  "oscp-notes:19.4": {
+   "treatment": "concept",
+   "dest": "methodology#7-active-directory"
+  },
+  "oscp-notes:20": {
+   "treatment": "merged",
+   "dest": "sources-and-credits"
   },
   "osep-notes:1": {
    "treatment": "merged",

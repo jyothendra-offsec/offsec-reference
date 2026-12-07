@@ -1349,6 +1349,11 @@
   "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/kvno.html",
   "publisher": "MIT Kerberos"
  },
+ "mitre-attack": {
+  "title": "MITRE ATT&CK",
+  "url": "https://attack.mitre.org/",
+  "publisher": "MITRE"
+ },
  "ms-about-psreadline": {
   "title": "about_PSReadLine",
   "url": "https://learn.microsoft.com/en-us/powershell/module/psreadline/about/about_psreadline",

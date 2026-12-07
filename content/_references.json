@@ -309,6 +309,11 @@
   "url": "https://attack.mitre.org/techniques/T1090/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1095": {
+  "title": "T1095 Non-Application Layer Protocol",
+  "url": "https://attack.mitre.org/techniques/T1095/",
+  "publisher": "MITRE"
+ },
  "attack-t1098": {
   "title": "T1098 Account Manipulation",
   "url": "https://attack.mitre.org/techniques/T1098/",
@@ -1124,6 +1129,11 @@
   "url": "https://github.com/fortra/impacket",
   "publisher": "Fortra"
  },
+ "iodine": {
+  "title": "iodine",
+  "url": "https://github.com/yarrick/iodine",
+  "publisher": "yarrick (GitHub)"
+ },
  "itm4n-localservice-privileges": {
   "title": "Give me back my privileges! Please?",
   "url": "https://itm4n.github.io/localservice-privileges/",
@@ -1158,6 +1168,11 @@
   "title": "Adjusting Token Privileges in PowerShell (2010)",
   "url": "https://leeholmes.com/adjusting-token-privileges-in-powershell",
   "publisher": "Lee Holmes"
+ },
+ "ligolo-ng": {
+  "title": "Ligolo-ng",
+  "url": "https://github.com/nicocha30/ligolo-ng",
+  "publisher": "nicocha30 (GitHub)"
  },
  "ligolo-ng-docs": {
   "title": "Ligolo-ng documentation",
@@ -1859,6 +1874,11 @@
   "url": "https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-audit-incoming-ntlm-traffic",
   "publisher": "Microsoft Learn"
  },
+ "ms-openssh-server-config": {
+  "title": "OpenSSH Server configuration for Windows",
+  "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration",
+  "publisher": "Microsoft Learn"
+ },
  "ms-openssh-windows": {
   "title": "OpenSSH for Windows overview",
   "url": "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-overview",
@@ -2178,6 +2198,16 @@
   "title": "Windows Subsystem for Linux documentation",
   "url": "https://learn.microsoft.com/en-us/windows/wsl/",
   "publisher": "Microsoft Learn"
+ },
+ "msf-autoroute": {
+  "title": "post/multi/manage/autoroute module source",
+  "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/post/multi/manage/autoroute.rb",
+  "publisher": "Rapid7 (GitHub)"
+ },
+ "msf-socks-proxy": {
+  "title": "auxiliary/server/socks_proxy module source",
+  "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/auxiliary/server/socks_proxy.rb",
+  "publisher": "Rapid7 (GitHub)"
  },
  "msfvenom-docs": {
   "title": "How to use msfvenom",
@@ -2774,6 +2804,11 @@
   "url": "https://www.php.net/manual/en/wrappers.php",
   "publisher": "PHP Manual"
  },
+ "pivotnacci": {
+  "title": "Pivotnacci",
+  "url": "https://github.com/blackarrowsec/pivotnacci",
+  "publisher": "BlackArrow"
+ },
  "portswigger-access-control": {
   "title": "Access control vulnerabilities",
   "url": "https://portswigger.net/web-security/access-control",
@@ -2833,6 +2868,11 @@
   "title": "proxychains-ng",
   "url": "https://github.com/rofl0r/proxychains-ng",
   "publisher": "GitHub"
+ },
+ "ptunnel-ng": {
+  "title": "ptunnel-ng",
+  "url": "https://github.com/utoni/ptunnel-ng",
+  "publisher": "utoni"
  },
  "putty-plink": {
   "title": "Using the command-line connection tool Plink",
@@ -3064,6 +3104,11 @@
   "url": "https://rioasmara.com/2019/02/25/penetration-test-wordpress-reverse-shell/",
   "publisher": "rioasmara.com"
  },
+ "rpivot": {
+  "title": "rpivot",
+  "url": "https://github.com/klsecservices/rpivot",
+  "publisher": "klsecservices"
+ },
  "samba-cve-2017-7494": {
   "title": "CVE-2017-7494: Remote code execution from a writable share",
   "url": "https://www.samba.org/samba/security/CVE-2017-7494.html",
@@ -3113,6 +3158,11 @@
   "title": "Sigma detection rule format and rule repository",
   "url": "https://github.com/SigmaHQ/sigma",
   "publisher": "SigmaHQ"
+ },
+ "socat-man": {
+  "title": "socat manual",
+  "url": "https://www.dest-unreach.org/socat/doc/socat.html",
+  "publisher": "socat project"
  },
  "sshuttle-docs": {
   "title": "sshuttle documentation",
@@ -3183,6 +3233,11 @@
   "title": "XSStrike",
   "url": "https://github.com/s0md3v/XSStrike",
   "publisher": "GitHub"
+ },
+ "zeek-dns-log": {
+  "title": "Zeek dns.log",
+  "url": "https://docs.zeek.org/en/master/logs/dns.html",
+  "publisher": "Zeek"
  },
  "zeek-docs": {
   "title": "Zeek documentation",

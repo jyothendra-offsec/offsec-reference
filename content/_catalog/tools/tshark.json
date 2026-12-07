@@ -1,0 +1,27 @@
+{
+ "id": "tshark",
+ "name": "TShark",
+ "category": "utilities",
+ "class": "defensive",
+ "purpose": "Command-line version of Wireshark: capture traffic or read capture files, filter with Wireshark display filters, and print selected fields.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "tshark"
+ ],
+ "docs": "https://www.wireshark.org/docs/man-pages/tshark.html",
+ "aliases": [
+  "tshark"
+ ],
+ "limitations": "Live capture needs capture rights (root or membership of the wireshark group on Debian-based systems). Display filters (-Y) are applied after dissection and are slower than capture filters (-f).",
+ "defensive": "Used to review captures for tunnelling and exfiltration patterns, such as long DNS query names or unusual record types.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "The -r, -Y, -T fields and -e options were run against a lab capture of DNS queries; no command entries yet.",
+  "date": "2026-12-07",
+  "version": "4.2.2 (Ubuntu 24.04 package)"
+ }
+}

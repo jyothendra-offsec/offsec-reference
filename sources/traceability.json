@@ -1296,6 +1296,96 @@
    "treatment": "migrated",
    "dest": "linux-security/assessment-tools#corrections-to-the-notes"
   },
+  "oscp-notes:9": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/index"
+  },
+  "oscp-notes:9.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/relays#socat"
+  },
+  "oscp-notes:9.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh"
+  },
+  "oscp-notes:9.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#socks-and-proxychains"
+  },
+  "oscp-notes:9.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh"
+  },
+  "oscp-notes:9.5": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#socks-and-proxychains"
+  },
+  "oscp-notes:9.6": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#windows-openssh-client",
+   "reason": "The notes' \"dynamic\" label for a fixed remote forward is corrected on the page"
+  },
+  "oscp-notes:9.7": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/windows#plink",
+   "reason": "Host-key acceptance by piping \"y\" and -pw are replaced with -hostkey and key files"
+  },
+  "oscp-notes:9.8": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/windows#netsh-portproxy"
+  },
+  "oscp-notes:10": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/index"
+  },
+  "oscp-notes:10.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng",
+   "reason": "Checked against source; -selfcert, -port and \"ip add route\" corrected on the page"
+  },
+  "oscp-notes:10.1.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#safe-technical-references"
+  },
+  "oscp-notes:10.1.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#double-pivot"
+  },
+  "oscp-notes:10.1.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#the-2400004-range"
+  },
+  "oscp-notes:10.1.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#listeners",
+   "reason": "Listener and file-transfer steps migrated; the reverse-shell step (a generic placeholder command in the notes) is described at concept level"
+  },
+  "oscp-notes:10.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel",
+   "reason": "Checked against the README help text, not executed"
+  },
+  "oscp-notes:10.2.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.2.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.2.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.2.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.3": {
+   "treatment": "concept",
+   "dest": "tunneling-and-pivoting/restricted-egress#dns-tunnels",
+   "reason": "dnscat2 is a command-and-control channel; described as a concept with detection, commands not reproduced"
+  },
   "oscp-notes:11.2": {
    "treatment": "migrated",
    "dest": "credentials/kerberos#how-kerberos-works"
@@ -1637,6 +1727,78 @@
    "treatment": "concept",
    "dest": "defense-evasion/process-injection#variants-in-the-source",
    "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:6": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/index"
+  },
+  "osep-notes:6.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng",
+   "reason": "Checked against source; -selfcert and -ignore-cert guidance corrected on the page"
+  },
+  "osep-notes:6.1.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#safe-technical-references"
+  },
+  "osep-notes:6.1.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#safe-technical-references"
+  },
+  "osep-notes:6.1.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#listeners",
+   "reason": "Listener steps migrated; the reverse-shell step (a generic placeholder command in the notes) is described at concept level"
+  },
+  "osep-notes:6.1.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#double-pivot"
+  },
+  "osep-notes:6.1.5": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#the-2400004-range"
+  },
+  "osep-notes:6.1.6": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#listeners"
+  },
+  "osep-notes:6.1.7": {
+   "treatment": "concept",
+   "dest": "defense-evasion/antivirus-and-edr",
+   "reason": "Antivirus evasion for the agent; covered as a concept with detection"
+  },
+  "osep-notes:6.1.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode",
+   "reason": "AppLocker bypass loader; covered as a concept with detection"
+  },
+  "osep-notes:6.1.9": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode",
+   "reason": "Constrained Language Mode bypass through MSBuild; covered as a concept with detection"
+  },
+  "osep-notes:6.1.10": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#self-injection-and-in-memory-execution",
+   "reason": "Agent converted to shellcode for an in-memory loader; covered as a concept with detection"
+  },
+  "osep-notes:6.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/metasploit"
+  },
+  "osep-notes:6.2.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/metasploit#routes",
+   "reason": "The notes' SUBNET/NETMASK settings are ignored by the default CMD autoadd; corrected on the page"
+  },
+  "osep-notes:6.2.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/metasploit#the-socks-proxy"
+  },
+  "osep-notes:6.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#sshuttle",
+   "reason": "The proxychains wrapper is unnecessary; the command-injection reverse-shell lines are not reproduced"
   },
   "osep-notes:7": {
    "treatment": "migrated",

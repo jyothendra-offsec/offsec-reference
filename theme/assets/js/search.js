@@ -1,5 +1,6 @@
-/* Search: loads the index on first use, ranks sections, and drives the three
-   entry points (the dialog, the home-page box and search.html). */
+/* Search: loads the index on first use, ranks tools, commands, flags, Kali
+   packages and page sections, and drives the three entry points (the dialog,
+   the home-page box and search.html). Recent searches stay in this browser. */
 (function () {
   "use strict";
 
@@ -8,14 +9,45 @@
   var LIMIT_HOME = 12;
   var LIMIT_PAGE = 200;
   var SNIPPET_LENGTH = 160;
-  var SUGGESTIONS = ["kerberoast", "chisel", "sudo -l"];
+  var SUGGESTIONS = ["nmap -sV", "list smb shares", "kerberoast", "sudo -l"];
+  var RECENT_KEY = "osr-recent-searches";
+  var RECENT_MAX = 6;
+  /* Words that carry no meaning in a question ("how do I scan ports"); dropped when other words remain. */
+  var STOPWORDS = ["how", "do", "does", "i", "to", "the", "a", "an", "of", "for", "on", "in", "with", "can",
+    "what", "which", "is", "my", "me", "using", "use", "from", "and", "or", "tool", "tools", "command", "commands"];
+  /* A term also matches its alternatives, so plain-language queries reach the right words. */
+  var SYNONYMS = {
+    directory: ["directory", "directories", "content discovery", "path"],
+    directories: ["directories", "directory", "content discovery"],
+    subdomain: ["subdomain", "dns", "vhost", "virtual host"],
+    subdomains: ["subdomains", "subdomain", "dns", "vhost"],
+    password: ["password", "credential", "hash"],
+    passwords: ["passwords", "password", "credential", "hash"],
+    crack: ["crack", "cracking", "recover"],
+    shares: ["shares", "share", "smb"],
+    ports: ["ports", "port"],
+    scan: ["scan", "scanning", "scanner", "sweep"],
+    find: ["find", "search", "discover", "list"],
+    list: ["list", "enumerate", "show"],
+    enumerate: ["enumerate", "enumeration", "list"],
+    users: ["users", "user", "accounts"],
+    capture: ["capture", "sniff", "pcap"],
+    tunnel: ["tunnel", "tunneling", "pivot", "port forward", "proxy"],
+    pivot: ["pivot", "pivoting", "tunnel", "proxy"],
+    privesc: ["privesc", "privilege escalation"],
+    web: ["web", "http"],
+  };
+  var KIND_GROUP = { tool: "Tools", command: "Commands", flag: "Flags", package: "Kali packages" };
+  var KIND_LABEL = { tool: "Tool", command: "Command", flag: "Flag", package: "Package" };
+  var KIND_BOOST = { tool: 6, command: 4, flag: 2, page: 0, package: -4 };
 
   /* ---------- Index ---------- */
   var indexPromise = null;
 
   function prepare(raw) {
     var pages = raw.pages.map(function (p) {
-      return { url: p[0], title: p[1], category: p[2] || "Pages", titleLower: p[1].toLowerCase() };
+      return { url: p[0], title: p[1], category: p[2] || "Pages", titleLower: p[1].toLowerCase(),
+        external: /^https:\/\//.test(p[0]) };
     });
     var records = raw.records.map(function (r, i) {
       return {
@@ -26,6 +58,9 @@
         text: r[3],
         titleLower: r[2].toLowerCase(),
         textLower: r[3].toLowerCase(),
+        kind: r[4] || "page",
+        extra: r[5] || "",
+        extraLower: (r[5] || "").toLowerCase(),
       };
     });
     return { pages: pages, records: records };
@@ -62,10 +97,18 @@
     var normalized = value.toLowerCase().replace(/\s+/g, " ").trim();
     var terms = [];
     normalized.split(" ").forEach(function (term) {
-      term = term.replace(/^["'`]+|["'`]+$/g, "");
+      term = term.replace(/^["'`]+|["'`?]+$/g, "");
       if (term && terms.indexOf(term) < 0) terms.push(term);
     });
-    return { text: value.trim(), phrase: normalized.replace(/^["'`]+|["'`]+$/g, ""), terms: terms };
+    var meaningful = terms.filter(function (t) {
+      return STOPWORDS.indexOf(t) < 0;
+    });
+    if (meaningful.length) terms = meaningful;
+    var alternatives = terms.map(function (t) {
+      return SYNONYMS[t] || [t];
+    });
+    return { text: value.trim(), phrase: normalized.replace(/^["'`]+|["'`?]+$/g, ""), terms: terms,
+      alternatives: alternatives };
   }
 
   function atWordStart(text, i) {
@@ -75,6 +118,15 @@
   /* Where a term occurs, or -1. Terms of one or two characters ("-l", "id") count
      only at the start of a word, so they do not match inside longer words. */
   function find(text, term) {
+    /* A flag ("-l", "-sv", "--script") matches only as a whole token, so -l does not match --localnet. */
+    if (term.charAt(0) === "-") {
+      for (var j = text.indexOf(term); j >= 0; j = text.indexOf(term, j + 1)) {
+        var before = j === 0 ? " " : text.charAt(j - 1);
+        var after = text.charAt(j + term.length);
+        if (!/[a-z0-9-]/.test(before) && !/[a-z0-9]/.test(after)) return j;
+      }
+      return -1;
+    }
     if (term.length > 2) return text.indexOf(term);
     for (var i = text.indexOf(term); i >= 0; i = text.indexOf(term, i + 1)) {
       if (atWordStart(text, i)) return i;
@@ -82,32 +134,57 @@
     return -1;
   }
 
-  /* Every term must appear in the section title, the page title or the section text. */
-  function score(record, query) {
-    var total = 0;
-    for (var t = 0; t < query.terms.length; t++) {
-      var term = query.terms[t];
+  /* Best score of one term (or one of its alternatives) in a record; 0 when absent. */
+  function termScore(record, alternatives) {
+    var best = 0;
+    alternatives.forEach(function (term, k) {
+      var weight = k === 0 ? 1 : 0.6;
       var inTitle = find(record.titleLower, term);
       var inPage = find(record.page.titleLower, term);
       var inText = find(record.textLower, term);
-      if (inTitle < 0 && inPage < 0 && inText < 0) return 0;
-      if (inTitle >= 0) total += atWordStart(record.titleLower, inTitle) ? 15 : 10;
-      if (inPage >= 0) total += 5;
-      if (inText >= 0) total += atWordStart(record.textLower, inText) ? 2 : 1;
+      var inExtra = record.kind === "command" || record.kind === "tool" ? find(record.extraLower, term) : -1;
+      if (inTitle < 0 && inPage < 0 && inText < 0 && inExtra < 0) return;
+      var s = 0;
+      if (inTitle >= 0) s += atWordStart(record.titleLower, inTitle) ? 15 : 10;
+      if (inPage >= 0) s += 5;
+      if (inExtra >= 0) s += 6;
+      if (inText >= 0) s += atWordStart(record.textLower, inText) ? 2 : 1;
+      best = Math.max(best, s * weight);
+    });
+    return best;
+  }
+
+  /* Every term (or an alternative) must appear in the title, the page title, the text or the command. */
+  function score(record, query) {
+    var total = 0;
+    for (var t = 0; t < query.terms.length; t++) {
+      var s = termScore(record, query.alternatives[t]);
+      if (!s) return 0;
+      total += s;
     }
+    var term0 = query.terms[0];
+    /* A flag typed exactly ("-sV", "--script") or a tool's exact name goes to the top. */
+    if (record.kind === "flag" && term0.charAt(0) === "-" &&
+        record.titleLower.split(/[\s,\/|]+/).indexOf(term0) >= 0) total += 40;
+    if (record.kind === "tool" && record.titleLower === term0) total += 40;
+    if (record.kind === "command" && query.terms.length > 1 && record.extraLower.indexOf(query.phrase) >= 0) {
+      total += 25;
+    }
+    total += KIND_BOOST[record.kind] || 0;
     if (query.terms.length > 1) {
       if (record.titleLower.indexOf(query.phrase) >= 0) total += 15;
-      else if (record.textLower.indexOf(query.phrase) >= 0) total += 8;
+      else if (record.textLower.indexOf(query.phrase) >= 0) total += 15;
     }
     if (record.titleLower === query.phrase) total += 20;
     return total;
   }
 
-  function search(index, value, limit) {
+  function search(index, value, limit, kind) {
     var query = parseQuery(value);
     var hits = [];
     if (query.terms.length) {
       index.records.forEach(function (record) {
+        if (kind && record.kind !== kind) return;
         var s = score(record, query);
         if (s > 0) hits.push({ record: record, score: s });
       });
@@ -120,7 +197,7 @@
     var groups = [];
     var byCategory = new Map();
     shown.forEach(function (hit) {
-      var name = hit.record.page.category;
+      var name = KIND_GROUP[hit.record.kind] || hit.record.page.category;
       if (!byCategory.has(name)) {
         byCategory.set(name, { category: name, hits: [] });
         groups.push(byCategory.get(name));
@@ -139,7 +216,40 @@
   }
 
   function hrefFor(record) {
+    if (record.page.external) return record.page.url;
     return OSR.root + record.page.url + (record.anchor ? "#" + record.anchor : "");
+  }
+
+  /* ---------- Recent searches (this browser only) ---------- */
+  function recentSearches() {
+    try {
+      var list = JSON.parse(window.localStorage.getItem(RECENT_KEY));
+      return Array.isArray(list) ? list.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function rememberSearch(value) {
+    var q = value.trim();
+    if (!q) return;
+    var list = recentSearches().filter(function (x) {
+      return x.toLowerCase() !== q.toLowerCase();
+    });
+    list.unshift(q);
+    try {
+      window.localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
+    } catch (e) {
+      /* Storage unavailable: nothing is remembered. */
+    }
+  }
+
+  function forgetSearches() {
+    try {
+      window.localStorage.removeItem(RECENT_KEY);
+    } catch (e) {
+      /* Nothing stored. */
+    }
   }
 
   function searchPageHref(value) {
@@ -204,9 +314,23 @@
   /* Title, owning page (for sections) and a snippet with the terms marked. */
   function fillResult(node, record, terms, snippetTag) {
     var title = el("span", "search-result-title");
-    title.appendChild(highlight(record.title, terms));
+    if (KIND_LABEL[record.kind]) title.appendChild(el("span", "search-kind search-kind-" + record.kind,
+      KIND_LABEL[record.kind]));
+    var name = el(record.kind === "flag" ? "code" : "span", "search-result-name");
+    name.appendChild(highlight(record.title, terms));
+    title.appendChild(name);
     node.appendChild(title);
-    if (record.anchor) node.appendChild(el("span", "search-result-page", record.page.title));
+    if (record.kind === "flag" || record.kind === "package") {
+      if (record.extra) node.appendChild(el("span", "search-result-page", record.extra));
+    } else if (record.anchor) {
+      node.appendChild(el("span", "search-result-page", record.page.title));
+    }
+    if (record.kind === "command") {
+      var code = el("code", "search-result-code");
+      code.appendChild(highlight(record.extra, terms));
+      node.appendChild(code);
+      return;
+    }
     var text = snippet(record, terms);
     if (text) {
       var body = el(snippetTag, "search-result-snippet");
@@ -218,6 +342,29 @@
   function showIntro(status, message, onPick) {
     status.textContent = "";
     status.appendChild(document.createTextNode(message));
+    var recent = recentSearches();
+    if (recent.length) {
+      var past = el("span", "search-suggestions search-recent");
+      past.appendChild(el("span", null, "Recent"));
+      recent.forEach(function (word) {
+        var b = el("button", "search-suggestion", word);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          onPick(word);
+        });
+        past.appendChild(b);
+      });
+      var clearButton = el("button", "search-suggestion search-clear-recent", "Clear");
+      clearButton.type = "button";
+      clearButton.setAttribute("aria-label", "Clear recent searches");
+      clearButton.addEventListener("click", function () {
+        forgetSearches();
+        past.parentNode.removeChild(past);
+        OSR.announce("Recent searches cleared.");
+      });
+      past.appendChild(clearButton);
+      status.appendChild(past);
+    }
     var row = el("span", "search-suggestions");
     row.appendChild(el("span", null, "Try"));
     SUGGESTIONS.forEach(function (word) {
@@ -236,7 +383,8 @@
     status.appendChild(document.createTextNode("No results for "));
     status.appendChild(el("strong", null, "“" + query.text + "”"));
     status.appendChild(
-      document.createTextNode(". Check the spelling, use fewer words, or search for a tool or technique name.")
+      document.createTextNode(". Check the spelling, use fewer words, or search for a tool name, a flag such as " +
+        "-sV, or a task such as \u201clist smb shares\u201d.")
     );
   }
 
@@ -392,6 +540,11 @@
     }
 
     function follow(option, newTab) {
+      rememberSearch(input.value);
+      if (/^https:\/\//.test(option.getAttribute("href"))) {
+        window.open(option.href, "_blank", "noopener");
+        return;
+      }
       if (newTab) {
         window.open(option.href, "_blank", "noopener");
         return;
@@ -580,12 +733,24 @@
     var baseTitle = document.title;
     var timer = null;
     var token = 0;
+    var kindSelect = el("select", "search-kind-filter");
+    kindSelect.setAttribute("aria-label", "Show results of one kind");
+    [["", "All results"], ["tool", "Tools"], ["command", "Commands"], ["flag", "Flags"], ["page", "Pages"],
+      ["package", "Kali packages"]].forEach(function (pair) {
+      var o = el("option", null, pair[1]);
+      o.value = pair[0];
+      kindSelect.appendChild(o);
+    });
+    kindSelect.value = new URLSearchParams(window.location.search).get("kind") || "";
+    form.appendChild(kindSelect);
 
     function setUrl(value) {
       try {
         var url = new URL(window.location.href);
         if (value) url.searchParams.set("q", value);
         else url.searchParams.delete("q");
+        if (kindSelect.value) url.searchParams.set("kind", kindSelect.value);
+        else url.searchParams.delete("kind");
         window.history.replaceState(null, "", url.href);
       } catch (e) {
         /* Some browsers refuse history changes on file:// pages; the results still show. */
@@ -602,17 +767,12 @@
           var item = el("li", "search-page-item");
           var link = el("a", "search-page-link");
           link.href = hrefFor(hit.record);
-          var title = el("span", "search-result-title");
-          title.appendChild(highlight(hit.record.title, result.query.terms));
-          link.appendChild(title);
-          item.appendChild(link);
-          if (hit.record.anchor) item.appendChild(el("span", "search-result-page", hit.record.page.title));
-          var text = snippet(hit.record, result.query.terms);
-          if (text) {
-            var body = el("p", "search-result-snippet");
-            body.appendChild(highlight(text, result.query.terms));
-            item.appendChild(body);
+          if (hit.record.page.external) {
+            link.rel = "noopener noreferrer";
+            link.className += " external";
           }
+          fillResult(link, hit.record, result.query.terms, "span");
+          item.appendChild(link);
           list.appendChild(item);
         });
         section.appendChild(list);
@@ -638,7 +798,7 @@
       loadIndex().then(
         function (index) {
           if (mine !== token) return;
-          var result = search(index, value, LIMIT_PAGE);
+          var result = search(index, value, LIMIT_PAGE, kindSelect.value);
           renderResults(result);
           document.title = value + " · " + baseTitle;
           if (!result.total) {
@@ -672,11 +832,17 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       window.clearTimeout(timer);
+      rememberSearch(input.value);
       run();
     });
     input.addEventListener("input", function () {
       window.clearTimeout(timer);
       timer = window.setTimeout(run, 150);
+    });
+    kindSelect.addEventListener("change", run);
+    /* Remember a query once it is used: submitted, or a result opened from it. */
+    results.addEventListener("click", function (event) {
+      if (event.target.closest("a")) rememberSearch(input.value);
     });
     run();
     if (!input.value) input.focus();

@@ -1,13 +1,15 @@
 <footer class="site-footer">
 <div class="footer-inner">
 <div class="footer-about">
-<p class="footer-title">{{ site.title }}</p>
+<p class="footer-title">OffSec Reference</p>
 <p class="footer-note">For authorized testing, labs and study only. Read the <a href="{{ href(site.pages['getting-started']) }}">scope statement</a> before using any command.</p>
 </div>
 <nav class="footer-nav" aria-label="Footer">
 <ul>
 <li><a href="{{ href(site.pages['getting-started']) }}">Getting started</a></li>
 {% if 'contributing' in site.pages %}<li><a href="{{ href(site.pages['contributing']) }}">Contributing</a></li>{% endif %}
+<li><a href="{{ href(site.pages['learning/index']) }}">Learning paths</a></li>
+<li><a href="{{ href(site.pages['catalog/tools']) }}">Tools</a></li>
 <li><a href="{{ href('search.html') }}">Search</a></li>
 {% if site.repo_url %}<li><a href="{{ site.repo_url }}">Source repository</a></li>{% endif %}
 </ul>

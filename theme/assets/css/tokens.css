@@ -5,13 +5,13 @@
  */
 :root {
   /* Surfaces: charcoal to graphite */
-  --color-bg: #0e1013;
-  --color-surface: #14181d;
-  --color-surface-2: #1a1f25;
-  --color-surface-3: #222830;
-  --color-code-bg: #101317;
-  --color-border: #252b33;
-  --color-border-strong: #363e49;
+  --color-bg: #101116;
+  --color-surface: #171921;
+  --color-surface-2: #20222c;
+  --color-surface-3: #272a36;
+  --color-code-bg: #111219;
+  --color-border: #2d303d;
+  --color-border-strong: #404455;
   --color-input-border: #646d7a; /* text-field outline: 3:1 against bg and surface */
 
   /* Text */
@@ -21,19 +21,19 @@
   --color-heading: #f2f4f7;
 
   /* Accents: emerald for interaction, blue for focus, cyan/blue for information */
-  --color-accent: #5fd0a3;
-  --color-accent-strong: #8ce0be;
-  --color-accent-bg: rgba(95, 208, 163, 0.1);
-  --color-accent-border: rgba(95, 208, 163, 0.38);
+  --color-accent: #b6bfff;
+  --color-accent-strong: #d1d7ff;
+  --color-accent-bg: rgba(166, 177, 255, 0.1);
+  --color-accent-border: rgba(166, 177, 255, 0.38);
   --color-focus: #7fbfff;
 
   /* Callouts and status */
   --color-note: #82b4f0;
   --color-note-bg: rgba(130, 180, 240, 0.07);
   --color-note-border: rgba(130, 180, 240, 0.32);
-  --color-tip: #5fd0a3;
-  --color-tip-bg: rgba(95, 208, 163, 0.07);
-  --color-tip-border: rgba(95, 208, 163, 0.32);
+  --color-tip: #92dfbf;
+  --color-tip-bg: rgba(166, 177, 255, 0.07);
+  --color-tip-border: rgba(166, 177, 255, 0.32);
   --color-important: #62cad9;
   --color-important-bg: rgba(98, 202, 217, 0.07);
   --color-important-border: rgba(98, 202, 217, 0.32);
@@ -68,7 +68,7 @@
   --text-3xl: 2.25rem;
   --leading-tight: 1.25;
   --leading-snug: 1.4;
-  --leading-normal: 1.65;
+  --leading-normal: 1.7;
   --leading-code: 1.6;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -88,7 +88,7 @@
   /* Shape and depth */
   --radius-sm: 4px;
   --radius: 6px;
-  --radius-lg: 10px;
+  --radius-lg: 16px;
   --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--color-border-strong);
 
   /* Layout */

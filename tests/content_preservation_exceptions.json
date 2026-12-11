@@ -375,6 +375,10 @@
     {
       "path": "learning/index.md",
       "reason": "New study map directory."
+    },
+    {
+      "path": "detection/attack-defense.md",
+      "reason": "New defensive ATT&CK mapping."
     }
   ]
 }

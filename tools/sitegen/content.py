@@ -19,7 +19,13 @@ STATUSES = {"unverified", "needs-review", "verified", "deprecated"}
 LIST_FIELDS = ("platform", "shell", "tools", "certifications", "attack")
 PAGE_KEYS.update((*LIST_FIELDS, "domain", "difficulty", "last_verified", "evidence", "environment"))
 # Only mappings with a maintained local reference are accepted.
-ATTACK = {"T1098": "detection/account-changes"}
+ATTACK = {
+    "T1059": "detection/attack-defense",
+    "T1078": "detection/attack-defense",
+    "T1098": "detection/account-changes",
+    "T1021": "detection/attack-defense",
+    "T1543.003": "detection/attack-defense",
+}
 
 
 

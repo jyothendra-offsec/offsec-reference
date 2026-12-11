@@ -25,3 +25,5 @@ MITRE names T1098 Account Manipulation and maps it to Persistence and Privilege 
 ## Evidence to collect
 
 Review a synthetic group-change record in Event Viewer. Compare its fields with a sample ticket. If the change has no owner, preserve the event, investigate the actor and have the directory owner review effective group membership. Limit standing rights to change privileged groups.
+
+See the [ATT&CK detection and mitigation map](attack-defense.md) for related identity and endpoint evidence.

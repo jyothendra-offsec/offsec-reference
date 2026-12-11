@@ -153,7 +153,8 @@
       "id": "detection",
       "title": "Detection engineering",
       "pages": [
-        "detection/account-changes"
+        "detection/account-changes",
+        "detection/attack-defense"
       ]
     },
     {

@@ -243,6 +243,16 @@ test("search page: reads ?q=, groups results and updates the address", async () 
 });
 
 /* ---------- Navigation ---------- */
+test("study maps lead to canonical pages and ATT&CK metadata is searchable", async () => {
+  const page = await open("learning/security-plus.html");
+  await page.locator(".doc-body a[href='../detection/account-changes.html']").click();
+  assert.match(page.url(), /detection\/account-changes\.html$/);
+  await page.locator(".search-trigger").click();
+  await page.locator("#osr-search-input").fill("T1098");
+  await page.locator("#osr-search-results a[href*='account-changes']").first().waitFor();
+  noProblems(page);
+});
+
 test("sidebar: current group open, others collapsible, state remembered", async () => {
   const page = await open(DOC);
   const current = page.locator('.nav-group[data-current] .nav-toggle');
@@ -383,7 +393,7 @@ test("axe-core finds no WCAG 2.2 A/AA violations", async () => {
   for (const width of [390, 1440]) {
     for (const url of ["index.html", DOC, "active-directory/index.html", "getting-started.html",
       "search.html?q=chisel", "404.html", "windows-privilege-escalation/token-privileges.html",
-      "contributing.html"]) {
+      "contributing.html", "learning/index.html", "detection/account-changes.html"]) {
       const page = await open(url, { width });
       await page.waitForTimeout(150);
       await scan(page, `${url} @${width}`);

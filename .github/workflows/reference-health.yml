@@ -1,0 +1,30 @@
+name: Reference health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 1 * *"
+permissions:
+  contents: read
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 2 --include-fragments --exclude-loopback -- 'content/**/*.md'
+          fail: true
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt
+      - run: npm audit --audit-level=high

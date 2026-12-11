@@ -66,9 +66,9 @@ sources:
 |---|---|---|
 | `title` | Always | Page heading, sidebar entry and search result title. |
 | `description` | Always | Shown under the title, in category overviews and in search results; also the page's meta description. |
-| `status` | Technical pages | `unverified` is the only value. It shows the **Unverified** badge. |
+| `status` | Technical pages | One of `unverified`, `needs-review`, `verified`, or `deprecated`. See [review states](getting-started.md#page-review-states). |
 | `related` | No | Page ids, listed under **Related pages**. |
-| `sources` | No | Keys from `sources` in `content/_site.json`, listed under **Tool sources**. |
+| `sources` | No | Keys from `sources` in `content/_site.json`, listed under **Sources**. |
 | `origin` | No | Where migrated text came from (legacy file and section). Not shown on the site. |
 | `layout` | Home page only | `home`, used only by `content/index.md`. |
 
@@ -135,7 +135,7 @@ without a `[!KIND]` marker stays an ordinary quote.
 
 ## Review notes
 
-Technical pages stay **Unverified** until their commands are re-tested; see
+Use **Needs review** for pages with an open technical concern. See
 [Verification status](getting-started.md#verification-status). When a line has
 a known or suspected problem, leave the line as it is and add a warning next
 to it that starts with `**Needs review:**` and explains the concern:

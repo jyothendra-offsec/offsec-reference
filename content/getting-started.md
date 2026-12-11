@@ -55,8 +55,7 @@ every heading and command.
 
 ## Verification status
 
-The commands are collected from public references and have not been
-re-tested for this site, so every technical page is marked **Unverified**.
+The legacy command references await technical verification. Pages with known concerns are marked **Needs review**.
 Lines with a known or suspected problem are left as they are and carry a
 **Needs review** note that explains the concern. Check a command against the
 tool's own documentation before you rely on it.
@@ -69,3 +68,14 @@ tool's own documentation before you rely on it.
 - Impacket: <https://github.com/fortra/impacket>
 - BloodHound / SharpHound: <https://github.com/SpecterOps/BloodHound>
 - chisel: <https://github.com/jpillora/chisel> — ligolo-ng: <https://github.com/nicocha30/ligolo-ng>
+
+## Page review states
+
+| State | What the reader can rely on |
+| --- | --- |
+| Unverified | The page has no recorded technical verification. |
+| Needs review | A reviewer has identified a specific problem or stale assumption. |
+| Verified | A reviewer recorded a dated result, environment and source. Check that the environment matches yours. |
+| Deprecated | Historical material is retained so earlier references can still be understood. |
+
+Start with a [study map](learning/security-plus.md), find a [review tool](catalog/tools.md), or follow a [finding through retest](reporting/retest.md).

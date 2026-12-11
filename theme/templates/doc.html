@@ -15,8 +15,8 @@
 <p class="doc-lead">{{ page.description }}</p>
 {% if page.status or page.review_count or page.updated %}
 <ul class="doc-meta">
-{% if page.status == "unverified" %}
-<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#verification-status">Unverified</a></li>
+{% if page.status %}
+<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#verification-status">{{ page.status | replace('-', ' ') | capitalize }}</a></li>
 {% endif %}
 {% if page.review_count %}
 <li><a class="badge badge-review" href="#osr-review-1">{{ icon("flag", 14) }}{{ page.review_count }} {{ "note needs" if page.review_count == 1 else "notes need" }} review</a></li>
@@ -25,6 +25,9 @@
 <li class="doc-updated">{{ icon("clock", 14) }}Updated <time datetime="{{ page.updated }}">{{ page.updated | human_date }}</time></li>
 {% endif %}
 </ul>
+{% endif %}
+{% if page.meta.get('last_verified') %}
+<p>Last verified <time>{{ page.meta.last_verified }}</time> in {{ page.meta.environment | default('unspecified environment') }}. {{ page.meta.evidence | default('') }}</p>
 {% endif %}
 </header>
 
@@ -70,7 +73,7 @@
 
 {% if page.sources %}
 <section class="doc-section" aria-labelledby="osr-sources">
-<h2 id="osr-sources">Tool sources</h2>
+<h2 id="osr-sources">Sources</h2>
 <ul class="link-list">
 {% for s in page.sources %}
 <li><a href="{{ s.url }}">{{ s.title }}</a> <span class="link-list-meta">{{ s.url | display_url }}</span></li>

@@ -1,7 +1,7 @@
 ---
 title: socat, proxychains and gost
 description: TCP relays with socat, driving a SOCKS proxy with proxychains, and chainable forwarding with gost.
-status: unverified
+status: needs-review
 origin: tunneling/tunneling-pivoting.md §4–5, §11
 related:
   - tunneling-and-pivoting/ssh

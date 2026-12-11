@@ -13,8 +13,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # One deployment at a time. A newer run waits instead of cancelling a deploy
 # that is already in progress.
@@ -24,6 +22,11 @@ concurrency:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_enabled: ${{ steps.availability.outputs.enabled }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -43,7 +46,22 @@ jobs:
       - name: Test
         run: python -m unittest discover -s tests -t . -v
 
+      - name: Check Pages availability
+        id: availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --header "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")
+          case "$status" in
+            200) echo "enabled=true" >> "$GITHUB_OUTPUT" ;;
+            404) echo "enabled=false" >> "$GITHUB_OUTPUT"
+                 echo "Pages is unavailable. The built site is available as a workflow artifact." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "Pages lookup returned HTTP $status" >&2; exit 1 ;;
+          esac
+
       - name: Read the Pages settings
+        if: steps.availability.outputs.enabled == 'true'
         id: pages
         uses: actions/configure-pages@v6
 
@@ -58,6 +76,10 @@ jobs:
           path: site
 
   deploy:
+    if: needs.build.outputs.pages_enabled == 'true'
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:

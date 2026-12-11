@@ -1,0 +1,25 @@
+---
+title: "Web application security"
+description: "Review authorization at the point where a record is read or changed."
+status: "unverified"
+platform:
+  - "Web"
+domain: "web"
+difficulty: "foundational"
+certifications:
+  - "OSWA"
+  - "OSWE"
+  - "OSCP"
+sources:
+  - access-decisions-reference
+tools:
+  - Browser developer tools
+---
+
+## Review
+
+Compare the route handler for reading an invoice with the handler that exports it. Trace both to the same account and tenant check. A hidden button only changes what the browser displays.
+
+## Evidence to collect
+
+Create two synthetic tenants in the application test suite. Assert that the export handler returns no invoice data for a user assigned only to the other tenant. Capture the assertion, application revision and response status.

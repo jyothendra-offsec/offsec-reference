@@ -1,7 +1,7 @@
 ---
 title: Per-service enumeration
 description: "Enumeration commands grouped by service and default port: FTP, SSH, SMTP, DNS, HTTP, POP3/IMAP, SMB/RPC, SNMP, LDAP, Kerberos, MSSQL, MySQL/PostgreSQL, RDP, WinRM, NFS, Redis and MongoDB."
-status: unverified
+status: needs-review
 origin: information-gathering/information-gathering.md §5
 related:
   - information-gathering/network-scanning

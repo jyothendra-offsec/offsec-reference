@@ -1,7 +1,7 @@
 ---
 title: Credential hunting
 description: Saved credentials, unattended install files, Wi-Fi keys, PuTTY sessions, PowerShell history, the credential vault, and autologon.
-status: unverified
+status: needs-review
 origin: privilege-escalation/windows-privesc.md §6, §12
 related:
   - post-exploitation/credential-looting

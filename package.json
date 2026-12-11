@@ -2,7 +2,7 @@
   "name": "offsec-reference",
   "private": true,
   "description": "Browser tests for the generated site. The site itself ships no Node code.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "test:e2e": "node tests/e2e/run.js"
   },

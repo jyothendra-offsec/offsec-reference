@@ -7,3 +7,5 @@ Link to an original source for technical claims. Record the platform, version an
 Run `make install`, `make test` and `make build` from a full clone. For navigation, layout or search changes, run `npm ci`, `npx playwright install chromium` and `make e2e`. Include the checks you ran in the pull request.
 
 Use the [security reporting process](SECURITY.md) for sensitive findings.
+
+For verification evidence, certification mappings and the release cadence, follow the [release guide](docs/RELEASE.md).

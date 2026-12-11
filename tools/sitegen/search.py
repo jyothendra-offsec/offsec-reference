@@ -14,6 +14,12 @@ def build_index(site):
         pages.append([page.url, page.title, page.category.title if page.category else ""])
         for section in page.sections:
             # The page-top record has no heading of its own; it is found under the page title.
-            records.append([pi, section["id"], section["title"] or page.title, section["text"]])
+            text = section["text"]
+            if not section["id"]:
+                terms = [page.meta.get("domain", "")]
+                for field in ("platform", "tools", "certifications", "attack", "shell"):
+                    terms.extend(page.meta.get(field, []))
+                text = " ".join([text, *filter(None, terms)])
+            records.append([pi, section["id"], section["title"] or page.title, text])
     payload = json.dumps({"pages": pages, "records": records}, ensure_ascii=False, separators=(",", ":"))
     return "window.OSR_SEARCH_INDEX=" + payload + ";\n"

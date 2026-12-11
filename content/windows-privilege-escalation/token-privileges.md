@@ -1,7 +1,7 @@
 ---
 title: Token privileges
 description: Abuse enabled token privileges and privileged local groups — fast SYSTEM if present.
-status: unverified
+status: needs-review
 origin: privilege-escalation/windows-privesc.md §3, §12
 related:
   - windows-privilege-escalation/enumeration

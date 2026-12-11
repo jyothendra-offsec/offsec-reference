@@ -9,11 +9,11 @@
 <div class="home-intro prose">{{ page.html | safe }}</div>
 
 <form class="home-search" action="{{ href('search.html') }}" method="get" role="search" data-home-search hidden>
-<label class="home-search-label" for="osr-home-q">Search every title, heading and command</label>
+<label class="home-search-label" for="osr-home-q">Search the reference</label>
 <div class="home-search-field">
 <div class="home-search-box">
 {{ icon("search", 18) }}
-<input class="search-input" id="osr-home-q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-home-results" aria-describedby="osr-home-hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try kerberoast, chisel or sudo -l" enterkeyhint="search">
+<input class="search-input" id="osr-home-q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-home-results" aria-describedby="osr-home-hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try Windows, Security+ or T1098" enterkeyhint="search">
 <kbd class="home-search-key" aria-hidden="true">/</kbd>
 </div>
 <div class="home-search-popup" hidden>
@@ -28,7 +28,7 @@
 <section class="home-section" aria-labelledby="osr-home-categories">
 <div class="home-section-head">
 <h2 id="osr-home-categories">Categories</h2>
-<p>{{ doc_count }} pages in {{ topic_categories | length }} categories, ordered by engagement phase.</p>
+<p>{{ doc_count }} pages in {{ topic_categories | length }} categories, with section overviews.</p>
 </div>
 <div class="category-grid">
 {% for cat in topic_categories %}

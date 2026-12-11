@@ -1,7 +1,7 @@
 ---
 title: Delegation and coercion
 description: Unconstrained, constrained and resource-based constrained delegation, and coercing a victim to authenticate to you.
-status: unverified
+status: needs-review
 origin: privilege-escalation/active-directory-privesc.md §10, §17
 related:
   - active-directory/acl-abuse

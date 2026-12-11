@@ -1,7 +1,7 @@
 ---
 title: Extended external surface
 description: Cloud storage discovery, JavaScript and historical URL mining, API and GraphQL discovery, WAF detection, technology fingerprinting, and screenshots.
-status: unverified
+status: needs-review
 origin: information-gathering/information-gathering.md §10
 related:
   - information-gathering/passive-osint

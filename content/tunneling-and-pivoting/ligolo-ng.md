@@ -1,7 +1,7 @@
 ---
 title: ligolo-ng
 description: Tun-based pivoting that routes a whole subnet without proxychains, with listeners and double pivots.
-status: unverified
+status: needs-review
 origin: tunneling/tunneling-pivoting.md §3, §11
 related:
   - tunneling-and-pivoting/chisel

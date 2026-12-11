@@ -1,7 +1,7 @@
 ---
 title: Enumeration
 description: Automated enumeration scripts first, then the manual system, user and context checks that decide which escalation path applies.
-status: unverified
+status: needs-review
 origin: privilege-escalation/linux-privesc.md §1–2
 related:
   - linux-privilege-escalation/sudo

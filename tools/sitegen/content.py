@@ -3,6 +3,7 @@
 All cross-checks between the manifest and the files happen here, so a typo in
 a page id, a related link or a source key stops the build with a clear message.
 """
+from datetime import date
 import json
 import os
 import re
@@ -14,7 +15,12 @@ from .errors import BuildError
 PAGE_KEYS = {"title", "description", "status", "origin", "related", "sources", "layout"}
 # Page ids become URLs and Git paths: lowercase words joined by hyphens, in folders.
 PAGE_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:/[a-z0-9]+(?:-[a-z0-9]+)*)*$")
-STATUSES = {"unverified"}
+STATUSES = {"unverified", "needs-review", "verified", "deprecated"}
+LIST_FIELDS = ("platform", "shell", "tools", "certifications", "attack")
+PAGE_KEYS.update((*LIST_FIELDS, "domain", "difficulty", "last_verified", "evidence", "environment"))
+# Only mappings with a maintained local reference are accepted.
+ATTACK = {"T1098": "detection/account-changes"}
+
 
 
 @dataclass
@@ -141,9 +147,32 @@ def _validate_meta(page, sources):
     _require(not unknown, f"{where}: unknown front matter key(s): {', '.join(sorted(unknown))}")
     for key in ("title", "description"):
         _require(isinstance(page.meta.get(key), str) and page.meta[key].strip(), f"{where}: '{key}' is required")
-    if "status" in page.meta:
-        _require(page.meta["status"] in STATUSES,
-                 f"{where}: status must be one of {sorted(STATUSES)}, got {page.meta['status']!r}")
+    for key in LIST_FIELDS:
+        if key in page.meta:
+            items = page.meta[key]
+            _require(isinstance(items, list) and items and all(isinstance(v, str) and v.strip() for v in items),
+                     f"{where}: {key} needs a non-empty list of strings")
+    for technique in page.meta.get("attack", []):
+        _require(technique in ATTACK, f"{where}: unknown ATT&CK mapping {technique}")
+    for key in ("domain", "environment", "evidence"):
+        if key in page.meta:
+            _require(isinstance(page.meta[key], str) and page.meta[key].strip(), f"{where}: empty {key}")
+    if "difficulty" in page.meta:
+        _require(page.meta["difficulty"] in ("foundational", "intermediate", "advanced"),
+                 f"{where}: invalid difficulty")
+    status = page.meta.get("status")
+    if status is not None:
+        _require(isinstance(status, str) and status in STATUSES, f"{where}: invalid status {status!r}")
+    if "last_verified" in page.meta:
+        value = page.meta["last_verified"]
+        try:
+            valid = date.fromisoformat(value).isoformat() == value
+        except (TypeError, ValueError):
+            valid = False
+        _require(valid, f"{where}: last_verified requires an ISO calendar date")
+    if status == "verified":
+        for key in ("last_verified", "environment", "evidence", "sources"):
+            _require(page.meta.get(key), f"{where}: verified status requires {key}")
     if "layout" in page.meta:
         _require(page.id == "index" and page.meta["layout"] == "home",
                  f"{where}: 'layout: home' is only valid in content/index.md")
@@ -197,6 +226,8 @@ def load(content_dir):
         _require(pid in placed, f"_site.json: featured page {pid!r} is not in nav")
 
     for page in pages.values():
+        for technique in page.meta.get("attack", []):
+            _require(ATTACK[technique] in pages, f"{page.rel_src}: missing mapping page for {technique}")
         for rid in page.meta.get("related", []):
             _require(rid in pages and rid != "index", f"{page.rel_src}: related page {rid!r} does not exist")
             _require(rid != page.id, f"{page.rel_src}: a page cannot be related to itself")

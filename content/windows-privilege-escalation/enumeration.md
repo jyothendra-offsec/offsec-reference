@@ -1,7 +1,7 @@
 ---
 title: Enumeration
 description: Automated enumeration tools, then the system, user, privilege and patch-level context to collect before choosing an exploit.
-status: unverified
+status: needs-review
 origin: privilege-escalation/windows-privesc.md §1–2
 related:
   - windows-privilege-escalation/token-privileges

@@ -5,7 +5,9 @@
     {
       "id": "start",
       "title": "Start here",
-      "pages": ["getting-started"]
+      "pages": [
+        "getting-started"
+      ]
     },
     {
       "id": "information-gathering",
@@ -101,7 +103,82 @@
     {
       "id": "about",
       "title": "About",
-      "pages": ["contributing"]
+      "pages": [
+        "contributing"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "Web application security",
+      "pages": [
+        "web/access-decisions"
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Network security",
+      "pages": [
+        "network/traffic-policy"
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Windows internals",
+      "pages": [
+        "windows/service-identity"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud security",
+      "pages": [
+        "cloud/role-review"
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting and remediation",
+      "pages": [
+        "reporting/retest"
+      ]
+    },
+    {
+      "id": "exercises",
+      "title": "Exercise planning",
+      "pages": [
+        "exercises/scope"
+      ]
+    },
+    {
+      "id": "detection",
+      "title": "Detection engineering",
+      "pages": [
+        "detection/account-changes"
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Certification and learning maps",
+      "pages": [
+        "learning/index",
+        "learning/oscp",
+        "learning/osep",
+        "learning/oswa",
+        "learning/oswe",
+        "learning/crtp",
+        "learning/crte",
+        "learning/htb",
+        "learning/tryhackme",
+        "learning/security-plus",
+        "learning/zero-point"
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "Tool index",
+      "pages": [
+        "catalog/tools"
+      ]
     }
   ],
   "featured": [
@@ -113,14 +190,69 @@
     "post-exploitation/file-transfer"
   ],
   "sources": {
-    "peass-ng": {"title": "PEASS-ng (LinPEAS / WinPEAS)", "url": "https://github.com/peass-ng/PEASS-ng"},
-    "gtfobins": {"title": "GTFOBins", "url": "https://gtfobins.github.io"},
-    "lolbas": {"title": "LOLBAS", "url": "https://lolbas-project.github.io"},
-    "payloadsallthethings": {"title": "PayloadsAllTheThings", "url": "https://github.com/swisskyrepo/PayloadsAllTheThings"},
-    "impacket": {"title": "Impacket", "url": "https://github.com/fortra/impacket"},
-    "bloodhound": {"title": "BloodHound / SharpHound", "url": "https://github.com/SpecterOps/BloodHound"},
-    "chisel": {"title": "chisel", "url": "https://github.com/jpillora/chisel"},
-    "ligolo-ng": {"title": "ligolo-ng", "url": "https://github.com/nicocha30/ligolo-ng"},
-    "revshells": {"title": "revshells.com", "url": "https://www.revshells.com"}
+    "peass-ng": {
+      "title": "PEASS-ng (LinPEAS / WinPEAS)",
+      "url": "https://github.com/peass-ng/PEASS-ng"
+    },
+    "gtfobins": {
+      "title": "GTFOBins",
+      "url": "https://gtfobins.github.io"
+    },
+    "lolbas": {
+      "title": "LOLBAS",
+      "url": "https://lolbas-project.github.io"
+    },
+    "payloadsallthethings": {
+      "title": "PayloadsAllTheThings",
+      "url": "https://github.com/swisskyrepo/PayloadsAllTheThings"
+    },
+    "impacket": {
+      "title": "Impacket",
+      "url": "https://github.com/fortra/impacket"
+    },
+    "bloodhound": {
+      "title": "BloodHound / SharpHound",
+      "url": "https://github.com/SpecterOps/BloodHound"
+    },
+    "chisel": {
+      "title": "chisel",
+      "url": "https://github.com/jpillora/chisel"
+    },
+    "ligolo-ng": {
+      "title": "ligolo-ng",
+      "url": "https://github.com/nicocha30/ligolo-ng"
+    },
+    "revshells": {
+      "title": "revshells.com",
+      "url": "https://www.revshells.com"
+    },
+    "access-decisions-reference": {
+      "title": "OWASP Authorization Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    },
+    "scope-reference": {
+      "title": "CISA tabletop exercise packages",
+      "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+    },
+    "role-review-reference": {
+      "title": "AWS IAM roles",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+    },
+    "service-identity-reference": {
+      "title": "Microsoft service user accounts",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-user-accounts"
+    },
+    "retest-reference": {
+      "title": "NIST technical assessment guidance",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+    },
+    "account-changes-reference": {
+      "title": "MITRE ATT&CK T1098",
+      "url": "https://attack.mitre.org/techniques/T1098/"
+    },
+    "traffic-policy-reference": {
+      "title": "NIST firewall guidance",
+      "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+    }
   }
 }

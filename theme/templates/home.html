@@ -3,9 +3,10 @@
 {% block main %}
 <div class="home">
 <section class="home-hero" aria-labelledby="osr-home-title">
-<p class="home-eyebrow">Offensive security command reference</p>
+<div class="hero-copy">
+<p class="home-eyebrow">Cybersecurity knowledge base</p>
 <h1 class="home-title" id="osr-home-title">OffSec <span>Reference</span></h1>
-<p class="home-lead">{{ page.description }}</p>
+<p class="home-lead">Technical references, certification study paths, and defensive guidance for hands-on security practice.</p>
 <div class="hero-actions">
 <a class="hero-button hero-primary" href="#osr-home-categories">Browse the reference {{ icon("arrow-right", 16) }}</a>
 <a class="hero-button" href="{{ href(site.pages['learning/index']) }}">Explore learning paths</a>
@@ -26,6 +27,10 @@
 </div>
 <p class="home-search-hint" id="osr-home-hint">Press <kbd>/</kbd> from any page to search. Results link straight to the matching section.</p>
 </form>
+</div>
+<div class="hero-art">
+<img src="{{ href(assets.home_hero) }}" alt="" width="960" height="640" fetchpriority="high">
+</div>
 </section>
 
 <section class="home-section" aria-labelledby="osr-home-categories">
@@ -50,6 +55,8 @@
 </section>
 
 <section class="home-section" aria-labelledby="osr-home-learning">
+<div class="learning-panel">
+<div class="learning-content">
 <div class="home-section-head">
 <h2 id="osr-home-learning">Certification and learning paths</h2>
 </div>
@@ -58,6 +65,9 @@
 <li><a href="{{ href(p) }}">{{ p.title | replace(' study map', '') }} {{ icon("arrow-right", 14) }}</a></li>
 {% endfor %}
 </ul>
+</div>
+<img class="learning-art" src="{{ href(assets.home_learning) }}" alt="" width="960" height="480" loading="lazy" decoding="async">
+</div>
 </section>
 
 {% if recent %}

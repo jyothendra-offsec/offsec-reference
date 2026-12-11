@@ -39,7 +39,7 @@ class PageParser(html.parser.HTMLParser):
         if "id" in a:
             self.ids.append(a["id"])
         for key in ("href", "src"):
-            if a.get(key) and tag in ("a", "link", "script", "form"):
+            if a.get(key) and tag in ("a", "link", "script", "form", "img"):
                 self.refs.append(a[key])
         if tag == "form" and a.get("action"):
             self.refs.append(a["action"])

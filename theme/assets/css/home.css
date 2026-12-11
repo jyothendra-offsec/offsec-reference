@@ -203,23 +203,6 @@
   .prompt-list > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
-.home-hero {
-  margin-top: var(--space-6);
-  padding: clamp(2rem, 7vw, 6rem) clamp(1rem, 5vw, 4.5rem);
-  border: 1px solid var(--color-border);
-  border-radius: calc(var(--radius-lg) * 1.5);
-  background:
-    radial-gradient(ellipse at 86% 4%, var(--color-accent-border), transparent 56%),
-    repeating-linear-gradient(120deg, transparent 0 47px, var(--color-accent-bg) 48px, transparent 49px),
-    var(--color-surface);
-}
-.home-title {
-  font: 650 clamp(2.75rem, 1.2rem + 6vw, 6.25rem)/0.98 var(--font-sans);
-  letter-spacing: -0.073em;
-  overflow-wrap: anywhere;
-}
-.home-title span { display: block; color: var(--color-accent-strong); }
-.home-lead { max-width: 38rem; line-height: 1.55; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
 .hero-button {
   display: inline-flex;
@@ -270,4 +253,57 @@
 @media (max-width: 480px) {
   .hero-actions { flex-direction: column; }
   .home-hero { margin-top: var(--space-4); }
+}
+
+.home-hero {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(1.75rem, 6vw, 4.5rem);
+}
+
+.hero-copy { min-width: 0; }
+.home-title {
+  max-width: 10ch;
+  font: 700 clamp(3.15rem, 2rem + 4vw, 5.75rem)/0.98 var(--font-sans);
+  letter-spacing: -0.065em;
+}
+.home-title span { color: var(--color-accent-strong); }
+.home-lead { max-width: 37ch; line-height: 1.55; }
+.home-search { max-width: 32rem; }
+.hero-art, .learning-art {
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.hero-art img, .learning-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.hero-art img { border-radius: inherit; aspect-ratio: 4 / 3; }
+.learning-panel {
+  display: grid;
+  gap: var(--space-6);
+  align-items: stretch;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.learning-content { min-width: 0; }
+.learning-art { aspect-ratio: 2 / 1; }
+
+@media (min-width: 840px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  .hero-art img { aspect-ratio: 1 / 1; }
+  .learning-panel { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .learning-art { height: 100%; aspect-ratio: auto; }
+}
+
+@media (max-width: 480px) {
+  .hero-art img { aspect-ratio: 16 / 9; }
 }

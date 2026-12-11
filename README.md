@@ -111,3 +111,7 @@ site/               Build output, not committed
 Markdown rules the build enforces, and how to flag a command that needs
 review. Colours, type, components and accessibility decisions are described
 in [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md).
+
+## License
+
+Original project software uses the [MIT License](LICENSES/MIT.txt). Original documentation uses [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Third-party material retains its own terms. See the [licensing notice](LICENSE).

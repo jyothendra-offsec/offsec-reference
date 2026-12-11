@@ -1,0 +1,11 @@
+OffSec Reference licensing
+
+Original project software, including the site generator, templates, stylesheets,
+JavaScript, tests, and build automation, is licensed under the MIT License.
+See LICENSES/MIT.txt.
+
+Original project documentation, including Markdown pages, guides, and reference
+material, is licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0). See LICENSES/CC-BY-4.0.txt.
+
+Third-party material is governed by its own license and attribution notices.

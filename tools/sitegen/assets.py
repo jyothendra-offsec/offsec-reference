@@ -1,7 +1,6 @@
 """Bundle the theme's CSS and JavaScript into fingerprinted files."""
 import hashlib
 import os
-from pathlib import Path
 
 CSS = ["tokens.css", "base.css", "layout.css", "components.css", "prose.css",
        "code.css", "search.css", "home.css", "print.css"]
@@ -38,10 +37,4 @@ def write_assets(theme_dir, out_dir, search_index_js):
     with open(os.path.join(out_dir, "assets", "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(favicon)
     urls["favicon"] = "assets/favicon.svg"
-    for name in ("hero", "learning"):
-        image = (Path(assets_dir) / f"home-{name}.webp").read_bytes()
-        digest = hashlib.sha256(image).hexdigest()[:10]
-        rel = f"assets/home-{name}.{digest}.webp"
-        (Path(out_dir) / rel).write_bytes(image)
-        urls[f"home_{name}"] = rel
     return urls

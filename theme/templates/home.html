@@ -28,9 +28,12 @@
 <p class="home-search-hint" id="osr-home-hint">Press <kbd>/</kbd> from any page to search. Results link straight to the matching section.</p>
 </form>
 </div>
-<div class="hero-art">
-<img src="{{ href(assets.home_hero) }}" alt="" width="960" height="640" fetchpriority="high">
-</div>
+<nav class="home-reading" aria-labelledby="home-reading-title">
+<h2 id="home-reading-title">Where to start</h2>
+<a href="{{ href(site.pages['getting-started']) }}"><strong>New to the reference?</strong><span>Read the conventions and verification guide.</span></a>
+<a href="{{ href(site.pages['learning/index']) }}"><strong>Preparing for a certification?</strong><span>Browse the OSCP, OSEP, OSWA and OSWE study maps.</span></a>
+<a href="{{ href(site.pages['detection/attack-defense']) }}"><strong>Reviewing defenses?</strong><span>Find ATT&amp;CK mappings and evidence to check.</span></a>
+</nav>
 </section>
 
 <section class="home-section" aria-labelledby="osr-home-categories">
@@ -66,7 +69,6 @@
 {% endfor %}
 </ul>
 </div>
-<img class="learning-art" src="{{ href(assets.home_learning) }}" alt="" width="960" height="480" loading="lazy" decoding="async">
 </div>
 </section>
 

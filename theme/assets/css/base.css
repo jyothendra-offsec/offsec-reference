@@ -66,7 +66,7 @@ button { cursor: pointer; }
   border-radius: var(--radius-sm);
 }
 
-::selection { background: rgba(95, 208, 163, 0.28); color: var(--color-heading); }
+::selection { background: var(--color-selection); color: var(--color-heading); }
 
 [id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
 
@@ -91,7 +91,7 @@ button { cursor: pointer; }
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
   background: var(--color-accent);
-  color: #06120d;
+  color: var(--color-bg);
   font-weight: var(--weight-semibold);
   text-decoration: none;
   transform: translateY(-200%);

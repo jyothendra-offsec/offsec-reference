@@ -53,6 +53,7 @@
   padding: 0.125rem 0.625rem;
   border: 1px solid var(--color-border-strong);
   border-radius: 999px;
+  background: var(--color-surface);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
@@ -67,7 +68,7 @@ a.badge:hover { border-color: var(--color-text-subtle); color: var(--color-headi
   border: 1.5px solid currentColor;
   border-radius: 50%;
 }
-.badge-review { border-color: var(--color-warning-border); color: var(--color-warning); }
+.badge-review { background: var(--color-warning-bg); border-color: var(--color-warning-border); color: var(--color-warning); }
 a.badge-review:hover { border-color: var(--color-warning); color: var(--color-warning); }
 
 /* ---------- Table of contents ---------- */

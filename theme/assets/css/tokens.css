@@ -38,6 +38,8 @@
   --color-accent-strong: #76D985;
   --color-accent-bg: rgba(63, 185, 80, 0.1);
   --color-accent-border: rgba(63, 185, 80, 0.38);
+  --color-selection: rgba(63, 185, 80, 0.25);
+  --color-scrim: rgba(13, 17, 23, 0.72);
   --color-focus: #D29922;
 
   /* Callouts and status */

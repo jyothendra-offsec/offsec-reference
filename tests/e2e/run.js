@@ -110,6 +110,21 @@ test("landing page exposes both entry paths on a 375px viewport", async () => {
   noProblems(page);
 });
 
+test("the shared dark palette applies to each page layout", async () => {
+  for (const url of ["index.html", DOC, "active-directory/index.html", "learning/oscp.html",
+    "search.html?q=chisel", "404.html"]) {
+    const page = await open(url);
+    const colors = await page.evaluate(() => [
+      getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.querySelector(".site-header")).backgroundColor,
+      getComputedStyle(document.querySelector(".sidebar")).backgroundColor,
+      getComputedStyle(document.querySelector(".site-footer")).backgroundColor,
+    ]);
+    assert.deepEqual(colors, ["rgb(13, 17, 23)", "rgb(13, 17, 23)",
+      "rgb(22, 27, 34)", "rgb(22, 27, 34)"], url);
+  }
+});
+
 test("unknown URLs get the styled 404 page", async () => {
   const page = await open("no/such/page.html");
   assert.equal(await page.locator("h1").textContent(), "Page not found");

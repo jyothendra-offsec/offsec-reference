@@ -3,17 +3,37 @@
 {% block main %}
 <div class="home">
 <section class="home-hero" aria-labelledby="osr-home-title">
-<p class="home-eyebrow">Offensive security command reference</p>
-<h1 class="home-title" id="osr-home-title">{{ page.title }}</h1>
+<div class="home-hero-glow" aria-hidden="true"></div>
+<div class="home-hero-content">
+<p class="home-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> THE OFFENSIVE SECURITY KNOWLEDGE BASE</p>
+<h1 class="home-title" id="osr-home-title">OffSec, <span>made clearer.</span></h1>
 <p class="home-lead">{{ page.description }}</p>
 <div class="home-intro prose">{{ page.html | safe }}</div>
+<div class="home-actions">
+<a class="home-button home-button-primary" href="{{ href(site.pages['learning/index']) }}">Explore learning paths {{ icon("arrow-right", 16) }}</a>
+<a class="home-button home-button-secondary" href="{{ href(site.pages['getting-started']) }}">Browse the reference</a>
+</div>
+<div class="home-proof" aria-label="Reference overview">
+<div><strong>{{ doc_count }}+</strong><span>technical references</span></div>
+<div><strong>{{ topic_categories | length }}</strong><span>knowledge domains</span></div>
+<div><strong>Lab-first</strong><span>learn responsibly</span></div>
+</div>
+</div>
+<div class="home-hero-art" aria-hidden="true">
+<div class="hero-orbit hero-orbit-one"></div>
+<div class="hero-orbit hero-orbit-two"></div>
+<div class="hero-core"><span>OSR</span><i></i></div>
+<div class="hero-float hero-float-top"><span class="hero-float-dot"></span> ENUMERATION</div>
+<div class="hero-float hero-float-bottom"><span class="hero-float-line"></span> KNOWLEDGE / PRACTICE</div>
+</div>
+</section>
 
 <form class="home-search" action="{{ href('search.html') }}" method="get" role="search" data-home-search hidden>
-<label class="home-search-label" for="osr-home-q">Search the reference</label>
+<label class="home-search-label" for="osr-home-q">Find a technique, tool, or topic</label>
 <div class="home-search-field">
 <div class="home-search-box">
 {{ icon("search", 18) }}
-<input class="search-input" id="osr-home-q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-home-results" aria-describedby="osr-home-hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try Windows, Security+ or T1098" enterkeyhint="search">
+<input class="search-input" id="osr-home-q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-home-results" aria-describedby="osr-home-hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try Active Directory, Linux, OSCP or T1098" enterkeyhint="search">
 <kbd class="home-search-key" aria-hidden="true">/</kbd>
 </div>
 <div class="home-search-popup" hidden>
@@ -21,26 +41,43 @@
 <div class="search-results" id="osr-home-results" role="listbox" aria-label="Search results"></div>
 </div>
 </div>
-<p class="home-search-hint" id="osr-home-hint">Press <kbd>/</kbd> from any page to search. Results link straight to the matching section.</p>
+<p class="home-search-hint" id="osr-home-hint">Search across the reference. Press <kbd>/</kbd> from any page to open quick search.</p>
 </form>
-</section>
 
 <section class="home-section" aria-labelledby="osr-home-categories">
 <div class="home-section-head">
-<h2 id="osr-home-categories">Categories</h2>
-<p>{{ doc_count }} pages in {{ topic_categories | length }} categories, with section overviews.</p>
+<div><p class="section-kicker">THE KNOWLEDGE BASE</p><h2 id="osr-home-categories">Explore by domain</h2></div>
+<p>Practical references, organized around the work.</p>
 </div>
 <div class="category-grid">
 {% for cat in topic_categories %}
 <section class="category" aria-labelledby="osr-cat-{{ cat.id }}">
+<div class="category-topline"><span class="category-index">{{ "%02d" | format(loop.index) }}</span><span class="category-arrow" aria-hidden="true">{{ icon("arrow-up-right", 17) }}</span></div>
 <h3 class="category-title" id="osr-cat-{{ cat.id }}"><a href="{{ href(cat.index) }}">{{ cat.title }}</a></h3>
 <p class="category-desc">{{ cat.index.description }}</p>
 <ul class="category-pages">
-{% for p in cat.topics %}
+{% for p in cat.topics[:3] %}
 <li><a href="{{ href(p) }}">{{ p.title }}</a></li>
 {% endfor %}
 </ul>
+<a class="category-more" href="{{ href(cat.index) }}">Explore domain {{ icon("arrow-right", 14) }}</a>
 </section>
+{% endfor %}
+</div>
+</section>
+
+<section class="learning-band" aria-labelledby="osr-home-learning">
+<div class="learning-band-copy">
+<p class="section-kicker">LEARN WITH DIRECTION</p>
+<h2 id="osr-home-learning">Your next certification.<br><span>A clearer path to it.</span></h2>
+<p>Connect the concepts, tools, and practice areas behind leading security certifications. Follow structured maps without duplicating the technical reference.</p>
+<a class="home-button home-button-light" href="{{ href(site.pages['learning/index']) }}">Explore certification maps {{ icon("arrow-right", 16) }}</a>
+</div>
+<div class="learning-band-list" aria-label="Available learning maps">
+{% for id in ['oscp', 'osep', 'oswa', 'oswe', 'crtp', 'crte', 'htb', 'tryhackme'] %}
+{% if 'learning/' ~ id in site.pages %}
+<a href="{{ href(site.pages['learning/' ~ id]) }}"><span>{{ id | upper }}</span>{{ icon("arrow-up-right", 15) }}</a>
+{% endif %}
 {% endfor %}
 </div>
 </section>
@@ -48,8 +85,8 @@
 {% if recent %}
 <section class="home-section" aria-labelledby="osr-home-recent">
 <div class="home-section-head">
-<h2 id="osr-home-recent">Recently updated</h2>
-<p>From the Git history of each page.</p>
+<div><p class="section-kicker">FRESH FROM THE REFERENCE</p><h2 id="osr-home-recent">Recently updated</h2></div>
+<p>Changes tracked from the source repository.</p>
 </div>
 <ul class="row-list">
 {% for p in recent %}
@@ -62,20 +99,20 @@
 {% if site.featured %}
 <section class="home-section" aria-labelledby="osr-home-featured">
 <div class="home-section-head">
-<h2 id="osr-home-featured">Featured pages</h2>
-<p>Common starting points during an engagement.</p>
+<div><p class="section-kicker">GOOD PLACES TO START</p><h2 id="osr-home-featured">Featured references</h2></div>
+<p>Useful starting points across common assessment areas.</p>
 </div>
-<ul class="row-list">
+<ul class="row-list featured-list">
 {% for p in site.featured %}
 <li><a class="row-link" href="{{ href(p) }}"><span class="row-title">{{ p.title }}</span><span class="row-meta">{{ p.category.title }}</span><span class="row-desc">{{ p.description }}</span></a></li>
 {% endfor %}
 </ul>
-</section>
 {% endif %}
 
 <section class="home-section home-split" aria-labelledby="osr-home-start">
-<div>
-<h2 id="osr-home-start">Getting started</h2>
+<div class="home-info-panel">
+<p class="section-kicker">START HERE</p>
+<h2 id="osr-home-start">Built for the work.<br>Designed for learning.</h2>
 <p>Commands use <code>UPPER_CASE</code> placeholders such as <code>TARGET_IP</code>, <code>DOMAIN</code> and <code>ATTACKER_IP</code>. Prompts show where a line runs:</p>
 <dl class="prompt-list">
 <div><dt><code>$</code> / <code>#</code></dt><dd>low-privilege / root or SYSTEM shell</dd></div>
@@ -83,13 +120,14 @@
 <div><dt><code>attacker$</code></dt><dd>your machine</dd></div>
 <div><dt><code>victim$</code></dt><dd>the target</dd></div>
 </dl>
-<p><a class="text-link" href="{{ href(site.pages['getting-started']) }}">Read Getting started{{ icon("arrow-right", 14) }}</a></p>
+<p><a class="text-link" href="{{ href(site.pages['getting-started']) }}">Read the getting-started guide {{ icon("arrow-right", 14) }}</a></p>
 </div>
-<div>
-<h2 id="osr-home-scope">Scope and contributions</h2>
-<p>Every technical page is marked <strong>Unverified</strong> until its commands are re-tested, and lines with a known problem carry a <strong>Needs review</strong> note instead of being silently changed.</p>
+<div class="home-info-panel home-scope-panel">
+<p class="section-kicker">RESPONSIBLE BY DESIGN</p>
+<h2>Knowledge with context.</h2>
+<p>Technical pages carry verification status. Known issues are surfaced instead of silently changed, and material is intended for authorized assessments, labs, and study.</p>
 <p>Use this material only against systems you own or are explicitly contracted to test.</p>
-{% if 'contributing' in site.pages %}<p><a class="text-link" href="{{ href(site.pages['contributing']) }}">How to contribute{{ icon("arrow-right", 14) }}</a></p>{% endif %}
+{% if 'contributing' in site.pages %}<p><a class="text-link" href="{{ href(site.pages['contributing']) }}">Contribute to the project {{ icon("arrow-right", 14) }}</a></p>{% endif %}
 </div>
 </section>
 </div>

@@ -285,13 +285,13 @@
   --color-bg: var(--linen);
   --color-surface: var(--fig-cream);
   --color-surface-2: var(--seafoam-light);
-  --color-surface-3: var(--seafoam);
+  --color-surface-3: var(--seafoam-light);
   --color-border: #CBBEAF;
   --color-border-strong: #9C8D81;
   --color-input-border: #806C64;
   --color-heading: #2A2423;
   --color-text: #352D2C;
-  --color-text-muted: #544945;
+  --color-text-muted: #493D39;
   --color-text-subtle: #64534D;
   --color-accent: #714751;
   --color-accent-strong: #603942;
@@ -319,7 +319,7 @@
 .home-reading a {
   display: block;
   padding: var(--space-3);
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid var(--seafoam);
   color: var(--color-heading);
   text-decoration: none;
 }

@@ -38,6 +38,31 @@ Repeat the reasoning with a sample Windows service and its resource permissions 
 
 In your own fixture, change the intended bind address to loopback, reload the service, and capture the new socket listing. Write down the expected behavior, the observed change, and where you ran the command. Use the [reporting and retest guide](../reporting/retest.md) to make the evidence reproducible.
 
+
+## From the OSCP notes
+
+The DNS section in *OSCP Notes by Jyothendra* (pp. 1–2) introduces name and TXT records. Recreate that comparison using a resolver you administer and a preconfigured lab record. Replace the loopback address if your lab resolver runs on a different approved host.
+
+```bash
+dig @127.0.0.1 lab.test A +noall +answer
+dig @127.0.0.1 lab.test TXT +noall +answer
+```
+
+Record the queried name, answer type, and resolver. Compare the results with the zone configuration. A missing answer is a prompt to check the record type, name and resolver configuration.
+
+### Organize evidence for retest
+
+The reporting notes (p. 268) distinguish an executive summary, scope, supporting evidence, and remediation. Write each finding so a second student can associate the observation with a fixture, expected behavior and proposed fix. Capture host context before collecting screenshots or outputs.
+
+```bash
+date -u +%FT%TZ
+hostname
+id -un
+ip -brief address
+```
+
+The evidence checklist (p. 322) emphasizes machine identity and repeatable records. Keep raw evidence private and redact credentials, lab flags and personal data from anything shared. Use the [retest guide](../reporting/retest.md) to state what outcome would close the finding.
+
 ## Course reference
 
 [OffSec PEN-200](https://www.offsec.com/courses/pen-200/). Independent study map reviewed 2026-12-11.

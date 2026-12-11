@@ -5,6 +5,7 @@ related:
   - "windows/service-identity"
   - "detection/account-changes"
   - "exercises/scope"
+  - "detection/account-changes"
 ---
 
 ## Prerequisites
@@ -38,6 +39,31 @@ Separately apply the [account-change review](../detection/account-changes.md) to
 ## 3. Run a controlled tabletop
 
 Use the [exercise scoping guide](../exercises/scope.md) for a scenario where a service account appears in an unexpected group. Assign an observer to track when responders identify the account owner, locate evidence and decide how to contain the change.
+
+
+## From the OSEP notes
+
+The defensive review in *OSEP Notes by Jyothendra* (p. 1) emphasizes process ancestry, outbound activity, administrative group changes, and evidence preservation. Review two synthetic records side by side. Give one a documented administrative purpose and leave one unexplained. Record what independent evidence would distinguish them before assigning confidence.
+
+| Observation | Evidence to examine |
+| --- | --- |
+| An Office process is associated with interpreter activity | Process creation time, ancestor process, signed binary identity and the applicable workstation policy. |
+| An unexpected outbound connection appears | Source process, destination, timestamp and the approved communication requirements for that workload. |
+| A privileged local group changes | Actor, account added or removed, affected host and matching change ticket. |
+| A web worker starts an unusual child process | Application request timing, worker identity, process creation and the deployment baseline. |
+
+### Review a synthetic local-group change
+
+Read an exported Security log from a Windows lab with Security Group Management auditing enabled. Events 4732 and 4733 represent additions and removals in security-enabled local groups. Inspect the named group and match the actor and member to the change record before deciding whether the event concerns local administrators.
+
+```powershell
+Get-WinEvent -FilterHashtable @{
+    Path = '.\Security.evtx'
+    Id = 4732, 4733
+} -MaxEvents 20 | Select-Object TimeCreated, Id, MachineName, Message
+```
+
+Record the host, timeline, and any telemetry gaps. Preserve the original export and use a copy for analysis. Follow the lab's snapshot and cleanup procedure after preserving evidence. Compare the result with the [account-change review](../detection/account-changes.md).
 
 ## Course reference
 

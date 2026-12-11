@@ -66,3 +66,6 @@ pre.code code { display: block; width: max-content; min-width: 100%; }
 .code .o, .code .ow, .code .p { color: var(--syntax-operator); }
 .code .gp { color: var(--syntax-comment); }
 .code .err { color: inherit; background: none; border: 0; }
+
+.code-block { border-radius: var(--radius-lg); }
+.code-head { background: var(--color-surface-2); }

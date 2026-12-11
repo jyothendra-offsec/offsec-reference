@@ -250,3 +250,27 @@ a.badge-review:hover { border-color: var(--color-warning); color: var(--color-wa
 .notfound-code { color: var(--color-text-subtle); font-family: var(--font-mono); font-size: var(--text-sm); }
 .notfound h1 { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-2xl); }
 .notfound > p { color: var(--color-text-muted); margin-bottom: var(--space-6); }
+
+.doc-header {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.doc-header h1 {
+  font-size: clamp(2rem, 1.45rem + 1.9vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.048em;
+  overflow-wrap: anywhere;
+}
+.doc-lead { max-width: 62ch; }
+.toc { background: var(--color-surface); }
+.doc-body > h2 { letter-spacing: -0.035em; }
+.doc-body > h3 { letter-spacing: -0.02em; }
+.callout { border-radius: var(--radius-lg); }
+.doc-section .link-list li { border-bottom: 1px solid var(--color-border); }
+.pager-link { background: var(--color-surface); }
+.notfound {
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}

@@ -4,8 +4,13 @@
 <button type="button" class="icon-button nav-open" id="osr-nav-toggle" aria-controls="osr-sidebar" aria-expanded="false" aria-label="Menu" hidden>{{ icon("menu", 18) }}</button>
 <a class="brand" href="{{ href('index.html') }}"{% if layout == "home" %} aria-current="page"{% endif %}>
 <svg class="brand-mark" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="18.5" height="18.5" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7 8.5 10 5.5 13M10.5 13.25h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span class="brand-name">{{ site.title }}</span>
+<span class="brand-name">OffSec Reference</span>
 </a>
+<nav class="header-links" aria-label="Primary">
+<a href="{{ href('index.html') }}#osr-home-categories">Reference</a>
+<a href="{{ href(site.pages['learning/index']) }}">Learning paths</a>
+<a href="{{ href(site.pages['catalog/tools']) }}">Tools</a>
+</nav>
 <div class="header-actions">
 <button type="button" class="search-trigger" aria-haspopup="dialog" aria-controls="osr-search" aria-keyshortcuts="/ Control+K Meta+K" hidden>
 {{ icon("search") }}<span class="search-trigger-label">Search</span><kbd class="search-trigger-key" aria-hidden="true">/</kbd>

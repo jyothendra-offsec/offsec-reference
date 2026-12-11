@@ -20,7 +20,7 @@ const { chromium } = require("playwright");
 const SITE = path.resolve(__dirname, "..", "..", "site");
 const SHOTS = path.join(__dirname, "screenshots");
 /* 320px is the WCAG 1.4.10 reflow width; the rest are common device widths. */
-const WIDTHS = [320, 360, 390, 768, 1024, 1440, 1920];
+const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
 const DOC = "linux-privilege-escalation/sudo.html";
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -100,11 +100,21 @@ test("pages load without script errors or failed requests", async () => {
   }
 });
 
+test("landing page exposes both entry paths on a 375px viewport", async () => {
+  const page = await open("index.html", { width: 375 });
+  const hero = page.locator(".home-hero");
+  await hero.getByRole("link", { name: "Browse the reference" }).click();
+  assert.equal(new URL(page.url()).hash, "#osr-home-categories");
+  await hero.getByRole("link", { name: "Explore learning paths" }).click();
+  assert.match(page.url(), /learning\/index\.html$/);
+  noProblems(page);
+});
+
 test("unknown URLs get the styled 404 page", async () => {
   const page = await open("no/such/page.html");
   assert.equal(await page.locator("h1").textContent(), "Page not found");
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  assert.equal(bg, "rgb(14, 16, 19)", "the stylesheet loads from a nested missing path");
+  assert.equal(bg, "rgb(16, 17, 22)", "the stylesheet loads from a nested missing path");
   noProblems(page);
 });
 

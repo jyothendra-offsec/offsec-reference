@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ meta_description }}">
-<meta name="color-scheme" content="{{ 'light' if layout == 'home' else 'dark' }}">
-<meta name="theme-color" content="{{ '#FBF7F0' if layout == 'home' else '#101116' }}">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D1117">
 <link rel="icon" href="{{ href(assets.favicon) }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ href(assets.css) }}">
 <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
 <script src="{{ href(assets.js) }}" defer data-root="{{ root }}" data-search-index="{{ href(assets.search_index) }}"></script>
+<script src="{{ href(assets.icons) }}" defer></script>
 </head>
 <body class="layout-{{ layout }}">
 <a class="skip-link" href="#osr-main">Skip to content</a>

@@ -219,13 +219,13 @@
   text-decoration: none;
 }
 .hero-button:hover { border-color: var(--color-accent); color: var(--color-accent-strong); }
-.hero-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
-.hero-primary:hover { background: var(--color-accent-strong); color: var(--color-bg); }
+.hero-primary { background: var(--color-surface-2); border-color: var(--color-input-border); }
+.hero-primary:hover { background: var(--color-surface-3); color: var(--color-heading); }
 .home-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
-.home-section-head h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.2rem); letter-spacing: -0.04em; }
+.home-section-head h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.2rem); letter-spacing: -0.02em; }
 .category { padding: var(--space-6); transition: border-color var(--duration-fast) var(--ease); }
 .category:hover, .category:focus-within { border-color: var(--color-accent-border); }
-.category-title { font-size: var(--text-lg); letter-spacing: -0.025em; }
+.category-title { font-size: var(--text-lg); letter-spacing: -0.02em; }
 .learning-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -266,64 +266,26 @@
 .home-title {
   max-width: 10ch;
   font: 700 clamp(3.15rem, 2rem + 4vw, 5.75rem)/0.98 var(--font-sans);
-  letter-spacing: -0.065em;
+  letter-spacing: -0.02em;
 }
-.home-title span { color: var(--color-accent-strong); }
+.home-title span { color: var(--color-text-muted); }
 .home-lead { max-width: 37ch; line-height: 1.55; }
 .home-search { max-width: 32rem; }
-/* Warm materials on the landing page. The documentation has its own reading palette. */
-.layout-home {
-  --linen: #FBF7F0;
-  --honey-light: #F3E5C8;
-  --honey: #E2C285;
-  --coastal-clay: #F4F1EA;
-  --seafoam-light: #D8E2DC;
-  --seafoam: #A3B8B0;
-  --fig-cream: #F7F3F0;
-  --fig-light: #D8C3C8;
-  --fig: #8C5E68;
-  --color-bg: var(--linen);
-  --color-surface: var(--fig-cream);
-  --color-surface-2: var(--seafoam-light);
-  --color-surface-3: var(--seafoam-light);
-  --color-border: #CBBEAF;
-  --color-border-strong: #9C8D81;
-  --color-input-border: #806C64;
-  --color-heading: #2A2423;
-  --color-text: #352D2C;
-  --color-text-muted: #493D39;
-  --color-text-subtle: #64534D;
-  --color-accent: #714751;
-  --color-accent-strong: #603942;
-  --color-accent-bg: var(--fig-light);
-  --color-accent-border: var(--fig);
-  --color-focus: #714751;
-  color-scheme: light;
-  background: var(--linen);
-  color: var(--color-text);
-}
-
-.layout-home .site-header { background: var(--linen); }
-.layout-home .site-footer { background: var(--coastal-clay); }
-.layout-home .hero-primary { background: var(--honey); color: var(--color-heading); }
-.layout-home .hero-primary:hover { background: var(--honey-light); }
-.layout-home .category { background: var(--coastal-clay); }
-.layout-home .home-title { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
 .home-reading {
   padding: clamp(1rem, 4vw, 2.25rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--honey-light);
+  background: var(--color-surface);
 }
 .home-reading h2 { margin-bottom: var(--space-4); font-size: var(--text-xl); }
 .home-reading a {
   display: block;
   padding: var(--space-3);
-  border-top: 1px solid var(--seafoam);
+  border-top: 1px solid var(--color-border);
   color: var(--color-heading);
   text-decoration: none;
 }
-.home-reading a:hover { background: var(--linen); }
+.home-reading a:hover { background: var(--color-surface-2); }
 .home-reading a:hover strong { text-decoration: underline; }
 .home-reading span { display: block; color: var(--color-text-muted); font-size: var(--text-sm); }
 
@@ -331,11 +293,29 @@
   padding: clamp(1rem, 3vw, 2rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--seafoam-light);
+  background: var(--color-surface);
 }
-.layout-home .learning-grid a { background: var(--linen); }
-.layout-home .learning-grid a:hover { background: var(--fig-light); }
+.layout-home .learning-grid a:hover { background: var(--color-surface-2); }
 
 @media (min-width: 840px) {
   .home-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+
+.category, .featured-list .row-link {
+  transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease),
+              background-color var(--duration) var(--ease);
+}
+.featured-list { display: grid; gap: var(--space-2); border: 0; }
+.featured-list .row-link {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  background: var(--color-surface);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .category:hover, .featured-list .row-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-2);
+  }
 }

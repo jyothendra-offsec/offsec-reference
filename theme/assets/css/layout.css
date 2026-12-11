@@ -4,7 +4,7 @@
   top: 0;
   z-index: 30;
   height: var(--header-h);
-  background: rgba(14, 16, 19, 0.96);
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -98,7 +98,7 @@
 }
 
 /* ---------- Sidebar ---------- */
-.sidebar { background: var(--color-bg); }
+.sidebar { background: var(--color-surface); }
 .sidebar-head { display: none; }
 .sidebar-label {
   color: var(--color-text-subtle);
@@ -313,3 +313,6 @@
   .header-links a { color: var(--color-text-muted); font-size: var(--text-sm); text-decoration: none; }
   .header-links a:hover { color: var(--color-heading); text-decoration: underline; }
 }
+
+.nav-toggle-label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.nav-section-icon { flex: none; color: var(--color-text-subtle); }

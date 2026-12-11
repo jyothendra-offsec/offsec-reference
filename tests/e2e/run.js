@@ -114,7 +114,7 @@ test("unknown URLs get the styled 404 page", async () => {
   const page = await open("no/such/page.html");
   assert.equal(await page.locator("h1").textContent(), "Page not found");
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  assert.equal(bg, "rgb(16, 17, 22)", "the stylesheet loads from a nested missing path");
+  assert.equal(bg, "rgb(13, 17, 23)", "the stylesheet loads from a nested missing path");
   noProblems(page);
 });
 

@@ -258,12 +258,12 @@ a.badge-review:hover { border-color: var(--color-warning); color: var(--color-wa
 .doc-header h1 {
   font-size: clamp(2rem, 1.45rem + 1.9vw, 3.35rem);
   line-height: 1.08;
-  letter-spacing: -0.048em;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 .doc-lead { max-width: 62ch; }
 .toc { background: var(--color-surface); }
-.doc-body > h2 { letter-spacing: -0.035em; }
+.doc-body > h2 { letter-spacing: -0.02em; }
 .doc-body > h3 { letter-spacing: -0.02em; }
 .callout { border-radius: var(--radius-lg); }
 .doc-section .link-list li { border-bottom: 1px solid var(--color-border); }

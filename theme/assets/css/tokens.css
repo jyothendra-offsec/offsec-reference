@@ -1,3 +1,16 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 /*
  * Design tokens. Every colour, size and duration used by the theme is defined
  * here; component stylesheets only reference these variables.
@@ -5,35 +18,35 @@
  */
 :root {
   /* Surfaces: charcoal to graphite */
-  --color-bg: #101116;
-  --color-surface: #171921;
-  --color-surface-2: #20222c;
-  --color-surface-3: #272a36;
-  --color-code-bg: #111219;
-  --color-border: #2d303d;
-  --color-border-strong: #404455;
-  --color-input-border: #646d7a; /* text-field outline: 3:1 against bg and surface */
+  --color-bg: #0D1117;
+  --color-surface: #161B22;
+  --color-surface-2: #21262D;
+  --color-surface-3: #262D36;
+  --color-code-bg: #10151C;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: #414A55;
+  --color-input-border: #697480; /* text-field outline: 3:1 against bg and surface */
 
   /* Text */
-  --color-text: #e4e8ed;
-  --color-text-muted: #a4adb8;
-  --color-text-subtle: #8b95a1;
-  --color-heading: #f2f4f7;
+  --color-text: #E6EDF3;
+  --color-text-muted: #A4ADB8;
+  --color-text-subtle: #8B949E;
+  --color-heading: #E6EDF3;
 
   /* Accents: emerald for interaction, blue for focus, cyan/blue for information */
-  --color-accent: #b6bfff;
-  --color-accent-strong: #d1d7ff;
-  --color-accent-bg: rgba(166, 177, 255, 0.1);
-  --color-accent-border: rgba(166, 177, 255, 0.38);
-  --color-focus: #7fbfff;
+  --color-accent: #3FB950;
+  --color-accent-strong: #76D985;
+  --color-accent-bg: rgba(63, 185, 80, 0.1);
+  --color-accent-border: rgba(63, 185, 80, 0.38);
+  --color-focus: #D29922;
 
   /* Callouts and status */
   --color-note: #82b4f0;
   --color-note-bg: rgba(130, 180, 240, 0.07);
   --color-note-border: rgba(130, 180, 240, 0.32);
   --color-tip: #92dfbf;
-  --color-tip-bg: rgba(166, 177, 255, 0.07);
-  --color-tip-border: rgba(166, 177, 255, 0.32);
+  --color-tip-bg: rgba(63, 185, 80, 0.07);
+  --color-tip-border: rgba(63, 185, 80, 0.32);
   --color-important: #62cad9;
   --color-important-bg: rgba(98, 202, 217, 0.07);
   --color-important-border: rgba(98, 202, 217, 0.32);
@@ -52,12 +65,12 @@
   --syntax-string: #9fd8c3;
   --syntax-variable: #e3c287;
   --syntax-number: #e3c287;
-  --syntax-operator: #a4adb8;
+  --syntax-operator: #A4ADB8;
   --syntax-function: #7fd0de;
 
   /* Typography */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 0.9375rem;
@@ -68,7 +81,7 @@
   --text-3xl: 2.25rem;
   --leading-tight: 1.25;
   --leading-snug: 1.4;
-  --leading-normal: 1.7;
+  --leading-normal: 1.65;
   --leading-code: 1.6;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -88,7 +101,7 @@
   /* Shape and depth */
   --radius-sm: 4px;
   --radius: 6px;
-  --radius-lg: 16px;
+  --radius-lg: 12px;
   --shadow-overlay: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--color-border-strong);
 
   /* Layout */
@@ -100,8 +113,8 @@
 
   /* Motion */
   --duration-fast: 120ms;
-  --duration: 180ms;
-  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 200ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {

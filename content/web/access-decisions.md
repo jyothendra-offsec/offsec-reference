@@ -1,6 +1,6 @@
 ---
-title: "Web application security"
-description: "Review authorization at the point where a record is read or changed."
+title: "Access control review"
+description: "Review authorization at the point where a record is read or changed, distinct from the web application security topic list."
 class: defensive
 type: overview
 status: "unverified"

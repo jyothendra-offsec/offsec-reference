@@ -1,5 +1,19 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
+{# Only 8 glyphs are bundled (see theme/assets/vendor/lucide.min.js); reuse them by theme. #}
+{% set category_icons = {
+  'start': 'book-open', 'information-gathering': 'search', 'network': 'network',
+  'linux-privilege-escalation': 'terminal', 'windows-privilege-escalation': 'key-round',
+  'active-directory': 'network', 'tunneling-and-pivoting': 'network', 'post-exploitation': 'shield',
+  'windows': 'server', 'cloud': 'server', 'detection': 'shield', 'learning': 'award',
+  'catalog': 'terminal', 'web': 'key-round', 'tools': 'terminal',
+  'web-security': 'search', 'initial-access': 'key-round', 'defense-evasion': 'shield',
+  'credentials': 'key-round', 'linux-security': 'terminal', 'windows-security': 'server',
+  'privilege-escalation': 'terminal', 'database-security': 'server',
+  'exercises': 'book-open', 'reporting': 'book-open', 'about': 'book-open'
+} %}
+{% set tools_category = site.categories | selectattr("id", "equalto", "tools") | first %}
+{% set tool_count = site.tools.tools | length if site.tools else 0 %}
 {% block main %}
 <div class="home">
 <section class="home-hero" aria-labelledby="osr-home-title">
@@ -42,18 +56,41 @@
 <p>Browse by subject or open a topic directly.</p>
 </div>
 <div class="category-grid">
-{% for cat in site.categories if cat.id not in ["start", "learning", "catalog", "about"] %}
+{% for cat in site.categories if cat.id not in ["start", "learning", "catalog", "about", "tools"] %}
 {% set entry = cat.index or cat.pages[0] %}
+{% set other_pages = cat.topics | rejectattr("id", "equalto", entry.id) | list %}
 <section class="category" aria-labelledby="osr-cat-{{ cat.id }}">
+<div class="category-head">
+<span class="nav-section-icon category-icon" data-lucide="{{ category_icons.get(cat.id, 'book-open') }}" aria-hidden="true"></span>
 <h3 class="category-title" id="osr-cat-{{ cat.id }}"><a href="{{ href(entry) }}">{{ cat.title }}</a></h3>
+</div>
 <p class="category-desc">{{ entry.description }}</p>
 <ul class="category-pages">
-{% for p in cat.topics if p != entry %}
+{% for p in other_pages[:6] %}
 <li><a href="{{ href(p) }}">{{ p.title }}</a></li>
 {% endfor %}
 </ul>
+{% if other_pages | length > 6 %}
+<a class="category-more" href="{{ href(entry) }}">{{ other_pages | length - 6 }} more page{{ "s" if other_pages | length - 6 != 1 }}{{ icon("arrow-right", 14) }}</a>
+{% endif %}
 </section>
 {% endfor %}
+</div>
+</section>
+
+<section class="home-section" aria-labelledby="osr-home-tools">
+<div class="tools-promo">
+<div>
+<h2 id="osr-home-tools">{{ tools_category.title if tools_category else "Tools" }}</h2>
+<p>{{ tool_count }} Kali tool{{ "s" if tool_count != 1 }} documented with purpose, verified commands, and every flag explained — searchable by name, package, or executable.</p>
+<a class="text-link" href="{{ href(tools_category.pages[0]) }}">Browse the tool catalogue{{ icon("arrow-right", 14) }}</a>
+</div>
+{% if site.pages.get('catalog/tools') %}
+<div class="tools-promo-picks">
+<p class="tools-promo-picks-title">Pick by evidence</p>
+<a href="{{ href(site.pages['catalog/tools']) }}">What should I run to collect this evidence?{{ icon("arrow-right", 14) }}</a>
+</div>
+{% endif %}
 </div>
 </section>
 

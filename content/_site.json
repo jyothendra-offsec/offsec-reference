@@ -192,8 +192,15 @@
       "generated": "tools"
     },
     {
+      "id": "catalog",
+      "title": "Pick a tool by evidence",
+      "pages": [
+        "catalog/tools"
+      ]
+    },
+    {
       "id": "web",
-      "title": "Web application security",
+      "title": "Access control review",
       "pages": [
         "web/access-decisions"
       ]
@@ -256,13 +263,6 @@
         "learning/tryhackme",
         "learning/security-plus",
         "learning/zero-point"
-      ]
-    },
-    {
-      "id": "catalog",
-      "title": "Tool index",
-      "pages": [
-        "catalog/tools"
       ]
     },
     {

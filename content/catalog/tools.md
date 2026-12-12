@@ -1,6 +1,6 @@
 ---
-title: "Tool index"
-description: "Choose a review tool by the evidence you need to collect."
+title: "Pick a tool by evidence"
+description: "Not the Kali tool catalogue — a short map from the evidence a review needs to the page that explains how to collect it."
 class: administration
 type: overview
 ---

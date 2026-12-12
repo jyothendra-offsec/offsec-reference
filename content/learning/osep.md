@@ -8,6 +8,15 @@ related:
   - "detection/account-changes"
 ---
 
+## Quick reference
+
+| Review task | What to correlate |
+| --- | --- |
+| Identify a Windows service | Configured identity, service owner and approved baseline. |
+| Review script telemetry | Host, event timestamp, interpreter ancestry and logging coverage. |
+| Review local group changes | Actor, affected account or group and change record. |
+| Preserve investigation evidence | Original export, analysis copy, collection details and gaps. |
+
 ## Prerequisites
 
 Be comfortable reading Windows service identities and directory group membership. Use Windows PowerShell and a Windows VM with administrator-provided sample logs and a documented service baseline.

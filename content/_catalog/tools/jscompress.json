@@ -1,0 +1,22 @@
+{
+ "id": "jscompress",
+ "name": "JSCompress",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Online JavaScript minifier.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://jscompress.com/",
+ "aliases": [
+  "jscompress"
+ ],
+ "limitations": "Pasting code into a third-party website discloses it; use a local minifier for anything sensitive.",
+ "defensive": "Not a security tool. The source uses it to shorten JavaScript before encoding it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Website",
+  "date": null,
+  "version": null
+ }
+}

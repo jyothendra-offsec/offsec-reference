@@ -1,0 +1,67 @@
+{
+ "id": "linpeas",
+ "name": "linPEAS",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Shell script that searches Linux hosts for privilege-escalation paths and exposed secrets.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "peass"
+ ],
+ "docs": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+ "aliases": [
+  "linpeas"
+ ],
+ "limitations": "Noisy; some options (-P, network scans) attempt passwords or scan the network and are out of scope.",
+ "defensive": "Reads thousands of files quickly; EDR and auditd rules on sensitive paths see it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "linPEAS README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-a",
+   "matches": [
+    "-a"
+   ],
+   "description": "All checks (slower)"
+  },
+  {
+   "syntax": "-s",
+   "matches": [
+    "-s"
+   ],
+   "description": "Stealth and faster: skip time-consuming checks"
+  },
+  {
+   "syntax": "-o <checks>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Only the listed check groups",
+   "arg": "<checks>"
+  },
+  {
+   "syntax": "-q",
+   "matches": [
+    "-q"
+   ],
+   "description": "No banner"
+  }
+ ],
+ "commands": [
+  {
+   "id": "fast-run-saved-to-a-file",
+   "title": "Fast run saved to a file",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "./linpeas.sh -s | tee /tmp/linpeas.txt",
+   "explain": {}
+  }
+ ]
+}

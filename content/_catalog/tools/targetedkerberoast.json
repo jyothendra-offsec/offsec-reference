@@ -1,0 +1,24 @@
+{
+ "id": "targetedkerberoast",
+ "name": "targetedKerberoast",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Sets a temporary SPN on accounts the operator can write to, then requests and prints Kerberoast hashes.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/ShutdownRepo/targetedKerberoast",
+ "aliases": [
+  "targetedkerberoast"
+ ],
+ "limitations": "Modifies directory objects; listed without usage.",
+ "defensive": "5136 servicePrincipalName changes followed by 4769 for the same account.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "strace",
+ "name": "strace",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Traces the system calls and signals of a process, showing which files, libraries and programs it tries to open or run.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "strace"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man1/strace.1.html",
+ "aliases": [
+  "strace",
+  "ltrace"
+ ],
+ "limitations": "Tracing a setuid program as an unprivileged user drops its privileges, so the trace shows the unprivileged behaviour. ltrace, which traces library calls, is a separate package.",
+ "defensive": "ptrace use by unprivileged users can be restricted with the Yama ptrace_scope sysctl.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "strace -h (strace 6.8)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-f",
+   "matches": [
+    "-f"
+   ],
+   "description": "Follow child processes"
+  },
+  {
+   "syntax": "-e trace=<set>",
+   "matches": [
+    "-e"
+   ],
+   "description": "Only these calls, e.g. file or %file",
+   "arg": "<set>"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Write the trace to a file",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "files-and-libraries-the-program-looks-for-and-does-not-find",
+   "title": "Files and libraries the program looks for and does not find",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "strace -f -e trace=%file <program> 2>&1 | grep ENOENT",
+   "purpose": "Files and libraries the program looks for and does not find.",
+   "explain": {}
+  }
+ ]
+}

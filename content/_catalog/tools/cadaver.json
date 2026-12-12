@@ -1,0 +1,25 @@
+{
+ "id": "cadaver",
+ "name": "cadaver",
+ "category": "web-testing",
+ "class": "administration",
+ "purpose": "Command-line WebDAV client.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "cadaver"
+ ],
+ "docs": "https://notroj.github.io/cadaver/",
+ "aliases": [
+  "cadaver"
+ ],
+ "limitations": "WebDAV write access is the finding; uploads change server state.",
+ "defensive": "WebDAV PUT/MOVE requests in web logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project page",
+  "date": null,
+  "version": null
+ }
+}

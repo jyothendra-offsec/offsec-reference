@@ -1,6 +1,8 @@
 ---
 title: "OSWA study map"
 description: "WEB-200 | HTTP and browser-observed behavior"
+class: administration
+type: overview
 related:
   - "web/access-decisions"
   - "reporting/retest"

@@ -1,0 +1,27 @@
+{
+ "id": "peepdf",
+ "name": "peepdf",
+ "category": "utilities",
+ "class": "defensive",
+ "purpose": "Python tool for analysing PDF files for malicious content.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "peepdf"
+ ],
+ "docs": "https://github.com/jesparza/peepdf",
+ "aliases": [
+  "peepdf"
+ ],
+ "limitations": "Python 2 era tool; unmaintained.",
+ "defensive": "Used to triage suspicious PDF attachments.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

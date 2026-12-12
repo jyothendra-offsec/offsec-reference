@@ -1,0 +1,86 @@
+{
+ "id": "feroxbuster",
+ "name": "feroxbuster",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Recursive content discovery tool written in Rust.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "feroxbuster"
+ ],
+ "docs": "https://epi052.github.io/feroxbuster-docs/",
+ "repo": "https://github.com/epi052/feroxbuster",
+ "aliases": [
+  "feroxbuster"
+ ],
+ "limitations": "Recursion multiplies request counts quickly; set depth limits.",
+ "defensive": "Same as ffuf.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README and documentation",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-u <url>",
+   "matches": [
+    "-u"
+   ],
+   "description": "Target URL",
+   "arg": "<url>"
+  },
+  {
+   "syntax": "-w <wordlist>",
+   "matches": [
+    "-w"
+   ],
+   "description": "Wordlist",
+   "arg": "<wordlist>"
+  },
+  {
+   "syntax": "-x <exts>",
+   "matches": [
+    "-x"
+   ],
+   "description": "Extensions",
+   "arg": "<exts>"
+  },
+  {
+   "syntax": "--no-recursion",
+   "matches": [
+    "--no-recursion"
+   ],
+   "description": "Disable recursion"
+  },
+  {
+   "syntax": "--insecure",
+   "matches": [
+    "--insecure"
+   ],
+   "description": "Skip TLS verification"
+  },
+  {
+   "syntax": "--proxy <url>",
+   "matches": [
+    "--proxy"
+   ],
+   "description": "Send traffic through a proxy",
+   "arg": "<url>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "content-discovery-without-recursion",
+   "title": "Content discovery without recursion",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "feroxbuster -u https://<host> -w <wordlist> --no-recursion",
+   "explain": {}
+  }
+ ]
+}

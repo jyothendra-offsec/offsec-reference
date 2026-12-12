@@ -1,0 +1,67 @@
+{
+ "id": "ligolo-ng",
+ "name": "Ligolo-ng",
+ "category": "tunneling-and-proxies",
+ "class": "lab-concept",
+ "purpose": "Tunneling tool that routes traffic through an agent using a TUN interface on the operator side.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "ligolo-ng"
+ ],
+ "docs": "https://docs.ligolo.ng/",
+ "repo": "https://github.com/nicocha30/ligolo-ng",
+ "aliases": [
+  "ligolo-ng",
+  "ligolo"
+ ],
+ "limitations": "Interface and route setup commands changed between releases; follow the documentation for the version in use.",
+ "defensive": "A long-lived TLS connection from an internal host to an outside listener (default port 11601); new interfaces and routes on the operator side.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Flag definitions in cmd/proxy and cmd/agent, console commands in cmd/proxy/app",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "proxy -selfcert",
+   "matches": [
+    "-selfcert"
+   ],
+   "description": "Generate a self-signed certificate for the listener"
+  },
+  {
+   "syntax": "proxy -laddr <addr:port>",
+   "matches": [
+    "-laddr"
+   ],
+   "description": "Listening address (default 0.0.0.0:11601)",
+   "arg": "<addr:port>"
+  },
+  {
+   "syntax": "agent -connect <host:port>",
+   "matches": [
+    "-connect"
+   ],
+   "description": "Connect to the proxy",
+   "arg": "<host:port>"
+  },
+  {
+   "syntax": "agent -accept-fingerprint <sha256>",
+   "matches": [
+    "-accept-fingerprint"
+   ],
+   "description": "Pin the proxy certificate instead of ignoring validation",
+   "arg": "<sha256>"
+  },
+  {
+   "syntax": "session / tunnel_start / listener_add",
+   "matches": [],
+   "description": "Console: pick an agent, start relaying, add a listener on the agent"
+  }
+ ]
+}

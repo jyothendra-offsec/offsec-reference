@@ -1,0 +1,35 @@
+{
+ "id": "certutil",
+ "name": "certutil",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "Certificate services utility; its -urlcache and -decode options are commonly misused for file download and decoding.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil",
+ "aliases": [
+  "certutil"
+ ],
+ "limitations": "Defender flags certutil downloads.",
+ "defensive": "certutil.exe with -urlcache or -decode on the command line (4688/Sysmon 1).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn reference",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "verify-a-transferred-files-integrity",
+   "title": "Verify a transferred file's integrity",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "certutil -hashfile <file> SHA256",
+   "purpose": "Verify a transferred file's integrity.",
+   "explain": {
+    "-hashfile": "Compute a hash of the file; the next argument names the algorithm (here SHA256)."
+   }
+  }
+ ]
+}

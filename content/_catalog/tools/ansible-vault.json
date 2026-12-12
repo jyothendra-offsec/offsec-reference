@@ -1,0 +1,59 @@
+{
+ "id": "ansible-vault",
+ "name": "ansible-vault",
+ "category": "linux-assessment",
+ "class": "administration",
+ "purpose": "Ansible tool that encrypts and decrypts files and variables with a vault password (AES-256).",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "ansible-core"
+ ],
+ "docs": "https://docs.ansible.com/ansible/latest/vault_guide/index.html",
+ "aliases": [
+  "ansible-vault",
+  "ansible2john"
+ ],
+ "limitations": "The protection is only as strong as the vault password: vault files can be cracked offline (hashcat mode 16900) once copied.",
+ "defensive": "Use long random vault passwords kept in a secrets manager; vault-encrypted files carry the $ANSIBLE_VAULT header, which makes them easy to inventory.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Ansible vault guide",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "view <file>",
+   "matches": [],
+   "description": "Show the decrypted contents",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "encrypt_string",
+   "matches": [],
+   "description": "Encrypt one variable value"
+  },
+  {
+   "syntax": "rekey <file>",
+   "matches": [],
+   "description": "Change the vault password",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "inventory-vault-encrypted-files",
+   "title": "Inventory vault-encrypted files",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "grep -rl '^\\$ANSIBLE_VAULT' /etc/ansible <playbook-dir>",
+   "purpose": "Inventory vault-encrypted files.",
+   "explain": {
+    "-rl": "grep options: -r search directories recursively, -l print only the names of matching files."
+   }
+  }
+ ]
+}

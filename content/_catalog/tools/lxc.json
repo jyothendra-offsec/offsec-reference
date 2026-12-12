@@ -1,0 +1,23 @@
+{
+ "id": "lxc",
+ "name": "lxc",
+ "category": "linux-assessment",
+ "class": "administration",
+ "purpose": "Command-line client for the LXD container and VM manager.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://documentation.ubuntu.com/lxd/latest/howto/security_harden/",
+ "aliases": [
+  "lxc",
+  "lxd"
+ ],
+ "limitations": "LXD grants full administrative control to members of the lxd group through its local socket, including attaching host paths to instances; treat the group as root.",
+ "defensive": "Keep the lxd group to trusted administrators and review it regularly (LXD hardening guide).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "LXD security documentation",
+  "date": null,
+  "version": null
+ }
+}

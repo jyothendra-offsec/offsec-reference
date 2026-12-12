@@ -1,0 +1,31 @@
+{
+ "id": "potato-tools",
+ "name": "Potato tools",
+ "category": "windows-assessment",
+ "class": "sensitive",
+ "purpose": "Family of exploits (Hot, Rotten, Juicy, Rogue, Sweet, God, Efs, DCOM, Sigma potatoes) that turn SeImpersonatePrivilege into SYSTEM by coercing a privileged authentication.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/ohpe/juicy-potato",
+ "aliases": [
+  "juicypotato",
+  "roguepotato",
+  "godpotato",
+  "sweetpotato",
+  "efspotato",
+  "sharpefspotato",
+  "sigmapotato",
+  "dcompotato",
+  "hotpotato",
+  "rottenpotato"
+ ],
+ "limitations": "Exploit tooling; described on the privileges page without usage.",
+ "defensive": "Service accounts spawning cmd.exe or powershell.exe as SYSTEM; local RPC/DCOM coercion; EDR behaviour rules.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project READMEs of each variant",
+  "date": null,
+  "version": null
+ }
+}

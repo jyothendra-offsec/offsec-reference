@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ href(target) }}{{ fragment }}">
+<title>{{ page_title }}</title>
+<link rel="canonical" href="{{ href(target) }}">
+<link rel="stylesheet" href="{{ href(assets.css) }}">
+</head>
+<body class="layout-redirect">
+<main class="redirect" id="osr-main">
+<h1>This page moved</h1>
+<p><a href="{{ href(target) }}{{ fragment }}">{{ target.title }}</a></p>
+</main>
+</body>
+</html>

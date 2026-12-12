@@ -1,0 +1,72 @@
+{
+ "id": "masscan",
+ "name": "Masscan",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Asynchronous internet-scale port scanner for large address ranges.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "masscan"
+ ],
+ "docs": "https://github.com/robertdavidgraham/masscan",
+ "aliases": [
+  "masscan"
+ ],
+ "limitations": "Very high packet rates can disrupt networks; it reports open ports only, without service detail.",
+ "defensive": "High-rate SYN traffic from a single source is visible to IDS and upstream providers.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "masscan --help and --echo (Ubuntu 24.04 package); masscan README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-p <ports>",
+   "matches": [
+    "-p"
+   ],
+   "description": "Ports to scan",
+   "arg": "<ports>"
+  },
+  {
+   "syntax": "--rate <pps>",
+   "matches": [
+    "--rate"
+   ],
+   "description": "Packets per second",
+   "arg": "<pps>"
+  },
+  {
+   "syntax": "-oX <file>",
+   "matches": [
+    "-oX"
+   ],
+   "description": "XML output",
+   "arg": "<file>"
+  },
+  {
+   "syntax": "-oG <file>",
+   "matches": [
+    "-oG"
+   ],
+   "description": "Grepable output",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "keep-the-rate-low-inside-lab-networks",
+   "title": "Keep the rate low inside lab networks",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "sudo masscan -p 22,80,443,445 --rate 100 <cidr> -oX scans/masscan.xml",
+   "purpose": "Keep the rate low inside lab networks.",
+   "explain": {}
+  }
+ ]
+}

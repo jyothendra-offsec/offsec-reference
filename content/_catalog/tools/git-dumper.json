@@ -1,0 +1,25 @@
+{
+ "id": "git-dumper",
+ "name": "git-dumper",
+ "category": "web-testing",
+ "class": "sensitive",
+ "purpose": "Downloads an exposed .git directory from a web server and rebuilds the repository.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/arthaud/git-dumper",
+ "aliases": [
+  "git-dumper",
+  "gitdumper"
+ ],
+ "limitations": "Retrieving a third party's source code goes beyond confirming the exposure; listed without usage.",
+ "defensive": "Requests for /.git/ paths in web logs; block the path at the web server.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "adduser",
+ "name": "adduser",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "C program that creates a hard-coded local administrator account; builds as an EXE or a DLL.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/newsoft/adduser",
+ "aliases": [
+  "adduser"
+ ],
+ "limitations": "Creates accounts with fixed credentials; listed without usage.",
+ "defensive": "Events 4720 (user created) and 4732 (added to Administrators) from unexpected processes.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

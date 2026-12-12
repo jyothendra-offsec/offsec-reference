@@ -1,0 +1,22 @@
+{
+ "id": "supersharpshooter",
+ "name": "SuperSharpShooter",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Payload generator for script and HTA delivery formats based on SharpShooter.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/SYANiDE-/SuperSharpShooter",
+ "aliases": [
+  "supersharpshooter"
+ ],
+ "limitations": "Payload and evasion tooling is described without usage in this reference.",
+ "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project documentation (purpose only)",
+  "date": null,
+  "version": null
+ }
+}

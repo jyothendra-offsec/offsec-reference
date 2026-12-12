@@ -1,0 +1,23 @@
+{
+ "id": "amsifail",
+ "name": "amsi.fail",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Website that generates obfuscated PowerShell AMSI bypass snippets.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://amsi.fail/",
+ "aliases": [
+  "amsi.fail",
+  "amsifail"
+ ],
+ "limitations": "Bypass generator; not reproduced.",
+ "defensive": "Same as other AMSI bypasses: event 4104, AMSI tampering alerts, reflection access to AMSI internals.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

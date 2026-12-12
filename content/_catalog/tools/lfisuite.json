@@ -1,0 +1,24 @@
+{
+ "id": "lfisuite",
+ "name": "LFISuite",
+ "category": "web-testing",
+ "class": "sensitive",
+ "purpose": "Automated local file inclusion scanner and exploitation tool written in Python 2.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/D35m0nd142/LFISuite",
+ "aliases": [
+  "lfisuite"
+ ],
+ "limitations": "Exploitation tool, unmaintained and Python 2 only; listed without usage.",
+ "defensive": "Bursts of traversal sequences, php:// wrappers and /proc/self paths in one parameter; web logs and WAF rules catch them.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

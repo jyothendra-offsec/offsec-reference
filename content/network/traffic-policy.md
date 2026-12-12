@@ -1,6 +1,8 @@
 ---
 title: "Network security"
 description: "Reconcile a firewall rule with its owner, purpose and observed use."
+class: defensive
+type: overview
 status: "unverified"
 platform:
   - "Network"
@@ -11,8 +13,8 @@ certifications:
   - "Security+"
   - "HTB"
   - "TryHackMe"
-sources:
-  - traffic-policy-reference
+references:
+  - nist-sp-800-41r1
 ---
 
 ## Review

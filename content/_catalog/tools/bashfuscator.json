@@ -1,0 +1,22 @@
+{
+ "id": "bashfuscator",
+ "name": "Bashfuscator",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Obfuscation framework for Bash commands and scripts.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/Bashfuscator/Bashfuscator",
+ "aliases": [
+  "bashfuscator"
+ ],
+ "limitations": "Obfuscator; described as a concept only.",
+ "defensive": "Long encoded command lines, deep pipelines of decoders, and eval of generated strings in shell history and auditd execve records.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

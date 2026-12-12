@@ -1,0 +1,527 @@
+{
+ "id": "nmap",
+ "name": "Nmap",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Network mapper: discovers hosts, open ports, service versions and operating systems, and runs NSE scripts.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "nmap"
+ ],
+ "executables": [
+  "nmap"
+ ],
+ "docs": "https://nmap.org/book/man.html",
+ "repo": "https://github.com/nmap/nmap",
+ "install": "https://nmap.org/download",
+ "man": [
+  "https://nmap.org/book/man.html"
+ ],
+ "aliases": [
+  "nmap"
+ ],
+ "overview": "Nmap sends probes to the targets you give it and reports which hosts answer, which ports are open, closed or filtered, and, when asked, which service and version listen on each open port. A scan runs in phases: target expansion, host discovery (skipped with `-Pn`), port scanning, then the optional version detection (`-sV`), script scanning (`-sC`, `--script`), OS detection (`-O`) and traceroute. Without options Nmap scans the 1,000 most common TCP ports of each host it finds up; run as root it uses a SYN scan, otherwise a connect scan.",
+ "io": "Input: targets as host names, addresses, CIDR ranges (`10.0.0.0/24`) or octet ranges (`10.0.0.1-20`), on the command line or in a file with `-iL`. Output: a human-readable report on standard output, plus files in normal (`-oN`), XML (`-oX`) and grepable (`-oG`) formats; `-oA` writes all three. Keep the XML: other tools (SearchSploit `--nmap`, report generators) read it.",
+ "workflow": [
+  "Confirm the target list against the scope document, and save it as a file for `-iL`.",
+  "Find live hosts with a ping scan (`-sn`); on networks that drop ICMP, scan with `-Pn` instead.",
+  "Sweep every TCP port of each live host (`-p-`) and save the results (`-oA`).",
+  "Run version detection and default scripts (`-sV -sC`) on the open ports only.",
+  "Scan the most common UDP ports (`-sU --top-ports`) as root.",
+  "Read the XML into notes or a report, and look up versions you find."
+ ],
+ "troubleshooting": [
+  [
+   "Every port shows as filtered.",
+   "A firewall drops the probes. Check the route and the scope; `--reason` shows why each port has its state."
+  ],
+  [
+   "\"Note: Host seems down\" although the host is up.",
+   "Host discovery got no answer (ICMP blocked). Add `-Pn` to skip discovery."
+  ],
+  [
+   "\"You requested a scan type which requires root privileges.\"",
+   "SYN (`-sS`), UDP (`-sU`) and OS detection (`-O`) need raw sockets: run with sudo, or use `-sT`."
+  ],
+  [
+   "UDP scan takes hours.",
+   "UDP replies are rare and ICMP errors are rate-limited. Limit ports with `--top-ports` and scan one host at a time."
+  ],
+  [
+   "Results differ between runs.",
+   "Packet loss and rate limiting. Lower the speed (`-T2`, `--max-rate`) and repeat the scan of the ports in doubt."
+  ]
+ ],
+ "limitations": "Version and OS detection are inferences, not facts; filtered ports and rate limits produce false negatives. NSE scripts in the intrusive, brute, dos and exploit categories change target state and are out of scope for read-only assessment.",
+ "defensive": "Produces many short-lived connections from one source; SYN scans leave half-open connections. Network IDS signatures, firewall logs and NetFlow show sequential port sweeps.",
+ "related": [
+  "masscan",
+  "rustscan",
+  "ncat",
+  "searchsploit"
+ ],
+ "verification": {
+  "status": "verified",
+  "checked": "nmap --help and the Nmap Reference Guide (man page)",
+  "date": "2026-12-07",
+  "version": "7.94SVN (Ubuntu 24.04 package 7.94+git20230807)",
+  "sources": [
+   "https://nmap.org/book/man.html"
+  ]
+ },
+ "flags": [
+  {
+   "syntax": "-sS",
+   "matches": [
+    "-sS"
+   ],
+   "group": "Scan technique",
+   "description": "TCP SYN scan: sends SYN and reads the reply without completing the handshake. The default when run as root; needs raw-socket privileges."
+  },
+  {
+   "syntax": "-sT",
+   "matches": [
+    "-sT"
+   ],
+   "group": "Scan technique",
+   "description": "TCP connect scan: completes the handshake through the operating system. The default without root, and the only TCP scan that works through a proxy."
+  },
+  {
+   "syntax": "-sU",
+   "matches": [
+    "-sU"
+   ],
+   "group": "Scan technique",
+   "description": "UDP scan. Needs root; slow, because closed ports are reported only through rate-limited ICMP errors."
+  },
+  {
+   "syntax": "-sn",
+   "matches": [
+    "-sn"
+   ],
+   "group": "Host discovery",
+   "description": "Ping scan: host discovery only, no port scan."
+  },
+  {
+   "syntax": "-sL",
+   "matches": [
+    "-sL"
+   ],
+   "group": "Host discovery",
+   "description": "List scan: prints the targets that would be scanned, sending nothing to them. Use it to check a target specification."
+  },
+  {
+   "syntax": "-Pn",
+   "matches": [
+    "-Pn"
+   ],
+   "group": "Host discovery",
+   "description": "Skip host discovery and treat every target as up."
+  },
+  {
+   "syntax": "-n / -R",
+   "matches": [
+    "-n",
+    "-R"
+   ],
+   "group": "Host discovery",
+   "description": "Never (-n) or always (-R) resolve DNS names.",
+   "default": "resolve only hosts found up"
+  },
+  {
+   "syntax": "-iL <inputfilename>",
+   "matches": [
+    "-iL"
+   ],
+   "arg": "<inputfilename>",
+   "group": "Targets",
+   "description": "Read targets from a file, one per line."
+  },
+  {
+   "syntax": "--exclude <host1[,host2],...>",
+   "matches": [
+    "--exclude"
+   ],
+   "arg": "<host1[,host2],...>",
+   "group": "Targets",
+   "description": "Leave these hosts or networks out, for example addresses outside the scope inside an in-scope range."
+  },
+  {
+   "syntax": "--excludefile <exclude_file>",
+   "matches": [
+    "--excludefile"
+   ],
+   "arg": "<exclude_file>",
+   "group": "Targets",
+   "description": "Read the exclusions from a file."
+  },
+  {
+   "syntax": "-p <port ranges>",
+   "matches": [
+    "-p"
+   ],
+   "arg": "<port ranges>",
+   "group": "Ports",
+   "description": "Ports to scan, for example 22, 1-1024 or U:53,T:80. -p- scans 1 to 65535.",
+   "default": "the 1,000 most common ports of each protocol scanned",
+   "example": "-p 22,80,443"
+  },
+  {
+   "syntax": "-p-",
+   "matches": [
+    "-p-"
+   ],
+   "group": "Ports",
+   "description": "Shorthand for -p 1-65535: every TCP (or UDP) port."
+  },
+  {
+   "syntax": "--top-ports <number>",
+   "matches": [
+    "--top-ports"
+   ],
+   "arg": "<number>",
+   "group": "Ports",
+   "description": "Scan the given number of most common ports, by Nmap's frequency data."
+  },
+  {
+   "syntax": "-F",
+   "matches": [
+    "-F"
+   ],
+   "group": "Ports",
+   "description": "Fast mode: the 100 most common ports instead of 1,000."
+  },
+  {
+   "syntax": "-sV",
+   "matches": [
+    "-sV"
+   ],
+   "group": "Service detection",
+   "description": "Probe open ports to identify the service and its version."
+  },
+  {
+   "syntax": "--version-intensity <level>",
+   "matches": [
+    "--version-intensity"
+   ],
+   "arg": "<level>",
+   "values": "0 (light) to 9 (all probes)",
+   "default": "7",
+   "group": "Service detection",
+   "description": "How many version probes to try on each port."
+  },
+  {
+   "syntax": "-sC",
+   "matches": [
+    "-sC"
+   ],
+   "group": "Scripts",
+   "description": "Run the scripts of the default category; the same as --script=default."
+  },
+  {
+   "syntax": "--script=<Lua scripts>",
+   "matches": [
+    "--script"
+   ],
+   "arg": "<Lua scripts>",
+   "group": "Scripts",
+   "description": "Comma-separated script names, files, directories or categories (default, safe, discovery, vuln and others). Categories such as intrusive, brute, dos and exploit change or stress the target."
+  },
+  {
+   "syntax": "--script-args=<n1=v1,...>",
+   "matches": [
+    "--script-args"
+   ],
+   "arg": "<n1=v1,...>",
+   "group": "Scripts",
+   "description": "Arguments passed to the scripts."
+  },
+  {
+   "syntax": "--script-help=<Lua scripts>",
+   "matches": [
+    "--script-help"
+   ],
+   "arg": "<Lua scripts>",
+   "group": "Scripts",
+   "description": "Print what the named scripts do, without scanning. Read it before running a script you do not know."
+  },
+  {
+   "syntax": "-O",
+   "matches": [
+    "-O"
+   ],
+   "group": "OS detection",
+   "description": "Guess the operating system from TCP/IP behaviour. Needs root and at least one open and one closed port for a good guess."
+  },
+  {
+   "syntax": "-A",
+   "matches": [
+    "-A"
+   ],
+   "group": "Misc",
+   "description": "OS detection, version detection, default scripts and traceroute together."
+  },
+  {
+   "syntax": "-T<0-5>",
+   "matches": [
+    "-T0",
+    "-T1",
+    "-T2",
+    "-T3",
+    "-T4",
+    "-T5"
+   ],
+   "arg": "<0-5>",
+   "default": "3 (normal)",
+   "group": "Timing",
+   "description": "Timing template: 0 paranoid, 1 sneaky, 2 polite, 3 normal, 4 aggressive, 5 insane. Higher is faster and less accurate on slow links."
+  },
+  {
+   "syntax": "--max-rate <number>",
+   "matches": [
+    "--max-rate"
+   ],
+   "arg": "<number>",
+   "group": "Timing",
+   "description": "Send no more than this many packets per second; use it to stay within limits agreed with the system owner."
+  },
+  {
+   "syntax": "--min-rate <number>",
+   "matches": [
+    "--min-rate"
+   ],
+   "arg": "<number>",
+   "group": "Timing",
+   "description": "Send at least this many packets per second."
+  },
+  {
+   "syntax": "--host-timeout <time>",
+   "matches": [
+    "--host-timeout"
+   ],
+   "arg": "<time>",
+   "values": "seconds, or a number with ms, s, m or h",
+   "group": "Timing",
+   "description": "Give up on a host after this long."
+  },
+  {
+   "syntax": "-oN / -oX / -oG <file>",
+   "matches": [
+    "-oN",
+    "-oX",
+    "-oG"
+   ],
+   "arg": "<file>",
+   "group": "Output",
+   "description": "Write normal, XML or grepable output to the file."
+  },
+  {
+   "syntax": "-oA <basename>",
+   "matches": [
+    "-oA"
+   ],
+   "arg": "<basename>",
+   "group": "Output",
+   "description": "Write normal, XML and grepable output at once, as <basename>.nmap, .xml and .gnmap."
+  },
+  {
+   "syntax": "-v / -vv",
+   "matches": [
+    "-v",
+    "-vv"
+   ],
+   "group": "Output",
+   "description": "More verbose output; open ports are printed as they are found."
+  },
+  {
+   "syntax": "--reason",
+   "matches": [
+    "--reason"
+   ],
+   "group": "Output",
+   "description": "Show why each port has its state (for example syn-ack, conn-refused, no-response)."
+  },
+  {
+   "syntax": "--open",
+   "matches": [
+    "--open"
+   ],
+   "group": "Output",
+   "description": "Show only open (or possibly open) ports."
+  },
+  {
+   "syntax": "--resume <filename>",
+   "matches": [
+    "--resume"
+   ],
+   "arg": "<filename>",
+   "group": "Output",
+   "description": "Resume an interrupted scan from its normal or grepable output file."
+  },
+  {
+   "syntax": "-6",
+   "matches": [
+    "-6"
+   ],
+   "group": "Misc",
+   "description": "Scan IPv6 addresses."
+  },
+  {
+   "syntax": "-V",
+   "matches": [
+    "-V"
+   ],
+   "group": "Misc",
+   "description": "Print the version and exit."
+  }
+ ],
+ "commands": [
+  {
+   "id": "check-the-target-list-without-scanning",
+   "title": "Check the target list without scanning",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nmap -sL -n -iL scope.txt --exclude <excluded-host>",
+   "purpose": "Expands the targets in the scope file and prints them, sending no packets, so you can compare the list with the rules of engagement.",
+   "explain": {
+    "scope.txt": "File of in-scope targets, one per line."
+   },
+   "output": "One \"Nmap scan report for <address>\" line per target, then \"Nmap done: N IP addresses (0 hosts up)\". No host is contacted, so none are reported up.",
+   "when": "Before the first scan of an engagement, and after any change to the scope file.",
+   "mistakes": [
+    "Leaving out -n: Nmap then does reverse DNS lookups for every address, which contacts the DNS server.",
+    "Assuming a range is in scope because it is in the file; the file can be wrong."
+   ],
+   "prerequisites": "A written scope.",
+   "scope": "Sends nothing to the targets; reverse DNS is off because of -n.",
+   "docs": "https://nmap.org/book/man-host-discovery.html",
+   "status": "verified"
+  },
+  {
+   "id": "find-live-hosts-in-a-range",
+   "title": "Find live hosts in a range",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sudo nmap -sn -oA scans/discovery <cidr>",
+   "purpose": "Host discovery only: lists which addresses answer, without scanning ports.",
+   "explain": {
+    "scans/discovery": "Base name of the three output files."
+   },
+   "output": "A \"Nmap scan report for\" line and \"Host is up\" for each host that answered, ending with \"Nmap done: 256 IP addresses (N hosts up)\".",
+   "when": "At the start of an internal assessment, to build the list of hosts to port-scan.",
+   "mistakes": [
+    "Treating hosts that did not answer as absent: firewalls often drop discovery probes. Scan important addresses again with -Pn.",
+    "Running without root: Nmap then uses only TCP connect probes to ports 80 and 443, and finds fewer hosts."
+   ],
+   "prerequisites": "Root (sudo) for ARP and ICMP discovery probes.",
+   "scope": "Sends ICMP, ARP (on the local segment) and TCP probes to every address in the range.",
+   "docs": "https://nmap.org/book/man-host-discovery.html",
+   "status": "verified"
+  },
+  {
+   "id": "full-tcp-sweep-of-one-in-scope-host",
+   "title": "Full TCP sweep of one in-scope host",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "nmap -sT -p- --open -oA scans/<host>-tcp <target>",
+   "purpose": "Checks all 65,535 TCP ports and lists the open ones, saving the result in three formats.",
+   "explain": {
+    "-sT": "Connect scan: works without root and through the operating system's network stack."
+   },
+   "output": "A PORT / STATE / SERVICE table of open ports, preceded by \"Not shown: N closed tcp ports (conn-refused)\". The SERVICE column is a guess from the port number, not detection; run -sV for that.",
+   "when": "After host discovery, before service detection: the default 1,000 ports miss services on high ports.",
+   "mistakes": [
+    "Reading the SERVICE column as the real service; it is only the usual service for that port.",
+    "Sweeping a whole range with -p- at full speed; scan host by host or add --max-rate."
+   ],
+   "prerequisites": "Network access to the target.",
+   "scope": "Opens a full TCP connection to each open port; the target's logs record them.",
+   "docs": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "status": "verified"
+  },
+  {
+   "id": "version-detection-and-default-scripts",
+   "title": "Version detection and default scripts",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "nmap -sV -sC -p <port-list> -oA scans/<host>-svc <target>",
+   "purpose": "Identifies the service and version on each open port and runs the default scripts, which read banners, titles and certificates.",
+   "explain": {},
+   "output": "A PORT / STATE / SERVICE / VERSION table; script results follow each port as indented lines that start with | (for example |_http-title). A tested run against a local Python web server reported \"http SimpleHTTPServer 0.6 (Python 3.13.18)\".",
+   "when": "On the open ports found by the full sweep.",
+   "mistakes": [
+    "Trusting a version string without checking: services can change banners, and backported fixes keep old version numbers.",
+    "Running -sC against fragile services; read --script-help default first."
+   ],
+   "prerequisites": "The list of open ports from the previous scan.",
+   "scope": "Default scripts are in the safe and default categories, but they send application requests (HTTP, SMB, TLS) that the service logs.",
+   "docs": "https://nmap.org/book/man-version-detection.html",
+   "status": "verified"
+  },
+  {
+   "id": "scan-the-most-common-udp-ports",
+   "title": "Scan the most common UDP ports",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "sudo nmap -sU --top-ports 50 -oA scans/<host>-udp <target>",
+   "purpose": "Checks the 50 most common UDP ports, where services such as DNS, SNMP and TFTP listen.",
+   "explain": {},
+   "output": "Ports as open, closed, filtered or open|filtered. Most no-reply ports show as open|filtered: Nmap cannot tell an open port that ignored the probe from a filtered one.",
+   "when": "After the TCP scans; never skip UDP, but keep it small.",
+   "mistakes": [
+    "Reading open|filtered as open.",
+    "Scanning all UDP ports of many hosts: it can take days."
+   ],
+   "prerequisites": "Root (sudo).",
+   "scope": "Sends protocol-specific UDP payloads to each port.",
+   "docs": "https://nmap.org/book/scan-methods-udp-scan.html",
+   "status": "verified"
+  },
+  {
+   "id": "read-what-a-script-does-before-running-it",
+   "title": "Read what a script does before running it",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nmap --script-help=<script>",
+   "purpose": "Prints each matching script's categories and description, without scanning.",
+   "explain": {
+    "<script>": "Script name, file name, category or wildcard, for example smb-os-discovery or \"http-*\"."
+   },
+   "output": "For each script: its name, a \"Categories:\" line, the URL of its documentation page and a description.",
+   "when": "Before running any script you have not used, and to confirm its categories exclude intrusive, brute, dos and exploit.",
+   "mistakes": [
+    "Choosing scripts by name alone: a name such as http-vuln-* says nothing about whether the script changes the target."
+   ],
+   "prerequisites": "None.",
+   "scope": "Sends nothing.",
+   "docs": "https://nmap.org/book/nse-usage.html",
+   "status": "verified"
+  },
+  {
+   "id": "scan-politely-within-an-agreed-rate",
+   "title": "Scan politely within an agreed rate",
+   "level": "advanced",
+   "lang": "bash",
+   "code": "nmap -sT -T2 --max-rate 50 --max-retries 2 --host-timeout 30m -p <port-list> -iL scope.txt -oA scans/polite",
+   "purpose": "Scans a list of hosts slowly, for production systems or links where the owner set a rate limit.",
+   "explain": {
+    "--max-retries": "Retransmit an unanswered probe at most this many times.",
+    "scope.txt": "File of in-scope targets, one per line."
+   },
+   "output": "The same report as any port scan, after a longer run; hosts that hit the timeout are reported as skipped.",
+   "when": "When the rules of engagement set a traffic limit, or on fragile networks such as industrial control systems.",
+   "mistakes": [
+    "Assuming -T2 alone respects a numeric limit; set --max-rate as well.",
+    "Fewer retries lower accuracy: compare with a second run before reporting a port closed."
+   ],
+   "prerequisites": "The agreed rate limit, in writing.",
+   "scope": "Same probes as a normal connect scan, spread out over time.",
+   "docs": "https://nmap.org/book/man-performance.html",
+   "status": "verified"
+  }
+ ]
+}

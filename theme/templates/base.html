@@ -2,14 +2,16 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ meta_description }}">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0D1117">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b1220">
 <link rel="icon" href="{{ href(assets.favicon) }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ href(assets.css) }}">
-<script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+<script>{{ theme_script | safe }}</script>
 <script src="{{ href(assets.js) }}" defer data-root="{{ root }}" data-search-index="{{ href(assets.search_index) }}"></script>
 <script src="{{ href(assets.icons) }}" defer></script>
 </head>

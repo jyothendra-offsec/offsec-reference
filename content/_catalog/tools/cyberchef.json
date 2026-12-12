@@ -1,0 +1,26 @@
+{
+ "id": "cyberchef",
+ "name": "CyberChef",
+ "category": "utilities",
+ "class": "defensive",
+ "purpose": "Browser-based tool for encoding, decoding, compression and data analysis operations.",
+ "platforms": [
+  "Web"
+ ],
+ "packages": [
+  "cyberchef"
+ ],
+ "docs": "https://gchq.github.io/CyberChef/",
+ "repo": "https://github.com/gchq/CyberChef",
+ "aliases": [
+  "cyberchef"
+ ],
+ "limitations": "Do not paste client data into a hosted copy you do not control; it can be run offline.",
+ "defensive": "Widely used for decoding obfuscated scripts in incident response.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

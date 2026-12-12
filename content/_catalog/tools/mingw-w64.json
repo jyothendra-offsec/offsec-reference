@@ -1,0 +1,27 @@
+{
+ "id": "mingw-w64",
+ "name": "MinGW-w64",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "GCC toolchain for building Windows executables on Linux (x86_64-w64-mingw32-gcc).",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "mingw-w64"
+ ],
+ "docs": "https://www.mingw-w64.org/",
+ "aliases": [
+  "mingw-w64",
+  "x86_64-w64-mingw32-gcc",
+  "mingw"
+ ],
+ "limitations": "Compiled public exploit code must be reviewed before use.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

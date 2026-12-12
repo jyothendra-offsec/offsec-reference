@@ -1,0 +1,39 @@
+{
+  "project": {
+    "projectId": "33c6a1c7-70a0-4a5a-84fd-fe01fbf3423b",
+    "title": "offsec-reference redesign",
+    "projectUrl": "https://superdesign.dev/teams/25a44377-68f7-4f73-bb34-dabee41a80f1/projects/33c6a1c7-70a0-4a5a-84fd-fe01fbf3423b"
+  },
+  "targets": {
+    "home": {
+      "baselineDraftId": "1dd32b00-d5cb-4feb-9f53-799bc21a889e",
+      "baselineTitle": "OffSec Reference Homepage (reproduction)",
+      "activeDraftId": null,
+      "branches": [
+        {
+          "draftId": "2f306abf-05e4-499c-bd2b-e2f794f62dbf",
+          "title": "Operator Console",
+          "description": "Near-black dark mode, single amber/green accent, dashboard-style tiles with page counts, monospace-forward."
+        },
+        {
+          "draftId": "a4013c51-d769-47b7-9011-d1379b8ea121",
+          "title": "Technical Editorial Redesign",
+          "description": "Warm off-white/paper surface, serif/slab display headings, flattened cards, hairline rule dividers."
+        }
+      ]
+    }
+  },
+  "contextBundle": [
+    ".superdesign/init/theme.md",
+    ".superdesign/init/layouts.md",
+    "theme/templates/home.html",
+    "theme/assets/css/home.css",
+    "theme/assets/css/base.css",
+    "theme/assets/css/layout.css"
+  ],
+  "requirements": {
+    "visualApproach": "new direction (not a polish of current dark-terminal look)",
+    "scope": "user asked for all pages redesigned; starting with homepage per SOP Step 3a/3b, will extend via execute-flow-pages once a direction is selected"
+  },
+  "status": "awaiting user selection between the two branch drafts before any further iteration or code implementation"
+}

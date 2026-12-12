@@ -1,0 +1,26 @@
+{
+ "id": "rubeus",
+ "name": "Rubeus",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "C# toolset for Kerberos: ticket requests, roasting, ticket extraction, pass-the-ticket and forging.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "rubeus"
+ ],
+ "docs": "https://github.com/GhostPack/Rubeus",
+ "aliases": [
+  "rubeus",
+  "rubeus.exe"
+ ],
+ "limitations": "Attack tooling; described on the Kerberos pages without usage.",
+ "defensive": "4768/4769 patterns (RC4 tickets, unusual service names), ticket injection in logon sessions; EDRs flag it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

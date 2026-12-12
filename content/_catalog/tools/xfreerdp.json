@@ -1,0 +1,79 @@
+{
+ "id": "xfreerdp",
+ "name": "xfreerdp",
+ "category": "service-clients",
+ "class": "administration",
+ "purpose": "FreeRDP client for Remote Desktop Protocol sessions.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "freerdp2-x11",
+  "freerdp3-x11"
+ ],
+ "docs": "https://github.com/FreeRDP/FreeRDP/wiki/CommandLineInterface",
+ "repo": "https://github.com/FreeRDP/FreeRDP",
+ "aliases": [
+  "xfreerdp",
+  "freerdp"
+ ],
+ "limitations": "Option syntax (/v:, /u:, +clipboard) differs from other RDP clients; FreeRDP 3 renamed the binary to xfreerdp3 in some distributions.",
+ "defensive": "Logon type 10 (RemoteInteractive) events 4624; RDP connections are logged under TerminalServices-RemoteConnectionManager.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "FreeRDP command-line interface wiki",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "/v:<host>",
+   "matches": [
+    "/v"
+   ],
+   "description": "Server",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "/u:<user> /d:<domain>",
+   "matches": [
+    "/u",
+    "/d"
+   ],
+   "description": "User and domain",
+   "arg": "<user> <domain>"
+  },
+  {
+   "syntax": "/cert:ignore",
+   "matches": [
+    "/cert:ignore"
+   ],
+   "description": "Do not validate the certificate (lab only)"
+  },
+  {
+   "syntax": "+clipboard",
+   "matches": [],
+   "description": "Clipboard redirection"
+  },
+  {
+   "syntax": "/drive:<name>,<path>",
+   "matches": [
+    "/drive"
+   ],
+   "description": "Share a local folder into the session",
+   "arg": "<name> <path>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "prompts-for-the-password",
+   "title": "Prompts for the password",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "xfreerdp /v:<host> /u:<user> /d:<domain> +clipboard",
+   "purpose": "Prompts for the password.",
+   "explain": {}
+  }
+ ]
+}

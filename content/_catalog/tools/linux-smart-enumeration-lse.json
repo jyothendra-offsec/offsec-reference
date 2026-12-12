@@ -1,0 +1,45 @@
+{
+ "id": "linux-smart-enumeration-lse",
+ "name": "linux-smart-enumeration (lse)",
+ "category": "linux-assessment",
+ "class": "assessment",
+ "purpose": "Shell script that lists Linux privilege-escalation findings at three verbosity levels.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/diego-treitos/linux-smart-enumeration",
+ "aliases": [
+  "lse",
+  "lse.sh"
+ ],
+ "limitations": "Read-only checks, but run only on hosts in scope; output may contain secrets.",
+ "defensive": "Generates many file reads and process listings in a short time.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-l 0|1|2",
+   "matches": [
+    "-l"
+   ],
+   "description": "Verbosity: important findings, interesting information, everything"
+  }
+ ],
+ "commands": [
+  {
+   "id": "run-at-verbosity-level-1",
+   "title": "Run at verbosity level 1",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "./lse.sh -l1",
+   "explain": {
+    "-l1": "Verbosity level 1 (-l 0|1|2); 0 shows only the most important findings, 2 shows everything."
+   },
+   "purpose": "Runs every check and also shows interesting findings, not only the most important ones."
+  }
+ ]
+}

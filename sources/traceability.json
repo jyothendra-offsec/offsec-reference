@@ -1,0 +1,2185 @@
+{
+ "about": "Maps every section of the source PDFs to the page that now covers it. A section without its own entry inherits the entry of its nearest listed ancestor. Read by tools/pdf_inventory.py (docs/PDF-INVENTORY.md) and by the site build, which fails on unmapped sections, unknown pages or missing anchors.",
+ "method": "Sections were read from each PDF's structure tree (tools/pdf_inventory.py extract). Each section was read in full, then rewritten in original words. Treatments: migrated = rewritten with verified commands and a source note; concept = sensitive technique kept as concept, detection and mitigation, without executable steps; merged = folded into a broader section that already covers it, usually a duplicate between the two documents; excluded = not carried over, with the reason.",
+ "documents": {
+  "oscp-notes": {
+   "author": "Jyothendra",
+   "context": "Personal study notes for the OffSec PEN-200 (OSCP) course and labs.",
+   "notes": "Lab-specific values (IP addresses, hashes, flag file names) were replaced with placeholders. Third-party tool documentation is linked rather than copied."
+  },
+  "osep-notes": {
+   "author": "Jyothendra",
+   "context": "Personal study notes for the OffSec PEN-300 (OSEP) course and labs.",
+   "notes": "The document's own introduction marks its operational sections (phishing delivery, payloads, shellcode runners, injection, AV/AMSI/CLM bypass) for owner review. Those sections are carried over as concepts with detection and mitigation only. Pages 2 to 7 are the document's table of contents."
+  }
+ },
+ "sections": {
+  "oscp-notes:1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/index"
+  },
+  "oscp-notes:1.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/passive-osint"
+  },
+  "oscp-notes:1.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/dns-enumeration"
+  },
+  "oscp-notes:1.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning"
+  },
+  "oscp-notes:1.3.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2.4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2.5": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.2.6": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.3.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning",
+   "reason": "Covered with its parent section 1.3"
+  },
+  "oscp-notes:1.4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/index#service-enumeration"
+  },
+  "oscp-notes:1.4.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#ftp-21tcp"
+  },
+  "oscp-notes:1.4.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#ssh-22tcp"
+  },
+  "oscp-notes:1.4.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#telnet-23tcp"
+  },
+  "oscp-notes:1.4.4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/mail-services"
+  },
+  "oscp-notes:1.4.5": {
+   "treatment": "migrated",
+   "dest": "information-gathering/dns-enumeration"
+  },
+  "oscp-notes:1.4.6": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#tftp-69udp"
+  },
+  "oscp-notes:1.4.7": {
+   "treatment": "concept",
+   "dest": "information-gathering/directory-services#kerberos-user-enumeration"
+  },
+  "oscp-notes:1.4.8": {
+   "treatment": "migrated",
+   "dest": "information-gathering/mail-services"
+  },
+  "oscp-notes:1.4.9": {
+   "treatment": "migrated",
+   "dest": "information-gathering/other-services#onc-rpc-portmapper-111"
+  },
+  "oscp-notes:1.4.10": {
+   "treatment": "migrated",
+   "dest": "information-gathering/windows-network-services"
+  },
+  "oscp-notes:1.4.11": {
+   "treatment": "migrated",
+   "dest": "information-gathering/windows-network-services"
+  },
+  "oscp-notes:1.4.12": {
+   "treatment": "migrated",
+   "dest": "information-gathering/mail-services"
+  },
+  "oscp-notes:1.4.13": {
+   "treatment": "migrated",
+   "dest": "information-gathering/other-services#snmp-161udp"
+  },
+  "oscp-notes:1.4.14": {
+   "treatment": "migrated",
+   "dest": "information-gathering/directory-services"
+  },
+  "oscp-notes:1.4.16": {
+   "treatment": "migrated",
+   "dest": "information-gathering/other-services#nfs-2049"
+  },
+  "oscp-notes:1.4.17": {
+   "treatment": "migrated",
+   "dest": "information-gathering/other-services#aerospike-30003003"
+  },
+  "oscp-notes:1.4.19": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#rdp-3389tcp"
+  },
+  "oscp-notes:1.4.21": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#vnc-5900tcp-and-up"
+  },
+  "oscp-notes:1.4.22": {
+   "treatment": "migrated",
+   "dest": "information-gathering/remote-access-services#winrm-59855986-tcp"
+  },
+  "oscp-notes:1.4.23": {
+   "treatment": "migrated",
+   "dest": "information-gathering/other-services#redis-6379"
+  },
+  "oscp-notes:1.4.24": {
+   "treatment": "migrated",
+   "dest": "information-gathering/other-services#unidentified-ports"
+  },
+  "oscp-notes:2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/vulnerability-scanning"
+  },
+  "oscp-notes:2.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/vulnerability-scanning",
+   "reason": "Covered with its parent section 2"
+  },
+  "oscp-notes:2.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/vulnerability-scanning",
+   "reason": "Covered with its parent section 2"
+  },
+  "oscp-notes:3": {
+   "treatment": "migrated",
+   "dest": "web-security/index"
+  },
+  "oscp-notes:3.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration"
+  },
+  "oscp-notes:3.1.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2.4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2.5": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.2.6": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.3.1": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.3.2": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.3.3": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.3.4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.3.5": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.5": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.6": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.7": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.1.8": {
+   "treatment": "migrated",
+   "dest": "information-gathering/web-enumeration",
+   "reason": "Covered with its parent section 3.1"
+  },
+  "oscp-notes:3.2": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting"
+  },
+  "oscp-notes:3.2.1": {
+   "treatment": "migrated",
+   "dest": "web-security/cross-site-scripting#types-of-cross-site-scripting"
+  },
+  "oscp-notes:3.2.2": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting#types-of-cross-site-scripting"
+  },
+  "oscp-notes:3.2.3": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting#types-of-cross-site-scripting"
+  },
+  "oscp-notes:3.2.4": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting#blind-xss"
+  },
+  "oscp-notes:3.2.5": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting#session-hijacking-and-cookie-flags"
+  },
+  "oscp-notes:3.2.6": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting#same-origin-requests-despite-httponly"
+  },
+  "oscp-notes:3.2.7": {
+   "treatment": "concept",
+   "dest": "web-security/cross-site-scripting#automated-discovery"
+  },
+  "oscp-notes:3.3": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion"
+  },
+  "oscp-notes:3.3.1": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#how-file-inclusion-happens"
+  },
+  "oscp-notes:3.3.1.1": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#finding-inclusion-parameters"
+  },
+  "oscp-notes:3.3.1.2": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#traversal-filter-bypasses"
+  },
+  "oscp-notes:3.3.1.3": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#php-wrappers"
+  },
+  "oscp-notes:3.3.1.4": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#from-inclusion-to-code-execution"
+  },
+  "oscp-notes:3.3.1.4.1": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#from-inclusion-to-code-execution",
+   "reason": "Covered with its parent section 3.3.1.4"
+  },
+  "oscp-notes:3.3.1.4.2": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#from-inclusion-to-code-execution",
+   "reason": "Covered with its parent section 3.3.1.4"
+  },
+  "oscp-notes:3.3.1.5": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#from-inclusion-to-code-execution"
+  },
+  "oscp-notes:3.3.1.6": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#relevant-tools"
+  },
+  "oscp-notes:3.3.2": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#remote-file-inclusion"
+  },
+  "oscp-notes:3.3.2.1": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#remote-file-inclusion",
+   "reason": "Covered with its parent section 3.3.2"
+  },
+  "oscp-notes:3.3.2.2": {
+   "treatment": "concept",
+   "dest": "web-security/file-inclusion#remote-file-inclusion",
+   "reason": "Covered with its parent section 3.3.2"
+  },
+  "oscp-notes:3.3.3": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#web-shells-through-administrative-features"
+  },
+  "oscp-notes:3.3.3.1": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#web-shells-through-administrative-features",
+   "reason": "Covered with its parent section 3.3.3"
+  },
+  "oscp-notes:3.3.3.2": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#web-shells-through-administrative-features",
+   "reason": "Covered with its parent section 3.3.3"
+  },
+  "oscp-notes:3.3.3.3": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#web-shells-through-administrative-features",
+   "reason": "Covered with its parent section 3.3.3"
+  },
+  "oscp-notes:3.3.3.4": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#web-shells-through-administrative-features",
+   "reason": "Covered with its parent section 3.3.3"
+  },
+  "oscp-notes:3.3.3.5": {
+   "treatment": "concept",
+   "dest": "post-exploitation/shells"
+  },
+  "oscp-notes:3.3.4": {
+   "treatment": "migrated",
+   "dest": "web-security/file-inclusion#files-commonly-targeted"
+  },
+  "oscp-notes:3.3.4.1": {
+   "treatment": "migrated",
+   "dest": "web-security/file-inclusion#files-commonly-targeted",
+   "reason": "Covered with its parent section 3.3.4"
+  },
+  "oscp-notes:3.3.4.2": {
+   "treatment": "migrated",
+   "dest": "web-security/file-inclusion#files-commonly-targeted",
+   "reason": "Covered with its parent section 3.3.4"
+  },
+  "oscp-notes:3.3.5": {
+   "treatment": "merged",
+   "dest": "web-security/file-inclusion#php-wrappers"
+  },
+  "oscp-notes:3.3.6": {
+   "treatment": "merged",
+   "dest": "web-security/command-injection"
+  },
+  "oscp-notes:3.4": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload"
+  },
+  "oscp-notes:3.4.1": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#client-side-validation"
+  },
+  "oscp-notes:3.4.2": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#extension-blocklists-and-allowlists"
+  },
+  "oscp-notes:3.4.3": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#extension-blocklists-and-allowlists"
+  },
+  "oscp-notes:3.4.4": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#extension-blocklists-and-allowlists"
+  },
+  "oscp-notes:3.4.5": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#why-uploads-become-code-execution"
+  },
+  "oscp-notes:3.4.6": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#metadata-and-file-name-injection"
+  },
+  "oscp-notes:3.4.7": {
+   "treatment": "concept",
+   "dest": "web-security/file-upload#metadata-and-file-name-injection"
+  },
+  "oscp-notes:3.5": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection"
+  },
+  "oscp-notes:3.5.1": {
+   "treatment": "migrated",
+   "dest": "database-security/clients"
+  },
+  "oscp-notes:3.5.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques"
+  },
+  "oscp-notes:3.5.2.1": {
+   "treatment": "migrated",
+   "dest": "web-security/sql-injection#dialect-differences"
+  },
+  "oscp-notes:3.5.2.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4.1": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4.4": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4.5": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.4.6": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#injection-techniques",
+   "reason": "Covered with its parent section 3.5.2"
+  },
+  "oscp-notes:3.5.2.5": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#authentication-bypass"
+  },
+  "oscp-notes:3.5.2.6": {
+   "treatment": "migrated",
+   "dest": "web-security/sql-injection#how-sql-injection-works"
+  },
+  "oscp-notes:3.5.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#sql-truncation"
+  },
+  "oscp-notes:3.5.4": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences"
+  },
+  "oscp-notes:3.5.4.1": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.1.1": {
+   "treatment": "migrated",
+   "dest": "web-security/sql-injection#default-databases"
+  },
+  "oscp-notes:3.5.4.1.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.1.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.1.4": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#from-injection-to-the-operating-system"
+  },
+  "oscp-notes:3.5.4.1.6": {
+   "treatment": "merged",
+   "dest": "web-security/sql-injection"
+  },
+  "oscp-notes:3.5.4.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.2.1": {
+   "treatment": "migrated",
+   "dest": "web-security/sql-injection#default-databases"
+  },
+  "oscp-notes:3.5.4.2.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.2.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#from-injection-to-the-operating-system"
+  },
+  "oscp-notes:3.5.4.2.4": {
+   "treatment": "merged",
+   "dest": "web-security/sql-injection"
+  },
+  "oscp-notes:3.5.4.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.3.1": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.3.2": {
+   "treatment": "merged",
+   "dest": "web-security/sql-injection"
+  },
+  "oscp-notes:3.5.4.4": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.4.1": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.4.2": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.5.4.4.3": {
+   "treatment": "concept",
+   "dest": "web-security/sql-injection#dialect-differences",
+   "reason": "Covered with its parent section 3.5.4"
+  },
+  "oscp-notes:3.6": {
+   "treatment": "concept",
+   "dest": "web-security/xml-external-entities"
+  },
+  "oscp-notes:3.6.1": {
+   "treatment": "migrated",
+   "dest": "web-security/xml-external-entities#xml-building-blocks"
+  },
+  "oscp-notes:3.6.2": {
+   "treatment": "concept",
+   "dest": "web-security/xml-external-entities#how-external-entities-expose-files"
+  },
+  "oscp-notes:3.6.3": {
+   "treatment": "concept",
+   "dest": "web-security/xml-external-entities#how-external-entities-expose-files"
+  },
+  "oscp-notes:3.6.4": {
+   "treatment": "concept",
+   "dest": "web-security/xml-external-entities#reading-source-code"
+  },
+  "oscp-notes:3.6.5": {
+   "treatment": "concept",
+   "dest": "web-security/xml-external-entities#code-execution"
+  },
+  "oscp-notes:3.7": {
+   "treatment": "concept",
+   "dest": "web-security/access-control"
+  },
+  "oscp-notes:3.7.1": {
+   "treatment": "concept",
+   "dest": "web-security/access-control#finding-object-references"
+  },
+  "oscp-notes:3.7.2": {
+   "treatment": "concept",
+   "dest": "web-security/access-control#references-in-front-end-code"
+  },
+  "oscp-notes:3.7.3": {
+   "treatment": "migrated",
+   "dest": "web-security/access-control#encoded-and-hashed-references"
+  },
+  "oscp-notes:3.7.4": {
+   "treatment": "migrated",
+   "dest": "web-security/access-control#comparing-user-roles"
+  },
+  "oscp-notes:3.7.5": {
+   "treatment": "concept",
+   "dest": "web-security/access-control#insecure-apis"
+  },
+  "oscp-notes:3.8": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection"
+  },
+  "oscp-notes:3.8.1": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#how-command-injection-happens"
+  },
+  "oscp-notes:3.8.2": {
+   "treatment": "migrated",
+   "dest": "web-security/command-injection#shell-operators"
+  },
+  "oscp-notes:3.8.3": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#why-blocklist-filters-fail"
+  },
+  "oscp-notes:3.8.3.1": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#why-blocklist-filters-fail",
+   "reason": "Covered with its parent section 3.8.3"
+  },
+  "oscp-notes:3.8.3.2": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#why-blocklist-filters-fail",
+   "reason": "Covered with its parent section 3.8.3"
+  },
+  "oscp-notes:3.8.3.3": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#why-blocklist-filters-fail",
+   "reason": "Covered with its parent section 3.8.3"
+  },
+  "oscp-notes:3.8.3.4": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#why-blocklist-filters-fail",
+   "reason": "Covered with its parent section 3.8.3"
+  },
+  "oscp-notes:3.8.3.5": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#why-blocklist-filters-fail",
+   "reason": "Covered with its parent section 3.8.3"
+  },
+  "oscp-notes:3.8.4": {
+   "treatment": "concept",
+   "dest": "web-security/command-injection#obfuscation-tools"
+  },
+  "oscp-notes:3.9": {
+   "treatment": "concept",
+   "dest": "web-security/vulnerable-components#log4shell-cve-2021-44228"
+  },
+  "oscp-notes:3.10": {
+   "treatment": "migrated",
+   "dest": "web-security/vulnerable-components#cves-listed-in-the-source"
+  },
+  "oscp-notes:4": {
+   "treatment": "migrated",
+   "dest": "initial-access/index"
+  },
+  "oscp-notes:4.1": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#auto-execution-entry-points"
+  },
+  "oscp-notes:4.2": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#library-files-and-webdav-shares"
+  },
+  "oscp-notes:4.3": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#obfuscation-against-signatures"
+  },
+  "oscp-notes:4.4": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#sending-messages-from-the-command-line"
+  },
+  "oscp-notes:4.4.1": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#sending-messages-from-the-command-line",
+   "reason": "Covered with its parent section 4.4"
+  },
+  "oscp-notes:4.4.2": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#sending-messages-from-the-command-line",
+   "reason": "Covered with its parent section 4.4"
+  },
+  "oscp-notes:4.4.3": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#headers-as-pressure-cues"
+  },
+  "oscp-notes:4.4.4": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#sending-messages-from-the-command-line",
+   "reason": "Covered with its parent section 4.4"
+  },
+  "oscp-notes:4.4.5": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#sending-messages-from-the-command-line",
+   "reason": "Covered with its parent section 4.4"
+  },
+  "oscp-notes:4.5": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#libreoffice-macros"
+  },
+  "oscp-notes:4.5.1": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#libreoffice-macros",
+   "reason": "Covered with its parent section 4.5"
+  },
+  "oscp-notes:4.5.2": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#libreoffice-macros",
+   "reason": "Covered with its parent section 4.5"
+  },
+  "oscp-notes:5": {
+   "treatment": "migrated",
+   "dest": "defense-evasion/index"
+  },
+  "oscp-notes:5.1": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#self-injection-and-in-memory-execution"
+  },
+  "oscp-notes:5.1.1": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#self-injection-and-in-memory-execution",
+   "reason": "Covered with its parent section 5.1"
+  },
+  "oscp-notes:5.1.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#self-injection-and-in-memory-execution",
+   "reason": "Covered with its parent section 5.1"
+  },
+  "oscp-notes:5.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/antivirus-and-edr#binary-modification-shellter-and-veil"
+  },
+  "oscp-notes:5.3": {
+   "treatment": "migrated",
+   "dest": "defense-evasion/payloads-and-frameworks#metasploit-framework"
+  },
+  "oscp-notes:5.4": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#payload-anatomy"
+  },
+  "oscp-notes:5.4.1": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#metasploit-framework"
+  },
+  "oscp-notes:5.4.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#output-formats"
+  },
+  "oscp-notes:5.4.3": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#output-formats"
+  },
+  "oscp-notes:6": {
+   "treatment": "migrated",
+   "dest": "credentials/index"
+  },
+  "oscp-notes:6.1": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#online-brute-force"
+  },
+  "oscp-notes:6.2": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#password-spraying"
+  },
+  "oscp-notes:6.3": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files"
+  },
+  "oscp-notes:6.3.1": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files",
+   "reason": "Covered with its parent section 6.3"
+  },
+  "oscp-notes:6.3.2": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files",
+   "reason": "Covered with its parent section 6.3"
+  },
+  "oscp-notes:6.3.3": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files",
+   "reason": "Covered with its parent section 6.3"
+  },
+  "oscp-notes:6.4": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#web-login-forms"
+  },
+  "oscp-notes:6.5": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#web-login-forms"
+  },
+  "oscp-notes:6.6": {
+   "treatment": "migrated",
+   "dest": "credentials/password-cracking#estimating-cracking-time"
+  },
+  "oscp-notes:6.7": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#rules-and-mutation"
+  },
+  "oscp-notes:6.8": {
+   "treatment": "migrated",
+   "dest": "credentials/password-cracking#hash-modes"
+  },
+  "oscp-notes:6.9": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files"
+  },
+  "oscp-notes:6.10": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#protected-files"
+  },
+  "oscp-notes:6.11": {
+   "treatment": "concept",
+   "dest": "credentials/password-cracking#linux-password-hashes"
+  },
+  "oscp-notes:6.12": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes"
+  },
+  "oscp-notes:6.12.1": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes",
+   "reason": "Covered with its parent section 6.12"
+  },
+  "oscp-notes:6.12.2": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes",
+   "reason": "Covered with its parent section 6.12"
+  },
+  "oscp-notes:6.12.3": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory"
+  },
+  "oscp-notes:6.13": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#nt-hashes"
+  },
+  "oscp-notes:6.14": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#pass-the-hash"
+  },
+  "oscp-notes:6.15": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#capturing-and-cracking-net-ntlmv2"
+  },
+  "oscp-notes:6.16": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#ntlm-relay"
+  },
+  "oscp-notes:6.17": {
+   "treatment": "migrated",
+   "dest": "credentials/password-cracking#online-lookup-services"
+  },
+  "oscp-notes:6.18": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials"
+  },
+  "oscp-notes:6.18.1": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials#default-credential-databases"
+  },
+  "oscp-notes:6.18.2": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials#common-combinations"
+  },
+  "oscp-notes:6.18.3": {
+   "treatment": "migrated",
+   "dest": "credentials/default-credentials#guessing-strategy"
+  },
+  "oscp-notes:6.18.4": {
+   "treatment": "merged",
+   "dest": "credentials/default-credentials#default-credential-databases"
+  },
+  "oscp-notes:6.19": {
+   "treatment": "migrated",
+   "dest": "credentials/password-attacks#wordlists"
+  },
+  "oscp-notes:7": {
+   "treatment": "migrated",
+   "dest": "windows-security/index"
+  },
+  "oscp-notes:7.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/enumeration#local-users-and-groups"
+  },
+  "oscp-notes:7.2": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "oscp-notes:7.3": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#powershell-history"
+  },
+  "oscp-notes:7.4": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#access-tokens-and-privileges"
+  },
+  "oscp-notes:7.4.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/privileges-and-tokens#checking-and-enabling-privileges"
+  },
+  "oscp-notes:7.4.2": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#checking-and-enabling-privileges",
+   "reason": "Third-party script by Lee Holmes credited and linked, not reproduced"
+  },
+  "oscp-notes:7.4.3": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#privilege-reference",
+   "reason": "Priv2Admin table summarised in original words with credit"
+  },
+  "oscp-notes:7.4.4": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#service-accounts-and-fullpowers"
+  },
+  "oscp-notes:7.5": {
+   "treatment": "concept",
+   "dest": "windows-security/services#writable-service-binaries"
+  },
+  "oscp-notes:7.5.1": {
+   "treatment": "concept",
+   "dest": "windows-security/services#writable-service-binaries",
+   "reason": "Checks kept; payload programs with hard-coded credentials not reproduced"
+  },
+  "oscp-notes:7.5.2": {
+   "treatment": "migrated",
+   "dest": "windows-security/services#writable-service-binaries"
+  },
+  "oscp-notes:7.6": {
+   "treatment": "concept",
+   "dest": "windows-security/services#dll-search-order-hijacking"
+  },
+  "oscp-notes:7.7": {
+   "treatment": "concept",
+   "dest": "windows-security/services#unquoted-service-paths"
+  },
+  "oscp-notes:7.8": {
+   "treatment": "migrated",
+   "dest": "windows-security/registry-and-scheduled-tasks#scheduled-tasks"
+  },
+  "oscp-notes:7.9": {
+   "treatment": "migrated",
+   "dest": "windows-security/enumeration#network-configuration-and-listening-services"
+  },
+  "oscp-notes:7.9.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/enumeration#network-configuration-and-listening-services",
+   "reason": "Sample output is not real netstat output and is not reproduced"
+  },
+  "oscp-notes:7.9.2": {
+   "treatment": "migrated",
+   "dest": "windows-security/enumeration#network-configuration-and-listening-services"
+  },
+  "oscp-notes:7.10": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#deployment-and-configuration-files"
+  },
+  "oscp-notes:7.10.1": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "oscp-notes:7.10.2": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "oscp-notes:7.10.3": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#deployment-and-configuration-files",
+   "reason": "Covered with its parent section 7.10"
+  },
+  "oscp-notes:7.10.4": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#vnc-and-application-settings"
+  },
+  "oscp-notes:7.11": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#ntdsdit-and-shadow-copies"
+  },
+  "oscp-notes:7.11.1": {
+   "treatment": "migrated",
+   "dest": "credentials/windows-credential-stores#where-windows-keeps-credentials"
+  },
+  "oscp-notes:7.11.2": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#sam-and-lsa-secrets"
+  },
+  "oscp-notes:7.11.3": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#ntdsdit-and-shadow-copies",
+   "reason": "Covered with its parent section 7.11"
+  },
+  "oscp-notes:7.11.4": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#sam-and-lsa-secrets"
+  },
+  "oscp-notes:7.11.5": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#where-windows-keeps-credentials"
+  },
+  "oscp-notes:7.11.6": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#ntdsdit-and-shadow-copies",
+   "reason": "Covered with its parent section 7.11"
+  },
+  "oscp-notes:7.12": {
+   "treatment": "concept",
+   "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
+  },
+  "oscp-notes:7.12.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
+  },
+  "oscp-notes:7.12.2": {
+   "treatment": "migrated",
+   "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
+  },
+  "oscp-notes:7.12.3": {
+   "treatment": "concept",
+   "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
+  },
+  "oscp-notes:7.13": {
+   "treatment": "migrated",
+   "dest": "windows-security/assessment-tools"
+  },
+  "oscp-notes:7.13.3": {
+   "treatment": "concept",
+   "dest": "windows-security/assessment-tools#dual-use-bundles-in-the-notes"
+  },
+  "oscp-notes:7.13.4": {
+   "treatment": "merged",
+   "dest": "windows-security/assessment-tools"
+  },
+  "oscp-notes:7.13.5": {
+   "treatment": "merged",
+   "dest": "windows-security/assessment-tools"
+  },
+  "oscp-notes:7.13.8": {
+   "treatment": "concept",
+   "dest": "windows-security/assessment-tools#dual-use-bundles-in-the-notes"
+  },
+  "oscp-notes:7.14": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#the-potato-family"
+  },
+  "oscp-notes:7.15": {
+   "treatment": "migrated",
+   "dest": "windows-security/kernel-vulnerabilities"
+  },
+  "oscp-notes:7.15.1": {
+   "treatment": "concept",
+   "dest": "windows-security/kernel-vulnerabilities#the-vulnerabilities-in-the-notes"
+  },
+  "oscp-notes:7.15.2": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#other-privileges-in-the-notes"
+  },
+  "oscp-notes:7.15.3": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#other-privileges-in-the-notes"
+  },
+  "oscp-notes:7.15.4": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#other-privileges-in-the-notes"
+  },
+  "oscp-notes:7.15.5": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#other-privileges-in-the-notes"
+  },
+  "oscp-notes:7.15.6": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#other-privileges-in-the-notes"
+  },
+  "oscp-notes:7.15.7": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#other-privileges-in-the-notes"
+  },
+  "oscp-notes:8": {
+   "treatment": "migrated",
+   "dest": "linux-security/index"
+  },
+  "oscp-notes:8.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#the-enumeration-table"
+  },
+  "oscp-notes:8.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#secrets-in-process-lists-and-local-traffic"
+  },
+  "oscp-notes:8.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#where-jobs-live",
+   "reason": "Enumeration commands kept; the reverse-shell line appended to the script is described, not reproduced"
+  },
+  "oscp-notes:8.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/users-and-passwords"
+  },
+  "oscp-notes:8.4.1": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcpasswd",
+   "reason": "Adding a UID 0 account is explained with defensive checks; the openssl and echo steps are not reproduced"
+  },
+  "oscp-notes:8.4.2": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcshadow",
+   "reason": "Hash formats and modes kept; cracking steps point to the password-cracking page"
+  },
+  "oscp-notes:8.5": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities"
+  },
+  "oscp-notes:8.5.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid"
+  },
+  "oscp-notes:8.5.2": {
+   "treatment": "concept",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Process ID checks kept; the find -exec shell escape is explained, not reproduced"
+  },
+  "oscp-notes:8.5.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#file-capabilities"
+  },
+  "oscp-notes:8.5.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#file-capabilities"
+  },
+  "oscp-notes:8.6": {
+   "treatment": "migrated",
+   "dest": "linux-security/sudo#reading-the-rules"
+  },
+  "oscp-notes:8.7": {
+   "treatment": "migrated",
+   "dest": "linux-security/kernel-vulnerabilities#the-notes-table-corrected",
+   "reason": "Exploit links replaced with NVD records and advisories"
+  },
+  "oscp-notes:8.8": {
+   "treatment": "concept",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection",
+   "reason": "Mechanism explained; injection file names not reproduced"
+  },
+  "oscp-notes:8.8.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection"
+  },
+  "oscp-notes:8.8.2": {
+   "treatment": "merged",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection",
+   "reason": "The two linked guides are replaced by the original DefenseCode advisory"
+  },
+  "oscp-notes:8.8.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection"
+  },
+  "oscp-notes:8.8.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/scheduled-tasks-and-scripts#wildcards-and-argument-injection"
+  },
+  "oscp-notes:8.9": {
+   "treatment": "concept",
+   "dest": "linux-security/file-permissions#the-disk-group-and-debugfs",
+   "reason": "Raw-disk read with debugfs explained; the debugfs session is not reproduced"
+  },
+  "oscp-notes:8.11": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#software-installed-outside-the-package-manager"
+  },
+  "oscp-notes:8.12": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "oscp-notes:8.13": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#internal-services-and-listening-addresses"
+  },
+  "oscp-notes:8.13.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#internal-services-and-listening-addresses"
+  },
+  "oscp-notes:8.13.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#internal-services-and-listening-addresses"
+  },
+  "oscp-notes:8.14": {
+   "treatment": "migrated",
+   "dest": "linux-security/file-permissions#searching-for-writable-locations"
+  },
+  "oscp-notes:8.15": {
+   "treatment": "migrated",
+   "dest": "linux-security/enumeration#unmounted-file-systems"
+  },
+  "oscp-notes:8.16": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities"
+  },
+  "oscp-notes:8.16.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid"
+  },
+  "oscp-notes:8.16.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/suid-and-capabilities#safe-technical-references"
+  },
+  "oscp-notes:8.16.3": {
+   "treatment": "concept",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Inspection commands kept; the PATH substitution steps are explained, not reproduced"
+  },
+  "oscp-notes:8.17": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools"
+  },
+  "oscp-notes:8.17.1": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#safe-technical-references"
+  },
+  "oscp-notes:8.17.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#safe-technical-references"
+  },
+  "oscp-notes:8.17.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:8.17.4": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:8.17.5": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:8.17.6": {
+   "treatment": "migrated",
+   "dest": "linux-security/assessment-tools#corrections-to-the-notes"
+  },
+  "oscp-notes:9": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/index"
+  },
+  "oscp-notes:9.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/relays#socat"
+  },
+  "oscp-notes:9.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh"
+  },
+  "oscp-notes:9.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#socks-and-proxychains"
+  },
+  "oscp-notes:9.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh"
+  },
+  "oscp-notes:9.5": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#socks-and-proxychains"
+  },
+  "oscp-notes:9.6": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#windows-openssh-client",
+   "reason": "The notes' \"dynamic\" label for a fixed remote forward is corrected on the page"
+  },
+  "oscp-notes:9.7": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/windows#plink",
+   "reason": "Host-key acceptance by piping \"y\" and -pw are replaced with -hostkey and key files"
+  },
+  "oscp-notes:9.8": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/windows#netsh-portproxy"
+  },
+  "oscp-notes:10": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/index"
+  },
+  "oscp-notes:10.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng",
+   "reason": "Checked against source; -selfcert, -port and \"ip add route\" corrected on the page"
+  },
+  "oscp-notes:10.1.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#safe-technical-references"
+  },
+  "oscp-notes:10.1.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#double-pivot"
+  },
+  "oscp-notes:10.1.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#the-2400004-range"
+  },
+  "oscp-notes:10.1.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#listeners",
+   "reason": "Listener and file-transfer steps migrated; the reverse-shell step (a generic placeholder command in the notes) is described at concept level"
+  },
+  "oscp-notes:10.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel",
+   "reason": "Checked against the README help text, not executed"
+  },
+  "oscp-notes:10.2.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.2.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.2.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.2.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/chisel#which-way-round"
+  },
+  "oscp-notes:10.3": {
+   "treatment": "concept",
+   "dest": "tunneling-and-pivoting/restricted-egress#dns-tunnels",
+   "reason": "dnscat2 is a command-and-control channel; described as a concept with detection, commands not reproduced"
+  },
+  "oscp-notes:11.2": {
+   "treatment": "migrated",
+   "dest": "credentials/kerberos#how-kerberos-works"
+  },
+  "oscp-notes:11.3": {
+   "treatment": "merged",
+   "dest": "credentials/windows-credential-stores#lsass-memory"
+  },
+  "oscp-notes:13.6": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#cached-domain-credentials"
+  },
+  "oscp-notes:13.7": {
+   "treatment": "migrated",
+   "dest": "credentials/ntlm#how-ntlm-works"
+  },
+  "oscp-notes:13.8": {
+   "treatment": "migrated",
+   "dest": "credentials/kerberos#how-kerberos-works"
+  },
+  "oscp-notes:13.10": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#ntdsdit-and-shadow-copies"
+  },
+  "oscp-notes:13.13": {
+   "treatment": "concept",
+   "dest": "credentials/kerberos#pass-the-ticket"
+  },
+  "oscp-notes:15": {
+   "treatment": "excluded",
+   "reason": "The section is an empty placeholder (\"Pending Section...\") with no content to migrate."
+  },
+  "oscp-notes:16": {
+   "treatment": "migrated",
+   "dest": "reporting"
+  },
+  "oscp-notes:17": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer"
+  },
+  "oscp-notes:17.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/remote-access",
+   "reason": "RDP drive sharing is covered with the other RDP options"
+  },
+  "oscp-notes:17.2": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#inside-remote-shell-tools",
+   "reason": "\"VmiExec\" corrected to wmiexec"
+  },
+  "oscp-notes:17.3": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#inside-remote-shell-tools"
+  },
+  "oscp-notes:17.4": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#smb"
+  },
+  "oscp-notes:17.5": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#http",
+   "reason": "The stray line with a lab IP and port 800 is dropped; certutil kept as a concept"
+  },
+  "oscp-notes:17.6": {
+   "treatment": "concept",
+   "dest": "post-exploitation/file-transfer",
+   "reason": "The unauthenticated PHP upload endpoint is described, not reproduced; an authenticated SMB share is given instead"
+  },
+  "oscp-notes:17.7": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#raw-tcp-netcat-and-ncat",
+   "reason": "The OpenBSD nc sender needs -N to exit; corrected on the page"
+  },
+  "oscp-notes:17.8": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/file-transfer#text-base64"
+  },
+  "oscp-notes:18": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities"
+  },
+  "oscp-notes:18.1": {
+   "treatment": "concept",
+   "dest": "post-exploitation/shells#how-the-reverse-shell-families-work",
+   "reason": "Reverse-shell one-liners are described by family, not reproduced"
+  },
+  "oscp-notes:18.2": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/shells#stabilising-it",
+   "reason": "The os.system call after pty.spawn in 18.2.5 is corrected on the page"
+  },
+  "oscp-notes:18.3": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities#relevant-tools",
+   "reason": "Scripts credited to BloodHound are corrected to Impacket; the SeRestoreAbuse example with a reverse shell is not reproduced"
+  },
+  "oscp-notes:18.4": {
+   "treatment": "migrated",
+   "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:18.4.2": {
+   "treatment": "concept",
+   "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:18.4.5": {
+   "treatment": "concept",
+   "dest": "windows-security/remote-access"
+  },
+  "oscp-notes:18.5": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities#decoding-and-encoding",
+   "reason": "ASCII encoding and trailing-newline errors corrected"
+  },
+  "oscp-notes:18.6": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities#curl-requests",
+   "reason": "The --data-urlencode recipe without an argument is corrected"
+  },
+  "oscp-notes:18.7": {
+   "treatment": "concept",
+   "dest": "post-exploitation/utilities",
+   "reason": "The procedure cannot work as written (no authorized_keys entry, upload to a server without PUT); adding SSH keys is covered as persistence"
+  },
+  "oscp-notes:18.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks",
+   "reason": "Add-administrator programs are described as a concept"
+  },
+  "oscp-notes:18.9": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/evidence-and-cleanup#proof"
+  },
+  "oscp-notes:18.10": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities",
+   "reason": "Items on credential hunting, tar checkpoints, writable scripts and Defender are linked to their topic pages"
+  },
+  "oscp-notes:19": {
+   "treatment": "migrated",
+   "dest": "methodology"
+  },
+  "oscp-notes:19.1": {
+   "treatment": "migrated",
+   "dest": "methodology#3-service-enumeration"
+  },
+  "oscp-notes:19.2": {
+   "treatment": "migrated",
+   "dest": "methodology#4-web-applications"
+  },
+  "oscp-notes:19.3": {
+   "treatment": "migrated",
+   "dest": "privilege-escalation/index"
+  },
+  "oscp-notes:19.3.1": {
+   "treatment": "migrated",
+   "dest": "privilege-escalation/linux-checklist"
+  },
+  "oscp-notes:19.3.1.1": {
+   "treatment": "concept",
+   "dest": "privilege-escalation/linux-checklist#overview"
+  },
+  "oscp-notes:19.3.2": {
+   "treatment": "migrated",
+   "dest": "privilege-escalation/windows-checklist"
+  },
+  "oscp-notes:19.4": {
+   "treatment": "concept",
+   "dest": "methodology#7-active-directory"
+  },
+  "oscp-notes:20": {
+   "treatment": "merged",
+   "dest": "sources-and-credits"
+  },
+  "osep-notes:1": {
+   "treatment": "merged",
+   "dest": "sources-and-credits"
+  },
+  "osep-notes:2": {
+   "treatment": "migrated",
+   "dest": "initial-access/index#detection-themes-from-the-osep-notes"
+  },
+  "osep-notes:3": {
+   "treatment": "merged",
+   "dest": "sources-and-credits"
+  },
+  "osep-notes:4": {
+   "treatment": "migrated",
+   "dest": "information-gathering/network-scanning"
+  },
+  "osep-notes:4.1": {
+   "treatment": "merged",
+   "dest": "information-gathering/network-scanning"
+  },
+  "osep-notes:4.2": {
+   "treatment": "concept",
+   "dest": "information-gathering/network-scanning"
+  },
+  "osep-notes:5": {
+   "treatment": "migrated",
+   "dest": "initial-access/index"
+  },
+  "osep-notes:5.1": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email"
+  },
+  "osep-notes:5.1.1": {
+   "treatment": "migrated",
+   "dest": "initial-access/phishing-and-email#sending-messages-from-the-command-line"
+  },
+  "osep-notes:5.1.2": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#auto-execution-entry-points"
+  },
+  "osep-notes:5.1.3": {
+   "treatment": "concept",
+   "dest": "initial-access/phishing-and-email#callback-and-reconnaissance-documents"
+  },
+  "osep-notes:5.1.4": {
+   "treatment": "concept",
+   "dest": "initial-access/phishing-and-email#callback-and-reconnaissance-documents"
+  },
+  "osep-notes:5.1.5": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#shellcode-runners-in-vba"
+  },
+  "osep-notes:5.1.6": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#shellcode-runners-in-vba"
+  },
+  "osep-notes:5.1.7": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#download-cradles-and-encoded-commands"
+  },
+  "osep-notes:5.1.8": {
+   "treatment": "concept",
+   "dest": "initial-access/malicious-documents#download-cradles-and-encoded-commands"
+  },
+  "osep-notes:5.1.9": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source"
+  },
+  "osep-notes:5.1.10": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source"
+  },
+  "osep-notes:5.1.11": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#jscript-and-vbscript"
+  },
+  "osep-notes:5.1.12": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#jscript-and-vbscript"
+  },
+  "osep-notes:5.1.13": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#in-memory-net-loaders"
+  },
+  "osep-notes:5.1.14": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#in-memory-net-loaders"
+  },
+  "osep-notes:5.1.15": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#html-applications"
+  },
+  "osep-notes:5.1.16": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode"
+  },
+  "osep-notes:5.1.17": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode"
+  },
+  "osep-notes:5.1.18": {
+   "treatment": "concept",
+   "dest": "initial-access/script-and-shortcut-files#in-memory-net-loaders"
+  },
+  "osep-notes:5.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads"
+  },
+  "osep-notes:5.2.1": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.3": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source"
+  },
+  "osep-notes:5.2.4": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.5": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.6": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.7": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.9": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.10": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.11": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.12": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.13": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.14": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.15": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#reflective-loading"
+  },
+  "osep-notes:5.2.16": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#web-shells"
+  },
+  "osep-notes:5.2.17": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.18": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.2.19": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#hand-written-payloads",
+   "reason": "Covered with its parent section 5.2"
+  },
+  "osep-notes:5.3": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source"
+  },
+  "osep-notes:5.3.1": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#shellcode-encryption-utilities"
+  },
+  "osep-notes:5.3.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.3": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.4": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.5": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.6": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.7": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.9": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.10": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:5.3.11": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#variants-in-the-source",
+   "reason": "Covered with its parent section 5.3"
+  },
+  "osep-notes:6": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/index"
+  },
+  "osep-notes:6.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng",
+   "reason": "Checked against source; -selfcert and -ignore-cert guidance corrected on the page"
+  },
+  "osep-notes:6.1.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#safe-technical-references"
+  },
+  "osep-notes:6.1.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#safe-technical-references"
+  },
+  "osep-notes:6.1.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#listeners",
+   "reason": "Listener steps migrated; the reverse-shell step (a generic placeholder command in the notes) is described at concept level"
+  },
+  "osep-notes:6.1.4": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#double-pivot"
+  },
+  "osep-notes:6.1.5": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#the-2400004-range"
+  },
+  "osep-notes:6.1.6": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ligolo-ng#listeners"
+  },
+  "osep-notes:6.1.7": {
+   "treatment": "concept",
+   "dest": "defense-evasion/antivirus-and-edr",
+   "reason": "Antivirus evasion for the agent; covered as a concept with detection"
+  },
+  "osep-notes:6.1.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode",
+   "reason": "AppLocker bypass loader; covered as a concept with detection"
+  },
+  "osep-notes:6.1.9": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode",
+   "reason": "Constrained Language Mode bypass through MSBuild; covered as a concept with detection"
+  },
+  "osep-notes:6.1.10": {
+   "treatment": "concept",
+   "dest": "defense-evasion/process-injection#self-injection-and-in-memory-execution",
+   "reason": "Agent converted to shellcode for an in-memory loader; covered as a concept with detection"
+  },
+  "osep-notes:6.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/metasploit"
+  },
+  "osep-notes:6.2.1": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/metasploit#routes",
+   "reason": "The notes' SUBNET/NETMASK settings are ignored by the default CMD autoadd; corrected on the page"
+  },
+  "osep-notes:6.2.2": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/metasploit#the-socks-proxy"
+  },
+  "osep-notes:6.3": {
+   "treatment": "migrated",
+   "dest": "tunneling-and-pivoting/ssh#sshuttle",
+   "reason": "The proxychains wrapper is unnecessary; the command-injection reverse-shell lines are not reproduced"
+  },
+  "osep-notes:7": {
+   "treatment": "migrated",
+   "dest": "windows-security/index"
+  },
+  "osep-notes:7.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/enumeration#local-users-and-groups"
+  },
+  "osep-notes:7.2": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#searching-windows-file-systems"
+  },
+  "osep-notes:7.3": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#powershell-history"
+  },
+  "osep-notes:7.4": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#the-potato-family"
+  },
+  "osep-notes:7.4.7": {
+   "treatment": "concept",
+   "dest": "windows-security/privileges-and-tokens#service-accounts-and-fullpowers"
+  },
+  "osep-notes:7.5": {
+   "treatment": "concept",
+   "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
+  },
+  "osep-notes:7.5.1": {
+   "treatment": "migrated",
+   "dest": "windows-security/registry-and-scheduled-tasks#alwaysinstallelevated"
+  },
+  "osep-notes:7.6": {
+   "treatment": "concept",
+   "dest": "windows-security/services#writable-service-binaries"
+  },
+  "osep-notes:7.6.2": {
+   "treatment": "migrated",
+   "dest": "windows-security/services#writable-service-binaries"
+  },
+  "osep-notes:8": {
+   "treatment": "migrated",
+   "dest": "defense-evasion/index"
+  },
+  "osep-notes:8.1": {
+   "treatment": "migrated",
+   "dest": "defense-evasion/index#verifying-a-hosts-defenses"
+  },
+  "osep-notes:8.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#applocker-and-constrained-language-mode"
+  },
+  "osep-notes:8.3": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#amsi"
+  },
+  "osep-notes:8.4": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#microsoft-defender"
+  },
+  "osep-notes:8.5": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#lsa-protection-ppl"
+  },
+  "osep-notes:8.6": {
+   "treatment": "concept",
+   "dest": "windows-security/user-account-control#auto-elevation"
+  },
+  "osep-notes:8.7": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#host-firewall"
+  },
+  "osep-notes:8.8": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#rdp-restricted-admin-and-pass-the-hash"
+  },
+  "osep-notes:9": {
+   "treatment": "migrated",
+   "dest": "credentials/index"
+  },
+  "osep-notes:9.1": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory"
+  },
+  "osep-notes:9.1.1": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes"
+  },
+  "osep-notes:9.1.2": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#mimikatz-commands-in-the-notes"
+  },
+  "osep-notes:9.1.3": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory",
+   "reason": "Covered with its parent section 9.1"
+  },
+  "osep-notes:9.1.4": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsa-protection-and-credential-guard"
+  },
+  "osep-notes:9.1.5": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory",
+   "reason": "Covered with its parent section 9.1"
+  },
+  "osep-notes:9.1.6": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory",
+   "reason": "Covered with its parent section 9.1"
+  },
+  "osep-notes:9.1.7": {
+   "treatment": "concept",
+   "dest": "credentials/windows-credential-stores#lsass-memory",
+   "reason": "Covered with its parent section 9.1"
+  },
+  "osep-notes:9.2": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#nt-hashes"
+  },
+  "osep-notes:9.2.1": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#nt-hashes",
+   "reason": "Covered with its parent section 9.2"
+  },
+  "osep-notes:9.2.2": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#capturing-and-cracking-net-ntlmv2"
+  },
+  "osep-notes:9.3": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#pass-the-hash"
+  },
+  "osep-notes:9.4": {
+   "treatment": "concept",
+   "dest": "credentials/ntlm#ntlm-relay"
+  },
+  "osep-notes:9.5": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#password-spraying"
+  },
+  "osep-notes:9.5.1": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#password-spraying",
+   "reason": "Covered with its parent section 9.5"
+  },
+  "osep-notes:9.5.2": {
+   "treatment": "concept",
+   "dest": "credentials/password-attacks#password-spraying",
+   "reason": "Covered with its parent section 9.5"
+  },
+  "osep-notes:10": {
+   "treatment": "migrated",
+   "dest": "linux-security/index"
+  },
+  "osep-notes:10.1.10": {
+   "treatment": "concept",
+   "dest": "linux-security/shared-libraries#what-the-osep-code-does",
+   "reason": "Interposition explained; shellcode and loader code not reproduced"
+  },
+  "osep-notes:10.1.11": {
+   "treatment": "concept",
+   "dest": "linux-security/shared-libraries#what-the-osep-code-does",
+   "reason": "Constructor and symbol requirements explained; shellcode and loader code not reproduced"
+  },
+  "osep-notes:10.2": {
+   "treatment": "merged",
+   "dest": "linux-security/index"
+  },
+  "osep-notes:10.2.1": {
+   "treatment": "merged",
+   "dest": "linux-security/enumeration#the-enumeration-table",
+   "reason": "Same table as OSCP 8.1"
+  },
+  "osep-notes:10.2.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/sudo#reading-the-rules"
+  },
+  "osep-notes:10.2.3": {
+   "treatment": "migrated",
+   "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "osep-notes:10.2.4": {
+   "treatment": "merged",
+   "dest": "linux-security/users-and-passwords"
+  },
+  "osep-notes:10.2.5": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcpasswd",
+   "reason": "Same content as OSCP 8.4.1"
+  },
+  "osep-notes:10.2.6": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcshadow",
+   "reason": "Same content as OSCP 8.4.2"
+  },
+  "osep-notes:10.2.7": {
+   "treatment": "concept",
+   "dest": "linux-security/users-and-passwords#etcshadow",
+   "reason": "unshadow described; cracking steps point to the password-cracking page"
+  },
+  "osep-notes:10.2.8": {
+   "treatment": "merged",
+   "dest": "linux-security/suid-and-capabilities"
+  },
+  "osep-notes:10.2.9": {
+   "treatment": "merged",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Same content as OSCP 8.5.1"
+  },
+  "osep-notes:10.2.10": {
+   "treatment": "concept",
+   "dest": "linux-security/suid-and-capabilities#setuid-and-setgid",
+   "reason": "Same content as OSCP 8.5.2"
+  },
+  "osep-notes:10.2.11": {
+   "treatment": "merged",
+   "dest": "linux-security/scheduled-tasks-and-scripts#where-jobs-live",
+   "reason": "Same content as OSCP 8.3"
+  },
+  "osep-notes:10.3": {
+   "treatment": "migrated",
+   "dest": "linux-security/index"
+  },
+  "osep-notes:10.3.1": {
+   "treatment": "merged",
+   "dest": "credentials/credential-hunting#linux-files-and-histories"
+  },
+  "osep-notes:10.3.2": {
+   "treatment": "migrated",
+   "dest": "linux-security/ssh-security"
+  },
+  "osep-notes:10.3.3": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#private-keys",
+   "reason": "Key search kept in corrected form; cracking points to the password-cracking page; lab output not reproduced"
+  },
+  "osep-notes:10.3.4": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#authorized_keys",
+   "reason": "Persistence through authorized_keys explained, not reproduced"
+  },
+  "osep-notes:10.3.5": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#controlmaster-socket-hijacking"
+  },
+  "osep-notes:10.3.6": {
+   "treatment": "concept",
+   "dest": "linux-security/ssh-security#agent-forwarding"
+  },
+  "osep-notes:10.3.7": {
+   "treatment": "concept",
+   "dest": "linux-security/devops-tooling#ansible",
+   "reason": "Vault cracking described; command errors corrected"
+  },
+  "osep-notes:10.3.8": {
+   "treatment": "concept",
+   "dest": "linux-security/devops-tooling#jfrog-artifactory",
+   "reason": "Hash locations described; lab user records and hashes not reproduced"
+  },
+  "osep-notes:10.3.9": {
+   "treatment": "migrated",
+   "dest": "linux-security/kerberos-on-linux"
+  },
+  "osep-notes:10.3.10": {
+   "treatment": "concept",
+   "dest": "linux-security/kerberos-on-linux#keytabs"
+  },
+  "osep-notes:10.3.11": {
+   "treatment": "concept",
+   "dest": "linux-security/kerberos-on-linux#credential-caches"
+  },
+  "osep-notes:10.3.12": {
+   "treatment": "concept",
+   "dest": "linux-security/kerberos-on-linux#using-a-copied-ccache-from-another-machine"
+  },
+  "osep-notes:14": {
+   "treatment": "migrated",
+   "dest": "post-exploitation/utilities"
+  },
+  "osep-notes:14.2": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#shellcode-encryption-utilities"
+  },
+  "osep-notes:14.4": {
+   "treatment": "concept",
+   "dest": "defense-evasion/security-control-bypass#amsi"
+  },
+  "osep-notes:14.5": {
+   "treatment": "concept",
+   "dest": "defense-evasion/payloads-and-frameworks#shellcode-encryption-utilities"
+  }
+ }
+}

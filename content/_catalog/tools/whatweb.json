@@ -1,0 +1,54 @@
+{
+ "id": "whatweb",
+ "name": "WhatWeb",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Identifies web technologies, versions and frameworks from responses.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "whatweb"
+ ],
+ "docs": "https://github.com/urbanadventurer/WhatWeb",
+ "aliases": [
+  "whatweb"
+ ],
+ "limitations": "Aggression levels above 1 send extra requests.",
+ "defensive": "Default level makes one request per target.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-a <level>",
+   "matches": [
+    "-a"
+   ],
+   "description": "Aggression level 1 (stealthy) to 4",
+   "arg": "<level>"
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Verbose output"
+  }
+ ],
+ "commands": [
+  {
+   "id": "identify-web-technologies",
+   "title": "Identify web technologies",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "whatweb -v https://<host>/",
+   "explain": {}
+  }
+ ]
+}

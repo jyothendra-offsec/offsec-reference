@@ -1,12 +1,14 @@
 {
-  "title": "offsec-reference",
+  "title": "OffSec Reference",
   "repo_url": "https://github.com/jyothendra-offsec/offsec-reference",
   "nav": [
     {
       "id": "start",
       "title": "Start here",
       "pages": [
-        "getting-started"
+        "getting-started",
+        "methodology",
+        "reporting"
       ]
     },
     {
@@ -17,42 +19,108 @@
         "information-gathering/passive-osint",
         "information-gathering/dns-enumeration",
         "information-gathering/network-scanning",
-        "information-gathering/service-enumeration",
+        "information-gathering/remote-access-services",
+        "information-gathering/windows-network-services",
+        "information-gathering/directory-services",
+        "information-gathering/mail-services",
+        "information-gathering/other-services",
         "information-gathering/web-enumeration",
-        "information-gathering/vulnerability-analysis",
+        "information-gathering/vulnerability-scanning",
         "information-gathering/external-surface"
       ]
     },
     {
-      "id": "linux-privilege-escalation",
-      "title": "Linux privilege escalation",
+      "id": "web-security",
+      "title": "Web application security",
       "pages": [
-        "linux-privilege-escalation/index",
-        "linux-privilege-escalation/enumeration",
-        "linux-privilege-escalation/sudo",
-        "linux-privilege-escalation/suid-and-capabilities",
-        "linux-privilege-escalation/cron-services-path",
-        "linux-privilege-escalation/weak-permissions",
-        "linux-privilege-escalation/kernel-exploits",
-        "linux-privilege-escalation/containers",
-        "linux-privilege-escalation/credential-hunting",
-        "linux-privilege-escalation/shell-stabilization"
+        "web-security/index",
+        "web-security/cross-site-scripting",
+        "web-security/file-inclusion",
+        "web-security/file-upload",
+        "web-security/sql-injection",
+        "web-security/xml-external-entities",
+        "web-security/access-control",
+        "web-security/command-injection",
+        "web-security/vulnerable-components"
       ]
     },
     {
-      "id": "windows-privilege-escalation",
-      "title": "Windows privilege escalation",
+      "id": "initial-access",
+      "title": "Initial access",
       "pages": [
-        "windows-privilege-escalation/index",
-        "windows-privilege-escalation/enumeration",
-        "windows-privilege-escalation/token-privileges",
-        "windows-privilege-escalation/services",
-        "windows-privilege-escalation/registry-and-tasks",
-        "windows-privilege-escalation/credential-hunting",
-        "windows-privilege-escalation/uac-bypass",
-        "windows-privilege-escalation/dll-hijacking",
-        "windows-privilege-escalation/kernel-exploits",
-        "windows-privilege-escalation/shells"
+        "initial-access/index",
+        "initial-access/phishing-and-email",
+        "initial-access/malicious-documents",
+        "initial-access/script-and-shortcut-files"
+      ]
+    },
+    {
+      "id": "defense-evasion",
+      "title": "Defense evasion",
+      "pages": [
+        "defense-evasion/index",
+        "defense-evasion/antivirus-and-edr",
+        "defense-evasion/payloads-and-frameworks",
+        "defense-evasion/process-injection",
+        "defense-evasion/security-control-bypass"
+      ]
+    },
+    {
+      "id": "credentials",
+      "title": "Credentials and authentication",
+      "pages": [
+        "credentials/index",
+        "credentials/password-attacks",
+        "credentials/password-cracking",
+        "credentials/default-credentials",
+        "credentials/credential-hunting",
+        "credentials/windows-credential-stores",
+        "credentials/ntlm",
+        "credentials/kerberos"
+      ]
+    },
+    {
+      "id": "linux-security",
+      "title": "Linux security",
+      "pages": [
+        "linux-security/index",
+        "linux-security/enumeration",
+        "linux-security/users-and-passwords",
+        "linux-security/sudo",
+        "linux-security/suid-and-capabilities",
+        "linux-security/scheduled-tasks-and-scripts",
+        "linux-security/file-permissions",
+        "linux-security/shared-libraries",
+        "linux-security/kernel-vulnerabilities",
+        "linux-security/containers",
+        "linux-security/ssh-security",
+        "linux-security/devops-tooling",
+        "linux-security/kerberos-on-linux",
+        "linux-security/assessment-tools"
+      ]
+    },
+    {
+      "id": "windows-security",
+      "title": "Windows security",
+      "pages": [
+        "windows-security/index",
+        "windows-security/enumeration",
+        "windows-security/privileges-and-tokens",
+        "windows-security/services",
+        "windows-security/registry-and-scheduled-tasks",
+        "windows-security/user-account-control",
+        "windows-security/kernel-vulnerabilities",
+        "windows-security/remote-access",
+        "windows-security/assessment-tools"
+      ]
+    },
+    {
+      "id": "privilege-escalation",
+      "title": "Privilege escalation",
+      "pages": [
+        "privilege-escalation/index",
+        "privilege-escalation/linux-checklist",
+        "privilege-escalation/windows-checklist"
       ]
     },
     {
@@ -60,16 +128,35 @@
       "title": "Active Directory",
       "pages": [
         "active-directory/index",
+        "active-directory/fundamentals",
         "active-directory/enumeration",
+        "active-directory/ldap",
+        "active-directory/bloodhound-and-powerview",
         "active-directory/roasting",
-        "active-directory/credential-access",
-        "active-directory/pass-the-hash",
+        "active-directory/group-policy",
+        "active-directory/managed-accounts-and-laps",
         "active-directory/acl-abuse",
         "active-directory/delegation-and-coercion",
-        "active-directory/adcs",
+        "active-directory/credential-access",
+        "active-directory/pass-the-hash",
         "active-directory/domain-persistence",
+        "active-directory/adcs",
         "active-directory/dc-vulnerabilities",
-        "active-directory/trusts"
+        "active-directory/trusts",
+        "active-directory/lateral-movement",
+        "active-directory/netexec"
+      ]
+    },
+    {
+      "id": "database-security",
+      "title": "Database security",
+      "pages": [
+        "database-security/index",
+        "database-security/clients",
+        "database-security/mssql",
+        "database-security/mssql-linked-servers-and-relay",
+        "database-security/mssql-privilege-escalation",
+        "database-security/mysql-and-postgresql"
       ]
     },
     {
@@ -78,12 +165,12 @@
       "pages": [
         "tunneling-and-pivoting/index",
         "tunneling-and-pivoting/ssh",
-        "tunneling-and-pivoting/chisel",
-        "tunneling-and-pivoting/ligolo-ng",
         "tunneling-and-pivoting/relays",
         "tunneling-and-pivoting/windows",
-        "tunneling-and-pivoting/metasploit",
-        "tunneling-and-pivoting/restricted-egress"
+        "tunneling-and-pivoting/ligolo-ng",
+        "tunneling-and-pivoting/chisel",
+        "tunneling-and-pivoting/restricted-egress",
+        "tunneling-and-pivoting/metasploit"
       ]
     },
     {
@@ -94,22 +181,26 @@
         "post-exploitation/shells",
         "post-exploitation/file-transfer",
         "post-exploitation/situational-awareness",
-        "post-exploitation/credential-looting",
-        "post-exploitation/lateral-movement",
         "post-exploitation/persistence",
-        "post-exploitation/evidence-and-cleanup"
+        "post-exploitation/evidence-and-cleanup",
+        "post-exploitation/utilities"
       ]
     },
     {
-      "id": "about",
-      "title": "About",
+      "id": "tools",
+      "title": "Tools",
+      "generated": "tools"
+    },
+    {
+      "id": "catalog",
+      "title": "Pick a tool by evidence",
       "pages": [
-        "contributing"
+        "catalog/tools"
       ]
     },
     {
       "id": "web",
-      "title": "Web application security",
+      "title": "Access control review",
       "pages": [
         "web/access-decisions"
       ]
@@ -175,85 +266,33 @@
       ]
     },
     {
-      "id": "catalog",
-      "title": "Tool index",
+      "id": "about",
+      "title": "About",
       "pages": [
-        "catalog/tools"
+        "content-policy",
+        "sources-and-credits",
+        "contributing"
       ]
     }
   ],
   "featured": [
-    "linux-privilege-escalation/sudo",
-    "windows-privilege-escalation/token-privileges",
+    "information-gathering/network-scanning",
+    "linux-security/sudo",
+    "windows-security/privileges-and-tokens",
     "active-directory/roasting",
-    "active-directory/adcs",
     "tunneling-and-pivoting/ligolo-ng",
     "post-exploitation/file-transfer"
   ],
-  "sources": {
-    "peass-ng": {
-      "title": "PEASS-ng (LinPEAS / WinPEAS)",
-      "url": "https://github.com/peass-ng/PEASS-ng"
-    },
-    "gtfobins": {
-      "title": "GTFOBins",
-      "url": "https://gtfobins.github.io"
-    },
-    "lolbas": {
-      "title": "LOLBAS",
-      "url": "https://lolbas-project.github.io"
-    },
-    "payloadsallthethings": {
-      "title": "PayloadsAllTheThings",
-      "url": "https://github.com/swisskyrepo/PayloadsAllTheThings"
-    },
-    "impacket": {
-      "title": "Impacket",
-      "url": "https://github.com/fortra/impacket"
-    },
-    "bloodhound": {
-      "title": "BloodHound / SharpHound",
-      "url": "https://github.com/SpecterOps/BloodHound"
-    },
-    "chisel": {
-      "title": "chisel",
-      "url": "https://github.com/jpillora/chisel"
-    },
-    "ligolo-ng": {
-      "title": "ligolo-ng",
-      "url": "https://github.com/nicocha30/ligolo-ng"
-    },
-    "revshells": {
-      "title": "revshells.com",
-      "url": "https://www.revshells.com"
-    },
-    "access-decisions-reference": {
-      "title": "OWASP Authorization Cheat Sheet",
-      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
-    },
-    "scope-reference": {
-      "title": "CISA tabletop exercise packages",
-      "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
-    },
-    "role-review-reference": {
-      "title": "AWS IAM roles",
-      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
-    },
-    "service-identity-reference": {
-      "title": "Microsoft service user accounts",
-      "url": "https://learn.microsoft.com/en-us/windows/win32/services/service-user-accounts"
-    },
-    "retest-reference": {
-      "title": "NIST technical assessment guidance",
-      "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
-    },
-    "account-changes-reference": {
-      "title": "MITRE ATT&CK T1098",
-      "url": "https://attack.mitre.org/techniques/T1098/"
-    },
-    "traffic-policy-reference": {
-      "title": "NIST firewall guidance",
-      "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
-    }
-  }
+  "resources": [
+    "attack-enterprise",
+    "d3fend",
+    "owasp-wstg",
+    "nist-800-115",
+    "cisa-kev",
+    "nvd",
+    "cis-benchmarks",
+    "sigma",
+    "gtfobins",
+    "lolbas"
+  ]
 }

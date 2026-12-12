@@ -1,0 +1,22 @@
+{
+ "id": "process-monitor",
+ "name": "Process Monitor",
+ "category": "windows-assessment",
+ "class": "defensive",
+ "purpose": "Sysinternals real-time file, registry and process activity monitor; shows DLL search-order misses.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/sysinternals/downloads/procmon",
+ "aliases": [
+  "procmon"
+ ],
+ "limitations": "Needs administrator rights and produces large traces; filter early.",
+ "defensive": "Used by defenders and developers to find hijackable search paths.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Sysinternals documentation",
+  "date": null,
+  "version": null
+ }
+}

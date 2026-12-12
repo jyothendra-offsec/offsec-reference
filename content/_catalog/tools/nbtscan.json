@@ -1,0 +1,51 @@
+{
+ "id": "nbtscan",
+ "name": "nbtscan",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Queries NetBIOS name services to list Windows host names, workgroups and logged-in names.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "nbtscan"
+ ],
+ "docs": "https://github.com/resurrecting-open-source-projects/nbtscan",
+ "aliases": [
+  "nbtscan"
+ ],
+ "limitations": "Only finds hosts with NetBIOS over TCP/IP enabled.",
+ "defensive": "UDP 137 queries across a subnet; NetBIOS over TCP/IP can be disabled where not needed.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "nbtscan usage text (Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-r",
+   "matches": [
+    "-r"
+   ],
+   "description": "Use local port 137 (needed by some hosts)"
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Verbose: print all names received"
+  }
+ ],
+ "commands": [
+  {
+   "id": "netbios-name-scan-of-a-range",
+   "title": "NetBIOS name scan of a range",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nbtscan <cidr>",
+   "explain": {}
+  }
+ ]
+}

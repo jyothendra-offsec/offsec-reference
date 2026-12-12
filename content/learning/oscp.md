@@ -1,6 +1,8 @@
 ---
 title: "OSCP study map"
 description: "PEN-200 | Host fundamentals and evidence collection"
+class: administration
+type: overview
 related:
   - "network/traffic-policy"
   - "windows/service-identity"

@@ -1,0 +1,25 @@
+{
+ "id": "plink",
+ "name": "Plink",
+ "category": "tunneling-and-proxies",
+ "class": "lab-concept",
+ "purpose": "PuTTY's command-line SSH client for Windows, including port forwarding.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "putty-tools"
+ ],
+ "docs": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter7.html",
+ "aliases": [
+  "plink"
+ ],
+ "limitations": "Prompts to cache unknown host keys.",
+ "defensive": "plink.exe on servers is unusual; SSH from servers to the internet.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "PuTTY documentation, chapter 7",
+  "date": null,
+  "version": null
+ }
+}

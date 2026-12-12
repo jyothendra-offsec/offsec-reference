@@ -1,6 +1,8 @@
 ---
 title: "Windows internals"
 description: "Explain which identity a Windows service uses to access a resource."
+class: defensive
+type: overview
 status: "unverified"
 platform:
   - "Windows"
@@ -10,8 +12,8 @@ certifications:
   - "CRTP"
   - "OSEP"
   - "CRTE"
-sources:
-  - service-identity-reference
+references:
+  - ms-service-user-accounts
 ---
 
 ## Review

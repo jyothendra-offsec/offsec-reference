@@ -1,0 +1,24 @@
+{
+ "id": "petitpotam",
+ "name": "PetitPotam",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Coerces authentication through the MS-EFSRPC interface.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/topotam/PetitPotam",
+ "aliases": [
+  "petitpotam"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "Apply KB5005413 for AD CS; enable EPA and SMB/LDAP signing; filter EFSRPC.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

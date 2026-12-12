@@ -1,0 +1,22 @@
+{
+ "id": "username-anarchy",
+ "name": "username-anarchy",
+ "category": "web-testing",
+ "class": "lab-concept",
+ "purpose": "Generates user-name permutations (first.last, flast, ...) from a list of real names.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/urbanadventurer/username-anarchy",
+ "aliases": [
+  "username-anarchy"
+ ],
+ "limitations": "Output is only as good as the name list.",
+ "defensive": "Offline; nothing to detect until the names are used.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

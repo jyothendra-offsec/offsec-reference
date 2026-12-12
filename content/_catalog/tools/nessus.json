@@ -1,0 +1,24 @@
+{
+ "id": "nessus",
+ "name": "Nessus",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Commercial vulnerability scanner with authenticated and unauthenticated scan policies.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://docs.tenable.com/nessus/",
+ "aliases": [
+  "nessus"
+ ],
+ "limitations": "Plugin results need manual validation; unauthenticated scans miss most local issues. Some plugin families are disruptive and are disabled by safe-check settings.",
+ "defensive": "Scans generate large volumes of requests and failed logins (for credentialed checks with wrong credentials); coordinate with the SOC.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Tenable Nessus documentation",
+  "date": null,
+  "version": null
+ }
+}

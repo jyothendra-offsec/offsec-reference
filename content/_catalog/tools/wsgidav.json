@@ -1,0 +1,76 @@
+{
+ "id": "wsgidav",
+ "name": "WsgiDAV",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "WebDAV server written in Python; the source uses it to host files that Windows clients open over WebDAV.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3-wsgidav"
+ ],
+ "docs": "https://wsgidav.readthedocs.io/",
+ "repo": "https://github.com/mar10/wsgidav",
+ "aliases": [
+  "wsgidav"
+ ],
+ "limitations": "Publishes the folder read-write by default; anonymous access exposes it to anyone who can reach the port.",
+ "defensive": "Windows WebDAV access starts the WebClient service and shows rundll32.exe davclnt.dll processes; proxy and firewall logs show PROPFIND requests.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "wsgidav --help (WsgiDAV 4.4.1)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-H, --host <host>",
+   "matches": [
+    "-H",
+    "--host"
+   ],
+   "description": "Address to listen on (default localhost)",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "-p, --port <port>",
+   "matches": [
+    "-p",
+    "--port"
+   ],
+   "description": "Port (default 8080)",
+   "arg": "<port>"
+  },
+  {
+   "syntax": "-r, --root <path>",
+   "matches": [
+    "-r",
+    "--root"
+   ],
+   "description": "Folder to publish as /",
+   "arg": "<path>"
+  },
+  {
+   "syntax": "--auth {anonymous,nt,pam-login}",
+   "matches": [
+    "--auth"
+   ],
+   "description": "Authentication mode"
+  }
+ ],
+ "commands": [
+  {
+   "id": "local-only-share-for-testing-a-webdav-client",
+   "title": "Local-only share for testing a WebDAV client",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "wsgidav --host 127.0.0.1 --port 8080 --root <folder> --auth anonymous",
+   "class": "administration",
+   "purpose": "Local-only share for testing a WebDAV client.",
+   "explain": {}
+  }
+ ]
+}

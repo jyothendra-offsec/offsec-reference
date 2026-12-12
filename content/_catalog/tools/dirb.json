@@ -1,0 +1,60 @@
+{
+ "id": "dirb",
+ "name": "DIRB",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Classic dictionary-based web content scanner.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "dirb"
+ ],
+ "docs": "https://dirb.sourceforge.net/",
+ "aliases": [
+  "dirb",
+  "html2dic"
+ ],
+ "limitations": "Single-threaded and slow compared with newer tools.",
+ "defensive": "Same as ffuf.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "dirb usage text (DIRB 2.22)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "<url> [wordlist]",
+   "matches": [],
+   "description": "Target and wordlist",
+   "arg": "<url>"
+  },
+  {
+   "syntax": "-X <exts>",
+   "matches": [
+    "-X"
+   ],
+   "description": "Append extensions",
+   "arg": "<exts>"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Save output",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "brute-force-web-content-with-a-wordlist",
+   "title": "Brute-force web content with a wordlist",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dirb https://<host>/ <wordlist> -o scans/<host>-dirb.txt",
+   "explain": {}
+  }
+ ]
+}

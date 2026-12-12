@@ -1,0 +1,72 @@
+{
+ "id": "fping",
+ "name": "fping",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Sends ICMP echo requests to many hosts in parallel and reports which answer.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "fping"
+ ],
+ "docs": "https://fping.org/",
+ "repo": "https://github.com/schweikert/fping",
+ "aliases": [
+  "fping"
+ ],
+ "limitations": "Hosts that drop ICMP look down; combine with TCP discovery probes.",
+ "defensive": "ICMP sweeps across a range are a classic IDS signature.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "fping -h (fping 5.1)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-a, --alive",
+   "matches": [
+    "-a",
+    "--alive"
+   ],
+   "description": "Show only targets that answered"
+  },
+  {
+   "syntax": "-g, --generate",
+   "matches": [
+    "-g",
+    "--generate"
+   ],
+   "description": "Generate targets from a range or CIDR"
+  },
+  {
+   "syntax": "-q, --quiet",
+   "matches": [
+    "-q",
+    "--quiet"
+   ],
+   "description": "No per-probe output"
+  },
+  {
+   "syntax": "-r, --retry=N",
+   "matches": [
+    "-r",
+    "--retry"
+   ],
+   "description": "Retries (default 3)"
+  }
+ ],
+ "commands": [
+  {
+   "id": "ping-sweep-a-range",
+   "title": "Ping-sweep a range",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "fping -a -q -g <cidr>",
+   "explain": {},
+   "purpose": "Prints only the hosts that answer ICMP echo."
+  }
+ ]
+}

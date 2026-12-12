@@ -1,0 +1,22 @@
+{
+ "id": "fullpowers",
+ "name": "FullPowers",
+ "category": "windows-assessment",
+ "class": "sensitive",
+ "purpose": "Restores the default privilege set of LOCAL SERVICE and NETWORK SERVICE accounts.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/itm4n/FullPowers",
+ "aliases": [
+  "fullpowers"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "Scheduled task creation by a service account.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

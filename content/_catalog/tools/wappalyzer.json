@@ -1,0 +1,22 @@
+{
+ "id": "wappalyzer",
+ "name": "Wappalyzer",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Browser extension and service that identifies web technologies from page content and headers.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://www.wappalyzer.com/",
+ "aliases": [
+  "wappalyzer"
+ ],
+ "limitations": "Fingerprints can be spoofed or missing.",
+ "defensive": "Only normal page loads; not distinguishable from browsing.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Vendor website",
+  "date": null,
+  "version": null
+ }
+}

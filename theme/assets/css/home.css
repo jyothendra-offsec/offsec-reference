@@ -106,9 +106,21 @@
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
+.category-head { display: flex; align-items: center; gap: var(--space-2); }
+.category-icon { flex: none; color: var(--color-accent); }
 .category-title { font-size: var(--text-md); }
 .category-title a { color: var(--color-heading); text-decoration: none; }
 .category-title a:hover { color: var(--color-accent-strong); text-decoration: underline; }
+.category-more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.category-more:hover { color: var(--color-accent-strong); }
 .category-desc {
   margin-top: var(--space-2);
   color: var(--color-text-muted);
@@ -296,6 +308,43 @@
   background: var(--color-surface);
 }
 .layout-home .learning-grid a:hover { background: var(--color-surface-2); }
+
+/* Tools catalogue promo: deliberately separate from the Technical domains grid,
+   since the generated tool catalogue has hundreds of pages and does not belong
+   dumped inline like a topic category. */
+.tools-promo {
+  display: grid;
+  gap: var(--space-6);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, var(--color-surface), var(--color-surface-2));
+}
+.tools-promo h2 { font-size: var(--text-xl); }
+.tools-promo > div:first-child p { max-width: 42rem; margin: var(--space-3) 0 var(--space-4); color: var(--color-text-muted); }
+.tools-promo-picks {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+.tools-promo-picks-title {
+  margin-bottom: var(--space-2);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.tools-promo-picks a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-heading);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+.tools-promo-picks a:hover { color: var(--color-accent-strong); text-decoration: underline; }
+@media (min-width: 840px) {
+  .tools-promo { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; }
+  .tools-promo-picks { padding-top: 0; padding-left: var(--space-6); border-top: 0; border-left: 1px solid var(--color-border); }
+}
 
 @media (min-width: 840px) {
   .home-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }

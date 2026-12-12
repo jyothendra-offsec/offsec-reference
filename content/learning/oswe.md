@@ -1,6 +1,8 @@
 ---
 title: "OSWE study map"
 description: "WEB-300 | Source-assisted review and authorization tests"
+class: administration
+type: overview
 related:
   - "web/access-decisions"
   - "reporting/retest"

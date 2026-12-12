@@ -9,3 +9,5 @@ __pycache__/
 # Browser-test artefacts
 /tests/e2e/screenshots/
 node_modules/
+.cache/
+sources/pdf/

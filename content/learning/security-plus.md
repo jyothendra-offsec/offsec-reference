@@ -1,6 +1,8 @@
 ---
 title: "Security+ study map"
 description: "Selected foundations and review exercises for Security+."
+class: administration
+type: overview
 related:
   - "network/traffic-policy"
   - "cloud/role-review"

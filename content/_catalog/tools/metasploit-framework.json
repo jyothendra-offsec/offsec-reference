@@ -1,0 +1,33 @@
+{
+ "id": "metasploit-framework",
+ "name": "Metasploit Framework",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Exploitation framework with exploits, payloads, post-exploitation modules and routing (msfconsole, Meterpreter).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "metasploit-framework"
+ ],
+ "docs": "https://docs.metasploit.com/",
+ "aliases": [
+  "metasploit",
+  "msfconsole",
+  "meterpreter",
+  "autoroute",
+  "incognito",
+  "kiwi",
+  "msf6"
+ ],
+ "limitations": "Payload and evasion tooling is described without usage in this reference.",
+ "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project documentation (purpose only)",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,6 +1,8 @@
 ---
 title: "CRTE study map"
 description: "Selected foundations and review exercises for CRTE."
+class: administration
+type: overview
 related:
   - "windows/service-identity"
   - "exercises/scope"

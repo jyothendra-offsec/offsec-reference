@@ -1,0 +1,53 @@
+{
+ "id": "ldapdomaindump",
+ "name": "ldapdomaindump",
+ "category": "active-directory",
+ "class": "assessment",
+ "purpose": "Dumps domain users, groups, computers and policy over LDAP into HTML, JSON and grep-able files.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3-ldapdomaindump"
+ ],
+ "docs": "https://github.com/dirkjanm/ldapdomaindump",
+ "aliases": [
+  "ldapdomaindump"
+ ],
+ "limitations": "Output contains every user's attributes; handle as sensitive.",
+ "defensive": "One large LDAP read; visible in DC LDAP diagnostics.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ldapdomaindump -h (version 0.10.0)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-u <DOMAIN\\user>",
+   "matches": [
+    "-u"
+   ],
+   "description": "User",
+   "arg": "<DOMAIN\\user>"
+  },
+  {
+   "syntax": "-p <password>",
+   "matches": [
+    "-p"
+   ],
+   "description": "Password (omit to be prompted where supported)",
+   "arg": "<password>"
+  },
+  {
+   "syntax": "-o <dir>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Output directory",
+   "arg": "<dir>"
+  }
+ ]
+}

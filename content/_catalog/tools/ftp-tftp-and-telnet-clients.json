@@ -1,0 +1,26 @@
+{
+ "id": "ftp-tftp-and-telnet-clients",
+ "name": "FTP, TFTP and Telnet clients",
+ "category": "service-clients",
+ "class": "administration",
+ "purpose": "Standard clients for legacy clear-text services (ftp, tftp, telnet).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://www.rfc-editor.org/rfc/rfc959",
+ "aliases": [
+  "ftp",
+  "tftp",
+  "telnet"
+ ],
+ "limitations": "All three send credentials and data unencrypted.",
+ "defensive": "Clear-text protocols expose credentials to anyone on the path; replace them with SFTP/SSH.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "RFC 959 (FTP), RFC 1350 (TFTP), RFC 854 (Telnet)",
+  "date": null,
+  "version": null
+ }
+}

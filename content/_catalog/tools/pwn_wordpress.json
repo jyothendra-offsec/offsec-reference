@@ -1,0 +1,22 @@
+{
+ "id": "pwn_wordpress",
+ "name": "Pwn_Wordpress",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Script that builds a malicious WordPress plugin for a reverse shell without Metasploit.",
+ "platforms": [
+  "Linux"
+ ],
+ "docs": "https://github.com/Jsmoreira02/Pwn_Wordpress",
+ "aliases": [
+  "pwn-wordpress"
+ ],
+ "limitations": "Requires WordPress administrator access; listed without usage.",
+ "defensive": "Same as other plugin-upload attacks: plugin installs from the dashboard, new PHP under wp-content, outbound shells from the web server.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

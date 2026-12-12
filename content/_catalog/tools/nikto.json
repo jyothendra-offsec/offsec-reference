@@ -1,0 +1,55 @@
+{
+ "id": "nikto",
+ "name": "Nikto",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Web server scanner for dangerous files, outdated software and misconfigurations.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "nikto"
+ ],
+ "docs": "https://github.com/sullo/nikto",
+ "aliases": [
+  "nikto"
+ ],
+ "limitations": "High false-positive rate; very noisy.",
+ "defensive": "Easily recognised by IDS signatures and its default user agent.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "nikto -Help (Nikto 2.1.5 package) and README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-h <host|url>",
+   "matches": [
+    "-h"
+   ],
+   "description": "Target",
+   "arg": "<host|url>"
+  },
+  {
+   "syntax": "-o <file>",
+   "matches": [
+    "-o"
+   ],
+   "description": "Output file",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "scan-a-web-server",
+   "title": "Scan a web server",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "nikto -h https://<host>/ -o scans/<host>-nikto.txt",
+   "explain": {}
+  }
+ ]
+}

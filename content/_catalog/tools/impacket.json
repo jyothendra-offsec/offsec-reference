@@ -1,0 +1,100 @@
+{
+ "id": "impacket",
+ "name": "Impacket",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Python library and example scripts for SMB, MSRPC, LDAP, Kerberos and TDS: enumeration, ticket requests, remote execution, relaying and secrets extraction.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "python3-impacket"
+ ],
+ "docs": "https://github.com/fortra/impacket",
+ "aliases": [
+  "impacket",
+  "GetADUsers.py",
+  "GetUserSPNs.py",
+  "GetNPUsers.py",
+  "lookupsid.py",
+  "findDelegation.py",
+  "Get-GPPPassword.py",
+  "impacket-GetUserSPNs",
+  "impacket-GetNPUsers",
+  "impacket-lookupsid",
+  "impacket-GetADUsers",
+  "ticketer.py",
+  "impacket-ticketer",
+  "getTGT.py",
+  "impacket-getTGT",
+  "getST.py",
+  "impacket-getST",
+  "rbcd.py",
+  "impacket-rbcd"
+ ],
+ "limitations": "Most example scripts attack or execute; only read-only enumeration scripts are shown here. Kali installs them as impacket-<name>.",
+ "defensive": "Remote execution scripts create services (7045/4697) or WMI processes; secretsdump reads registry hives remotely; Kerberos scripts create 4768/4769 patterns.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Script help output (Impacket 0.13.1)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "GetADUsers.py -all",
+   "matches": [
+    "-all"
+   ],
+   "description": "List domain users with last logon"
+  },
+  {
+   "syntax": "findDelegation.py",
+   "matches": [],
+   "description": "List delegation settings in the domain"
+  },
+  {
+   "syntax": "lookupsid.py",
+   "matches": [],
+   "description": "Enumerate SIDs by brute-forcing RIDs"
+  },
+  {
+   "syntax": "rpcdump.py",
+   "matches": [],
+   "description": "List RPC endpoints on a host"
+  },
+  {
+   "syntax": "GetUserSPNs.py (without -request)",
+   "matches": [
+    "-request"
+   ],
+   "description": "List accounts with service principal names"
+  }
+ ],
+ "commands": [
+  {
+   "id": "prompts-for-the-password",
+   "title": "Prompts for the password",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "findDelegation.py '<domain>/<user>'",
+   "class": "assessment",
+   "purpose": "Prompts for the password; lists unconstrained, constrained and resource-based delegation.",
+   "explain": {}
+  },
+  {
+   "id": "lists-spn-accounts",
+   "title": "Lists SPN accounts",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "GetUserSPNs.py '<domain>/<user>' -dc-ip <dc-ip>",
+   "class": "assessment",
+   "purpose": "Lists SPN accounts. Without -request it does not request tickets.",
+   "explain": {
+    "-dc-ip": "IP address of the domain controller, so the domain name need not resolve."
+   }
+  }
+ ]
+}

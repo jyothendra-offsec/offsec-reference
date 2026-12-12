@@ -1,0 +1,75 @@
+{
+ "id": "gitleaks",
+ "name": "Gitleaks",
+ "category": "dns-and-osint",
+ "class": "defensive",
+ "purpose": "Scans Git history, directories and input streams for secrets such as keys and passwords.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "gitleaks"
+ ],
+ "docs": "https://github.com/gitleaks/gitleaks",
+ "aliases": [
+  "gitleaks"
+ ],
+ "limitations": "Pattern based: expect false positives and tune the configuration.",
+ "defensive": "Run it in CI and pre-commit hooks so secrets are caught before they are pushed.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README (gitleaks v8 commands git, dir and stdin)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "git [path]",
+   "matches": [],
+   "description": "Scan a repository's commit history"
+  },
+  {
+   "syntax": "dir [path]",
+   "matches": [],
+   "description": "Scan files in a directory"
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Print each finding"
+  },
+  {
+   "syntax": "-r, --report-path <file>",
+   "matches": [
+    "-r",
+    "--report-path"
+   ],
+   "description": "Write a report",
+   "arg": "<file>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "scan-a-repositorys-history-for-secrets",
+   "title": "Scan a repository's history for secrets",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "gitleaks git -v <repo-path>",
+   "class": "defensive",
+   "explain": {}
+  },
+  {
+   "id": "scan-a-folder-for-secrets",
+   "title": "Scan a folder for secrets",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "gitleaks dir -v <folder>",
+   "class": "defensive",
+   "explain": {}
+  }
+ ]
+}

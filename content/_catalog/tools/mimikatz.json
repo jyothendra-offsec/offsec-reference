@@ -1,0 +1,28 @@
+{
+ "id": "mimikatz",
+ "name": "Mimikatz",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "Extracts credentials and Kerberos tickets from Windows memory and secrets stores; also forges tickets.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "mimikatz"
+ ],
+ "docs": "https://github.com/gentilkiwi/mimikatz",
+ "aliases": [
+  "mimikatz",
+  "mimikatz.exe",
+  "invoke-mimikatz",
+  "safetykatz"
+ ],
+ "limitations": "Described on the LSASS page without usage.",
+ "defensive": "LSASS access (Sysmon 10, Defender alerts), SeDebugPrivilege use; LSA protection and Credential Guard block most modules.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project wiki",
+  "date": null,
+  "version": null
+ }
+}

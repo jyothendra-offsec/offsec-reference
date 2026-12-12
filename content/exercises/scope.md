@@ -1,6 +1,8 @@
 ---
 title: "Exercise planning"
 description: "Set the boundaries of a tabletop exercise and decide who can pause it."
+class: defensive
+type: overview
 status: "unverified"
 platform:
   - "Cross-platform"
@@ -10,8 +12,8 @@ certifications:
   - "OSEP"
   - "CRTE"
   - "Zero-Point Security"
-sources:
-  - scope-reference
+references:
+  - cisa-tabletop-exercises
 ---
 
 ## Review

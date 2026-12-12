@@ -1,0 +1,22 @@
+{
+ "id": "watson",
+ "name": "Watson",
+ "category": "windows-assessment",
+ "class": "research",
+ "purpose": ".NET tool that listed missing KBs for privilege-escalation CVEs on Windows 10 / Server 2016-2019.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/rasta-mouse/Watson",
+ "aliases": [
+  "watson"
+ ],
+ "limitations": "Archived; superseded by WES-NG and vulnerability scanners.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

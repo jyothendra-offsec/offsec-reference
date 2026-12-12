@@ -1,6 +1,8 @@
 ---
 title: "Zero-Point Security study map"
 description: "Selected foundations and review exercises for Zero-Point Security."
+class: administration
+type: overview
 related:
   - "exercises/scope"
   - "windows/service-identity"

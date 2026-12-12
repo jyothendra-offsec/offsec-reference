@@ -1,0 +1,69 @@
+{
+ "id": "snmp-check",
+ "name": "snmp-check",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "SNMP enumerator that prints system, network, process, software and account details from an agent in one report.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "snmpcheck"
+ ],
+ "docs": "https://www.kali.org/tools/snmpcheck/",
+ "install": "https://www.kali.org/tools/snmpcheck/",
+ "aliases": [
+  "snmp-check",
+  "snmpcheck"
+ ],
+ "limitations": "Defaults (version, timeout) differ between releases; check snmp-check -h on your install. The -w option tests whether the community string allows writes; it is a separate check, not part of the default report, and needs permission to test write access.",
+ "defensive": "A burst of GETNEXT requests across many MIBs from one source; restrict SNMP managers by address and alert on reads from unexpected hosts.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Kali tool page (snmpcheck package); help text not run locally",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-c <community>",
+   "matches": [
+    "-c"
+   ],
+   "description": "Community string (default public)",
+   "arg": "<community>"
+  },
+  {
+   "syntax": "-v 1|2c",
+   "matches": [
+    "-v"
+   ],
+   "description": "SNMP version"
+  },
+  {
+   "syntax": "-p <port>",
+   "matches": [
+    "-p"
+   ],
+   "description": "Agent port (default 161)",
+   "arg": "<port>"
+  },
+  {
+   "syntax": "-w",
+   "matches": [
+    "-w"
+   ],
+   "description": "Check for write access"
+  }
+ ],
+ "commands": [
+  {
+   "id": "read-snmp-information-with-a-community-string",
+   "title": "Read SNMP information with a community string",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "snmp-check -c public <target>",
+   "explain": {}
+  }
+ ]
+}

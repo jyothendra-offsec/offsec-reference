@@ -2,7 +2,7 @@
 {% from "partials/icons.html" import icon %}
 {% block main %}
 {% set is_cheatsheet = page.id in ["learning/oscp", "learning/osep"] %}
-<article class="doc">
+<article class="doc{{ ' doc-wide' if page.wide }}">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
 <ol>
 {% for crumb in crumbs %}
@@ -14,10 +14,12 @@
 <header class="doc-header">
 <h1>{{ page.title }}</h1>
 <p class="doc-lead">{{ page.description }}</p>
-{% if page.status or page.review_count or page.updated %}
 <ul class="doc-meta">
+{% if page.cls %}
+<li><a class="badge badge-class badge-class-{{ page.cls }}" href="{{ href(site.pages['content-policy']) }}#{{ page.cls }}" title="Content class {{ page.cls_number }}: {{ page.cls_label }}">{{ icon("shield", 14) }}{{ page.cls_label }}</a></li>
+{% endif %}
 {% if page.status %}
-<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#verification-status">{{ page.status | replace('-', ' ') | capitalize }}</a></li>
+<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#page-review-states">{{ page.status | replace('-', ' ') | capitalize }}</a></li>
 {% endif %}
 {% if page.review_count %}
 <li><a class="badge badge-review" href="#osr-review-1">{{ icon("flag", 14) }}{{ page.review_count }} {{ "note needs" if page.review_count == 1 else "notes need" }} review</a></li>
@@ -26,14 +28,33 @@
 <li class="doc-updated">{{ icon("clock", 14) }}Updated <time datetime="{{ page.updated }}">{{ page.updated | human_date }}</time></li>
 {% endif %}
 </ul>
-{% endif %}
 {% if page.meta.get('last_verified') %}
-<p>Last verified <time>{{ page.meta.last_verified }}</time> in {{ page.meta.environment | default('unspecified environment') }}. {{ page.meta.evidence | default('') }}</p>
+<p class="doc-verified">Last verified <time datetime="{{ page.meta.last_verified }}">{{ page.meta.last_verified }}</time> in {{ page.meta.environment }}. {{ page.meta.evidence }}</p>
 {% endif %}
 </header>
 
-{% if page.toc | length >= 2 %}
+{% if (page.toc | length >= 2 and not page.wide) or page.tool_meta %}
 <aside class="doc-toc">
+{% if page.tool_meta %}
+{% set m = page.tool_meta %}
+<section class="tool-meta" aria-labelledby="osr-tool-meta">
+<h2 class="tool-meta-title" id="osr-tool-meta">Tool details</h2>
+<dl>
+<div><dt>Category</dt><dd><a href="{{ href(m.category_url ~ '.html') }}">{{ m.category }}</a></dd></div>
+<div><dt>Platforms</dt><dd>{{ m.platforms }}</dd></div>
+{% if m.packages %}<div><dt>Package{{ "s" if m.packages | length > 1 }}</dt><dd>{% for p in m.packages %}<code>{{ p }}</code>{{ ", " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+{% if m.executables %}<div><dt>Executables</dt><dd>{% for x in m.executables %}<code>{{ x }}</code>{{ ", " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+{% if m.menus %}<div><dt>Kali menus</dt><dd>{{ m.menus | join(", ") }}</dd></div>{% endif %}
+<div><dt>Verification</dt><dd><span class="badge badge-status badge-status-{{ m.status }}">{{ m.status_label }}</span></dd></div>
+{% if m.version %}<div><dt>Version checked</dt><dd>{{ m.version }}{% if m.date %} · <time datetime="{{ m.date }}">{{ m.date | human_date }}</time>{% endif %}</dd></div>{% endif %}
+<div><dt>Documented</dt><dd>{{ m.commands }} command{{ "s" if m.commands != 1 }}, {{ m.flags }} flag entr{{ "ies" if m.flags != 1 else "y" }}</dd></div>
+<div><dt>Documentation</dt><dd><a class="external" href="{{ m.docs }}" rel="noopener noreferrer">{{ m.docs | display_url }}</a></dd></div>
+{% if m.repo %}<div><dt>Source</dt><dd><a class="external" href="{{ m.repo }}" rel="noopener noreferrer">{{ m.repo | display_url }}</a></dd></div>{% endif %}
+</dl>
+<button type="button" class="save-button" data-save-page hidden aria-pressed="false">Save tool</button>
+</section>
+{% endif %}
+{% if page.toc | length >= 2 %}
 <nav class="toc" id="osr-toc" aria-labelledby="osr-toc-title">
 <h2 class="toc-title" id="osr-toc-title">On this page</h2>
 <ol class="toc-list">
@@ -42,6 +63,7 @@
 {% endfor %}
 </ol>
 </nav>
+{% endif %}
 </aside>
 {% endif %}
 
@@ -73,7 +95,7 @@
 
 {% if page.related %}
 <section class="doc-section" aria-labelledby="osr-related">
-<h2 id="osr-related">Related pages</h2>
+<h2 id="osr-related">Related topics</h2>
 <ul class="link-list">
 {% for p in page.related %}
 <li><a href="{{ href(p) }}">{{ p.title }}</a>{% if p.category and p.category is not sameas page.category %} <span class="link-list-meta">{{ p.category.title }}</span>{% endif %}</li>
@@ -82,14 +104,29 @@
 </section>
 {% endif %}
 
-{% if page.sources %}
-<section class="doc-section" aria-labelledby="osr-sources">
-<h2 id="osr-sources">Sources</h2>
+{% if page.references %}
+<section class="doc-section" aria-labelledby="osr-references">
+<h2 id="osr-references">References</h2>
 <ul class="link-list">
-{% for s in page.sources %}
-<li><a href="{{ s.url }}">{{ s.title }}</a> <span class="link-list-meta">{{ s.url | display_url }}</span></li>
+{% for s in page.references %}
+<li><a class="external" href="{{ s.url }}" rel="noopener noreferrer">{{ s.title }}</a> <span class="link-list-meta">{{ s.publisher ~ " · " if s.publisher else "" }}{{ s.url | display_url }}</span></li>
 {% endfor %}
 </ul>
+</section>
+{% endif %}
+
+{% if page.provenance %}
+<section class="doc-section section-provenance" aria-labelledby="osr-provenance">
+<h2 id="osr-provenance">Source notes</h2>
+{% for g in page.provenance %}
+<p>Adapted from <cite>{{ g.title }}</cite>{% if g.author not in g.title %} by {{ g.author }}{% endif %}{% if g["items"] | length > 1 %} ({{ g["items"] | length }} sections){% endif %}:</p>
+<ul class="provenance-list">
+{% for i in g["items"] %}
+<li><span class="provenance-num">§{{ i.number }}</span> {{ i.title }} <span class="link-list-meta">{{ "p. " ~ i.pages[0] if i.pages[0] == i.pages[1] else "pp. " ~ i.pages[0] ~ "–" ~ i.pages[1] }}{% if i.treatment == "concept" %} · concept only{% endif %}</span></li>
+{% endfor %}
+</ul>
+{% endfor %}
+<p class="provenance-note">Rewritten for this reference; see <a href="{{ href(site.pages['sources-and-credits']) }}">Sources and credits</a>.</p>
 </section>
 {% endif %}
 

@@ -1,0 +1,80 @@
+{
+ "id": "smbmap",
+ "name": "SMBMap",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Lists SMB shares and the effective read/write permission of the supplied account on each.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "smbmap"
+ ],
+ "docs": "https://github.com/ShawnDEvans/smbmap",
+ "aliases": [
+  "smbmap"
+ ],
+ "limitations": "Command execution and file upload options go beyond read-only assessment.",
+ "defensive": "Same share-access events as smbclient.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "smbmap --help (Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-H <host>",
+   "matches": [
+    "-H"
+   ],
+   "description": "Target host",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "-u <user> -p <password>",
+   "matches": [
+    "-u",
+    "-p"
+   ],
+   "description": "Credentials",
+   "arg": "<user> <password>"
+  },
+  {
+   "syntax": "-d <domain>",
+   "matches": [
+    "-d"
+   ],
+   "description": "Domain",
+   "arg": "<domain>"
+  },
+  {
+   "syntax": "-r <path>",
+   "matches": [
+    "-r"
+   ],
+   "description": "List a share path",
+   "arg": "<path>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "anonymous-permission-check",
+   "title": "Anonymous permission check",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "smbmap -H <target>",
+   "purpose": "Anonymous permission check.",
+   "explain": {}
+  },
+  {
+   "id": "prompts-for-the-password-when--p-is-omitted-depending-on-version",
+   "title": "Prompts for the password when -p is omitted, depending on version",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "smbmap -H <target> -u <user> -d <domain>",
+   "purpose": "Prompts for the password when -p is omitted, depending on version.",
+   "explain": {}
+  }
+ ]
+}

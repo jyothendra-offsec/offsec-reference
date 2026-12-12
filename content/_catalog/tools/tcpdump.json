@@ -1,0 +1,261 @@
+{
+ "id": "tcpdump",
+ "name": "tcpdump",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Command-line packet capture and filter tool.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "tcpdump"
+ ],
+ "executables": [
+  "tcpdump"
+ ],
+ "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+ "aliases": [
+  "tcpdump"
+ ],
+ "overview": "tcpdump captures packets from a network interface, filters them with a BPF expression and either prints a one-line summary per packet or writes the raw packets to a pcap file for later analysis in Wireshark or tshark. Capturing needs root or the CAP_NET_RAW and CAP_NET_ADMIN capabilities.",
+ "io": "Input: an interface (-i) or a capture file (-r), and an optional filter expression. Output: one line per packet on stdout, or a pcap file with -w. Status messages such as \"listening on ...\" and the packet counts go to stderr.",
+ "workflow": [
+  "List interfaces with -D and pick the one facing the traffic.",
+  "Write a short, filtered capture to a file with -w and a packet limit (-c).",
+  "Read it back with -r, or open it in Wireshark.",
+  "Narrow the filter (host, port, protocol) instead of capturing everything."
+ ],
+ "troubleshooting": [
+  [
+   "tcpdump: <interface>: You don't have permission to capture on that device",
+   "Run with sudo, or grant the binary capture capabilities."
+  ],
+  [
+   "No packets appear.",
+   "Wrong interface: check -D, or use -i any. Also check the filter, and that the traffic actually passes this host."
+  ],
+  [
+   "Output stops scrolling or lags.",
+   "Name lookups slow it down: add -n."
+  ],
+  [
+   "\"packets dropped by kernel\" at the end",
+   "The capture could not keep up. Use a tighter filter, write to a file with -w, or increase the buffer with -B."
+  ]
+ ],
+ "limitations": "Needs capture privileges.",
+ "defensive": "Capture on hosts and network taps is a core detection and incident-response tool. On a host, a capture process puts the interface into promiscuous mode (unless -p is given), which shows in kernel logs and interface flags.",
+ "related": [
+  "wireshark-and-tshark",
+  "ngrep",
+  "nmap"
+ ],
+ "verification": {
+  "status": "verified",
+  "checked": "tcpdump --help, and captures on the loopback interface",
+  "date": "2026-12-07",
+  "version": "4.99.4 with libpcap 1.10.4 (Ubuntu 24.04)",
+  "sources": [
+   "https://www.tcpdump.org/manpages/tcpdump.1.html",
+   "https://www.tcpdump.org/manpages/pcap-filter.7.html"
+  ]
+ },
+ "flags": [
+  {
+   "syntax": "-D",
+   "matches": [
+    "-D"
+   ],
+   "group": "Interface",
+   "description": "List the interfaces tcpdump can capture on, with their numbers."
+  },
+  {
+   "syntax": "-i <interface>",
+   "matches": [
+    "-i"
+   ],
+   "arg": "<interface>",
+   "group": "Interface",
+   "description": "Interface to capture on; any captures on all interfaces (Linux)."
+  },
+  {
+   "syntax": "-n",
+   "matches": [
+    "-n"
+   ],
+   "group": "Display",
+   "description": "Do not convert addresses to names. In 4.99.4 testing, -n alone also printed numeric ports."
+  },
+  {
+   "syntax": "-nn",
+   "matches": [
+    "-nn"
+   ],
+   "group": "Display",
+   "description": "Do not convert addresses or port numbers to names; common in older guides."
+  },
+  {
+   "syntax": "-c <count>",
+   "matches": [
+    "-c"
+   ],
+   "arg": "<count>",
+   "group": "Capture",
+   "description": "Stop after this many packets."
+  },
+  {
+   "syntax": "-w <file>",
+   "matches": [
+    "-w"
+   ],
+   "arg": "<file>",
+   "group": "Capture",
+   "description": "Write raw packets to a pcap file instead of printing them."
+  },
+  {
+   "syntax": "-r <file>",
+   "matches": [
+    "-r"
+   ],
+   "arg": "<file>",
+   "group": "Capture",
+   "description": "Read packets from a pcap file instead of an interface."
+  },
+  {
+   "syntax": "-A",
+   "matches": [
+    "-A"
+   ],
+   "group": "Display",
+   "description": "Print each packet's contents as ASCII after its summary line."
+  },
+  {
+   "syntax": "-X",
+   "matches": [
+    "-X"
+   ],
+   "group": "Display",
+   "description": "Print each packet's contents in hex and ASCII."
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "group": "Display",
+   "description": "More detail, such as TTL, IP ID and total length; -vv and -vvv add more."
+  },
+  {
+   "syntax": "<filter>",
+   "matches": [],
+   "group": "Filter",
+   "description": "A pcap-filter expression, for example host 10.10.10.5 and port 445. Quote it so the shell leaves it alone.",
+   "example": "'tcp port 80'"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-capture-interfaces",
+   "title": "List capture interfaces",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "tcpdump -D",
+   "purpose": "Lists the interfaces available for capture.",
+   "explain": {},
+   "output": "Numbered lines such as \"1.eth0 [Up, Running, Connected]\", \"2.any (Pseudo-device that captures on all interfaces)\" and \"3.lo [Up, Running, Loopback]\".",
+   "when": "Before every capture, to pick the right interface.",
+   "mistakes": [
+    "Capturing on eth0 while the traffic uses a VPN interface such as tun0."
+   ],
+   "prerequisites": "None: listing worked as an unprivileged user in testing. Capturing on the listed interfaces needs root or capture capabilities.",
+   "scope": "Local only; sends nothing.",
+   "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+   "status": "verified"
+  },
+  {
+   "id": "watch-traffic-to-one-port",
+   "title": "Watch traffic to one port",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "sudo tcpdump -i <interface> -nn -c 20 'tcp port <port>'",
+   "purpose": "Prints a summary line for the first 20 TCP packets to or from the port, then stops.",
+   "explain": {
+    "20": "Number of packets to capture before stopping.",
+    "'tcp port <port>'": "Filter: TCP packets with this source or destination port."
+   },
+   "output": "Lines such as \"16:09:44.730472 IP 127.0.0.1.38888 > 127.0.0.1.8089: Flags [S], seq 3964616858, ... length 0\": time, source address.port, destination address.port, TCP flags ([S] SYN, [S.] SYN-ACK, [.] ACK, [P.] data) and payload length. Packet counts follow on stderr.",
+   "when": "Confirming that a connection attempt reaches a host, and seeing whether it is answered or reset ([R]).",
+   "mistakes": [
+    "Leaving out the quotes: the shell may split or expand the filter.",
+    "Expecting packets on the wrong interface: use -i any if unsure."
+   ],
+   "prerequisites": "Root or capture capabilities on a host you are allowed to monitor.",
+   "scope": "Passive: reads traffic only.",
+   "docs": "https://www.tcpdump.org/manpages/pcap-filter.7.html",
+   "status": "verified"
+  },
+  {
+   "id": "capture-smb-traffic-to-a-file",
+   "title": "Capture SMB traffic to a file",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "sudo tcpdump -i <interface> -n -w capture.pcap 'host <target> and port 445'",
+   "purpose": "Writes every packet between this host and the target on port 445 to capture.pcap for later analysis.",
+   "explain": {
+    "capture.pcap": "Output file in pcap format; open it in Wireshark or read it with tcpdump -r.",
+    "'host <target> and port 445'": "Filter: packets to or from the target on port 445 (SMB)."
+   },
+   "output": "Nothing per packet; \"listening on <interface> ...\" on start, and the packet counts when stopped with Ctrl+C.",
+   "when": "Recording a session to study the protocol or to support a finding.",
+   "mistakes": [
+    "Capturing without a filter or limit on a busy link: the file grows quickly.",
+    "Keeping captures that contain credentials or personal data longer than the engagement allows."
+   ],
+   "prerequisites": "Root or capture capabilities; capture must be covered by the rules of engagement.",
+   "scope": "Passive: reads traffic only. The file may contain sensitive data.",
+   "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+   "status": "verified"
+  },
+  {
+   "id": "read-a-capture-file",
+   "title": "Read a capture file",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "tcpdump -nn -r <capture-file> 'udp port 53'",
+   "purpose": "Prints the DNS packets from a saved capture without capturing anything live.",
+   "explain": {
+    "'udp port 53'": "Filter: DNS over UDP."
+   },
+   "output": "\"reading from file ..., link-type EN10MB (Ethernet)\" on stderr, then one line per packet; DNS lines show the query type and name, for example \"A? lab.test.\", and answers such as \"1/0/0 A 10.10.10.5\".",
+   "when": "Reviewing a capture from another host or an earlier session.",
+   "mistakes": [
+    "Running it with sudo out of habit: reading a file needs only read permission on the file."
+   ],
+   "prerequisites": "Read access to the file.",
+   "scope": "Local file only.",
+   "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+   "status": "verified"
+  },
+  {
+   "id": "show-packet-contents-in-ascii",
+   "title": "Show packet contents in ASCII",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "tcpdump -nn -A -r <capture-file> -c 5",
+   "purpose": "Prints the first five packets from a capture with their payload as ASCII, so clear-text protocols can be read.",
+   "explain": {
+    "5": "Number of packets to print."
+   },
+   "output": "Each summary line followed by the packet bytes as ASCII, with dots for non-printable bytes.",
+   "when": "Checking whether a protocol sends data in clear text.",
+   "mistakes": [
+    "Using -A for binary protocols: -X (hex and ASCII) is easier to read."
+   ],
+   "prerequisites": "Read access to the file.",
+   "scope": "Local file only.",
+   "docs": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+   "status": "verified"
+  }
+ ]
+}

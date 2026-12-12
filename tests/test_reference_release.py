@@ -26,10 +26,10 @@ class ReferenceRelease(unittest.TestCase):
     def test_verification_requires_evidence(self):
         meta = dict(status="verified", environment="Windows test VM, build 1",
                     evidence="Observed the expected event in the fixture.",
-                    sources=["manual"], last_verified="2026-12-11")
+                    references=["manual"], last_verified="2026-12-11")
         sources = {"manual": {"title": "Manual", "url": "https://example.com"}}
         content._validate_meta(make_page("example", **meta), sources)
-        for field in ("environment", "sources", "evidence", "last_verified"):
+        for field in ("environment", "references", "evidence", "last_verified"):
             partial = {k: v for k, v in meta.items() if k != field}
             with self.subTest(field=field), self.assertRaises(BuildError):
                 content._validate_meta(make_page("example", **partial), sources)

@@ -7,11 +7,16 @@ CommonMark (markdown-it-py) with tables, raw HTML disabled, and these additions:
 * GitHub alerts (`> [!NOTE]`, `> [!WARNING]`, ...) become callouts. A warning
   that opens with `**Needs review:**` becomes a "Needs review" callout and is
   counted for the page status.
-* Fenced code is highlighted at build time with Pygments and wrapped with a
-  language label and a copy button (hidden until JavaScript enables it). Every
-  fence must name a known language.
+* Fenced code is highlighted at build time (highlight.py: a command-line tokenizer for
+  bash and cmd, Pygments for the rest), numbered by line, and wrapped with a header:
+  language label, its content class and, for administration, defensive and
+  read-only assessment blocks only, a copy button (hidden until JavaScript
+  enables it). Every fence must name a known language; `class=<key>` after it
+  sets the block's class, which otherwise is the page's (see policy.py).
 * Links to other pages are written as `other-page.md#anchor`; they are checked
-  and rewritten to the generated `.html` files with relative URLs.
+  and rewritten to the generated `.html` files with relative URLs. Links to a
+  tool entry are written as `tool:<id>`.
+* Topic pages must use the level-2 sections of policy.TOPIC_SECTIONS in order.
 * Section text (prose and code) is collected for the search index.
 """
 import html
@@ -19,11 +24,15 @@ import posixpath
 import re
 
 from markdown_it import MarkdownIt
-from pygments import highlight
-from pygments.formatters import HtmlFormatter
-from pygments.lexers import BashLexer, BatchLexer, CLexer, PowerShellLexer, TextLexer
+import functools
 
+from pygments.lexers import (BashLexer, BatchLexer, CLexer, CSharpLexer, IniLexer, JavaLexer, JavascriptLexer, JsonLexer,
+                             KustoLexer, PhpLexer, PowerShellLexer, PythonLexer, SqlLexer, TextLexer, VbNetLexer,
+                             XmlLexer, YamlLexer)
+
+from . import policy
 from .errors import BuildError
+from .highlight import highlight as highlight_block
 
 # Fence info string -> (label shown on the block, Pygments lexer class).
 LANGUAGES = {
@@ -32,6 +41,19 @@ LANGUAGES = {
     "cmd": ("cmd", BatchLexer),
     "c": ("C", CLexer),
     "text": ("text", TextLexer),
+    "yaml": ("YAML", YamlLexer),
+    "sql": ("SQL", SqlLexer),
+    "json": ("JSON", JsonLexer),
+    "xml": ("XML", XmlLexer),
+    "ini": ("ini", IniLexer),
+    "kql": ("KQL", KustoLexer),
+    "python": ("Python", PythonLexer),
+    # PHP snippets may omit the opening <?php tag.
+    "php": ("PHP", functools.partial(PhpLexer, startinline=True)),
+    "javascript": ("JavaScript", JavascriptLexer),
+    "java": ("Java", JavaLexer),
+    "csharp": ("C#", CSharpLexer),
+    "vb": ("VB", VbNetLexer),
 }
 CALLOUTS = {
     "note": "Note",
@@ -45,7 +67,6 @@ CALLOUTS = {
 RESERVED_ID_PREFIX = "osr-"
 
 _ALERT = re.compile(r"^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*")
-_FORMATTER = HtmlFormatter(nowrap=True)
 _ICON_PATHS = {
     "note": '<circle cx="8" cy="8" r="6.25"/><path d="M8 7.25v4"/><path d="M8 4.75v.01"/>',
     "tip": '<path d="M5.75 11.5h4.5M6.5 13.75h3"/><path d="M8 2.25a3.75 3.75 0 0 0-2.25 6.75c.5.38.75.85.75 1.35v.15h3v-.15c0-.5.25-.97.75-1.35A3.75 3.75 0 0 0 8 2.25Z"/>',
@@ -176,6 +197,13 @@ def _resolve_href(href, env, line):
     if href.startswith("#"):
         env["anchor_checks"].append((page.id, href[1:], line))
         return href
+    if href.startswith("tool:"):
+        tid = href[5:]
+        if tid not in env["tools"].anchor:
+            raise BuildError(f"{env['src']}:{line}: unknown tool {tid!r} (add content/_catalog/tools/{tid}.json)")
+        target_id, anchor = env["tools"].anchor[tid]
+        page.tool_links.add(tid)
+        return rel_url(page.url, env["pages"][target_id].url) + ("#" + anchor if anchor else "")
     if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):
         if not href.startswith(("https://", "http://", "mailto:")):
             raise BuildError(f"{env['src']}:{line}: unsupported link scheme in {href!r}")
@@ -201,7 +229,11 @@ def _links(state):
         line = tok.map[0] + 1 if tok.map else "?"
         for child in tok.children or []:
             if child.type == "link_open":
-                child.attrSet("href", _resolve_href(child.attrGet("href"), env, line))
+                href = _resolve_href(child.attrGet("href"), env, line)
+                child.attrSet("href", href)
+                if href.startswith(("https://", "http://")):
+                    child.attrSet("class", "external")
+                    child.attrSet("rel", "noopener noreferrer")
             elif child.type == "image":
                 raise BuildError(f"{env['src']}:{line}: images are not supported yet")
 
@@ -236,20 +268,123 @@ def _heading_close(self, tokens, idx, options, env):
     return prefix + self.renderToken(tokens, idx, options, env)
 
 
-def _fence(self, tokens, idx, options, env):
-    tok = tokens[idx]
-    lang = tok.info.strip().split(" ")[0]
-    line = tok.map[0] + 1 if tok.map else "?"
+def fence_info(info, env, line):
+    """(language, class) of a fence, enforcing the content policy."""
+    words = info.split()
+    lang = words[0] if words else ""
     if lang not in LANGUAGES:
         raise BuildError(f"{env['src']}:{line}: code fence needs a language id, one of "
                          f"{', '.join(sorted(LANGUAGES))} (got {lang or 'none'!r})")
+    page_cls = env["page"].cls
+    cls = None
+    for word in words[1:]:
+        key, _, value = word.partition("=")
+        if key != "class" or value not in policy.CLASSES:
+            raise BuildError(f"{env['src']}:{line}: unsupported fence attribute {word!r}; "
+                             f"use class=<{'|'.join(policy.CLASSES)}>")
+        cls = value
+    if cls is None:
+        cls = page_cls
+    if cls is None or not policy.code_allowed(cls):
+        raise BuildError(f"{env['src']}:{line}: a {cls or 'home'!r} page or block may not hold commands; "
+                         "explain the mechanism instead, or mark a safe block (for example a detection "
+                         "query) with class=defensive or class=assessment")
+    if page_cls and policy.sensitivity(cls) > policy.sensitivity(page_cls):
+        raise BuildError(f"{env['src']}:{line}: block class {cls!r} is more sensitive than the page class "
+                         f"{page_cls!r}; raise the page class")
+    return lang, cls
+
+
+def _fence(self, tokens, idx, options, env):
+    tok = tokens[idx]
+    line = tok.map[0] + 1 if tok.map else "?"
+    if tok.info.startswith("osr-command "):
+        if not env["page"].generated:
+            raise BuildError(f"{env['src']}:{line}: osr-command blocks are made by the catalogue only")
+        tid, _, cid = tok.info.split(None, 1)[1].partition("/")
+        tool = env["tools"].tools[tid]
+        cmd = next(c for c in tool["commands"] if c["id"] == cid)
+        env["page"].code_classes.add(cmd.get("class", tool["class"]))
+        return command_card(tool, cmd, env["tools"])
+    lang, cls = fence_info(tok.info, env, line)
+    env["page"].code_classes.add(cls)
     label, lexer = LANGUAGES[lang]
-    code = highlight(tok.content, lexer(stripnl=False, ensurenl=False), _FORMATTER).rstrip("\n")
-    return (f'<div class="code-block">'
-            f'<div class="code-head"><span class="code-lang">{label}</span>'
-            f'<button type="button" class="code-copy" hidden aria-label="Copy {label} code">Copy</button>'
-            f'</div><pre class="code" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
+    return code_block(tok.content.rstrip("\n"), lang, cls)
+
+
+def code_block(src, lang, cls, label=None):
+    """Terminal-style block: header (language, class, wrap, copy) and line-numbered body.
+
+    The copy button copies the text of the <code> element, which `highlight` guarantees
+    is exactly `src`; line numbers are CSS counters and are not part of that text.
+    """
+    lang_label, lexer = LANGUAGES[lang]
+    label = label or lang_label
+    code = highlight_block(src, lang, None if lang in ("bash", "cmd") else lexer)
+    lines = src.count("\n") + 1
+    copy = (f'<button type="button" class="code-copy" hidden aria-label="Copy {html.escape(label)} code">Copy</button>'
+            if policy.copy_allowed(cls) else "")
+    wrap = ('<button type="button" class="code-wrap" hidden aria-pressed="false" '
+            'aria-label="Wrap long lines">Wrap</button>')
+    numbered = " is-numbered" if lines > 1 else ""
+    return (f'<div class="code-block code-{cls}">'
+            f'<div class="code-head"><span class="code-dots" aria-hidden="true"></span>'
+            f'<span class="code-lang">{html.escape(label)}</span>'
+            f'<span class="code-class" title="{html.escape(policy.label(cls))}">{policy.short(cls)}</span>'
+            f'<span class="code-actions">{wrap}{copy}</span></div>'
+            f'<pre class="code{numbered}" tabindex="0"><code class="language-{lang}">{code}</code></pre>'
             f'</div>\n')
+
+
+def _inline(text):
+    """Escaped text with `code` spans; for catalogue fields shown inside cards."""
+    out = []
+    for i, part in enumerate(re.split(r"`([^`]+)`", str(text))):
+        out.append(f"<code>{html.escape(part)}</code>" if i % 2 else html.escape(part))
+    return "".join(out)
+
+
+def command_card(tool, cmd, catalog):
+    """A documented command: badges, purpose, terminal block, every flag explained, notes."""
+    from .catalog import LEVEL_LABEL, STATUSES, explain_tokens
+    cls = cmd.get("class", tool["class"])
+    status = cmd.get("status", "needs-review")
+    parts = [f'<div class="cmd-card" data-command="{html.escape(tool["id"])}/{html.escape(cmd["id"])}">',
+             '<ul class="cmd-badges">',
+             f'<li class="badge badge-level badge-level-{cmd["level"]}">{LEVEL_LABEL[cmd["level"]]}</li>',
+             f'<li class="badge badge-status badge-status-{status}">{STATUSES[status]}</li>',
+             '</ul>']
+    def norm(x):
+        return re.sub(r"[^a-z0-9]+", " ", x.lower()).strip()
+    if cmd.get("purpose") and norm(cmd["purpose"]) != norm(cmd["title"]):
+        parts.append(f'<p class="cmd-purpose">{_inline(cmd["purpose"])}</p>')
+    parts.append(code_block(cmd["code"], cmd["lang"], cls))
+    explained = explain_tokens(tool, cmd, catalog.placeholders)
+    if explained:
+        parts.append('<dl class="cmd-explain">')
+        for token, role, meaning in explained:
+            parts.append(f'<div class="cmd-explain-row"><dt><code class="cmd-token cmd-token-{role}">'
+                         f'{html.escape(token)}</code></dt><dd>{_inline(meaning)}</dd></div>')
+        parts.append('</dl>')
+    notes = [("output", "Expected output"), ("when", "When to use it"), ("prerequisites", "Prerequisites"),
+             ("mistakes", "Common mistakes"), ("scope", "Scope")]
+    rows = []
+    for key, label in notes:
+        value = cmd.get(key)
+        if not value:
+            continue
+        if isinstance(value, list):
+            body = "<ul>" + "".join(f"<li>{_inline(v)}</li>" for v in value) + "</ul>"
+        else:
+            body = f"<p>{_inline(value)}</p>"
+        rows.append(f'<div class="cmd-note cmd-note-{key}"><h4 class="cmd-note-title">{label}</h4>{body}</div>')
+    if rows:
+        parts.append('<div class="cmd-notes">' + "".join(rows) + "</div>")
+    if cmd.get("docs"):
+        parts.append(f'<p class="cmd-docs"><a class="external" href="{html.escape(cmd["docs"])}" '
+                     f'rel="noopener noreferrer">Official documentation</a></p>')
+    parts.append("</div>\n")
+    return "".join(parts)
 
 
 def _code_block(self, tokens, idx, options, env):
@@ -314,9 +449,18 @@ def _sections(tokens, page):
     return sections
 
 
-def render(page, pages):
+def _check_structure(page):
+    if page.type != "topic":
+        return
+    found = [h["text"] for h in page.headings if h["level"] == 2]
+    if found != policy.TOPIC_SECTIONS:
+        raise BuildError(f"{page.rel_src}: topic pages need exactly these level-2 sections, in order: "
+                         f"{', '.join(policy.TOPIC_SECTIONS)}; found: {', '.join(found) or 'none'}")
+
+
+def render(page, pages, tools):
     """Render page.body into page.html and fill headings, sections and ids."""
-    env = {"page": page, "pages": pages, "src": page.rel_src, "ids": set(),
+    env = {"page": page, "pages": pages, "tools": tools, "src": page.rel_src, "ids": set(),
            "headings": [], "review_count": 0, "anchor_checks": []}
     tokens = _MD.parse(page.body, env)
     page.html = _MD.renderer.render(tokens, _MD.options, env)
@@ -324,4 +468,5 @@ def render(page, pages):
     page.ids = {h["id"] for h in env["headings"]}
     page.review_count = env["review_count"]
     page.sections = _sections(tokens, page)
+    _check_structure(page)
     return env["anchor_checks"]

@@ -1,0 +1,70 @@
+{
+ "id": "john-the-ripper",
+ "name": "John the Ripper",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "Password cracker with many formats; its *2john helpers extract hashes from files (zip, Office, PDF, KeePass, SSH keys).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "john"
+ ],
+ "docs": "https://www.openwall.com/john/",
+ "repo": "https://github.com/openwall/john",
+ "aliases": [
+  "john",
+  "ssh2john",
+  "keepass2john",
+  "zip2john",
+  "office2john",
+  "pdf2john"
+ ],
+ "limitations": "As for hashcat.",
+ "defensive": "As for hashcat.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "john usage text (John 1.9.0, Ubuntu 24.04) and Openwall documentation",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--format=<name>",
+   "matches": [
+    "--format"
+   ],
+   "description": "Force the hash format",
+   "arg": "<name>"
+  },
+  {
+   "syntax": "--show",
+   "matches": [
+    "--show"
+   ],
+   "description": "Show cracked passwords from the pot file"
+  },
+  {
+   "syntax": "--test[=<seconds>]",
+   "matches": [
+    "--test"
+   ],
+   "description": "Run benchmarks",
+   "arg": "<seconds>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "benchmark-the-build-on-this-hardware",
+   "title": "Benchmark the build on this hardware",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "john --test=5",
+   "class": "administration",
+   "purpose": "Benchmark the build on this hardware; no hashes involved.",
+   "explain": {}
+  }
+ ]
+}

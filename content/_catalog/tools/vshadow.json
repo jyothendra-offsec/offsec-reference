@@ -1,0 +1,23 @@
+{
+ "id": "vshadow",
+ "name": "VShadow",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Volume Shadow Copy Service sample tool from the Windows SDK that creates, lists and deletes shadow copies.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows/win32/vss/vshadow-tool-and-sample",
+ "aliases": [
+  "vshadow",
+  "vshadow.exe"
+ ],
+ "limitations": "Not part of Windows; it ships with the Windows SDK. Creating shadow copies on a domain controller gives access to NTDS.dit.",
+ "defensive": "Shadow copy creation on domain controllers outside backup windows; vshadow.exe, vssadmin and diskshadow in process creation logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn: VShadow tool and sample",
+  "date": null,
+  "version": null
+ }
+}

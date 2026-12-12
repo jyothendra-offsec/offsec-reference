@@ -1,0 +1,60 @@
+{
+ "id": "snmpwalk",
+ "name": "snmpwalk",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Net-SNMP tool that walks an SNMP MIB subtree with GETNEXT requests.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "snmp"
+ ],
+ "docs": "https://www.net-snmp.org/docs/man/snmpwalk.html",
+ "aliases": [
+  "snmpwalk"
+ ],
+ "limitations": "SNMPv1/v2c community strings travel in clear text.",
+ "defensive": "SNMP agents can log authentication failures and restrict managers by source address.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "snmpwalk -h (Net-SNMP 5.9)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-v 1|2c|3",
+   "matches": [
+    "-v"
+   ],
+   "description": "Protocol version"
+  },
+  {
+   "syntax": "-c <community>",
+   "matches": [
+    "-c"
+   ],
+   "description": "Community string (v1/v2c)",
+   "arg": "<community>"
+  },
+  {
+   "syntax": "<oid>",
+   "matches": [],
+   "description": "Subtree to walk",
+   "arg": "<oid>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "system-group-only",
+   "title": "System group only",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "snmpwalk -v 2c -c public <target> 1.3.6.1.2.1.1",
+   "purpose": "System group only: description, contact, name, location.",
+   "explain": {}
+  }
+ ]
+}

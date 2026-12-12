@@ -1,0 +1,55 @@
+{
+ "id": "resolve-dnsname",
+ "name": "Resolve-DnsName",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "PowerShell cmdlet for DNS queries with structured output.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname",
+ "aliases": [
+  "Resolve-DnsName"
+ ],
+ "limitations": "Windows only.",
+ "defensive": "Same visibility as any DNS query.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn cmdlet reference",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-Name",
+   "matches": [
+    "-Name"
+   ],
+   "description": "Name to resolve"
+  },
+  {
+   "syntax": "-Type",
+   "matches": [
+    "-Type"
+   ],
+   "description": "Record type"
+  },
+  {
+   "syntax": "-Server",
+   "matches": [
+    "-Server"
+   ],
+   "description": "DNS server to query"
+  }
+ ],
+ "commands": [
+  {
+   "id": "look-up-mail-servers",
+   "title": "Look up mail servers",
+   "level": "beginner",
+   "lang": "powershell",
+   "code": "Resolve-DnsName -Name <domain> -Type MX",
+   "explain": {}
+  }
+ ]
+}

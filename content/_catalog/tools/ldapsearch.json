@@ -1,0 +1,93 @@
+{
+ "id": "ldapsearch",
+ "name": "ldapsearch",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "OpenLDAP client for LDAP search operations with arbitrary filters and attribute lists.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "ldap-utils"
+ ],
+ "docs": "https://www.openldap.org/software/man.cgi?query=ldapsearch",
+ "aliases": [
+  "ldapsearch"
+ ],
+ "limitations": "Simple binds send the password in clear text unless the connection uses LDAPS or StartTLS.",
+ "defensive": "Anonymous binds should be refused by Active Directory; LDAP query volume can be audited (event 1644 with field engineering logging).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ldapsearch --help (OpenLDAP 2.6)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-x",
+   "matches": [
+    "-x"
+   ],
+   "description": "Simple authentication"
+  },
+  {
+   "syntax": "-H <uri>",
+   "matches": [
+    "-H"
+   ],
+   "description": "Server URI, ldap:// or ldaps://",
+   "arg": "<uri>"
+  },
+  {
+   "syntax": "-b <base>",
+   "matches": [
+    "-b"
+   ],
+   "description": "Search base DN",
+   "arg": "<base>"
+  },
+  {
+   "syntax": "-s base|one|sub",
+   "matches": [
+    "-s"
+   ],
+   "description": "Search scope"
+  },
+  {
+   "syntax": "-D <bind DN> -W",
+   "matches": [
+    "-D",
+    "-W"
+   ],
+   "description": "Bind as a user and prompt for the password",
+   "arg": "<bind DN>"
+  },
+  {
+   "syntax": "<filter> [attrs]",
+   "matches": [],
+   "description": "LDAP filter and attributes to return",
+   "arg": "<filter>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "root-dse-query",
+   "title": "Root DSE query",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "ldapsearch -x -H ldap://<dc> -s base -b '' namingContexts",
+   "purpose": "Root DSE query: reveals naming contexts; allowed anonymously by design.",
+   "explain": {}
+  },
+  {
+   "id": "list-user-accounts-over-ldaps",
+   "title": "List user accounts over LDAPS",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "ldapsearch -x -H ldaps://<dc> -D '<user>@<domain>' -W -b 'DC=<domain>,DC=<tld>' '(objectClass=user)' sAMAccountName",
+   "explain": {},
+   "purpose": "Binds as the user (prompting for the password) and prints the sAMAccountName of each user object."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ysoserial",
+ "name": "ysoserial",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Generates Java deserialization payloads from gadget chains in common libraries.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://github.com/frohoff/ysoserial",
+ "aliases": [
+  "ysoserial"
+ ],
+ "limitations": "Java only (the .NET equivalent is a separate project, ysoserial.net); exploit tooling listed without usage.",
+ "defensive": "Serialized Java objects (bytes AC ED 00 05, or rO0 in Base64) in requests to endpoints that should not accept them; outbound connections from application servers.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "wpscan",
+ "name": "WPScan",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "WordPress scanner: core, plugin and theme versions, users and known vulnerabilities.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "wpscan"
+ ],
+ "docs": "https://github.com/wpscanteam/wpscan",
+ "aliases": [
+  "wpscan"
+ ],
+ "limitations": "Vulnerability data needs an API token; password attack options are outside read-only assessment.",
+ "defensive": "Distinctive user agent by default and many requests under /wp-content/.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--url <url>",
+   "matches": [
+    "--url"
+   ],
+   "description": "Target site",
+   "arg": "<url>"
+  },
+  {
+   "syntax": "-e, --enumerate <opts>",
+   "matches": [
+    "-e",
+    "--enumerate"
+   ],
+   "description": "Enumerate: vp (vulnerable plugins), ap, u (users), bf (backup folders)",
+   "arg": "<opts>"
+  },
+  {
+   "syntax": "--plugins-detection <mode>",
+   "matches": [
+    "--plugins-detection"
+   ],
+   "description": "passive (default), aggressive or mixed",
+   "arg": "<mode>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "enumerate-vulnerable-plugins",
+   "title": "Enumerate vulnerable plugins",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "wpscan --url https://<host>/ --enumerate vp",
+   "explain": {}
+  }
+ ]
+}

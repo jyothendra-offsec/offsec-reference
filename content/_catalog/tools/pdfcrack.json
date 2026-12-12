@@ -1,0 +1,25 @@
+{
+ "id": "pdfcrack",
+ "name": "PDFCrack",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "Recovers passwords of encrypted PDF files offline.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "pdfcrack"
+ ],
+ "docs": "https://pdfcrack.sourceforge.net/",
+ "aliases": [
+  "pdfcrack"
+ ],
+ "limitations": "Offline cracking of documents; covered as a concept.",
+ "defensive": "Offline; nothing to detect on the network.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "pdfcrack --help (Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ }
+}

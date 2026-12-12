@@ -1,0 +1,22 @@
+{
+ "id": "gtfobins",
+ "name": "GTFOBins",
+ "category": "linux-assessment",
+ "class": "sensitive",
+ "purpose": "Catalogue of Unix binaries and the functions they expose (shell, file read and write, sudo, SUID, capabilities) when misconfigured.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://gtfobins.github.io/",
+ "aliases": [
+  "gtfobins"
+ ],
+ "limitations": "A reference, not a scanner; entries describe abuse and are linked here without usage.",
+ "defensive": "Defenders use it to judge which sudo rules, SUID bits and capabilities are dangerous before granting them.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

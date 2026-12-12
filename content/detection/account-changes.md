@@ -1,6 +1,8 @@
 ---
 title: "Account changes and MITRE ATT&CK T1098"
 description: "Investigate an unexpected privilege grant and distinguish routine administration from unexplained access."
+class: defensive
+type: overview
 status: "unverified"
 platform:
   - "Windows"
@@ -14,8 +16,8 @@ attack:
   - "T1098"
 tools:
   - "Event Viewer"
-sources:
-  - account-changes-reference
+references:
+  - attack-t1098
 ---
 
 ## Review

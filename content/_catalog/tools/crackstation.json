@@ -1,0 +1,22 @@
+{
+ "id": "crackstation",
+ "name": "CrackStation",
+ "category": "passwords-and-hashes",
+ "class": "sensitive",
+ "purpose": "Online lookup service for unsalted hashes.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://crackstation.net/",
+ "aliases": [
+  "crackstation"
+ ],
+ "limitations": "Submitting client hashes to a third-party website discloses them; never use it for engagement data.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Service website",
+  "date": null,
+  "version": null
+ }
+}

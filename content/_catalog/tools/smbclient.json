@@ -1,0 +1,85 @@
+{
+ "id": "smbclient",
+ "name": "smbclient",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Samba's FTP-like client for SMB shares: list shares, browse and transfer files.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "smbclient"
+ ],
+ "docs": "https://www.samba.org/samba/docs/current/man-html/smbclient.1.html",
+ "aliases": [
+  "smbclient"
+ ],
+ "limitations": "Anonymous listing works only where the server allows null sessions.",
+ "defensive": "Share access creates Windows events 5140/5145 when auditing is enabled.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "smbclient --help (Samba 4.19)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-L <host>",
+   "matches": [
+    "-L"
+   ],
+   "description": "List shares on a host",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "-N",
+   "matches": [
+    "-N"
+   ],
+   "description": "No password (anonymous)"
+  },
+  {
+   "syntax": "-U <user>",
+   "matches": [
+    "-U"
+   ],
+   "description": "User name",
+   "arg": "<user>"
+  },
+  {
+   "syntax": "-W <domain>",
+   "matches": [
+    "-W"
+   ],
+   "description": "Workgroup or domain",
+   "arg": "<domain>"
+  },
+  {
+   "syntax": "//<host>/<share>",
+   "matches": [],
+   "description": "Connect to a share",
+   "arg": "<host> <share>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "does-the-server-list-shares-to-an-anonymous-user",
+   "title": "Does the server list shares to an anonymous user?",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "smbclient -L //<target>/ -N",
+   "purpose": "Does the server list shares to an anonymous user?",
+   "explain": {}
+  },
+  {
+   "id": "browse-a-share-with-authorized-credentials",
+   "title": "Browse a share with authorized credentials",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "smbclient //<target>/<share> -U '<domain>/<user>'",
+   "purpose": "Browse a share with authorized credentials; prompts for the password.",
+   "explain": {}
+  }
+ ]
+}

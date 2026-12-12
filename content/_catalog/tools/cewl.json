@@ -1,0 +1,25 @@
+{
+ "id": "cewl",
+ "name": "CeWL",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Spiders a website and builds a wordlist from the words it contains.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "cewl"
+ ],
+ "docs": "https://github.com/digininja/CeWL",
+ "aliases": [
+  "cewl"
+ ],
+ "limitations": "Wordlists built from a site are used for password guessing; keep them inside the engagement.",
+ "defensive": "Spidering traffic in web logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "wfuzz",
+ "name": "Wfuzz",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "Python web fuzzer with payload and filter syntax.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "wfuzz"
+ ],
+ "docs": "https://wfuzz.readthedocs.io/",
+ "repo": "https://github.com/xmendez/wfuzz",
+ "aliases": [
+  "wfuzz"
+ ],
+ "limitations": "Needs pycurl; largely superseded by ffuf.",
+ "defensive": "Same as ffuf.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Wfuzz documentation",
+  "date": null,
+  "version": null
+ }
+}

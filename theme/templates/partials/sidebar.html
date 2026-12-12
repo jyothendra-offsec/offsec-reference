@@ -5,19 +5,24 @@
 <button type="button" class="icon-button sidebar-close" data-nav-close aria-label="Close menu" hidden>{{ icon("close", 18) }}</button>
 </div>
 <nav class="nav" aria-label="Documentation">
+{# Only 8 glyphs are bundled (see theme/assets/vendor/lucide.min.js); reuse them by theme. #}
 {% set category_icons = {
   'start': 'book-open', 'information-gathering': 'search', 'network': 'network',
   'linux-privilege-escalation': 'terminal', 'windows-privilege-escalation': 'key-round',
   'active-directory': 'network', 'tunneling-and-pivoting': 'network', 'post-exploitation': 'shield',
   'windows': 'server', 'cloud': 'server', 'detection': 'shield', 'learning': 'award',
-  'catalog': 'terminal', 'web': 'search'
+  'catalog': 'terminal', 'web': 'key-round', 'tools': 'terminal',
+  'web-security': 'search', 'initial-access': 'key-round', 'defense-evasion': 'shield',
+  'credentials': 'key-round', 'linux-security': 'terminal', 'windows-security': 'server',
+  'privilege-escalation': 'terminal', 'database-security': 'server',
+  'exercises': 'book-open', 'reporting': 'book-open', 'about': 'book-open'
 } %}
 {% for cat in site.categories %}
 {% set is_current = page is not none and page.category is not none and page.category.id == cat.id %}
 <div class="nav-group"{% if is_current %} data-current{% endif %}>
 <p class="nav-group-title" data-section-icon="{{ category_icons.get(cat.id, 'book-open') }}" id="osr-nav-{{ cat.id }}">{{ cat.title }}</p>
 <ul class="nav-list" id="osr-nav-list-{{ cat.id }}" aria-labelledby="osr-nav-{{ cat.id }}">
-{% for p in cat.pages %}
+{% for p in cat.pages if not p.nav_hidden %}
 <li><a class="nav-link" href="{{ href(p) }}"{% if page is not none and p.id == page.id %} aria-current="page"{% endif %}>{{ p.nav_title }}</a></li>
 {% endfor %}
 </ul>

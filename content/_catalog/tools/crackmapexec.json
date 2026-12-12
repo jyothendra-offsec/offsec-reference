@@ -1,0 +1,26 @@
+{
+ "id": "crackmapexec",
+ "name": "CrackMapExec",
+ "category": "active-directory",
+ "class": "research",
+ "purpose": "Predecessor of NetExec; archived and no longer maintained.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "crackmapexec"
+ ],
+ "docs": "https://github.com/byt3bl33d3r/CrackMapExec",
+ "aliases": [
+  "crackmapexec",
+  "cme"
+ ],
+ "limitations": "Use NetExec; command syntax is largely the same.",
+ "defensive": "As NetExec.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README (archived)",
+  "date": null,
+  "version": null
+ }
+}

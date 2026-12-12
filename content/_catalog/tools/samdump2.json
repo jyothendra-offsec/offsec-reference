@@ -1,0 +1,25 @@
+{
+ "id": "samdump2",
+ "name": "samdump2",
+ "category": "credential-access",
+ "class": "sensitive",
+ "purpose": "Reads the boot key from a SYSTEM hive and extracts password hashes from an offline SAM hive.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "samdump2"
+ ],
+ "docs": "https://ophcrack.sourceforge.io/",
+ "aliases": [
+  "samdump2"
+ ],
+ "limitations": "Its own help text limits it to Windows 2000, NT, XP and Vista SAM files; it does not handle the AES-encrypted hashes of current Windows. Listed without usage.",
+ "defensive": "Offline; detect the hive copy instead (reg save of HKLM\\SAM and HKLM\\SYSTEM, 4688 and Sysmon 11).",
+ "verification": {
+  "status": "needs-review",
+  "checked": "samdump2 -h (samdump2 3.0.0, Ubuntu 24.04 package)",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "enter-pssession",
+ "name": "Enter-PSSession",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "PowerShell remoting: interactive session on a remote computer over WinRM.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enter-pssession",
+ "aliases": [
+  "Enter-PSSession"
+ ],
+ "limitations": "Needs WinRM enabled and membership of Remote Management Users or Administrators.",
+ "defensive": "4624 logon type 3, WinRM operational log, wsmprovhost.exe process.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn cmdlet reference",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "open-an-interactive-remote-session",
+   "title": "Open an interactive remote session",
+   "level": "beginner",
+   "lang": "powershell",
+   "code": "Enter-PSSession -ComputerName <host> -Credential <domain>\\<user>",
+   "explain": {
+    "-ComputerName": "Computer to connect to.",
+    "-Credential": "Account to connect as, written DOMAIN\\user; PowerShell prompts for its password."
+   },
+   "purpose": "Starts an interactive PowerShell Remoting (WinRM) session on the remote computer; PowerShell prompts for the password."
+  }
+ ]
+}

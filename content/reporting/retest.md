@@ -1,6 +1,8 @@
 ---
 title: "Reporting and remediation"
 description: "Write a finding that a system owner can fix and a second reviewer can close."
+class: defensive
+type: overview
 status: "unverified"
 platform:
   - "Cross-platform"
@@ -11,8 +13,8 @@ certifications:
   - "OSWE"
   - "Security+"
   - "HTB"
-sources:
-  - retest-reference
+references:
+  - nist-800-115
 ---
 
 ## Review

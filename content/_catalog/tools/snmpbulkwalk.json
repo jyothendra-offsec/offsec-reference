@@ -1,0 +1,60 @@
+{
+ "id": "snmpbulkwalk",
+ "name": "snmpbulkwalk",
+ "category": "service-clients",
+ "class": "assessment",
+ "purpose": "Net-SNMP tool that walks an SNMP subtree with GETBULK requests, fetching many values per round trip.",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "snmp"
+ ],
+ "docs": "https://www.net-snmp.org/docs/man/snmpbulkwalk.html",
+ "aliases": [
+  "snmpbulkwalk"
+ ],
+ "limitations": "GETBULK does not exist in SNMPv1: with -v 1 the tool stops with 'Cannot send V2 PDU on V1 session'. Community strings travel in clear text.",
+ "defensive": "Same as snmpwalk: agents can log bad community strings and restrict managers by source address.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "snmpbulkwalk -h (Net-SNMP 5.9.4)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-v 2c|3",
+   "matches": [
+    "-v"
+   ],
+   "description": "Protocol version (GETBULK needs v2c or v3)"
+  },
+  {
+   "syntax": "-c <community>",
+   "matches": [
+    "-c"
+   ],
+   "description": "Community string (v2c)",
+   "arg": "<community>"
+  },
+  {
+   "syntax": "<oid>",
+   "matches": [],
+   "description": "Subtree to walk",
+   "arg": "<oid>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "running-process-names-host-resources-mib",
+   "title": "Running process names (HOST-RESOURCES-MIB)",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "snmpbulkwalk -v 2c -c public <target> 1.3.6.1.2.1.25.4.2.1.2",
+   "purpose": "Running process names (HOST-RESOURCES-MIB).",
+   "explain": {}
+  }
+ ]
+}

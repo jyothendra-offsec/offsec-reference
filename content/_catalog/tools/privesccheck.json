@@ -1,0 +1,56 @@
+{
+ "id": "privesccheck",
+ "name": "PrivescCheck",
+ "category": "windows-assessment",
+ "class": "assessment",
+ "purpose": "PowerShell script that enumerates common Windows misconfigurations and can produce reports.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/itm4n/PrivescCheck",
+ "aliases": [
+  "privesccheck"
+ ],
+ "limitations": "Must run in a PowerShell session that allows script loading.",
+ "defensive": "Script Block Logging (event 4104) records it.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-Extended",
+   "matches": [
+    "-Extended"
+   ],
+   "description": "More checks"
+  },
+  {
+   "syntax": "-Audit",
+   "matches": [
+    "-Audit"
+   ],
+   "description": "Configuration audit checks"
+  },
+  {
+   "syntax": "-Report <FORMAT>",
+   "matches": [
+    "-Report"
+   ],
+   "description": "TXT, HTML, CSV, XML or ALL",
+   "arg": "<FORMAT>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "run-extended-checks-with-reports",
+   "title": "Run extended checks with reports",
+   "level": "beginner",
+   "lang": "powershell",
+   "code": ". .\\PrivescCheck.ps1; Invoke-PrivescCheck -Extended -Report TXT,HTML",
+   "explain": {}
+  }
+ ]
+}

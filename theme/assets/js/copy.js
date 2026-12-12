@@ -1,4 +1,6 @@
-/* Copy buttons on code blocks. They copy exactly what the block shows. */
+/* Copy and wrap buttons on code blocks. Copy takes the text of the <code>
+ * element, which the build guarantees is the command exactly as written;
+ * line numbers and prompts are CSS generated content and are not included. */
 (function () {
   "use strict";
 
@@ -64,6 +66,17 @@
           showResult(button, false);
         }
       );
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".code-wrap"), function (button) {
+    var pre = button.closest(".code-block").querySelector("pre.code");
+    if (!pre) return;
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      var on = !pre.classList.contains("is-wrapped");
+      pre.classList.toggle("is-wrapped", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
     });
   });
 })();

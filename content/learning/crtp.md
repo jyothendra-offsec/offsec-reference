@@ -1,6 +1,8 @@
 ---
 title: "CRTP study map"
 description: "Selected foundations and review exercises for CRTP."
+class: administration
+type: overview
 related:
   - "windows/service-identity"
   - "detection/account-changes"

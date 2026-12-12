@@ -1,0 +1,22 @@
+{
+ "id": "sharpgpoabuse",
+ "name": "SharpGPOAbuse",
+ "category": "active-directory",
+ "class": "sensitive",
+ "purpose": "Modifies Group Policy objects the user can edit to run tasks or add rights.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/FSecureLABS/SharpGPOAbuse",
+ "aliases": [
+  "sharpgpoabuse"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "GPO changes raise 5136 on the GPO object and file writes in SYSVOL.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

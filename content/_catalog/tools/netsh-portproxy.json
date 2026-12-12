@@ -1,0 +1,34 @@
+{
+ "id": "netsh-portproxy",
+ "name": "netsh portproxy",
+ "category": "tunneling-and-proxies",
+ "class": "administration",
+ "purpose": "Built-in Windows port forwarding (netsh interface portproxy).",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows-server/networking/technologies/netsh/netsh-interface-portproxy",
+ "aliases": [
+  "netsh"
+ ],
+ "limitations": "Requires administrator rights and the IP Helper service.",
+ "defensive": "Rules are stored under HKLM\\SYSTEM\\CurrentControlSet\\Services\\PortProxy; audit that key.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn reference",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "list-existing-forwarding-rules-incident-response-check",
+   "title": "List existing forwarding rules (incident response check)",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "netsh interface portproxy show all",
+   "class": "assessment",
+   "purpose": "List existing forwarding rules (incident response check).",
+   "explain": {}
+  }
+ ]
+}

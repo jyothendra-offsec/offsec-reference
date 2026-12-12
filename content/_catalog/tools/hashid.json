@@ -1,0 +1,27 @@
+{
+ "id": "hashid",
+ "name": "hashID",
+ "category": "passwords-and-hashes",
+ "class": "assessment",
+ "purpose": "Identifies probable hash types from their format.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "hashid"
+ ],
+ "docs": "https://github.com/psypanda/hashID",
+ "aliases": [
+  "hashid"
+ ],
+ "limitations": "Format alone is ambiguous (for example MD5 and NTLM are both 32 hex characters).",
+ "defensive": "Offline.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

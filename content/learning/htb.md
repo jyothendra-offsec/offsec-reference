@@ -1,6 +1,8 @@
 ---
 title: "HTB Academy study map"
 description: "Selected foundations and review exercises for HTB Academy."
+class: administration
+type: overview
 related:
   - "network/traffic-policy"
   - "windows/service-identity"

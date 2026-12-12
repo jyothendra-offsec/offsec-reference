@@ -1,0 +1,49 @@
+{
+ "id": "chisel",
+ "name": "chisel",
+ "category": "tunneling-and-proxies",
+ "class": "lab-concept",
+ "purpose": "TCP/UDP tunnel over HTTP, secured with SSH, in a single Go binary.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "chisel"
+ ],
+ "docs": "https://github.com/jpillora/chisel",
+ "aliases": [
+  "chisel"
+ ],
+ "limitations": "Reverse mode needs the server started with --reverse.",
+ "defensive": "Long-lived WebSocket over HTTP connections; the binary is flagged by many EDRs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "server --port <p> --reverse",
+   "matches": [
+    "--port",
+    "--reverse"
+   ],
+   "description": "Run the server and allow reverse remotes",
+   "arg": "<p>"
+  },
+  {
+   "syntax": "client <server> <remote>",
+   "matches": [],
+   "description": "Connect and create forwards",
+   "arg": "<server> <remote>"
+  },
+  {
+   "syntax": "R:socks",
+   "matches": [],
+   "description": "Remote spec for a reverse SOCKS5 proxy on the server"
+  }
+ ]
+}

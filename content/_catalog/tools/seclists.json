@@ -1,0 +1,27 @@
+{
+ "id": "seclists",
+ "name": "SecLists",
+ "category": "passwords-and-hashes",
+ "class": "assessment",
+ "purpose": "Collection of wordlists: discovery paths, user names, default credentials, fuzzing payloads and passwords.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "seclists"
+ ],
+ "docs": "https://github.com/danielmiessler/SecLists",
+ "aliases": [
+  "seclists"
+ ],
+ "limitations": "Some lists contain leaked passwords (rockyou); handle them as sensitive data.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

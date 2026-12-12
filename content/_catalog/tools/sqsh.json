@@ -1,0 +1,25 @@
+{
+ "id": "sqsh",
+ "name": "sqsh",
+ "category": "databases",
+ "class": "administration",
+ "purpose": "Interactive SQL shell for Sybase and Microsoft SQL Server via FreeTDS.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "sqsh"
+ ],
+ "docs": "https://sourceforge.net/projects/sqsh/",
+ "aliases": [
+  "sqsh"
+ ],
+ "limitations": "Unmaintained.",
+ "defensive": "SQL Server login auditing.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project page",
+  "date": null,
+  "version": null
+ }
+}

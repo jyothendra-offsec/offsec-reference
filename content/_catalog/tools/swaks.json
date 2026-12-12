@@ -1,0 +1,71 @@
+{
+ "id": "swaks",
+ "name": "Swaks",
+ "category": "service-clients",
+ "class": "administration",
+ "purpose": "Swiss Army Knife for SMTP: scriptable test transactions for mail server troubleshooting.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "swaks"
+ ],
+ "docs": "https://github.com/jetmore/swaks",
+ "aliases": [
+  "swaks"
+ ],
+ "limitations": "Sending messages to people without authorization is phishing; keep tests to mailboxes you own.",
+ "defensive": "Mail logs record every transaction; SPF, DKIM and DMARC evaluate spoofed senders.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Swaks documentation (doc/base.pod)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--to <address>",
+   "matches": [
+    "--to"
+   ],
+   "description": "Recipient (the only required option)",
+   "arg": "<address>"
+  },
+  {
+   "syntax": "--server <host>",
+   "matches": [
+    "--server"
+   ],
+   "description": "Mail server to connect to",
+   "arg": "<host>"
+  },
+  {
+   "syntax": "--quit-after <stop-point>",
+   "matches": [
+    "--quit-after"
+   ],
+   "description": "End the session at CONNECT, EHLO, TLS, AUTH, MAIL or RCPT",
+   "arg": "<stop-point>"
+  },
+  {
+   "syntax": "--hide-all",
+   "matches": [
+    "--hide-all"
+   ],
+   "description": "Do not print the transaction"
+  }
+ ],
+ "commands": [
+  {
+   "id": "checks-whether-the-server-accepts-the-recipient",
+   "title": "Checks whether the server accepts the recipient",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "swaks --to <test-mailbox> --server <mail-server> --quit-after RCPT",
+   "purpose": "Checks whether the server accepts the recipient, without sending a message.",
+   "explain": {}
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 ---
 title: Certification and learning maps
 description: Choose a track to see prerequisites, selected topics and evidence exercises.
+class: administration
 ---
 
 These independent study maps cover selected topics. Use the linked provider syllabus for current exam coverage.

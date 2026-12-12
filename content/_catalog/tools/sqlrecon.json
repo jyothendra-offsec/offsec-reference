@@ -1,0 +1,22 @@
+{
+ "id": "sqlrecon",
+ "name": "SQLRecon",
+ "category": "databases",
+ "class": "sensitive",
+ "purpose": "C# SQL Server toolkit for enumeration and post-exploitation, including linked servers and ADSI.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/skahwah/SQLRecon",
+ "aliases": [
+  "sqlrecon"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "As PowerUpSQL.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

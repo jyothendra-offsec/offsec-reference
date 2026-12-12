@@ -1,0 +1,22 @@
+{
+ "id": "payloadinresources",
+ "name": "PayloadInResources",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "Proof of concept that stores XOR-encrypted shellcode in a PE resource, checks for sandboxes and injects it into a process.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/caueb/PayloadInResources",
+ "aliases": [
+  "payloadinresources"
+ ],
+ "limitations": "Evasion proof of concept; listed without usage.",
+ "defensive": "Process injection telemetry (Sysmon 8 and 10), unsigned binaries with high-entropy resources.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

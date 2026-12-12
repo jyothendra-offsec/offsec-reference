@@ -1,0 +1,22 @@
+{
+ "id": "netcraft-site-report",
+ "name": "Netcraft site report",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "Web service that reports a site's hosting history, network owner and detected technologies.",
+ "platforms": [
+  "Web"
+ ],
+ "docs": "https://sitereport.netcraft.com/",
+ "aliases": [
+  "netcraft"
+ ],
+ "limitations": "Data may be out of date.",
+ "defensive": "Passive: queries Netcraft, not the target.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Netcraft website",
+  "date": null,
+  "version": null
+ }
+}

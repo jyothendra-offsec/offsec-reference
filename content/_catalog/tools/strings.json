@@ -1,0 +1,39 @@
+{
+ "id": "strings",
+ "name": "strings",
+ "category": "utilities",
+ "class": "assessment",
+ "purpose": "Prints printable character sequences from binary files (GNU binutils; Sysinternals has a Windows version).",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "binutils"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man1/strings.1.html",
+ "aliases": [
+  "strings"
+ ],
+ "limitations": "Finds only literal strings; packed or encrypted content stays hidden.",
+ "defensive": "Used in triage of suspicious binaries.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "strings(1) manual page",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "read-printable-strings-from-a-binary",
+   "title": "Read printable strings from a binary",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "strings -n 8 <binary> | less",
+   "explain": {
+    "-n": "Minimum string length to print (default 4)."
+   }
+  }
+ ]
+}

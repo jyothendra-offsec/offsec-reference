@@ -1,0 +1,121 @@
+{
+ "id": "mit-kerberos-clients",
+ "name": "MIT Kerberos clients",
+ "category": "linux-assessment",
+ "class": "administration",
+ "purpose": "The MIT krb5 user tools: kinit (get a TGT), klist (list tickets or keytab entries), kdestroy, kvno (get service tickets) and ktutil (edit keytabs).",
+ "platforms": [
+  "Linux",
+  "macOS"
+ ],
+ "packages": [
+  "krb5-user"
+ ],
+ "docs": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/index.html",
+ "aliases": [
+  "kinit",
+  "klist",
+  "ktutil",
+  "kvno",
+  "kdestroy",
+  "krb5-user"
+ ],
+ "limitations": "A keytab holds long-term keys: anyone who can read it can authenticate as its principals without a password. klist -K prints key material; do not use it on production keytabs.",
+ "defensive": "Keytab and ccache file permissions (owner-only) are the control; KDC events 4768/4769 show where tickets are used from.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "klist, kvno and ktutil usage text (MIT krb5 1.20)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "klist -c <ccache>",
+   "matches": [
+    "-c"
+   ],
+   "description": "List tickets in a given credential cache",
+   "arg": "<ccache>"
+  },
+  {
+   "syntax": "klist -e",
+   "matches": [
+    "-e"
+   ],
+   "description": "Show encryption types"
+  },
+  {
+   "syntax": "klist -k -t <keytab>",
+   "matches": [
+    "-k",
+    "-t"
+   ],
+   "description": "List keytab principals with timestamps",
+   "arg": "<keytab>"
+  },
+  {
+   "syntax": "kinit <principal>",
+   "matches": [],
+   "description": "Request a TGT with a password prompt",
+   "arg": "<principal>"
+  },
+  {
+   "syntax": "kinit -k -t <keytab> <principal>",
+   "matches": [
+    "-k",
+    "-t"
+   ],
+   "description": "Get a TGT from a keytab",
+   "arg": "<keytab> <principal>"
+  },
+  {
+   "syntax": "kinit -R",
+   "matches": [
+    "-R"
+   ],
+   "description": "Renew a renewable TGT"
+  },
+  {
+   "syntax": "kvno <service>",
+   "matches": [],
+   "description": "Request a service ticket",
+   "arg": "<service>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-cached-kerberos-tickets",
+   "title": "List cached Kerberos tickets",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "klist",
+   "explain": {}
+  },
+  {
+   "id": "list-tickets-with-encryption-types",
+   "title": "List tickets with encryption types",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "klist -e",
+   "explain": {}
+  },
+  {
+   "id": "principals-key-versions-and-encryption-types",
+   "title": "Principals, key versions and encryption types",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "klist -k -t -e /etc/krb5.keytab",
+   "purpose": "Principals, key versions and encryption types; needs read access to the keytab.",
+   "explain": {}
+  },
+  {
+   "id": "request-a-ticket-granting-ticket",
+   "title": "Request a ticket-granting ticket",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "kinit <user>@<REALM>",
+   "explain": {},
+   "purpose": "Prompts for the password and stores the TGT in the credential cache."
+  }
+ ]
+}

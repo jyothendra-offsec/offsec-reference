@@ -1,0 +1,46 @@
+{
+ "id": "debugfs",
+ "name": "debugfs",
+ "category": "linux-assessment",
+ "class": "administration",
+ "purpose": "e2fsprogs file-system debugger for ext2/3/4 that reads (and with -w writes) a file system directly from its block device.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "e2fsprogs"
+ ],
+ "docs": "https://man7.org/linux/man-pages/man8/debugfs.8.html",
+ "limitations": "Reading the block device bypasses file permissions entirely, which is why read access to disk devices (the disk group) is equivalent to root. Writing to a mounted file system can corrupt it.",
+ "defensive": "Membership of the disk group, and processes opening /dev/sd* or /dev/nvme* devices, are worth alerting on.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "debugfs usage text (e2fsprogs 1.47)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-R <request>",
+   "matches": [
+    "-R"
+   ],
+   "description": "Run one request and exit",
+   "arg": "<request>"
+  },
+  {
+   "syntax": "-w",
+   "matches": [
+    "-w"
+   ],
+   "description": "Open read-write"
+  },
+  {
+   "syntax": "-c",
+   "matches": [
+    "-c"
+   ],
+   "description": "Catastrophic mode: read-only, skip bitmaps"
+  }
+ ]
+}

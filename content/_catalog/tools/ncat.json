@@ -1,0 +1,62 @@
+{
+ "id": "ncat",
+ "name": "Ncat",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Nmap project's netcat with TLS, proxy and access-control support.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "ncat"
+ ],
+ "docs": "https://nmap.org/ncat/guide/index.html",
+ "aliases": [
+  "ncat"
+ ],
+ "limitations": "Options differ from other netcat variants.",
+ "defensive": "Same as netcat; TLS mode hides content from network inspection.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "ncat --help (Ncat 7.94SVN)",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "--ssl",
+   "matches": [
+    "--ssl"
+   ],
+   "description": "Connect or listen with TLS"
+  },
+  {
+   "syntax": "-v",
+   "matches": [
+    "-v"
+   ],
+   "description": "Verbose"
+  },
+  {
+   "syntax": "-w <time>",
+   "matches": [
+    "-w"
+   ],
+   "description": "Connect timeout",
+   "arg": "<time>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "open-a-tls-connection-and-see-the-handshake-details",
+   "title": "Open a TLS connection and see the handshake details",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "ncat --ssl -v <target> 443",
+   "purpose": "Open a TLS connection and see the handshake details.",
+   "explain": {}
+  }
+ ]
+}

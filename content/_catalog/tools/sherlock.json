@@ -1,0 +1,22 @@
+{
+ "id": "sherlock",
+ "name": "Sherlock",
+ "category": "windows-assessment",
+ "class": "research",
+ "purpose": "Deprecated PowerShell script that checked for missing privilege-escalation patches.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://github.com/rasta-mouse/Sherlock",
+ "aliases": [
+  "sherlock"
+ ],
+ "limitations": "Deprecated by its author in favour of Watson.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

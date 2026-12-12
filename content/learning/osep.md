@@ -1,6 +1,8 @@
 ---
 title: "OSEP study map"
 description: "PEN-300 | Enterprise Windows trust and telemetry"
+class: administration
+type: overview
 related:
   - "windows/service-identity"
   - "detection/account-changes"

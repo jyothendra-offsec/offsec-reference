@@ -1,6 +1,8 @@
 ---
 title: "ATT&CK detection and mitigation"
 description: "Relate identity, scripting, service changes and remote access to telemetry and control checks."
+class: defensive
+type: overview
 attack:
   - T1059
   - T1078

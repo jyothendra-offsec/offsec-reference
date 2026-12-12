@@ -1,0 +1,34 @@
+{
+ "id": "icacls",
+ "name": "icacls",
+ "category": "windows-assessment",
+ "class": "administration",
+ "purpose": "Displays and changes discretionary ACLs on files and folders.",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/icacls",
+ "aliases": [
+  "icacls"
+ ],
+ "limitations": "Changing ACLs is an administrative action; reading them is assessment.",
+ "defensive": "Permission changes raise event 4670 when object auditing is on.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn reference",
+  "date": null,
+  "version": null
+ },
+ "commands": [
+  {
+   "id": "who-can-modify-a-service-binary-look-for-f",
+   "title": "Who can modify a service binary? Look for (F)",
+   "level": "beginner",
+   "lang": "cmd",
+   "code": "icacls \"C:\\Program Files\\<vendor>\\<app>.exe\"",
+   "class": "assessment",
+   "purpose": "Who can modify a service binary? Look for (F), (M) or (W) for Users or Everyone.",
+   "explain": {}
+  }
+ ]
+}

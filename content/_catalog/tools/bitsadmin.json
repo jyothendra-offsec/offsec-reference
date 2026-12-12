@@ -1,0 +1,22 @@
+{
+ "id": "bitsadmin",
+ "name": "bitsadmin",
+ "category": "remote-execution-and-transfer",
+ "class": "administration",
+ "purpose": "Manages Background Intelligent Transfer Service jobs (deprecated in favour of BitsTransfer cmdlets).",
+ "platforms": [
+  "Windows"
+ ],
+ "docs": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bitsadmin",
+ "aliases": [
+  "bitsadmin"
+ ],
+ "limitations": "Deprecated.",
+ "defensive": "Microsoft-Windows-Bits-Client/Operational log records jobs and URLs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Microsoft Learn reference",
+  "date": null,
+  "version": null
+ }
+}

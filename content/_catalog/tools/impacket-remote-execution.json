@@ -1,0 +1,36 @@
+{
+ "id": "impacket-remote-execution",
+ "name": "Impacket remote execution",
+ "category": "remote-execution-and-transfer",
+ "class": "sensitive",
+ "purpose": "psexec.py, smbexec.py, wmiexec.py, atexec.py and dcomexec.py: remote command execution over SMB, WMI, Task Scheduler and DCOM.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "impacket-scripts"
+ ],
+ "docs": "https://github.com/fortra/impacket",
+ "aliases": [
+  "psexec.py",
+  "wmiexec.py",
+  "smbexec.py",
+  "atexec.py",
+  "dcomexec.py",
+  "impacket-psexec",
+  "impacket-wmiexec",
+  "impacket-smbexec",
+  "impacket-atexec",
+  "impacket-dcomexec"
+ ],
+ "limitations": "Listed without usage.",
+ "defensive": "Service creation (7045), WMI process creation (wmiprvse.exe children), scheduled task events (4698), cmd.exe output redirected to ADMIN$.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Script help (Impacket 0.13.1)",
+  "date": null,
+  "version": null
+ }
+}

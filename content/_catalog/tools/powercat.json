@@ -1,0 +1,25 @@
+{
+ "id": "powercat",
+ "name": "powercat",
+ "category": "frameworks-and-payloads",
+ "class": "sensitive",
+ "purpose": "PowerShell implementation of netcat, including reverse and bind shells.",
+ "platforms": [
+  "Windows"
+ ],
+ "packages": [
+  "powercat"
+ ],
+ "docs": "https://github.com/besimorhino/powercat",
+ "aliases": [
+  "powercat"
+ ],
+ "limitations": "Payload and evasion tooling is described without usage in this reference.",
+ "defensive": "Covered on the defense-evasion pages: AMSI, Script Block Logging, ASR rules, application control and EDR behaviour detections.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project documentation (purpose only)",
+  "date": null,
+  "version": null
+ }
+}

@@ -1,6 +1,8 @@
 ---
 title: "Cloud security"
 description: "Distinguish who may assume an IAM role from what the resulting session may do."
+class: defensive
+type: overview
 status: "unverified"
 platform:
   - "AWS"
@@ -9,8 +11,8 @@ difficulty: "foundational"
 certifications:
   - "Security+"
   - "CRTE"
-sources:
-  - role-review-reference
+references:
+  - aws-iam-roles
 tools:
   - AWS IAM console
 ---

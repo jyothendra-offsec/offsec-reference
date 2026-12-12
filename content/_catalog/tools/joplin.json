@@ -1,0 +1,24 @@
+{
+ "id": "joplin",
+ "name": "Joplin",
+ "category": "utilities",
+ "class": "administration",
+ "purpose": "Open-source note-taking application with end-to-end encrypted sync.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "docs": "https://joplinapp.org/",
+ "aliases": [
+  "joplin"
+ ],
+ "limitations": "Store engagement notes encrypted and only for the retention period agreed with the client.",
+ "defensive": "Not applicable.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project website",
+  "date": null,
+  "version": null
+ }
+}

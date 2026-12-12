@@ -1,0 +1,105 @@
+{
+ "id": "rustscan",
+ "name": "RustScan",
+ "category": "discovery-and-scanning",
+ "class": "assessment",
+ "purpose": "Fast TCP port discovery that hands the open ports to Nmap for service detection.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "rustscan"
+ ],
+ "docs": "https://github.com/bee-san/RustScan/wiki",
+ "repo": "https://github.com/bee-san/RustScan",
+ "aliases": [
+  "rustscan"
+ ],
+ "limitations": "Its speed comes from very high connection rates, which can overwhelm fragile hosts and trip rate limits; tune --batch-size and --ulimit. Results still need Nmap for service detail.",
+ "defensive": "Bursts of thousands of connection attempts per second are easy to spot in firewall and IDS logs.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Option definitions in src/input.rs and the project wiki",
+  "date": null,
+  "version": null
+ },
+ "flags": [
+  {
+   "syntax": "-a, --addresses",
+   "matches": [
+    "-a",
+    "--addresses"
+   ],
+   "description": "Targets: IPs, CIDR ranges, host names or a file"
+  },
+  {
+   "syntax": "-p, --ports",
+   "matches": [
+    "-p",
+    "--ports"
+   ],
+   "description": "Comma-separated ports"
+  },
+  {
+   "syntax": "-r, --range",
+   "matches": [
+    "-r",
+    "--range"
+   ],
+   "description": "Port range, for example 1-1000"
+  },
+  {
+   "syntax": "-b, --batch-size",
+   "matches": [
+    "-b",
+    "--batch-size"
+   ],
+   "description": "Ports scanned at once (default 4500)"
+  },
+  {
+   "syntax": "-t, --timeout",
+   "matches": [
+    "-t",
+    "--timeout"
+   ],
+   "description": "Milliseconds to wait for a port (default 1500)"
+  },
+  {
+   "syntax": "-u, --ulimit",
+   "matches": [
+    "-u",
+    "--ulimit"
+   ],
+   "description": "Raise the open-file limit (Unix)"
+  },
+  {
+   "syntax": "--top",
+   "matches": [
+    "--top"
+   ],
+   "description": "Scan the most common ports"
+  },
+  {
+   "syntax": "-- <nmap args>",
+   "matches": [],
+   "description": "Arguments after -- are passed to Nmap",
+   "arg": "<nmap args>"
+  }
+ ],
+ "commands": [
+  {
+   "id": "smaller-batch-size-for-lab-hosts",
+   "title": "Smaller batch size for lab hosts",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "rustscan -a <target> -b 500 -- -sV -oA scans/<host>",
+   "purpose": "Smaller batch size for lab hosts; open ports go to Nmap -sV.",
+   "explain": {
+    "-sV": "Passed to Nmap: probe open ports for service versions.",
+    "-oA": "Passed to Nmap: write normal, XML and grepable output with this base name."
+   }
+  }
+ ]
+}

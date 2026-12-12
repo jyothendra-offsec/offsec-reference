@@ -1,0 +1,27 @@
+{
+ "id": "dirbuster",
+ "name": "DirBuster",
+ "category": "web-testing",
+ "class": "assessment",
+ "purpose": "OWASP Java GUI for web content discovery; its wordlists are still shipped by Kali.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "dirbuster"
+ ],
+ "docs": "https://owasp.org/www-project-dirbuster/",
+ "aliases": [
+  "dirbuster"
+ ],
+ "limitations": "Inactive project.",
+ "defensive": "Same as ffuf.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "OWASP project page (inactive project)",
+  "date": null,
+  "version": null
+ }
+}

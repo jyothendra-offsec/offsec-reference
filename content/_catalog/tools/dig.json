@@ -1,0 +1,289 @@
+{
+ "id": "dig",
+ "name": "dig",
+ "category": "dns-and-osint",
+ "class": "assessment",
+ "purpose": "DNS lookup utility from BIND for querying any record type and testing zone transfers.",
+ "platforms": [
+  "Linux",
+  "Windows",
+  "macOS"
+ ],
+ "packages": [
+  "bind9-dnsutils"
+ ],
+ "executables": [
+  "dig"
+ ],
+ "docs": "https://bind9.readthedocs.io/en/latest/manpages.html",
+ "aliases": [
+  "dig"
+ ],
+ "overview": "dig sends a DNS query and prints the reply as the server sent it: header flags, response code and each section (question, answer, authority, additional). Unlike a resolver library it shows which server answered and whether the answer is authoritative, which makes it the standard tool for checking DNS records during reconnaissance and troubleshooting.",
+ "io": "Input: a name, a record type and optionally a server (@server). Output: the full reply, or only the record data with +short; +noall +answer prints just the answer section.",
+ "workflow": [
+  "List the domain's name servers (NS) and mail servers (MX).",
+  "Query records from an authoritative server with @<nameserver>.",
+  "Read TXT records for SPF, DMARC and verification tokens.",
+  "Check whether a zone transfer is refused (it should be)."
+ ],
+ "troubleshooting": [
+  [
+   ";; connection timed out; no servers could be reached",
+   "The server is unreachable on UDP 53 or the port is wrong. Try +tcp, or check -p and firewalls."
+  ],
+  [
+   "status: NXDOMAIN",
+   "The name does not exist on that server. Check spelling and which server you asked."
+  ],
+  [
+   "status: REFUSED or SERVFAIL",
+   "The server will not answer for that zone or cannot resolve it. Ask an authoritative server for the zone."
+  ],
+  [
+   "; Transfer failed.",
+   "The server refused the AXFR request. This is the expected, secure result."
+  ]
+ ],
+ "limitations": "Shows what one resolver returns; split-horizon DNS gives different answers inside and outside.",
+ "defensive": "DNS server query logs show the queries. Zone transfer requests (AXFR) from addresses that are not secondary servers are worth alerting on; restrict transfers with allow-transfer or TSIG keys.",
+ "related": [
+  "nslookup",
+  "dnsrecon",
+  "dnsenum",
+  "whois",
+  "amass"
+ ],
+ "verification": {
+  "status": "verified",
+  "checked": "dig -h, and queries against a local authoritative test zone",
+  "date": "2026-12-07",
+  "version": "BIND 9.18.39 (Ubuntu 24.04)",
+  "sources": [
+   "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility"
+  ]
+ },
+ "flags": [
+  {
+   "syntax": "@<server>",
+   "matches": [
+    "@"
+   ],
+   "arg": "<server>",
+   "group": "Server",
+   "description": "The DNS server to query; without it dig uses the servers in /etc/resolv.conf."
+  },
+  {
+   "syntax": "<type>",
+   "matches": [],
+   "group": "Query",
+   "description": "Record type: A, AAAA, MX, NS, SOA, TXT, CNAME, PTR, AXFR and others; the default is A.",
+   "default": "A"
+  },
+  {
+   "syntax": "-t <type>",
+   "matches": [
+    "-t"
+   ],
+   "arg": "<type>",
+   "group": "Query",
+   "description": "Record type, given as an option."
+  },
+  {
+   "syntax": "-x <ip>",
+   "matches": [
+    "-x"
+   ],
+   "arg": "<ip>",
+   "group": "Query",
+   "description": "Reverse lookup: builds the in-addr.arpa (or ip6.arpa) name and asks for its PTR record."
+  },
+  {
+   "syntax": "-p <port>",
+   "matches": [
+    "-p"
+   ],
+   "arg": "<port>",
+   "default": "53",
+   "group": "Server",
+   "description": "Port of the DNS server."
+  },
+  {
+   "syntax": "-4 / -6",
+   "matches": [
+    "-4",
+    "-6"
+   ],
+   "group": "Server",
+   "description": "Use only IPv4 or only IPv6 transport."
+  },
+  {
+   "syntax": "+short",
+   "matches": [
+    "+short"
+   ],
+   "group": "Display",
+   "description": "Print only the record data, one per line."
+  },
+  {
+   "syntax": "+noall",
+   "matches": [
+    "+noall"
+   ],
+   "group": "Display",
+   "description": "Turn off every display section; combine with +answer to see only the answer."
+  },
+  {
+   "syntax": "+answer",
+   "matches": [
+    "+answer"
+   ],
+   "group": "Display",
+   "description": "Show the answer section."
+  },
+  {
+   "syntax": "+tcp",
+   "matches": [
+    "+tcp"
+   ],
+   "group": "Transport",
+   "description": "Query over TCP instead of UDP."
+  },
+  {
+   "syntax": "+trace",
+   "matches": [
+    "+trace"
+   ],
+   "group": "Query",
+   "description": "Follow delegation from the root servers down to the authoritative server, showing each step."
+  },
+  {
+   "syntax": "+norecurse",
+   "matches": [
+    "+norecurse"
+   ],
+   "group": "Query",
+   "description": "Clear the recursion-desired flag, so a server answers only from its own data or cache."
+  }
+ ],
+ "commands": [
+  {
+   "id": "list-a-domains-name-servers",
+   "title": "List a domain's name servers",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dig +short NS <domain>",
+   "purpose": "Prints the name servers responsible for the domain.",
+   "explain": {
+    "NS": "Record type: name server records."
+   },
+   "output": "One host name per line, each ending with a dot, for example \"ns1.lab.test.\".",
+   "when": "Start of DNS reconnaissance: these are the authoritative servers to query next.",
+   "mistakes": [
+    "Reading the answer from a caching resolver as current: query the listed server with @ to see its own data."
+   ],
+   "prerequisites": "The domain must be in scope.",
+   "scope": "One query to the configured resolver.",
+   "docs": "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility",
+   "status": "verified"
+  },
+  {
+   "id": "show-only-the-answer-section",
+   "title": "Show only the answer section",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dig @<nameserver> <domain> MX +noall +answer",
+   "purpose": "Asks a chosen server for the domain's mail servers and prints only the answer records with their TTL.",
+   "explain": {
+    "MX": "Record type: mail exchanger records."
+   },
+   "output": "Lines such as \"lab.test.  300  IN  MX  10 mail.lab.test.\": name, TTL, class, type, preference and mail host.",
+   "when": "When you need TTLs and record types but not the full reply.",
+   "mistakes": [
+    "Putting +noall after +answer: options are applied in order, so +noall then turns the answer off again."
+   ],
+   "prerequisites": "The domain and server must be in scope.",
+   "scope": "One query to the chosen server.",
+   "docs": "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility",
+   "status": "verified"
+  },
+  {
+   "id": "read-txt-records",
+   "title": "Read TXT records",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dig +short <domain> TXT",
+   "purpose": "Prints the domain's TXT records, which hold SPF policy, verification tokens and other text.",
+   "explain": {
+    "TXT": "Record type: text records."
+   },
+   "output": "Quoted strings, one record per line, such as \"v=spf1 mx -all\".",
+   "when": "Reviewing email authentication (SPF; DMARC is at _dmarc.<domain>) and third-party services in use.",
+   "mistakes": [
+    "Expecting DMARC under the domain itself: query _dmarc.<domain> TXT."
+   ],
+   "prerequisites": "The domain must be in scope.",
+   "scope": "One query to the configured resolver.",
+   "docs": "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility",
+   "status": "verified"
+  },
+  {
+   "id": "reverse-lookup-an-address",
+   "title": "Reverse-lookup an address",
+   "level": "beginner",
+   "lang": "bash",
+   "code": "dig -x <ip> +short",
+   "purpose": "Prints the PTR record (host name) for an IP address.",
+   "explain": {},
+   "output": "A host name ending with a dot, for example \"lab.test.\", or nothing if no PTR record exists.",
+   "when": "Naming addresses found during a scan.",
+   "mistakes": [
+    "Treating an empty result as \"no host\": many addresses simply have no PTR record."
+   ],
+   "prerequisites": "The address must be in scope.",
+   "scope": "One query to the configured resolver.",
+   "docs": "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility",
+   "status": "verified"
+  },
+  {
+   "id": "a-refusal-is-the-expected-healthy-result",
+   "title": "A refusal is the expected, healthy result",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "dig @<nameserver> <domain> AXFR",
+   "purpose": "Asks an authoritative server for a full copy of the zone. A correctly configured server refuses; an allowed transfer exposes every record in the zone.",
+   "explain": {
+    "AXFR": "Full zone transfer request (sent over TCP)."
+   },
+   "output": "\"; Transfer failed.\" when refused. When allowed, every record of the zone is printed, beginning and ending with its SOA record (RFC 5936).",
+   "when": "Checking each authoritative server of an in-scope domain for transfer restrictions.",
+   "mistakes": [
+    "Testing only one name server: each listed server has its own configuration."
+   ],
+   "prerequisites": "The domain and its name servers must be in scope; some agreements exclude third-party DNS providers.",
+   "scope": "One TCP connection to the server per request.",
+   "docs": "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility",
+   "status": "verified"
+  },
+  {
+   "id": "query-over-tcp",
+   "title": "Query over TCP",
+   "level": "intermediate",
+   "lang": "bash",
+   "code": "dig @<nameserver> +tcp <domain> NS +short",
+   "purpose": "Sends the query over TCP instead of UDP.",
+   "explain": {
+    "NS": "Record type: name server records."
+   },
+   "output": "The same records as over UDP, for example \"ns1.lab.test.\".",
+   "when": "When UDP 53 is filtered but TCP 53 is open, or to check that a server answers over TCP.",
+   "mistakes": [
+    "Concluding a server is down after a UDP timeout without trying TCP."
+   ],
+   "prerequisites": "The server must be in scope.",
+   "scope": "One TCP connection to the server.",
+   "docs": "https://bind9.readthedocs.io/en/v9.18.39/manpages.html#dig-dns-lookup-utility",
+   "status": "verified"
+  }
+ ]
+}

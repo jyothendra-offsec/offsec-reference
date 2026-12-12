@@ -1,0 +1,25 @@
+{
+ "id": "rdesktop",
+ "name": "rdesktop",
+ "category": "service-clients",
+ "class": "administration",
+ "purpose": "Older open-source RDP client.",
+ "platforms": [
+  "Linux"
+ ],
+ "packages": [
+  "rdesktop"
+ ],
+ "docs": "https://github.com/rdesktop/rdesktop",
+ "aliases": [
+  "rdesktop"
+ ],
+ "limitations": "Unmaintained; lacks modern NLA features. Prefer FreeRDP.",
+ "defensive": "Same as other RDP clients.",
+ "verification": {
+  "status": "needs-review",
+  "checked": "Project README",
+  "date": null,
+  "version": null
+ }
+}

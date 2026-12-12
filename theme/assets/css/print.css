@@ -59,7 +59,7 @@
   pre.code { overflow: visible; color: #000; white-space: pre-wrap; overflow-wrap: anywhere; }
   pre.code code { width: auto; }
   .code span { color: #000 !important; font-style: normal !important; }
-  .code .c, .code .c1, .code .cm, .code .ch, .code .cs { color: #555 !important; font-style: italic !important; }
+  .code .t-com { color: #555 !important; font-style: italic !important; }
 
   .prose :not(pre) > code { border-color: #bbb; background: #f3f3f3; color: #000; }
   .table-wrap { overflow: visible; border-color: #bbb; }

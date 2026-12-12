@@ -60,6 +60,7 @@
 {% set entry = cat.index or cat.pages[0] %}
 {% set other_pages = cat.topics | rejectattr("id", "equalto", entry.id) | list %}
 <section class="category" aria-labelledby="osr-cat-{{ cat.id }}">
+<span class="category-count" aria-hidden="true">{{ "%02d" | format(cat.pages | length) }}</span>
 <div class="category-head">
 <span class="nav-section-icon category-icon" data-lucide="{{ category_icons.get(cat.id, 'book-open') }}" aria-hidden="true"></span>
 <h3 class="category-title" id="osr-cat-{{ cat.id }}"><a href="{{ href(entry) }}">{{ cat.title }}</a></h3>

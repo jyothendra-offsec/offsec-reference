@@ -9,7 +9,7 @@
     },
     {
       "old": "Every file starts with enumeration — run those first and let the output tell you which exploit path applies.",
-      "new": "The privilege escalation categories start with enumeration — run those first and let the output tell you which exploit path applies.",
+      "new": "The privilege escalation categories start with enumeration — run those first and let the output tell you which path applies.",
       "reason": "Files became categories of short pages; the sentence now names the categories that start with enumeration."
     },
     {
@@ -24,7 +24,7 @@
     },
     {
       "old": "DNS (53) — see section 2.",
-      "new": "See DNS enumeration.",
+      "new": "DNS enumeration",
       "reason": "Section numbers no longer exist. The heading is now 'DNS (53)' with a link to the DNS enumeration page."
     },
     {
@@ -48,19 +48,14 @@
       "reason": "Cross-reference to a legacy file rewritten as a link to the category page."
     },
     {
-      "old": "Linux Privilege Escalation",
-      "new": "Linux privilege escalation",
-      "reason": "Legacy file title, now the category title (sentence case)."
-    },
-    {
       "old": "Sudo rights (the #1 fast win)",
-      "new": "Sudo rights",
-      "reason": "Section heading became the page title; the qualifier opens the description ('The #1 fast win')."
+      "new": "sudoers rules grant root",
+      "reason": "Section heading became the page title 'sudo'; the qualifier is restated in the description."
     },
     {
       "old": "Kernel exploits (last resort — can crash the box)",
-      "new": "Last resort — can crash the box.",
-      "reason": "Section heading became the page title 'Kernel exploits'; the warning became a CAUTION callout at the top of the page."
+      "new": "Kernel and package vulnerabilities",
+      "reason": "Section heading became the page title 'Kernel and package vulnerabilities'; the warning became a CAUTION callout at the top of the page."
     },
     {
       "old": "Containers / Docker / LXD group",
@@ -69,13 +64,13 @@
     },
     {
       "old": "Credential / secret hunting",
-      "new": "Credential and secret hunting",
-      "reason": "Section heading became the page title."
+      "new": "Credential hunting in files and histories",
+      "reason": "Section heading became the credentials category's page title."
     },
     {
       "old": "Spawn / stabilize a shell",
-      "new": "Spawn and stabilize a shell",
-      "reason": "Section heading became the page title."
+      "new": "Shells",
+      "reason": "Section heading became the post-exploitation page title 'Shells'."
     },
     {
       "old": "More escalation vectors",
@@ -84,13 +79,8 @@
     },
     {
       "old": "Container escapes (more)",
-      "new": "Container escapes",
-      "reason": "'(more)' pointed back at legacy §11; on the merged page the subsection follows those checks directly."
-    },
-    {
-      "old": "Windows Privilege Escalation",
-      "new": "Windows privilege escalation",
-      "reason": "Legacy file title, now the category title (sentence case)."
+      "new": "Escaping from a container",
+      "reason": "'(more)' pointed back at legacy §11; the content is now the 'Escaping from a container' section of the Containers page."
     },
     {
       "old": "Token privileges (fast SYSTEM if present)",
@@ -109,13 +99,13 @@
     },
     {
       "old": "Kernel / OS exploits (match to patch level)",
-      "new": "Kernel and OS exploits",
-      "reason": "Section heading became the page title; the qualifier is in the description ('Match the patch level')."
+      "new": "Windows kernel and component vulnerabilities",
+      "reason": "Section heading became the page title 'Windows kernel and component vulnerabilities'; the qualifier is in the description."
     },
     {
       "old": "Stabilize / move",
-      "new": "Stabilize and move",
-      "reason": "Section heading became the page title."
+      "new": null,
+      "reason": "Umbrella heading of an appended section; stabilizing a shell is covered on Shells and moving between hosts on Lateral movement, neither of which repeats this exact heading text."
     },
     {
       "old": "Privilege table & more vectors",
@@ -124,8 +114,8 @@
     },
     {
       "old": "DLL hijacking (worked flow)",
-      "new": "Worked flow",
-      "reason": "On the DLL hijacking page the 'DLL hijacking' prefix is redundant."
+      "new": "DLL search order hijacking",
+      "reason": "On the Windows services page this is the 'DLL search order hijacking' section."
     },
     {
       "old": "Active Directory Privilege Escalation",
@@ -134,8 +124,8 @@
     },
     {
       "old": "AD CS abuse (Certipy) — often the cleanest DA path",
-      "new": "AD CS abuse",
-      "reason": "Section heading became the page title; Certipy and 'often the cleanest DA path' are in the description."
+      "new": "Active Directory Certificate Services",
+      "reason": "Section heading became the page title 'Active Directory Certificate Services (ADCS)'; Certipy is named under Relevant tools, as a read-only discovery tool rather than a full exploitation walkthrough."
     },
     {
       "old": "Persistence / golden & silver tickets (post-DA, lab/engagement scope)",
@@ -144,8 +134,8 @@
     },
     {
       "old": "ZeroLogon / known DC CVEs (destructive — test carefully)",
-      "new": "Destructive — test carefully.",
-      "reason": "Section heading became the page title 'Known DC vulnerabilities'; ZeroLogon is in the description and the warning became a CAUTION callout."
+      "new": "Zerologon and other DC-specific CVEs",
+      "reason": "Section heading became the page title 'Domain controller vulnerabilities'; the destructive-testing warning is stated in the technical explanation rather than reproduced as a runnable proof-of-concept."
     },
     {
       "old": "Trusts / cross-domain & forest",
@@ -169,8 +159,8 @@
     },
     {
       "old": "Metasploit pivoting (if you're in MSF)",
-      "new": "Metasploit pivoting",
-      "reason": "Section heading became the page title; 'if you're in MSF' ends the description."
+      "new": "Metasploit routing and SOCKS",
+      "reason": "Section heading became the page title 'Metasploit routing and SOCKS'; 'if you're in MSF' is restated in the description."
     },
     {
       "old": "More pivots",
@@ -194,13 +184,13 @@
     },
     {
       "old": "Persistence (scope-approved; always document for cleanup)",
-      "new": "Scope-approved only; always document for cleanup and log every change.",
-      "reason": "Section heading became the page title 'Persistence'; the qualifier became a WARNING callout at the top of the page."
+      "new": "Persistence",
+      "reason": "Section heading became the page title 'Persistence'; the scope qualifier is restated in the description rather than reproduced as the original parenthetical."
     },
     {
       "old": "AD-level persistence (golden/silver tickets, DCSync rights, AdminSDHolder, Shadow Credentials, DSRM) lives in ../privilege-escalation/active-directory-privesc.md.",
-      "new": "AD-level persistence (golden/silver tickets, DCSync rights, AdminSDHolder, Shadow Credentials, DSRM) lives in Domain persistence and ACL abuse.",
-      "reason": "Legacy file path replaced with links to the two pages that now hold these techniques."
+      "new": "ACL abuse",
+      "reason": "Legacy file path replaced with links to the active-directory pages that now hold these techniques (Domain persistence for golden/silver tickets and DSRM/AdminSDHolder, ACL abuse for DCSync rights and Shadow Credentials)."
     },
     {
       "old": "Credential looting — expanded",
@@ -211,18 +201,18 @@
   "code": [
     {
       "old": "# Match versions found in section 5 to CVEs; verify before firing.",
-      "new": "# Match versions found in per-service enumeration to CVEs; verify before firing.",
-      "reason": "Code comment referred to a section number that no longer exists; it now names the page."
+      "new": null,
+      "reason": "Code comment referred to a section number that no longer exists. The example command it annotated was split across the relevant per-service enumeration pages without this comment; the surrounding prose names the page instead."
     },
     {
       "old": "# full web enum -> section 6",
-      "new": "# full web enum -> see Web application enumeration",
-      "reason": "Code comment referred to a section number; it now names the page, and a link follows the block."
+      "new": null,
+      "reason": "Code comment referred to a section number that no longer exists. The command it annotated moved to the information-gathering pages without this comment; a link to Web application enumeration follows the block instead."
     },
     {
       "old": "# others: busybox nc / mkfifo / socat / python / perl — see post-exploitation.md",
-      "new": "# others: busybox nc / mkfifo / socat / python / perl — see Post-exploitation › Shells",
-      "reason": "Code comment referred to a legacy file; it now names the page, and a link follows the block."
+      "new": null,
+      "reason": "Code comment referred to a legacy file that no longer exists. The command it annotated moved to the Shells page without this comment; prose on that page names the alternatives instead."
     },
     {
       "old": "---",

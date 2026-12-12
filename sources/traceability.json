@@ -1386,6 +1386,41 @@
    "dest": "tunneling-and-pivoting/restricted-egress#dns-tunnels",
    "reason": "dnscat2 is a command-and-control channel; described as a concept with detection, commands not reproduced"
   },
+  "oscp-notes:11": {
+   "treatment": "concept",
+   "dest": "active-directory/index",
+   "reason": "chapter-level AD theory overview; specific sub-sections are mapped individually below or covered across the active-directory section's pages"
+  },
+  "oscp-notes:12": {
+   "treatment": "concept",
+   "dest": "active-directory/enumeration",
+   "reason": "chapter-level AD enumeration content, covered across enumeration.md, ldap.md, bloodhound-and-powerview.md, roasting.md, group-policy.md and managed-accounts-and-laps.md"
+  },
+  "oscp-notes:13": {
+   "treatment": "concept",
+   "dest": "active-directory/acl-abuse",
+   "reason": "chapter-level AD attack content, covered across roasting.md, domain-persistence.md, credential-access.md, pass-the-hash.md, acl-abuse.md and delegation-and-coercion.md as read-only, non-executable technique explanations"
+  },
+  "oscp-notes:14": {
+   "treatment": "concept",
+   "dest": "active-directory/lateral-movement",
+   "reason": "chapter-level AD lateral movement content, covered as read-only technique explanations with detection and mitigation rather than runnable command sequences"
+  },
+  "osep-notes:11": {
+   "treatment": "concept",
+   "dest": "database-security/mssql",
+   "reason": "chapter-level MSSQL content, covered across mssql.md, mssql-linked-servers-and-relay.md and mssql-privilege-escalation.md"
+  },
+  "osep-notes:12": {
+   "treatment": "concept",
+   "dest": "active-directory/enumeration",
+   "reason": "chapter-level AD enumeration content, overlapping oscp-notes:12 and covered the same way"
+  },
+  "osep-notes:13": {
+   "treatment": "concept",
+   "dest": "active-directory/acl-abuse",
+   "reason": "chapter-level AD attack content, overlapping oscp-notes:13 and covered the same way"
+  },
   "oscp-notes:11.2": {
    "treatment": "migrated",
    "dest": "credentials/kerberos#how-kerberos-works"

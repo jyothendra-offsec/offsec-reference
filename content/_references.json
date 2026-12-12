@@ -254,6 +254,11 @@
   "url": "https://attack.mitre.org/techniques/T1069/001/",
   "publisher": "MITRE ATT&CK"
  },
+ "attack-t1069-002": {
+  "title": "T1069.002 Permission Groups Discovery: Domain Groups",
+  "url": "https://attack.mitre.org/techniques/T1069/002/",
+  "publisher": "MITRE ATT&CK"
+ },
  "attack-t1070": {
   "title": "T1070 Indicator Removal",
   "url": "https://attack.mitre.org/techniques/T1070/",

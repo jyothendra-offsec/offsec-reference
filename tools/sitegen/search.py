@@ -43,12 +43,16 @@ def build_index(site):
                 records.append([pi, "flag-reference", f["syntax"], _text(f["description"], " ".join(f["matches"])),
                                 "flag", tool["name"]])
             for s in page.sections:
-                if s["id"] in ("limitations", "detection-and-defence", "troubleshooting", "workflow"):
+                if s["id"]:
                     records.append([pi, s["id"], s["title"], s["text"], "page", ""])
             continue
         if page.generated:
-            # Listing pages repeat what the tool records already hold; index their top only.
+            # Listing pages mostly repeat what the tool records already hold, but each
+            # heading in their own TOC still needs a record of its own to be findable.
             records.append([pi, "", page.title, page.description, "page", ""])
+            for s in page.sections:
+                if s["id"]:
+                    records.append([pi, s["id"], s["title"], s["text"], "page", ""])
             continue
         for section in page.sections:
             # The page-top record has no heading of its own; it is found under the page title.

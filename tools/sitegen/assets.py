@@ -1,6 +1,8 @@
 """Bundle the theme's CSS and JavaScript into fingerprinted files."""
 import hashlib
 import os
+from pathlib import Path
+from shutil import copyfile
 
 CSS = ["tokens.css", "base.css", "layout.css", "components.css", "prose.css",
        "code.css", "catalog.css", "search.css", "home.css", "print.css"]
@@ -37,4 +39,10 @@ def write_assets(theme_dir, out_dir, search_index_js):
     with open(os.path.join(out_dir, "assets", "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(favicon)
     urls["favicon"] = "assets/favicon.svg"
+    fonts = Path(out_dir) / "assets" / "fonts"
+    fonts.mkdir(exist_ok=True)
+    for name in ("inter.woff2", "jetbrains-mono.woff2"):
+        copyfile(Path(assets_dir) / "fonts" / name, fonts / name)
+    icons = (Path(assets_dir) / "vendor" / "lucide.min.js").read_text(encoding="utf-8")
+    urls["icons"] = _write(out_dir, "lucide", "js", icons)
     return urls

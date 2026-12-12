@@ -192,6 +192,80 @@
       "generated": "tools"
     },
     {
+      "id": "web",
+      "title": "Web application security",
+      "pages": [
+        "web/access-decisions"
+      ]
+    },
+    {
+      "id": "network",
+      "title": "Network security",
+      "pages": [
+        "network/traffic-policy"
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Windows internals",
+      "pages": [
+        "windows/service-identity"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud security",
+      "pages": [
+        "cloud/role-review"
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting and remediation",
+      "pages": [
+        "reporting/retest"
+      ]
+    },
+    {
+      "id": "exercises",
+      "title": "Exercise planning",
+      "pages": [
+        "exercises/scope"
+      ]
+    },
+    {
+      "id": "detection",
+      "title": "Detection engineering",
+      "pages": [
+        "detection/account-changes",
+        "detection/attack-defense"
+      ]
+    },
+    {
+      "id": "learning",
+      "title": "Certification and learning maps",
+      "pages": [
+        "learning/index",
+        "learning/oscp",
+        "learning/osep",
+        "learning/oswa",
+        "learning/oswe",
+        "learning/crtp",
+        "learning/crte",
+        "learning/htb",
+        "learning/tryhackme",
+        "learning/security-plus",
+        "learning/zero-point"
+      ]
+    },
+    {
+      "id": "catalog",
+      "title": "Tool index",
+      "pages": [
+        "catalog/tools"
+      ]
+    },
+    {
       "id": "about",
       "title": "About",
       "pages": [

@@ -17,6 +17,10 @@ GitHub: links between pages, heading anchors and callouts work in both places.
 > most jurisdictions. Nothing here is destructive (no ransomware/DoS), and it is
 > not a tool for mass or indiscriminate targeting.
 
+## Learning and review
+
+Use the [learning maps](content/learning/index.md) to follow a study sequence, the [tool index](content/catalog/tools.md) to choose an evidence source, and the [retest guide](content/reporting/retest.md) to document a fix. Search the site by platform, domain, tool, certification, or a mapped ATT&CK ID.
+
 ## Contents
 
 Start with [Getting started](content/getting-started.md), which covers
@@ -31,10 +35,7 @@ conventions, placeholders, verification status and tool sources.
 | Tunneling and pivoting | [`content/tunneling-and-pivoting/`](content/tunneling-and-pivoting/) |
 | Post-exploitation | [`content/post-exploitation/`](content/post-exploitation/) |
 
-Every technical page is marked **Unverified**: the commands come from public
-references and have not been re-tested for this site. Lines with a known or
-suspected problem keep their original text and carry a **Needs review** note
-that explains the concern; the build prints how many there are.
+Legacy procedures await technical validation. Pages with flagged issues carry review notes. The [review states](content/getting-started.md#page-review-states) explain the evidence needed for verification.
 
 ## Build the site
 
@@ -111,3 +112,7 @@ site/               Build output, not committed
 Markdown rules the build enforces, and how to flag a command that needs
 review. Colours, type, components and accessibility decisions are described
 in [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md).
+
+## License
+
+Original project software uses the [MIT License](LICENSES/MIT.txt). Original documentation uses [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Third-party material retains its own terms. See the [licensing notice](LICENSE).

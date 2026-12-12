@@ -92,6 +92,17 @@ every technical page is marked **Unverified**. Lines with a known or suspected
 problem carry a **Needs review** note that explains the concern. Check a
 command against the tool's own documentation before you rely on it.
 
+## Page review states
+
+| State | What the reader can rely on |
+| --- | --- |
+| Unverified | The page has no recorded technical verification. |
+| Needs review | A reviewer has identified a specific problem or stale assumption. |
+| Verified | A reviewer recorded a dated result, environment and source. Check that the environment matches yours. |
+| Deprecated | Historical material is retained so earlier references can still be understood. |
+
+Start with a [study map](learning/security-plus.md), find a [review tool](catalog/tools.md), or follow a [finding through retest](reporting/retest.md).
+
 ## Common tool sources (download to your own box)
 
 The [Security tools](tools/index.md) reference lists every tool with its

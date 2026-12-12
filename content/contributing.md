@@ -77,7 +77,7 @@ references:
 | `description` | Always | Shown under the title, in category overviews and in search results; also the page's meta description. |
 | `class` | Technical pages | One of `administration`, `defensive`, `assessment`, `lab-concept`, `sensitive`, `research`. See the [content policy](content-policy.md). |
 | `type` | No | `topic` (default), `overview` (default for `index.md`) or `guide` (project pages such as this one; takes no class). |
-| `status` | Technical pages | `unverified` is the only value. It shows the **Unverified** badge. |
+| `status` | Technical pages | One of `unverified`, `needs-review`, `verified`, or `deprecated`. See [review states](getting-started.md#page-review-states). `verified` also needs `last_verified`, `environment`, `evidence` and `references`. |
 | `related` | Topic pages | Page ids, listed under **Related topics**. |
 | `references` | Topic pages | Keys from `content/_references.json`, listed under **References**. |
 | `origin` | No | Where migrated legacy text came from. Not shown on the site. |

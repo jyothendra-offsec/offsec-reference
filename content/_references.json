@@ -779,6 +779,11 @@
   "url": "https://attack.mitre.org/techniques/T1649/",
   "publisher": "MITRE ATT&CK"
  },
+ "aws-iam-roles": {
+  "title": "IAM roles",
+  "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+  "publisher": "Amazon Web Services"
+ },
  "bind9-reference": {
   "title": "BIND 9 configuration reference (allow-transfer)",
   "url": "https://bind9.readthedocs.io/en/latest/reference.html",
@@ -837,6 +842,11 @@
  "cisa-sbd-default-passwords": {
   "title": "Secure by Design Alert: How Manufacturers Can Protect Customers by Eliminating Default Passwords",
   "url": "https://www.cisa.gov/resources-tools/resources/secure-design-alert-how-manufacturers-can-protect-customers-eliminating-default-passwords",
+  "publisher": "CISA"
+ },
+ "cisa-tabletop-exercises": {
+  "title": "CISA Tabletop Exercise Packages",
+  "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
   "publisher": "CISA"
  },
  "cisa-wdigest": {
@@ -2437,6 +2447,11 @@
  "nist-800-92": {
   "title": "NIST SP 800-92 Guide to Computer Security Log Management",
   "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+  "publisher": "NIST"
+ },
+ "nist-sp-800-41r1": {
+  "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+  "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
   "publisher": "NIST"
  },
  "nmap-book-man": {

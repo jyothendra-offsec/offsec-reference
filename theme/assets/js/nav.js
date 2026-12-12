@@ -21,7 +21,12 @@
     button.className = "nav-toggle";
     button.setAttribute("aria-controls", list.id);
     var label = document.createElement("span");
-    label.textContent = title.textContent.trim();
+    label.className = "nav-toggle-label";
+    const categoryIcon = document.createElement("span");
+    categoryIcon.dataset.lucide = title.dataset.sectionIcon;
+    categoryIcon.className = "nav-section-icon";
+    categoryIcon.setAttribute("aria-hidden", "true");
+    label.append(categoryIcon, title.textContent.trim());
     button.appendChild(label);
     button.appendChild(OSR.chevron());
     title.textContent = "";

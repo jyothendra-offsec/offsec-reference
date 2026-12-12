@@ -13,6 +13,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
+from markdown_it import MarkdownIt
+
 from sitegen import build  # noqa: E402
 
 # Elements that need JavaScript; the HTML must start them hidden.
@@ -37,7 +39,7 @@ class PageParser(html.parser.HTMLParser):
         if "id" in a:
             self.ids.append(a["id"])
         for key in ("href", "src"):
-            if a.get(key) and tag in ("a", "link", "script", "form"):
+            if a.get(key) and tag in ("a", "link", "script", "form", "img"):
                 self.refs.append(a[key])
         if tag == "form" and a.get("action"):
             self.refs.append(a["action"])
@@ -72,6 +74,18 @@ class Build(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
+
+    def test_rendered_fences_match_markdown(self):
+        markdown = MarkdownIt("commonmark")
+        for page in self.site.pages.values():
+            with self.subTest(url=page.url):
+                with open(os.path.join(self.out, page.url), encoding="utf-8") as rendered:
+                    blocks = re.findall(r'<pre class="code"[^>]*><code[^>]*>(.*?)</code></pre>',
+                                        rendered.read(), re.S)
+                actual = [html.unescape(re.sub(r"<[^>]+>", "", block)) for block in blocks]
+                expected = [token.content.rstrip("\n").expandtabs(4)
+                            for token in markdown.parse(page.body) if token.type == "fence"]
+                self.assertEqual(actual, expected)
 
     def test_every_page_is_written(self):
         expected = {p.url for p in self.site.ordered()} | {"index.html", "search.html", "404.html"}

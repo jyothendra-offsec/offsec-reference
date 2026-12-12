@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
 {% block main %}
+{% set is_cheatsheet = page.id in ["learning/oscp", "learning/osep"] %}
 <article class="doc{{ ' doc-wide' if page.wide }}">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
 <ol>
@@ -17,8 +18,8 @@
 {% if page.cls %}
 <li><a class="badge badge-class badge-class-{{ page.cls }}" href="{{ href(site.pages['content-policy']) }}#{{ page.cls }}" title="Content class {{ page.cls_number }}: {{ page.cls_label }}">{{ icon("shield", 14) }}{{ page.cls_label }}</a></li>
 {% endif %}
-{% if page.status == "unverified" %}
-<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#verification-status">Unverified</a></li>
+{% if page.status %}
+<li><a class="badge badge-unverified" href="{{ href(site.pages['getting-started']) }}#page-review-states">{{ page.status | replace('-', ' ') | capitalize }}</a></li>
 {% endif %}
 {% if page.review_count %}
 <li><a class="badge badge-review" href="#osr-review-1">{{ icon("flag", 14) }}{{ page.review_count }} {{ "note needs" if page.review_count == 1 else "notes need" }} review</a></li>
@@ -27,6 +28,9 @@
 <li class="doc-updated">{{ icon("clock", 14) }}Updated <time datetime="{{ page.updated }}">{{ page.updated | human_date }}</time></li>
 {% endif %}
 </ul>
+{% if page.meta.get('last_verified') %}
+<p class="doc-verified">Last verified <time datetime="{{ page.meta.last_verified }}">{{ page.meta.last_verified }}</time> in {{ page.meta.environment }}. {{ page.meta.evidence }}</p>
+{% endif %}
 </header>
 
 {% if (page.toc | length >= 2 and not page.wide) or page.tool_meta %}
@@ -64,6 +68,16 @@
 {% endif %}
 
 <div class="doc-body prose">
+{% if is_cheatsheet %}
+<nav class="cert-index" aria-labelledby="osr-cert-index">
+<h2 id="osr-cert-index">Jump to a chapter</h2>
+<ol>
+{% for heading in page.toc if heading.level == 2 %}
+<li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+{% endfor %}
+</ol>
+</nav>
+{% endif %}
 {{ page.html | safe }}
 </div>
 

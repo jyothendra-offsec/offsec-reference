@@ -52,7 +52,14 @@ def build_index(site):
             continue
         for section in page.sections:
             # The page-top record has no heading of its own; it is found under the page title.
-            records.append([pi, section["id"], section["title"] or page.title, section["text"], "page", ""])
+            text = section["text"]
+            if not section["id"]:
+                # Front-matter keywords are searchable from the page-top record.
+                terms = [page.meta.get("domain", "")]
+                for field in ("platform", "tools", "certifications", "attack", "shell"):
+                    terms.extend(page.meta.get(field, []))
+                text = " ".join([text, *filter(None, terms)])
+            records.append([pi, section["id"], section["title"] or page.title, text, "page", ""])
     menus = {m["id"]: m["title"] for m in catalog.inventory.get("menus", [])} if catalog else {}
     for p in (catalog.inventory.get("packages", []) if catalog else []):
         if p["package"] in catalog.by_package:

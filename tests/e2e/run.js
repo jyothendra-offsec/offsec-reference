@@ -20,7 +20,7 @@ const { chromium } = require("playwright");
 const SITE = path.resolve(__dirname, "..", "..", "site");
 const SHOTS = path.join(__dirname, "screenshots");
 /* 320px is the WCAG 1.4.10 reflow width; the rest are common device widths. */
-const WIDTHS = [320, 360, 390, 768, 1024, 1440, 1920];
+const WIDTHS = [320, 375, 390, 768, 1024, 1440, 1920];
 const DOC = "linux-privilege-escalation/sudo.html";
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -100,11 +100,36 @@ test("pages load without script errors or failed requests", async () => {
   }
 });
 
+test("landing page exposes both entry paths on a 375px viewport", async () => {
+  const page = await open("index.html", { width: 375 });
+  const hero = page.locator(".home-hero");
+  await hero.getByRole("link", { name: "Browse the reference" }).click();
+  assert.equal(new URL(page.url()).hash, "#osr-home-categories");
+  await hero.getByRole("link", { name: "Explore learning paths" }).click();
+  assert.match(page.url(), /learning\/index\.html$/);
+  noProblems(page);
+});
+
+test("the shared dark palette applies to each page layout", async () => {
+  for (const url of ["index.html", DOC, "active-directory/index.html", "learning/oscp.html",
+    "search.html?q=chisel", "404.html"]) {
+    const page = await open(url);
+    const colors = await page.evaluate(() => [
+      getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.querySelector(".site-header")).backgroundColor,
+      getComputedStyle(document.querySelector(".sidebar")).backgroundColor,
+      getComputedStyle(document.querySelector(".site-footer")).backgroundColor,
+    ]);
+    assert.deepEqual(colors, ["rgb(13, 17, 23)", "rgb(13, 17, 23)",
+      "rgb(22, 27, 34)", "rgb(22, 27, 34)"], url);
+  }
+});
+
 test("unknown URLs get the styled 404 page", async () => {
   const page = await open("no/such/page.html");
   assert.equal(await page.locator("h1").textContent(), "Page not found");
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  assert.equal(bg, "rgb(14, 16, 19)", "the stylesheet loads from a nested missing path");
+  assert.equal(bg, "rgb(13, 17, 23)", "the stylesheet loads from a nested missing path");
   noProblems(page);
 });
 
@@ -243,6 +268,16 @@ test("search page: reads ?q=, groups results and updates the address", async () 
 });
 
 /* ---------- Navigation ---------- */
+test("study maps lead to canonical pages and ATT&CK metadata is searchable", async () => {
+  const page = await open("learning/security-plus.html");
+  await page.locator(".doc-body a[href='../detection/account-changes.html']").click();
+  assert.match(page.url(), /detection\/account-changes\.html$/);
+  await page.locator(".search-trigger").click();
+  await page.locator("#osr-search-input").fill("T1098");
+  await page.locator("#osr-search-results a[href*='account-changes']").first().waitFor();
+  noProblems(page);
+});
+
 test("sidebar: current group open, others collapsible, state remembered", async () => {
   const page = await open(DOC);
   const current = page.locator('.nav-group[data-current] .nav-toggle');
@@ -383,7 +418,7 @@ test("axe-core finds no WCAG 2.2 A/AA violations", async () => {
   for (const width of [390, 1440]) {
     for (const url of ["index.html", DOC, "active-directory/index.html", "getting-started.html",
       "search.html?q=chisel", "404.html", "windows-privilege-escalation/token-privileges.html",
-      "contributing.html"]) {
+      "contributing.html", "learning/index.html", "detection/account-changes.html"]) {
       const page = await open(url, { width });
       await page.waitForTimeout(150);
       await scan(page, `${url} @${width}`);

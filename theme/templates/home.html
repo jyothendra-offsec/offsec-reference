@@ -3,17 +3,21 @@
 {% block main %}
 <div class="home">
 <section class="home-hero" aria-labelledby="osr-home-title">
-<p class="home-eyebrow">Offensive security command reference</p>
-<h1 class="home-title" id="osr-home-title">{{ page.title }}</h1>
-<p class="home-lead">{{ page.description }}</p>
-<div class="home-intro prose">{{ page.html | safe }}</div>
+<div class="hero-copy">
+<p class="home-eyebrow">Cybersecurity knowledge base</p>
+<h1 class="home-title" id="osr-home-title">OffSec <span>Reference</span></h1>
+<p class="home-lead">Technical references, certification study paths, and defensive guidance for hands-on security practice.</p>
+<div class="hero-actions">
+<a class="hero-button hero-primary" href="#osr-home-categories">Browse the reference {{ icon("arrow-right", 16) }}</a>
+<a class="hero-button" href="{{ href(site.pages['learning/index']) }}">Explore learning paths</a>
+</div>
 
 <form class="home-search" action="{{ href('search.html') }}" method="get" role="search" data-home-search hidden>
-<label class="home-search-label" for="osr-home-q">Search every title, heading and command</label>
+<label class="home-search-label" for="osr-home-q">Search the reference</label>
 <div class="home-search-field">
 <div class="home-search-box">
 {{ icon("search", 18) }}
-<input class="search-input" id="osr-home-q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-home-results" aria-describedby="osr-home-hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try kerberoast, chisel or sudo -l" enterkeyhint="search">
+<input class="search-input" id="osr-home-q" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="osr-home-results" aria-describedby="osr-home-hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Try Windows or T1098" enterkeyhint="search">
 <kbd class="home-search-key" aria-hidden="true">/</kbd>
 </div>
 <div class="home-search-popup" hidden>
@@ -23,25 +27,48 @@
 </div>
 <p class="home-search-hint" id="osr-home-hint">Press <kbd>/</kbd> from any page to search. Results link straight to the matching section.</p>
 </form>
+</div>
+<nav class="home-reading" aria-labelledby="home-reading-title">
+<h2 id="home-reading-title">Where to start</h2>
+<a href="{{ href(site.pages['getting-started']) }}"><strong>New to the reference?</strong><span>Read the conventions and verification guide.</span></a>
+<a href="{{ href(site.pages['learning/index']) }}"><strong>Preparing for a certification?</strong><span>Browse the OSCP, OSEP, OSWA and OSWE study maps.</span></a>
+<a href="{{ href(site.pages['detection/attack-defense']) }}"><strong>Reviewing defenses?</strong><span>Find ATT&amp;CK mappings and evidence to check.</span></a>
+</nav>
 </section>
 
 <section class="home-section" aria-labelledby="osr-home-categories">
 <div class="home-section-head">
-<h2 id="osr-home-categories">Categories</h2>
-<p>{{ doc_count }} pages in {{ topic_categories | length }} categories, ordered by engagement phase.</p>
+<h2 id="osr-home-categories">Technical domains</h2>
+<p>Browse by subject or open a topic directly.</p>
 </div>
 <div class="category-grid">
-{% for cat in topic_categories %}
+{% for cat in site.categories if cat.id not in ["start", "learning", "catalog", "about"] %}
+{% set entry = cat.index or cat.pages[0] %}
 <section class="category" aria-labelledby="osr-cat-{{ cat.id }}">
-<h3 class="category-title" id="osr-cat-{{ cat.id }}"><a href="{{ href(cat.index) }}">{{ cat.title }}</a></h3>
-<p class="category-desc">{{ cat.index.description }}</p>
+<h3 class="category-title" id="osr-cat-{{ cat.id }}"><a href="{{ href(entry) }}">{{ cat.title }}</a></h3>
+<p class="category-desc">{{ entry.description }}</p>
 <ul class="category-pages">
-{% for p in cat.topics %}
+{% for p in cat.topics if p != entry %}
 <li><a href="{{ href(p) }}">{{ p.title }}</a></li>
 {% endfor %}
 </ul>
 </section>
 {% endfor %}
+</div>
+</section>
+
+<section class="home-section" aria-labelledby="osr-home-learning">
+<div class="learning-panel">
+<div class="learning-content">
+<div class="home-section-head">
+<h2 id="osr-home-learning">Certification and learning paths</h2>
+</div>
+<ul class="learning-grid">
+{% for p in site.pages['learning/index'].category.topics %}
+<li><a href="{{ href(p) }}">{{ p.title | replace(' study map', '') }} {{ icon("arrow-right", 14) }}</a></li>
+{% endfor %}
+</ul>
+</div>
 </div>
 </section>
 
@@ -65,7 +92,7 @@
 <h2 id="osr-home-featured">Featured pages</h2>
 <p>Common starting points during an engagement.</p>
 </div>
-<ul class="row-list">
+<ul class="row-list featured-list">
 {% for p in site.featured %}
 <li><a class="row-link" href="{{ href(p) }}"><span class="row-title">{{ p.title }}</span><span class="row-meta">{{ p.category.title }}</span><span class="row-desc">{{ p.description }}</span></a></li>
 {% endfor %}
@@ -86,8 +113,9 @@
 <p><a class="text-link" href="{{ href(site.pages['getting-started']) }}">Read Getting started{{ icon("arrow-right", 14) }}</a></p>
 </div>
 <div>
+<div class="home-intro prose">{{ page.html | safe }}</div>
 <h2 id="osr-home-scope">Scope and contributions</h2>
-<p>Every technical page is marked <strong>Unverified</strong> until its commands are re-tested, and lines with a known problem carry a <strong>Needs review</strong> note instead of being silently changed.</p>
+<p><strong>Unverified</strong> pages await technical validation. Review notes identify known concerns.</p>
 <p>Use this material only against systems you own or are explicitly contracted to test.</p>
 {% if 'contributing' in site.pages %}<p><a class="text-link" href="{{ href(site.pages['contributing']) }}">How to contribute{{ icon("arrow-right", 14) }}</a></p>{% endif %}
 </div>

@@ -299,6 +299,86 @@
     {
       "path": "contributing.md",
       "reason": "Written for the site: how to add and check pages. It has no legacy source, and its examples hold front matter and fence lines ('---', a fenced bash block) that must not count as preserved legacy code."
+    },
+    {
+      "path": "web/access-decisions.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "network/traffic-policy.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "windows/service-identity.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "cloud/role-review.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "reporting/retest.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "exercises/scope.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "detection/account-changes.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/oscp.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/osep.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/oswa.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/oswe.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/crtp.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/crte.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/htb.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/tryhackme.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/security-plus.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/zero-point.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "catalog/tools.md",
+      "reason": "New reference page without a legacy counterpart."
+    },
+    {
+      "path": "learning/index.md",
+      "reason": "New study map directory."
+    },
+    {
+      "path": "detection/attack-defense.md",
+      "reason": "New defensive ATT&CK mapping."
     }
   ]
 }

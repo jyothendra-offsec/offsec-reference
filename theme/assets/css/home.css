@@ -239,8 +239,11 @@
   color: var(--color-heading);
   font-weight: var(--weight-semibold);
   text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
-.hero-button:hover { border-color: var(--color-accent); color: var(--color-accent-strong); }
+.hero-button:hover { border-color: var(--color-accent); color: var(--color-accent-strong); transform: translateY(-1px); }
+.hero-button:active { transform: translateY(0); }
 .hero-primary { background: var(--color-surface-2); border-color: var(--color-input-border); }
 .hero-primary:hover { background: var(--color-surface-3); color: var(--color-heading); }
 .home-section { scroll-margin-top: calc(var(--header-h) + 1rem); }

@@ -119,3 +119,14 @@ button { cursor: pointer; }
 }
 
 h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
+
+/* Scroll reveals (theme/assets/js/reveal.js). Hidden only once JS has
+   confirmed it will un-hide them (html.js), so content stays visible with
+   JS disabled or before the script runs. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal.is-revealed { opacity: 1; transform: none; }

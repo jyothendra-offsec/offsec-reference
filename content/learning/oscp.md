@@ -7,6 +7,15 @@ related:
   - "reporting/retest"
 ---
 
+## Quick reference
+
+| Task | What to record |
+| --- | --- |
+| Compare DNS answers | Resolver, name, record type and expected zone entry. |
+| Verify a local service | Bind address, port, service owner and the configuration revision. |
+| Inspect a file boundary | Account, group, path and permission bits. |
+| Retest a finding | Host context, expected result, observed result and evidence timestamp. |
+
 ## Prerequisites
 
 Know how to read a subnet, navigate a Linux shell, and distinguish a Windows user from a service account. Use a Linux VM with a local web service and a Windows VM with a sample service inventory.

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/icons.html" import icon %}
 {% block main %}
+{% set is_cheatsheet = page.id in ["learning/oscp", "learning/osep"] %}
 <article class="doc">
 <nav class="breadcrumbs" aria-label="Breadcrumb">
 <ol>
@@ -45,6 +46,16 @@
 {% endif %}
 
 <div class="doc-body prose">
+{% if is_cheatsheet %}
+<nav class="cert-index" aria-labelledby="osr-cert-index">
+<h2 id="osr-cert-index">Jump to a chapter</h2>
+<ol>
+{% for heading in page.toc if heading.level == 2 %}
+<li><a href="#{{ heading.id }}">{{ heading.text }}</a></li>
+{% endfor %}
+</ol>
+</nav>
+{% endif %}
 {{ page.html | safe }}
 </div>
 

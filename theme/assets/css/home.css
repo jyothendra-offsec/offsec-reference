@@ -98,13 +98,23 @@
 .category-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: 1px;
+  background: var(--color-border);
+  border: 1px solid var(--color-border);
 }
 .category {
   padding: var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
   background: var(--color-surface);
+  transition: background-color var(--duration-fast) var(--ease);
+}
+.category-count {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  line-height: 1;
+  margin-bottom: var(--space-2);
 }
 .category-head { display: flex; align-items: center; gap: var(--space-2); }
 .category-icon { flex: none; color: var(--color-accent); }
@@ -229,14 +239,17 @@
   color: var(--color-heading);
   font-weight: var(--weight-semibold);
   text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
 }
-.hero-button:hover { border-color: var(--color-accent); color: var(--color-accent-strong); }
+.hero-button:hover { border-color: var(--color-accent); color: var(--color-accent-strong); transform: translateY(-1px); }
+.hero-button:active { transform: translateY(0); }
 .hero-primary { background: var(--color-surface-2); border-color: var(--color-input-border); }
 .hero-primary:hover { background: var(--color-surface-3); color: var(--color-heading); }
 .home-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .home-section-head h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.2rem); letter-spacing: -0.02em; }
-.category { padding: var(--space-6); transition: border-color var(--duration-fast) var(--ease); }
-.category:hover, .category:focus-within { border-color: var(--color-accent-border); }
+.category { padding: var(--space-6); }
+.category:hover, .category:focus-within { background: var(--color-surface-2); }
 .category-title { font-size: var(--text-lg); letter-spacing: -0.02em; }
 .learning-grid {
   display: grid;

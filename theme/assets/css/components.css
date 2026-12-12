@@ -202,6 +202,14 @@ a.badge-review:hover { border-color: var(--color-warning); color: var(--color-wa
   text-decoration: none;
 }
 .text-link:hover { text-decoration: underline; }
+.text-link .icon-arrow-right,
+.category-more .icon-arrow-right,
+.hero-primary .icon-arrow-right {
+  transition: transform var(--duration-fast) var(--ease);
+}
+.text-link:hover .icon-arrow-right,
+.category-more:hover .icon-arrow-right,
+.hero-primary:hover .icon-arrow-right { transform: translateX(3px); }
 
 /* ---------- Previous / next ---------- */
 .pager {

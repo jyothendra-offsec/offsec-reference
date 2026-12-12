@@ -259,6 +259,7 @@ OSCP 7.15 and the earlier file give one route per privilege.
   which ordinary users can write to `C:\Windows\System32`. The notes then
   place a DLL that the WMI service loads when `systeminfo` runs.
 
+> [!WARNING]
 > **Needs review:** The notes say the planted DLL runs "as Administrator".
 > The DLL is loaded by the WMI provider host that answers `systeminfo`'s
 > query, which normally runs as NETWORK SERVICE, so the expected result is a

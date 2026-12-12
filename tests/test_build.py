@@ -80,7 +80,7 @@ class Build(unittest.TestCase):
         for page in self.site.pages.values():
             with self.subTest(url=page.url):
                 with open(os.path.join(self.out, page.url), encoding="utf-8") as rendered:
-                    blocks = re.findall(r'<pre class="code"[^>]*><code[^>]*>(.*?)</code></pre>',
+                    blocks = re.findall(r'<pre class="code(?: is-numbered)?"[^>]*><code[^>]*>(.*?)</code></pre>',
                                         rendered.read(), re.S)
                 actual = [html.unescape(re.sub(r"<[^>]+>", "", block)) for block in blocks]
                 expected = [token.content.rstrip("\n").expandtabs(4)
@@ -89,6 +89,7 @@ class Build(unittest.TestCase):
 
     def test_every_page_is_written(self):
         expected = {p.url for p in self.site.ordered()} | {"index.html", "search.html", "404.html"}
+        expected |= {old + ".html" for old in self.site.redirects}
         self.assertEqual(set(self.files), expected)
 
     def test_one_h1_and_unique_ids(self):
